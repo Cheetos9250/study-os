@@ -19,6 +19,14 @@
 - รัน workflow **Deploy Ask-Gemini** แล้วพิมพ์ `DEPLOY` (รอบก่อน #1–2 ล้มเพราะ Gemini 503/524; แก้แล้วใน #239–240) — ต้องถามผู้ใช้ก่อน deploy
 - เพิ่ม custom connector ใน claude.ai (ผู้ใช้ทำเอง ใช้ token จาก GitHub Secret `CLAUDE_MCP_TOKEN`; ห้ามขอ token ในแชต)
 
+## การตัดสินใจ 29 พ.ย. 2026 (ระบบรวมของผู้ใช้)
+ยังไม่ได้แก้โค้ดตามนี้ — ถามผู้ใช้ก่อนเริ่มแต่ละข้อ
+- **VocaBLoom แยกเป็น repo ของตัวเอง** (ย้ายออกจาก `vocabloom/`). ต้องใช้ progress Worker ตัวเดิมต่อ ห้ามทำให้ข้อมูลที่ sync ไว้หาย: copy ไป repo ใหม่ให้ใช้งานได้ก่อน แล้วค่อยถอดออกจาก repo นี้
+- **ไม่ใช้ Anki และไม่ใช้ Notion** (ยืนยัน Notion retired ตามเดิม)
+- Life OS จะเล็กลง (แยก Money OS / คลังคลิป ออก) — สัญญา ecosystem/v1 (`/plan`, `/digest`) ยังใช้เหมือนเดิม
+- Google Drive จัดเป็น PARA แล้ว (`01_Projects/<ปี>-<เทอม> Semester/<วิชา>` ฯลฯ). โฟลเดอร์ **`Study OS Questions` และ `Study OS for Gemini` ยังอยู่ที่ root — ห้ามเปลี่ยนชื่อ** (`workers/inbox/study-os-inbox.gs` หาโฟลเดอร์ Questions ด้วยชื่อ)
+- มี Apps Script ใหม่ในบัญชีมหาวิทยาลัยที่ copy ไฟล์จาก Google Classroom เข้าโฟลเดอร์วิชาใน Drive ทุก 6 ชม. (อยู่นอก repo)
+
 ## งานที่เปิดอยู่
 ดู [TASKS.md](TASKS.md) และหัวข้อ "Open items" ใน AGENTS.md (เช่น PR #68 รอผู้ใช้ตัดสินใจ)
 
