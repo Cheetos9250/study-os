@@ -11,7 +11,7 @@ const D={cats:[['c6','06 Inventory'],['c8','08 Cash'],['c9','09 Receivables']],
 test('real course pages expose parseable data with the expected progress keys',()=>{
  for(const c of T.COURSES){
   const html=__cs.read(path.join(root,c.page),'utf8'),d=T.parseCourseData(html);
-  assert.equal(d.markKey,c.mark);assert.ok(d.cards.length>0&&d.quiz.length>0);
+  assert.equal(d.markKey,c.mark);assert.ok(d.cards.length>0&&(c.key==='math'||d.quiz.length>0));
   for(const q of d.quiz)assert.ok(Number.isInteger(q[3]),'quiz answer index');
  }
  for(const e of T.DEFAULT_EXAMS){if(e.course==='other'){assert.equal(e.cats.length,0);continue;}const d=T.parseCourseData(__cs.read(path.join(root,T.COURSES.find(c=>c.key===e.course).page),'utf8'));

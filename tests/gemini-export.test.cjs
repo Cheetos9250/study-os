@@ -16,7 +16,7 @@ test('bank has every course, engine ids, no hidden extras',()=>{
  const hide=require('vm').runInNewContext(fs.readFileSync(path.join(root,'data/courses/acc-extra.js'),'utf8')+';window.StudyCourseExtra.hide',{window:{}});
  const ids=new Set(acc.questions.map(q=>q.id));assert.ok(hide.every(h=>!ids.has(String(h))));
  assert.equal(ids.size,acc.questions.length,'ids unique');
- for(const k of ['eco','math'])assert.ok(bank.courses[k].questions.length>50);
+ assert.ok(bank.courses.eco.questions.length>50);assert.equal(bank.courses.math.questions.length,0);
  assert.ok(Object.values(bank.courses).every(c=>c.questions.every(q=>q.opts[q.right]!==undefined)));
 });
 test('GET /export returns all tables with my answers, Bearer only',async()=>{

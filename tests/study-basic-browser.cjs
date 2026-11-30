@@ -45,7 +45,8 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
             await page.reload();await page.locator('.front-t').waitFor();
             assert.equal(await page.evaluate(()=>localStorage.getItem(D.markKey+'-srs')),stored,'rating did not survive reload');
             assert.equal(await page.locator('#studyNav a[href="progress-backup.html"]').count(),1);
-            if(await page.locator('[data-tab="prac"]').count()&&!(await page.locator('[data-tab="prac"]').evaluate(b=>b.hidden))){
+            // Math has no stored practice questions (owner, 30 Nov 2026); they only arrive from the Drive inbox.
+            if(course!=='math'&&await page.locator('[data-tab="prac"]').count()&&!(await page.locator('[data-tab="prac"]').evaluate(b=>b.hidden))){
               // Modes are separate pages now: open the Practice mode by URL; the tab bar stays hidden.
               assert.equal(await page.locator('.tabs').isVisible(),false,'tab bar should be hidden');
               await page.goto(base+'/'+course+'.html?tab=prac');await page.locator('#qBody .opt').first().waitFor();

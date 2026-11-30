@@ -4,7 +4,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=path.joi
  const send=()=>{r.writeHead(200,{'content-type':{'.html':'text/html;charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css'}[path.extname(f)]||'x'});r.end(fs.readFileSync(f));};
  if(u==='/data/quiz.json')setTimeout(send,2500);else send();});
 srv.listen(0,async()=>{const exe=['/usr/bin/google-chrome'].find(p=>fs.existsSync(p));const b=await chromium.launch(exe?{executablePath:exe}:{});let fail=0;const ok=(c,m)=>{console.log(c?'ok  ':'FAIL',m);if(!c)fail++;};
- for(const pg of ['acc','eco','math']){const p=await b.newPage();await p.route(/fonts\.|workers\.dev/,r=>r.abort());
+ for(const pg of ['acc','eco']){const p=await b.newPage();await p.route(/fonts\.|workers\.dev/,r=>r.abort());
   await p.goto('http://127.0.0.1:'+srv.address().port+'/'+pg+'.html?tab=prac');await p.waitForSelector('#qBody .qcard');
   for(let i=0;i<4;i++)await p.click('#qnext');
   const q=()=>p.locator('.qmeta b').innerText();const before=await q();
