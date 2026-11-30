@@ -1,0 +1,16 @@
+// Owner, 30 Nov 2026: no digging for Cloud sync. #approve on the iPad opens the approve box; a computer without the key shows its code by itself once per visit.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'..','scripts/study-cloud.js'),'utf8');
+test('#approve opens the approve box only on a device that holds the real key',()=>{
+ assert.match(src,/\/\^#approve\(\?:=\(\\d\{6\}\)\)\?\$\//);
+ assert.match(src,/if \(key\(\) && !isSession\(\)\) open\(\{ approve: h\[1\] \|\| '' \}\)/);
+ assert.match(src,/history\.replaceState/,'the code is removed from the address bar');
+ assert.match(src,/root\.prompt\('Type the 6-digit code shown on the computer\.', pre \|\| ''\)/,'still asks: one tap to confirm');
+});
+test('a computer without the key starts sign-in by itself, once per browser session, never on touch devices',()=>{
+ assert.match(src,/\(pointer: fine\)/);assert.match(src,/\(pointer: coarse\)/);
+ assert.match(src,/sessionStorage\.getItem\('studyos\.pair\.asked'\)/);
+ assert.match(src,/if \(fine && !key\(\) && !asked\)/);
+ assert.match(src,/start === 'pair' && api && !key\(\) && !pairing/);
+ assert.match(src,/#approve<\/b>/,'the computer tells you the iPad shortcut');
+});
