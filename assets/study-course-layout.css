@@ -34,9 +34,14 @@ body .wrap{padding-block-end:24px}
 .opt{min-height:52px}
 .cloud-sync-bar>button{min-height:44px}
 
-/* note-style summaries (owner, 30 Nov 2026): text, a formula box, worked examples with the answer */
-.sum-p p{margin:6px 0;line-height:1.6}
-.sum-f{border:2px solid var(--ink,currentColor);border-radius:10px;padding:10px 14px;margin:10px 0;font-variant-numeric:tabular-nums;line-height:1.7;overflow-wrap:anywhere}
-.sum-f div+div{border-top:1px dashed var(--line,rgba(127,127,127,.35));padding-top:2px}
-.sum-ex .ex{border-left:4px solid var(--ink,currentColor);padding:4px 0 4px 12px;margin:10px 0;line-height:1.55;overflow-wrap:anywhere}
-.sum-ex .ans{font-weight:700;margin-top:2px}
+/* note-style summaries (owner, 30 Nov 2026): cards side by side like the study sheet; stacks on phones */
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0 4px}
+.sum-grid.one{grid-template-columns:minmax(0,1fr)}
+.sum-l{display:flex;flex-direction:column;gap:12px}
+.sum-card{background:var(--surface,var(--panel,transparent));border:1.5px solid var(--line,rgba(127,127,127,.35));border-radius:12px;padding:12px 16px}
+.sum-k{font-weight:700;font-size:14px;color:var(--accent,inherit);margin-bottom:6px}
+.sum-card p{margin:4px 0;line-height:1.6}
+.sum-f{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14.5px;line-height:1.8;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sum-ex .ex{border-left:3px solid var(--bad,#c8243c);padding:2px 0 2px 12px;margin:0 0 12px;line-height:1.6;overflow-wrap:anywhere}
+.sum-ex .ans{color:var(--bad,#c8243c);font-weight:700}
+@media(max-width:820px){.sum-grid{grid-template-columns:minmax(0,1fr)}}
