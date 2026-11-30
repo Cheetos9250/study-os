@@ -462,14 +462,18 @@
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
-    /* only on Today (the page a computer opens first), never under browser automation, so it does not cover other pages' controls */
-    var home = /(^|\/)(index\.html)?$/.test(location.pathname), bot = false; try { bot = !!navigator.webdriver; } catch (e) {}
-    if (fine && home && !bot && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+    /* any page; never under browser automation, so it does not cover the controls tests click */
+    var bot = false; try { bot = !!navigator.webdriver; } catch (e) {}
+    if (fine && !bot && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
   });
   /* iPad popup (owner, 30 Nov 2026): a device holding the real key asks the server for computers waiting to sign in
      while the page is visible (every 6 s for 15 min after it was opened or shown) and offers one-tap Approve.
      Stops quietly against an older Worker that has no /pair/pending. */
-  var seen = {}, watchUntil = 0, watchTimer = null, watchOff = false;
+  var watchUntil = 0, watchTimer = null, watchOff = false;
+  /* codes already shown on this device (approved or "Not me"): kept in sessionStorage for their 5-minute life,
+     so moving to another page never pops the same code again (owner, 30 Nov 2026) */
+  function seenGet() { try { var o = JSON.parse(sessionStorage.getItem('studyos.pair.seen') || '{}'), n = Date.now(); Object.keys(o).forEach(function (c) { if (o[c] < n) delete o[c]; }); return o; } catch (e) { return {}; } }
+  function seenAdd(code, exp) { var o = seenGet(); o[code] = exp || Date.now() + 600000; try { sessionStorage.setItem('studyos.pair.seen', J(o)); } catch (e) {} }
   function askApprove(p) {
     var d = document.getElementById('pairAsk');
     if (d && d.open) return;
@@ -499,7 +503,7 @@
     if (watchOff || !api || !key() || isSession() || document.hidden || Date.now() > watchUntil) return;
     post('/pair/pending', { 'X-Sync-Key': key() }).then(function (j) {
       if (j.status === 404 || j.status === 405 || j.status === 403 || j.status === 401) { watchOff = true; return; }
-      (j.pending || []).forEach(function (p) { if (/^\d{6}$/.test(p.code) && !seen[p.code]) { seen[p.code] = 1; askApprove(p); } });
+      var done = seenGet(); (j.pending || []).forEach(function (p) { if (/^\d{6}$/.test(p.code) && !done[p.code]) { seenAdd(p.code, p.expires); askApprove(p); } });
       watchTimer = setTimeout(watchPending, 6000);
     }, function () { watchTimer = setTimeout(watchPending, 15000); });
   }
@@ -511,6 +515,7 @@
   });
   /* automatic: on open, when the page comes back, every 5 minutes, and before the page is hidden after a change */
   cfg().then(function () {
+    if (root.STUDY_CLOUD_POPUP_ONLY) return;           // loaded by the nav on a page without sync: popups only
     if (!api || !key() || !autoOn()) return;
     setTimeout(function () { syncAll('open'); }, 1500);
     setInterval(function () { if (!document.hidden) syncAll('timer'); }, 300000);
