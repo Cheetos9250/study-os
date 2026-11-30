@@ -423,7 +423,7 @@
         d.innerHTML = '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Cloud sync</h2>'
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
           + (api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
-          + (pairing ? '<p style="margin:0 0 6px">On your iPad: Cloud sync → <b>Approve a computer</b>, then type</p><p aria-live="polite" style="margin:0 0 6px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p><p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Shortcut: on the iPad open <b>' + (location.host + location.pathname).replace(/[^\w.\/-]/g, '') + '#approve</b> (save it to the Home Screen) and the approve box opens by itself.</p>' : '')
+          + (pairing ? '<p style="margin:0 0 6px">Open Study OS on your iPad: it asks you to <b>Approve</b> this code. Or tap Cloud sync → Approve a computer and type</p><p aria-live="polite" style="margin:0 0 6px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p><p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Shortcut: on the iPad open <b>' + (location.host + location.pathname).replace(/[^\w.\/-]/g, '') + '#approve</b> (save it to the Home Screen) and the approve box opens by itself.</p>' : '')
           + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in from another device until ' + new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? '<button type="button" data-a="now" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sync now</button><button type="button" data-a="auto" aria-pressed="' + autoOn() + '" style="' + btn + '">Auto sync: ' + (autoOn() ? 'on' : 'off') + '</button>'
@@ -463,6 +463,49 @@
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
     if (fine && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+  });
+  /* iPad popup (owner, 30 Nov 2026): a device holding the real key asks the server for computers waiting to sign in
+     while the page is visible (every 6 s for 15 min after it was opened or shown) and offers one-tap Approve.
+     Stops quietly against an older Worker that has no /pair/pending. */
+  var seen = {}, watchUntil = 0, watchTimer = null, watchOff = false;
+  function askApprove(p) {
+    var d = document.getElementById('pairAsk');
+    if (d && d.open) return;
+    if (!d) { d = document.createElement('dialog'); d.id = 'pairAsk'; d.setAttribute('aria-labelledby', 'pairAskT'); document.body.appendChild(d); }
+    d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:3px solid var(--ink,#111);border-radius:10px;padding:18px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
+    var btn = 'min-height:44px;padding:0 16px;border:2.5px solid var(--ink,#111);border-radius:8px;font:700 15px var(--ui,system-ui);cursor:pointer;';
+    d.innerHTML = '<h2 id="pairAskT" style="margin:0 0 6px;font:700 20px var(--num,serif)">A computer wants to sign in</h2>'
+      + '<p style="margin:0 0 4px">Check that this code is on the computer\'s screen:</p>'
+      + '<p style="margin:0 0 14px;font:700 36px/1.1 var(--num,monospace);letter-spacing:.12em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-a="yes" style="' + btn + 'background:var(--ink,#111);color:var(--paper,#fff)">Approve</button>'
+      + '<button type="button" data-a="no" style="' + btn + 'background:var(--panel,#fff);color:var(--text,#111)">Not me</button></div>'
+      + '<p id="pairAskMsg" role="status" style="margin:10px 0 0;font-size:13px;color:var(--muted,#555)"></p>';
+    d.querySelector('[data-a="no"]').onclick = function () { d.close(); };
+    d.querySelector('[data-a="yes"]').onclick = function () {
+      this.disabled = true;
+      post('/pair/approve', { 'X-Sync-Key': key() }, { code: p.code }).then(function (j) {
+        var ok = j.status === 200;
+        note(ok, ok ? 'computer approved until ' + new Date(j.expires).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : (j.error || 'code not found'));
+        d.querySelector('#pairAskMsg').textContent = ok ? 'Approved. The computer is signing in.' : (j.error || 'Code expired.');
+        setTimeout(function () { d.close(); }, ok ? 1200 : 2500);
+      }, function () { d.querySelector('#pairAskMsg').textContent = 'Offline. Try again.'; });
+    };
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function watchPending() {
+    clearTimeout(watchTimer); watchTimer = null;
+    if (watchOff || !api || !key() || isSession() || document.hidden || Date.now() > watchUntil) return;
+    post('/pair/pending', { 'X-Sync-Key': key() }).then(function (j) {
+      if (j.status === 404 || j.status === 405 || j.status === 403 || j.status === 401) { watchOff = true; return; }
+      (j.pending || []).forEach(function (p) { if (/^\d{6}$/.test(p.code) && !seen[p.code]) { seen[p.code] = 1; askApprove(p); } });
+      watchTimer = setTimeout(watchPending, 6000);
+    }, function () { watchTimer = setTimeout(watchPending, 15000); });
+  }
+  function startWatch() { watchUntil = Date.now() + 15 * 60000; if (!watchTimer) watchPending(); }
+  cfg().then(function () {
+    if (!api || !key() || isSession()) return;
+    startWatch();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) startWatch(); });
   });
   /* automatic: on open, when the page comes back, every 5 minutes, and before the page is hidden after a change */
   cfg().then(function () {

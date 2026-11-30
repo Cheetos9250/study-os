@@ -121,6 +121,8 @@ export class ProductionProgressDO {
    delete pairs[code];save();
    return json({token:p.token,expires:p.texp},200);
   }
+  // iPad popup (owner, 30 Nov 2026): a key holder sees codes still waiting, so it can approve with one tap.
+  if(op==='pending'){save();return json({pending:Object.keys(pairs).filter(c=>!pairs[c].token).map(c=>({code:c,expires:pairs[c].exp}))},200);}
   if(op==='check'){save();return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
   if(op==='logout'){delete sess[tokenHash];save();return json({ok:true},200);}
   if(op==='revoke'){const n=Object.keys(sess).length;for(const h of Object.keys(sess))delete sess[h];save();return json({ok:true,revoked:n},200);}
@@ -195,7 +197,7 @@ export default {
    const h=new Headers({'X-Progress-Subject':'pair','X-Pair-Op':op,'Content-Type':'application/json',...headers});
    return stub.fetch(new Request('https://do/pair',{method:'POST',headers:h,body:JSON.stringify(body||{})}));
   };
-  const pm=url.pathname.match(/^\/pair\/(start|poll|approve|revoke|logout)$/);
+  const pm=url.pathname.match(/^\/pair\/(start|poll|approve|revoke|logout|pending)$/);
   if(pm&&request.method!=='POST')return cors(json({error:'Method not allowed'},405));
   if(pm&&(!keyOk||!hasDO))return cors(json({error:'Not configured'},503));
   // The computer that wants to sign in has no key yet: start and poll need none (start only from the site itself).
@@ -208,6 +210,7 @@ export default {
   if(pm){
    if(pm[1]==='logout')return session?cors(await pairDO('logout',{'X-Session-Token':given})):cors(json({error:'Only a signed-in computer can sign out'},400));
    if(!full)return cors(json({error:'Approve and revoke need the sync key'},403));
+   if(pm[1]==='pending')return cors(await pairDO('pending'));
    if(pm[1]==='approve'){let b={};try{b=JSON.parse(await request.text());}catch{}return cors(await pairDO('approve',{},{code:String(b&&b.code||'')}));}
    return cors(await pairDO('revoke'));
   }
