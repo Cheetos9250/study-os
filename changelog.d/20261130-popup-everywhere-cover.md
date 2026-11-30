@@ -1,0 +1,2 @@
+- Cloud sync popups on every page (pages without sync load study-cloud.js for its popups only); a code already shown never pops again on another page; the computer box never opens under browser automation.
+- Today: the cover fills its half of the hero edge to edge.

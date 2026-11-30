@@ -9,7 +9,8 @@ test('only a device with the real key watches for waiting computers, only while 
 });
 test('an older Worker or a refused key stops the watch; each code pops up once and approve needs a tap',()=>{
  assert.match(src,/j\.status === 404 \|\| j\.status === 405 \|\| j\.status === 403 \|\| j\.status === 401\) \{ watchOff = true/);
- assert.match(src,/!seen\[p\.code\]\) \{ seen\[p\.code\] = 1; askApprove\(p\)/);
+ assert.match(src,/!done\[p\.code\]\) \{ seenAdd\(p\.code, p\.expires\); askApprove\(p\)/);
+ assert.match(src,/sessionStorage\.setItem\('studyos\.pair\.seen'/,'remembered across pages');
  assert.match(src,/data-a="no"/);
  assert.match(src,/'\/pair\/approve', \{ 'X-Sync-Key': key\(\) \}, \{ code: p\.code \}/);
 });
