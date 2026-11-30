@@ -1,0 +1,1 @@
+- Removed all old Math practice questions (built-in quiz, multiple choice, written) at the owner's request. New Gemini questions still arrive through the Drive inbox. Flashcards, lessons and saved progress are unchanged.
