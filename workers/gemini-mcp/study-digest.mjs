@@ -22,6 +22,14 @@ export function courseDigest(c,D,doc,now){
   recent:{days:7,answered:ra,correct:rc,pct:ra?Math.round(rc/ra*100):null},weak};
 }
 
+/** true when the course's final is past and no exam of it is ahead (dates are Bangkok days). */
+export function finishedCourse(key,exams,now){
+ const mine=(exams||[]).filter(e=>e&&e.course===key);
+ const ahead=mine.some(e=>T.daysUntil(e.date,now)>=0);
+ const finalPast=mine.some(e=>/final|ปลายภาค/i.test(String(e.title||''))&&T.daysUntil(e.date,now)<0);
+ return finalPast&&!ahead;
+}
+
 /** deps: {progress(env,key), courseData(env,courseObj)} from worker.mjs. A failing course is skipped, not fatal. */
 export async function digestFeed(env,now,deps){
  const list=T.COURSES.filter(c=>['acc','eco','math'].includes(c.key));
@@ -29,5 +37,9 @@ export async function digestFeed(env,now,deps){
   try{const [D,doc]=await Promise.all([deps.courseData(env,c),deps.progress(env,c.key).catch(()=>null)]);return courseDigest(c,D,doc,now);}
   catch{return null;}}));
  const courses=out.filter(Boolean);
+ // Finished courses (owner, 30 Nov 2026): a course whose final exam ("final"/"ปลายภาค") is past and has no exam
+ // ahead is marked finished:true, so Life OS stops counting its review questions and weak chapters.
+ let exams=[];try{exams=T.loadSettings(JSON.stringify(((await deps.progress(env,'today').catch(()=>null))||{}).today||{})).exams;}catch{exams=[];}
+ courses.forEach(c=>{c.finished=finishedCourse(c.key,exams,now);});
  return {v:VERSION,kind:'digest',generated:now,courses,totals:{cards_due:courses.reduce((n,c)=>n+c.cards_due,0),quiz_due:courses.reduce((n,c)=>n+c.quiz_due,0)}};
 }
