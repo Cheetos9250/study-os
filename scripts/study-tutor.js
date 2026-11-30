@@ -36,7 +36,8 @@
    if(Array.isArray(s.rows))t+=s.rows.map(r=>'- '+r[0]+': '+r[1]).join('\n')+'\n';
    if(Array.isArray(s.p))t+=s.p.join('\n')+'\n';
    if(Array.isArray(s.f))t+=s.f.map(x=>'- '+x).join('\n')+'\n';
-   if(Array.isArray(s.ex))t+=s.ex.map(e=>'- Example: '+e[0]+' → '+(e[1]||'')).join('\n')+'\n';
+   if(Array.isArray(s.cards))t+=s.cards.map(c=>(c.t?c.t+':\n':'')+(c.items||[]).map(it=>'- '+it[1]).join('\n')).join('\n')+'\n';
+   if(Array.isArray(s.ex))t+=s.ex.map(e=>'- Example: '+(Array.isArray(e)?e[0]+' → '+(e[1]||''):e)).join('\n')+'\n';
    if(s.tip)t+='Tip: '+s.tip+'\n';
    if(out.length+t.length>MAX_NOTES)break;out+=t;}
   return out.replace(/\*\*/g,'');

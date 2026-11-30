@@ -1,0 +1,1 @@
+- Math Ch04–07 Lessons now use exactly the same text as the study sheet: titled cards (key points, bullets, formulas, notes) beside worked examples with red answers. Search, AI tutor and the formula sheet read the new cards.
