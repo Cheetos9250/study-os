@@ -1,0 +1,1 @@
+- Faster on slow networks: the service worker shows the saved copy of a page or file if the network has not answered within 1.5 s (pages 2.5 s), and refreshes it in the background. A fast network still always gives the newest deploy.

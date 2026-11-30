@@ -1,6 +1,9 @@
 /* Study OS service worker: lets the site open offline (also as a Home Screen app).
-   - Network first for every same-origin page, script, style, data file and image: online you always get the
-     newest deploy; the copy is kept so the same file opens offline.
+   - Network first for every same-origin page, script, style, data file and image: online you get the newest
+     deploy; the copy is kept so the same file opens offline.
+   - Slow network (owner, 30 Nov 2026: "the site loads slowly"): if the network has not answered within
+     WAIT_MS and a saved copy exists, the saved copy is shown at once and the network answer only refreshes
+     the cache for next time. A fast network still always wins.
    - Never touches study data in browser storage (a service worker cannot read it anyway).
    - Never caches data/config.json or anything from another origin (Workers, fonts, CDNs): those go straight
      to the network, untouched.
@@ -18,6 +21,7 @@ const CORE = [
   'data/textbook-sos/ch8.json', 'data/textbook-sos/ch9.json',
   'data/math-written/ch5.json', 'data/math-written/ch6.json', 'data/math-written/ch7.json'
 ];
+const WAIT_MS = 1500;   // pages wait a little longer than files, see below
 const SKIP = /\/data\/config\.json$/;
 const FILE = /\.(html|js|css|json|webmanifest|png|svg|ico|jpg|jpeg|gif|webp|woff2?)$/i;
 
@@ -66,10 +70,21 @@ self.addEventListener('fetch', event => {
   if (!wanted(req)) return; // config.json, other origins, POST/PUT: browser default, never cached
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    try {
-      const res = await fetch(req);
+    const net = fetch(req).then(res => {
       if (res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
       return res;
+    });
+    const saved = await cache.match(req);
+    if (saved) {
+      const wait = req.mode === 'navigate' ? WAIT_MS + 1000 : WAIT_MS;
+      const slow = new Promise(r => setTimeout(() => r(null), wait));
+      const first = await Promise.race([net.catch(() => null), slow]);
+      if (first) return first;
+      event.waitUntil(net.catch(() => {}));                    // let the late answer refresh the cache
+      return saved;
+    }
+    try {
+      return await net;
     } catch (err) {
       const hit = await cache.match(req) || await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
