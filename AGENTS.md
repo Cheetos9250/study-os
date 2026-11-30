@@ -21,12 +21,8 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
    - Add a fragment `changelog.d/YYYYMMDD-short-name.md` instead.
    - Do not stack PRs. If an open PR already touches the same files, add to that PR.
 4. **Merging:** the owner allows the agent to merge its own PRs. Merge only when all CI checks pass and the PR is mergeable. After a merge, check the `main` CI and the Pages deploy, and fix any breakage right away.
-5. **Ask the owner first** before anything irreversible or live:
-   - deleting real data;
-   - deploying or changing Cloudflare Workers;
-   - changing `data/config.json` (`api` / `progress_api`);
-   - handling secrets.
-
+5. **Deploying** (owner, 30 Nov 2026): the agent may deploy on its own, through the repo's deploy workflow only, when ALL tests pass, the change only adds behaviour (no change to stored data formats) and it tells the owner afterwards what it deployed. **Ask the owner first** for: changing data formats, moving or deleting real data, D1 migrations on production, secrets or keys, config that points at live services, or anything that cannot be undone.
+   Here that covers the Workers in `workers/` and `experiments/prod-progress-cas/` and `data/config.json` (`api` / `progress_api`) is config that needs asking.
    Never put tokens or keys in the repo or in chat.
 6. **Verify before claiming success.** Run the tests. For UI work, check screenshots at 1180×820 (iPad landscape), 820×1180 and 390×844, in both dark and light mode. Check that there is no horizontal overflow and no page errors.
 7. Commit trailer used so far: `Co-Authored-By: <model> <noreply@anthropic.com>`. PR bodies end with a generated-by line.
