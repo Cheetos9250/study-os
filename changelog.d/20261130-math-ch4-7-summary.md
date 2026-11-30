@@ -1,0 +1,1 @@
+- Math for Life: Ch04 Measurement added (summary tables) and new summary tables for Ch05–07 (discount/tax, compound interest examples, set operations, SD/quartile/percentile), from the lecture handouts.

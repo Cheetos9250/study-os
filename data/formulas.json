@@ -788,6 +788,10 @@
    "name": "Math for Life",
    "cats": [
     [
+     "c4",
+     "04 Measurement"
+    ],
+    [
      "c5",
      "05 Financial Math"
     ],
@@ -801,6 +805,132 @@
     ]
    ],
    "items": [
+    {
+     "ch": "c4",
+     "title": "ความยาว",
+     "formula": "1 in = 2.54 cm · 1 ft = 12 in · 1 yd = 3 ft · 1 km = 1000 m · 1 mi ≈ 1.609 km",
+     "src": "sum",
+     "ref": "Accuracy · Precision · หน่วย"
+    },
+    {
+     "ch": "c4",
+     "title": "สามเหลี่ยมด้านเท่า",
+     "formula": "P = 3s",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "ผืนผ้า",
+     "formula": "P = 2L + 2w · A = Lw",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "จัตุรัส",
+     "formula": "P = 4s · A = s²",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "วงกลม",
+     "formula": "C = πd = 2πr · A = πr²",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "ด้านขนาน",
+     "formula": "A = bh",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "สามเหลี่ยม",
+     "formula": "A = ½bh",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "คางหมู",
+     "formula": "A = ½h(b + B)",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "1 yd²",
+     "formula": "= 9 ft² · พื้นที่แรเงา = รูปใหญ่ − รูปเล็ก",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "Tip",
+     "formula": "ยางหมุน n รอบ = n × πd · ซื้อม้วน/แกลลอน ปัดขึ้นเสมอ",
+     "src": "sum",
+     "ref": "เส้นรอบรูป · พื้นที่"
+    },
+    {
+     "ch": "c4",
+     "title": "ลูกบาศก์ / กล่อง",
+     "formula": "V = s³ · V = Lwh",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "แปลง",
+     "formula": "1 yd³ = 27 ft³ · 1 ft³ ≈ 7.48 gal",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "ความจุ US",
+     "formula": "gal · qt = ¼ gal · oz = 1/128 gal",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "ความจุ Metric",
+     "formula": "L · kL = 1000 L · mL = 1/1000 L",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "น้ำหนัก",
+     "formula": "oz · lb = 16 oz · ton = 2000 lb · g · mg · kg = 1000 g",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "อุณหภูมิ",
+     "formula": "(F − 32)/9 = C/5 · 40°F ≈ 4.4°C",
+     "src": "sum",
+     "ref": "ปริมาตร · ความจุ · น้ำหนัก · อุณหภูมิ"
+    },
+    {
+     "ch": "c4",
+     "title": "Substitution",
+     "formula": "คูณเศษส่วนที่ = 1 เช่น 12 in / 1 ft",
+     "src": "sum",
+     "ref": "แปลงหน่วย"
+    },
+    {
+     "ch": "c4",
+     "title": "ครัว",
+     "formula": "1 tbsp = 3 tsp · 1 oz = 2 tbsp = 6 tsp · 1 cup = 8 oz",
+     "src": "sum",
+     "ref": "แปลงหน่วย"
+    },
     {
      "ch": "c5",
      "title": "Discount และ Sale price",
@@ -913,6 +1043,34 @@
      "ref": "เปอร์เซ็นต์"
     },
     {
+     "ch": "c5",
+     "title": "Proportion",
+     "formula": "a/b = c/d ⇔ ad = bc (คูณไขว้)",
+     "src": "sum",
+     "ref": "ส่วนลด · ภาษี · Proportion"
+    },
+    {
+     "ch": "c5",
+     "title": "A is P% of W",
+     "formula": "P/100 = A/W · W = ตัวหลัง of",
+     "src": "sum",
+     "ref": "ส่วนลด · ภาษี · Proportion"
+    },
+    {
+     "ch": "c5",
+     "title": "ส่วนลด",
+     "formula": "d = p × m · s = p − d = p × c · c = 1 − m",
+     "src": "sum",
+     "ref": "ส่วนลด · ภาษี · Proportion"
+    },
+    {
+     "ch": "c5",
+     "title": "ภาษี 7%",
+     "formula": "Tax = ราคา × 0.07 · Total = ราคา × 1.07",
+     "src": "sum",
+     "ref": "ส่วนลด · ภาษี · Proportion"
+    },
+    {
      "ch": "c6",
      "title": "นับ |A ∪ B|",
      "formula": "|A ∪ B| = |A| + |B| − |A ∩ B|\nคณิต 45 อังกฤษ 41 ทั้งคู่ 12 → 74",
@@ -926,6 +1084,27 @@
      "formula": "|A∪B| = |A| + |B| − |A∩B|",
      "src": "sum",
      "ref": "แบบสำรวจ"
+    },
+    {
+     "ch": "c6",
+     "title": "จำนวนสับเซต",
+     "formula": "2ⁿ · proper = 2ⁿ − 1",
+     "src": "sum",
+     "ref": "Subset · Operations"
+    },
+    {
+     "ch": "c6",
+     "title": "A′",
+     "formula": "ใน U แต่ไม่ใน A · U′ = ∅ · ∅′ = U",
+     "src": "sum",
+     "ref": "Subset · Operations"
+    },
+    {
+     "ch": "c6",
+     "title": "De Morgan",
+     "formula": "(A∪B)′ = A′∩B′ · (A∩B)′ = A′∪B′",
+     "src": "sum",
+     "ref": "Subset · Operations"
     },
     {
      "ch": "c7",
@@ -994,6 +1173,41 @@
      "formula": "ต่ำกว่า ÷ N × 100",
      "src": "sum",
      "ref": "สถิติ"
+    },
+    {
+     "ch": "c7",
+     "title": "σ",
+     "formula": "หา mean → ลบ → ยกกำลังสอง → รวม → ÷N (variance) → ถอดราก",
+     "src": "sum",
+     "ref": "SD · Quartile · Percentile"
+    },
+    {
+     "ch": "c7",
+     "title": "ตำแหน่ง Qr",
+     "formula": "r(N+1)/4 · ทศนิยม: ตัวที่ k + ส่วน × (ถัดไป − ตัวที่ k)",
+     "src": "sum",
+     "ref": "SD · Quartile · Percentile"
+    },
+    {
+     "ch": "c7",
+     "title": "Percentile rank",
+     "formula": "(จำนวนที่ต่ำกว่า / N) × 100",
+     "src": "sum",
+     "ref": "SD · Quartile · Percentile"
+    },
+    {
+     "ch": "c7",
+     "title": "Class rank",
+     "formula": "N − (x/100 × N)",
+     "src": "sum",
+     "ref": "SD · Quartile · Percentile"
+    },
+    {
+     "ch": "c7",
+     "title": "GPA",
+     "formula": "Σ(หน่วยกิต × เกรด) / Σหน่วยกิต",
+     "src": "sum",
+     "ref": "SD · Quartile · Percentile"
     }
    ]
   }
