@@ -1,0 +1,1 @@
+- Cloud sync: the iPad pops up "A computer wants to sign in" with the code and one-tap Approve while Study OS is open (needs the progress Worker redeployed: new `/pair/pending`, key holder only).
