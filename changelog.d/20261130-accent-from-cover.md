@@ -1,0 +1,1 @@
+- The 10% accent now follows the Today cover image (same colour picker the site already had); calm blue when there is no cover. Pages that lacked the colour picker load it now.
