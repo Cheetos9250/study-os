@@ -134,7 +134,7 @@ function subjects(now){
  const wideKey=(settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0]||{}).course||'';
  {const ne=settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0],c=ne&&T.COURSES.find(x=>x.key===ne.course),box=$('#nextStep');
   if(c){const sc=(ne.cats||[]).length?' · scope: '+ne.cats.map(x=>x.replace(/^c/,'Ch')).join(', '):'';box.hidden=false;const chs=(ne.cats||[]).map(x=>x.replace(/^c/,'Ch'));const verb=document.documentElement.classList.contains('focus')?'Practise ':'Read ';box.innerHTML='<div class="bub"><b>'+(chs.length?verb+esc(chs.slice(0,3).join(' + '))+(chs.length>3?' …':''):verb+esc(c.name))+'</b><span>'+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="#'+c.key+'">Open '+esc(c.name)+'</a>';}else box.hidden=true;}
- const cards=T.COURSES.map(c=>{
+ const cards=T.COURSES.filter(c=>!T.archived(now).has(c.key)).map(c=>{
   const s=summaries[c.key];
   if(!s)return '<div class="card subj"><h3>'+esc(c.name)+'</h3><p class="full">'+esc(c.full)+'</p><p class="empty">'+(errors.includes(c.key)?'Could not load':'Loading…')+'</p></div>';
   const pct=s.total?Math.round(s.seen/s.total*100):0,chapters=Object.keys(s.per).length;
@@ -143,7 +143,7 @@ function subjects(now){
  cards.push('<a class="card subj strip t-math" href="excel.html"><h3><span class="jersey sm" aria-hidden="true">XLS</span>Excel</h3><p class="full">Basic dashboard · steps + quiz</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-eng" href="vocabloom/index.html?lang=en"><h3><span class="jersey sm" aria-hidden="true">EN</span>English</h3><p class="full">WordNest</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-zh" href="vocabloom/index.html?lang=zh"><h3><span class="jersey sm" aria-hidden="true">ZH</span>Chinese</h3><p class="full">WordNest</p><span class="go">Open →</span></a>');
- $('#view').className='grid3';$('#view').innerHTML=cards.join('');
+ $('#view').className='grid3';$('#view').innerHTML=cards.join('')+(()=>{const A=T.COURSES.filter(c=>T.archived().has(c.key));return A.length?'<details class="arch" style="grid-column:1/-1;border:2px dashed var(--line-soft,rgba(127,127,127,.4));border-radius:10px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;min-height:32px">Archive · '+A.map(c=>esc(c.name)).join(', ')+'</summary><p style="margin:4px 0;font-size:13px;opacity:.8">Finished courses (final exam passed). Everything is kept.</p><ul style="margin:6px 0 0;padding-left:18px;line-height:2">'+A.map(c=>'<li><b>'+esc(c.name)+'</b> <a href="'+link(c,'sum')+'">Summary</a> · <a href="hub.html#'+c.key+'">Lessons</a></li>').join('')+'</ul></details>':'';})();
 }
 function chapters(c,now){
  const D=data[c.key],s=summaries[c.key];

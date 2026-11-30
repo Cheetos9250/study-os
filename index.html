@@ -98,6 +98,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .cls b{font:700 15px var(--mono)}.cls span{font-size:13px;color:var(--muted)}.cls.now{box-shadow:inset 0 0 0 2px var(--accent)}.cls.done{opacity:.5}
 .show-done{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--muted);margin-left:auto}
 
+.subjects .arch{grid-column:1/-1;border:2px dashed var(--line-soft,rgba(127,127,127,.4));border-radius:var(--r,10px);padding:10px 14px}.subjects .arch summary{cursor:pointer;font-weight:800;min-height:32px}.subjects .arch ul{margin:6px 0 0;padding-left:18px;line-height:2}.subjects .arch a{font-weight:700}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=10">
 <style>
@@ -307,6 +308,8 @@ const parts=iso=>{const [y,m,d]=iso.split('-').map(Number);return {y,m:m-1,d};};
 function dowOf(iso){const p=parts(iso);return new Date(Date.UTC(p.y,p.m,p.d)).getUTCDay();}
 const shortDay=iso=>{const p=parts(iso);return p.d+' '+MO[p.m].slice(0,3);};
 const course=k=>T.COURSES.find(c=>c.key===k);
+/* courses not archived (final past, nothing ahead): only these count for review numbers (owner, 30 Nov 2026) */
+const LIVE=()=>{const a=T.archived();return T.COURSES.filter(c=>!a.has(c.key));};
 /* ---------- images (local only; GIFs keep their animation, icon keeps transparency; or an https image link) ---------- */
 const GIF_MAX=1.5*1024*1024,LINK=/^https:\/\/[^\s"'()\\<>]{4,1990}$/;
 const cssUrl=d=>'url("'+d+'")';
@@ -425,10 +428,10 @@ function renderHero(ne){
 function renderChips(){
  const dueTotal=Object.values(summaries).reduce((n,s)=>n+(s?s.reviewNow:0),0);
  const open=st.tasks.filter(t=>!t.done),late=open.filter(t=>t.date<today).length,ne=upcoming()[0];
- const top=T.COURSES.slice().sort((a,b)=>((summaries[b.key]||{}).reviewNow||0)-((summaries[a.key]||{}).reviewNow||0))[0];
+ const top=LIVE().slice().sort((a,b)=>((summaries[b.key]||{}).reviewNow||0)-((summaries[a.key]||{}).reviewNow||0))[0];
  const topN=top&&summaries[top.key]?summaries[top.key].reviewNow:0;
  /* quiz review (spaced repetition) comes first: the owner mostly studies with quizzes */
- const qd=T.COURSES.map(c=>({c,n:window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0})).sort((a,b)=>b.n-a.n),quizDue=qd.reduce((n,x)=>n+x.n,0),qTop=qd[0];
+ const qd=LIVE().map(c=>({c,n:window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0})).sort((a,b)=>b.n-a.n),quizDue=qd.reduce((n,x)=>n+x.n,0),qTop=qd[0];
  const cells=[];if(quizDue||(dueTotal&&!FOCUS))cells.push('<a class="sb" href="'+(quizDue?link(qTop.c,'prac')+'&review=1':dueTotal&&!FOCUS?link(top,'cards'):'practice.html')+'"><span class="n">'+quizDue+'</span><span class="l">Quiz review</span><span class="s">'+(quizDue?esc(qTop.c.name)+' has '+qTop.n+(dueTotal&&!FOCUS?' · '+dueTotal+' cards due':''):dueTotal&&!FOCUS?dueTotal+' cards due':'All caught up')+'</span></a>');
  if(open.length)cells.push('<a class="sb'+(late?' alert':'')+'" href="#tasks"><span class="n">'+open.length+'</span><span class="l">Tasks</span><span class="s">'+(late?late+' late':'Open')+'</span></a>');
  /* the next exam is the hero (renderHero); the third cell is the next class from the timetable */
@@ -443,9 +446,9 @@ function renderChips(){
 const FOCUS=document.documentElement.classList.contains('focus');
 const sub=t=>t.kind==='chapter'?'For '+t.exam+(t.days!=null?' in '+t.days+(t.days===1?' day':' days'):'')+(t.reason?' · '+(FOCUS?t.reason.replace(/ · \d+ new cards/,''):t.reason):'')+(t.pace?' · about '+t.pace+' questions a day to finish':''):(t.detail||'');
 function renderPlan(){
- const plan=T.buildPlan(settings.exams,summaries,settings,now),doneToday=settings.tasks[plan.today]||{},p=parts(plan.today);
+ const plan=T.buildPlan(settings.exams,(()=>{const a=T.archived(now),o={};for(const k in summaries)if(!a.has(k))o[k]=summaries[k];return o;})(),settings,now),doneToday=settings.tasks[plan.today]||{},p=parts(plan.today);
  /* quiz review (spaced repetition) leads the plan: missed questions come back on schedule */
- if(window.StudyReview){const qd=T.COURSES.map(x=>({x,n:StudyReview.countRaw(read('study-'+x.key),now)})).filter(y=>y.n).sort((a,b)=>b.n-a.n);
+ if(window.StudyReview){const qd=LIVE().map(x=>({x,n:StudyReview.countRaw(read('study-'+x.key),now)})).filter(y=>y.n).sort((a,b)=>b.n-a.n);
   if(FOCUS)plan.tasks=plan.tasks.filter(t=>t.kind!=='review');
   const n=qd.reduce((s,y)=>s+y.n,0);if(n)plan.tasks.unshift({id:'quiz-review',kind:'quiz',course:qd[0].x.key,title:'Review '+n+' question'+(n>1?'s':'')+' due',detail:qd.map(y=>y.x.name+' '+y.n).join(' · ')+' · missed or due again today',top:qd[0].x});}
  /* WordNest daily goal as a plan task: it ticks itself once the goal is met */
@@ -457,7 +460,7 @@ function renderPlan(){
   const c=t.course?course(t.course):null,done=t.kind==='chapter'?t.done:!!(doneToday[t.id]||t.auto);let acts='';
   if(t.kind==='words')acts='<a class="main" href="vocabloom/?lang='+t.lang+'">Open WordNest</a>';
   if(t.kind==='quiz')acts='<a class="main" href="'+link(t.top,'prac')+'&review=1">Start review</a>';
-  else if(t.kind==='review'){const best=T.COURSES.map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
+  else if(t.kind==='review'){const best=LIVE().map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
   else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');
   else if(c&&t.kind==='missed')acts='<a class="main" href="'+link(c,'prac',t.cats.join(','))+'&missed=1">Redo missed</a>';
   else if(c&&t.kind==='weak')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>';
@@ -493,7 +496,7 @@ $('#moreBtn').onclick=()=>{limit+=8;renderTasks();};
 $('#tDate').value=today;
 const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
 function renderSubjects(){
- const cards=T.COURSES.map(c=>{
+ const arch=T.archived(),cards=T.COURSES.filter(c=>!arch.has(c.key)).map(c=>{
   const s=summaries[c.key],ne=upcoming().find(e=>e.course===c.key);
   const pct=s&&s.total?Math.round(s.seen/s.total*100):0;
   return '<article class="subj s-'+c.key+' t-'+c.key+'"><div class="cv" data-cv="'+c.key+'" aria-hidden="true"><span class="cvm">'+esc(c.full)+'</span></div><button type="button" class="pic" data-img="'+c.key+'" aria-label="Change '+esc(c.name)+' image">'+DOTS+'</button><div class="b"><h3>'+esc(c.name)+'</h3><p class="sub">'+(ne?'Exam '+(ne.d===0?'today':ne.d===1?'tomorrow':'in '+ne.d+' days'):'&nbsp;')+'</p>'
@@ -504,6 +507,8 @@ function renderSubjects(){
   +(ls?'<div class="st"><div><b>'+ls.reviewNow+'</b>due</div><div><b>'+ls.newToday+'</b>new</div></div>':'')+'<div class="acts">'+acts+'</div></div></article>';};
  cards.push(lang(T.LANGS[0],'voc','🇬🇧','<a class="main" href="'+T.LANGS[0].app+'">WordNest</a>'));
  cards.push(lang(T.LANGS[1],'zh','🇨🇳','<a class="main" href="'+T.LANGS[1].app+'">WordNest</a>'));
+ const archived=T.COURSES.filter(c=>arch.has(c.key));
+ if(archived.length)cards.push('<details class="arch"><summary>Archive · '+archived.map(c=>esc(c.name)).join(', ')+'</summary><p class="why">Finished courses (final exam passed). Everything is kept; open them any time.</p><ul>'+archived.map(c=>'<li><b>'+esc(c.name)+'</b> <a href="'+link(c,'prac')+'">Practice</a> · <a href="hub.html#'+c.key+'">Lessons</a></li>').join('')+'</ul></details>');
  $('#subjects').innerHTML=cards.join('');paintImages();
 }
 function compute(){now=Date.now();today=T.dayKey(now);summaries={};langSum={};for(const c of T.COURSES)if(data[c.key])summaries[c.key]=T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now);for(const l of T.LANGS)if(langData[l.key])langSum[l.key]=T.summarize(langData[l.key],read(l.mark+'-srs'),null,now);}

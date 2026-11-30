@@ -1,0 +1,1 @@
+- Archive: a course whose final is past (and has no exam ahead) moves to an Archive section on Today, Practice, Flashcards and Lessons and leaves the review counts and Today plan. Its data is kept and it opens as before.
