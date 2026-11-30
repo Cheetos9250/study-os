@@ -462,7 +462,9 @@
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
-    if (fine && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+    /* only on Today (the page a computer opens first), never under browser automation, so it does not cover other pages' controls */
+    var home = /(^|\/)(index\.html)?$/.test(location.pathname), bot = false; try { bot = !!navigator.webdriver; } catch (e) {}
+    if (fine && home && !bot && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
   });
   /* automatic: on open, when the page comes back, every 5 minutes, and before the page is hidden after a change */
   cfg().then(function () {
