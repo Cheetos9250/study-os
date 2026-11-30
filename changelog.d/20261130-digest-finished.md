@@ -1,0 +1,1 @@
+- Life OS digest marks a course finished:true once its final ("final"/"ปลายภาค") is past and no exam of it is ahead, so finished subjects stop showing in the Telegram study block automatically (needs the gemini-mcp Worker redeployed).
