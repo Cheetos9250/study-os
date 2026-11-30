@@ -150,11 +150,21 @@
    for(const p of Object.values(s.per)){const a=accuracy(p);if(a!==null&&p.answered>=2&&a<0.7)out.push({course:c.key,courseName:c.name,cat:p.id,label:p.label,acc:a,correct:p.correct,answered:p.answered});}}
   return out.sort((a,b)=>a.acc-b.acc||b.answered-a.answered).slice(0,limit||5);
  }
+ /* Archive (owner, 30 Nov 2026): a course whose final ("final"/"ปลายภาค") is past and has no exam ahead is archived.
+    Its data stays; pages list it under Archive and leave it out of review counts. Same rule as the /digest Worker. */
+ function archivedKeys(exams,now){
+  const out=new Set();
+  for(const c of COURSES){const mine=(exams||[]).filter(e=>e&&e.course===c.key);
+   if(mine.some(e=>/final|ปลายภาค/i.test(String(e.title||''))&&daysUntil(e.date,now)<0)&&!mine.some(e=>daysUntil(e.date,now)>=0))out.add(c.key);}
+  return out;
+ }
+ /* Reads the saved exam list (browser only). Empty set when nothing is saved. */
+ function archived(now){try{return archivedKeys(loadSettings(localStorage.getItem(SETTINGS_KEY)).exams,now==null?Date.now():now);}catch(e){return new Set();}}
  function markChapter(settings,task,doneFlag,now){
   const next={...settings,exams:settings.exams,done:{...settings.done},tasks:{...settings.tasks}};
   if(task.kind==='chapter'){const d={...(next.done[task.examId]||{})};if(doneFlag)d[task.cat]=dayKey(now);else delete d[task.cat];next.done[task.examId]=d;}
   else{const t={...(next.tasks[dayKey(now)]||{})};if(doneFlag)t[task.id]=true;else delete t[task.id];next.tasks={[dayKey(now)]:t};}
   return next;
  }
- return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter};
+ return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived};
 });
