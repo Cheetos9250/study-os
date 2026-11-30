@@ -1,0 +1,1 @@
+- Lessons: note-style summaries (text, a formula box and worked examples with answers) alongside tables; Math Ch04–07 rewritten in this style. Search, the AI tutor and the formula sheet read the new parts too.

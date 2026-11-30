@@ -25,10 +25,16 @@ for (const [c, name] of COURSES) {
   });
   D.sum.forEach(s => {
     if (BAD_HEAD.test(s.h)) return;
-    s.rows.forEach(r => {
+    (s.rows || []).forEach(r => {
       const label = clean(r[0]), f = clean(r[1] || '');
       if (BAD_LABEL.test(label) || f.startsWith('•') || f.length > 170 || !OPS.test(f) || !/[=÷×]/.test(f)) return;
       add({ ch: s.cat, title: label, formula: f, src: 'sum', ref: s.h });
+    });
+    /* note-style summaries: each formula-box line with '=' (owner, 30 Nov 2026) */
+    (s.f || []).forEach(line => {
+      const f = clean(line);
+      if (f.length > 170 || !/[=÷×]/.test(f)) return;
+      add({ ch: s.cat, title: s.h, formula: f, src: 'sum', ref: s.h });
     });
     if (s.tip && /^[^,;]{0,40}=[^;]*$/.test(s.tip) && !/\d/.test(s.tip.split('=')[0])) add({ ch: s.cat, title: 'Tip', formula: clean(s.tip), src: 'sum', ref: s.h });
   });

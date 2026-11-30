@@ -33,3 +33,10 @@ body .wrap{padding-block-end:24px}
 .cells .cell{width:40px;height:40px;font-size:13px}
 .opt{min-height:52px}
 .cloud-sync-bar>button{min-height:44px}
+
+/* note-style summaries (owner, 30 Nov 2026): text, a formula box, worked examples with the answer */
+.sum-p p{margin:6px 0;line-height:1.6}
+.sum-f{border:2px solid var(--ink,currentColor);border-radius:10px;padding:10px 14px;margin:10px 0;font-variant-numeric:tabular-nums;line-height:1.7;overflow-wrap:anywhere}
+.sum-f div+div{border-top:1px dashed var(--line,rgba(127,127,127,.35));padding-top:2px}
+.sum-ex .ex{border-left:4px solid var(--ink,currentColor);padding:4px 0 4px 12px;margin:10px 0;line-height:1.55;overflow-wrap:anywhere}
+.sum-ex .ans{font-weight:700;margin-top:2px}
