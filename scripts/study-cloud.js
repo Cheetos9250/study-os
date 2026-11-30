@@ -231,9 +231,9 @@
       });
     }, function () { note(false, 'offline'); return null; });
   }
-  function approve() {
+  function approve(pre) {
     var c = '';
-    try { c = (root.prompt('Type the 6-digit code shown on the computer.') || '').replace(/\D/g, ''); } catch (e) {}
+    try { c = (root.prompt('Type the 6-digit code shown on the computer.', pre || '') || '').replace(/\D/g, ''); } catch (e) {}
     if (!c) return Promise.resolve(null);
     return post('/pair/approve', { 'X-Sync-Key': key() }, { code: c }).then(function (j) {
       note(j.status === 200, j.status === 200 ? 'computer approved until ' + new Date(j.expires).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : (j.error || 'code not found'));
@@ -407,7 +407,7 @@
     return l.ok ? (l.msg ? l.msg.charAt(0).toUpperCase() + l.msg.slice(1) : 'Synced ' + ago(l.t)) : 'Sync failed: ' + l.msg;
   }
   /* small dialog opened from the nav's Cloud sync button */
-  function open() {
+  function open(start) {
     cfg().then(function () {
       var d = document.getElementById('cloudDlg');
       if (!d) {
@@ -423,7 +423,7 @@
         d.innerHTML = '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Cloud sync</h2>'
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
           + (api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
-          + (pairing ? '<p style="margin:0 0 6px">On your iPad: Cloud sync → <b>Approve a computer</b>, then type</p><p aria-live="polite" style="margin:0 0 14px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p>' : '')
+          + (pairing ? '<p style="margin:0 0 6px">On your iPad: Cloud sync → <b>Approve a computer</b>, then type</p><p aria-live="polite" style="margin:0 0 6px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p><p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Shortcut: on the iPad open <b>' + (location.host + location.pathname).replace(/[^\w.\/-]/g, '') + '#approve</b> (save it to the Home Screen) and the approve box opens by itself.</p>' : '')
           + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in from another device until ' + new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? '<button type="button" data-a="now" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sync now</button><button type="button" data-a="auto" aria-pressed="' + autoOn() + '" style="' + btn + '">Auto sync: ' + (autoOn() ? 'on' : 'off') + '</button>'
@@ -442,11 +442,28 @@
       }
       paint();
       if (d.showModal && !d.open) d.showModal(); else d.setAttribute('open', '');
+      if (start === 'pair' && api && !key() && !pairing) pairStart(paint).then(paint);
+      else if (start && start.approve !== undefined && key() && !isSession()) approve(start.approve).then(paint);
     });
   }
   /* for scripts/study-note-images.js: the Worker address and key, only when sync is set up on this device */
   function creds() { return cfg().then(function () { return api && key() ? { api: api, key: key() } : null; }); }
   root.StudyCloud = { creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
+  /* No more digging for the Cloud sync button (owner, 30 Nov 2026):
+     - iPad: opening <page>#approve (or #approve=123456) opens the dialog and the approve box at once.
+     - computer (mouse/trackpad) without the key: the dialog opens with a sign-in code once per browser session. */
+  cfg().then(function () {
+    if (!api) return;
+    var h = /^#approve(?:=(\d{6}))?$/.exec(location.hash || '');
+    if (h) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (key() && !isSession()) open({ approve: h[1] || '' });
+      return;
+    }
+    var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+    var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
+    if (fine && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+  });
   /* automatic: on open, when the page comes back, every 5 minutes, and before the page is hidden after a change */
   cfg().then(function () {
     if (!api || !key() || !autoOn()) return;

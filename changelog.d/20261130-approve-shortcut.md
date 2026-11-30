@@ -1,0 +1,1 @@
+- Cloud sync: a computer without the key now shows its sign-in code by itself (once per visit), and opening `#approve` on the iPad opens the approve box straight away (also `#approve=123456` pre-fills the code).
