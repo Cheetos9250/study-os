@@ -1,0 +1,1 @@
+- Less colour: the accent is only on the active menu item, the exam countdown, progress bars and one main button per screen (daily-goal Practice, question Next). Other buttons, chips and the Pomodoro are ink again.
