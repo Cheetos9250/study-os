@@ -1,0 +1,1 @@
+- Lessons: note-style summaries shown as cards side by side (key idea + formula on the left, worked examples with answers on the right; stacked on phones).

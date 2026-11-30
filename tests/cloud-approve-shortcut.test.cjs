@@ -10,7 +10,8 @@ test('#approve opens the approve box only on a device that holds the real key',(
 test('a computer without the key starts sign-in by itself, once per browser session, never on touch devices',()=>{
  assert.match(src,/\(pointer: fine\)/);assert.match(src,/\(pointer: coarse\)/);
  assert.match(src,/sessionStorage\.getItem\('studyos\.pair\.asked'\)/);
- assert.match(src,/if \(fine && !key\(\) && !asked\)/);
+ assert.match(src,/if \(fine && home && !bot && !key\(\) && !asked\)/);
+ assert.match(src,/navigator\.webdriver/,'never under browser automation');
  assert.match(src,/start === 'pair' && api && !key\(\) && !pairing/);
  assert.match(src,/#approve<\/b>/,'the computer tells you the iPad shortcut');
 });

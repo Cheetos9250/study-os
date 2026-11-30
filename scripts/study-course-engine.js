@@ -141,9 +141,13 @@ function renderSum(){
   $('#sumBody').innerHTML = D.sum.filter(s=>scat==='all'||s.cat===scat).map(s=>{
     let h='<div class="sec"><h2><span class="chtag">'+esc(catLabel(s.cat))+'</span>'+esc(s.h)+'</h2>';
     /* note-style summary (owner, 30 Nov 2026): p = lines of text, f = formula box, ex = worked examples [question, answer] */
-    if(s.p) h+='<div class="sum-p">'+s.p.map(x=>'<p>'+rich(x)+'</p>').join('')+'</div>';
-    if(s.f) h+='<div class="sum-f">'+s.f.map(x=>'<div>'+rich(x)+'</div>').join('')+'</div>';
-    if(s.ex) h+='<div class="sum-ex">'+s.ex.map(e=>'<div class="ex"><div>'+rich(e[0])+'</div>'+(e[1]?'<div class="ans">→ '+rich(e[1])+'</div>':'')+'</div>').join('')+'</div>';
+    /* note-style summary in cards (owner, 30 Nov 2026): left = text + formula card, right = worked examples */
+    if(s.p||s.f||s.ex){
+      const left=(s.p?'<div class="sum-card"><div class="sum-k">Key idea</div>'+s.p.map(x=>'<p>'+rich(x)+'</p>').join('')+'</div>':'')
+        +(s.f?'<div class="sum-card"><div class="sum-k">Formula</div><div class="sum-f">'+s.f.map(x=>'<div>'+rich(x)+'</div>').join('')+'</div></div>':'');
+      const right=s.ex?s.ex.map(e=>'<div class="ex"><div>'+rich(e[0])+'</div>'+(e[1]?'<div class="ans">= '+rich(e[1])+'</div>':'')+'</div>').join(''):'';
+      h+='<div class="sum-grid'+(left&&right?'':' one')+'">'+(left?'<div class="sum-l">'+left+'</div>':'')+(right?'<div class="sum-ex">'+right+'</div>':'')+'</div>';
+    }
     if(s.rows){ h+='<div class="tbl-wrap"><table>'+(s.head?'<tr><th>'+esc(s.head[0])+'</th><th>'+esc(s.head[1])+'</th></tr>':'')+s.rows.map(r=>'<tr><td>'+rich(r[0])+'</td><td>'+rich(r[1])+'</td></tr>').join('')+'</table></div>'; }
     if(s.tip) h+='<div class="tip">'+rich(s.tip)+'</div>';
     return h+'</div>';

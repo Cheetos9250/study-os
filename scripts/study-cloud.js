@@ -462,7 +462,9 @@
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
     var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
-    if (fine && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+    /* only on Today (the page a computer opens first), never under browser automation, so it does not cover other pages' controls */
+    var home = /(^|\/)(index\.html)?$/.test(location.pathname), bot = false; try { bot = !!navigator.webdriver; } catch (e) {}
+    if (fine && home && !bot && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
   });
   /* iPad popup (owner, 30 Nov 2026): a device holding the real key asks the server for computers waiting to sign in
      while the page is visible (every 6 s for 15 min after it was opened or shown) and offers one-tap Approve.
