@@ -34,6 +34,9 @@
   for(const s of D.sum){if(cat&&s.cat!==cat)continue;
    let t='## '+label(s.cat)+' · '+s.h+'\n';
    if(Array.isArray(s.rows))t+=s.rows.map(r=>'- '+r[0]+': '+r[1]).join('\n')+'\n';
+   if(Array.isArray(s.p))t+=s.p.join('\n')+'\n';
+   if(Array.isArray(s.f))t+=s.f.map(x=>'- '+x).join('\n')+'\n';
+   if(Array.isArray(s.ex))t+=s.ex.map(e=>'- Example: '+e[0]+' → '+(e[1]||'')).join('\n')+'\n';
    if(s.tip)t+='Tip: '+s.tip+'\n';
    if(out.length+t.length>MAX_NOTES)break;out+=t;}
   return out.replace(/\*\*/g,'');
