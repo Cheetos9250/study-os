@@ -1,24 +1,25 @@
-/* 60-30-10 colour (owner, 30 Nov 2026), loaded last on every page.
+/* 60-30-10 colour (owner, 30 Nov 2026), loaded last on every page. The 10 % accent follows the Today cover image
+   (scripts/study-accent.js sets --ah/--as/--al/--ad from it); without a cover it is a calm blue.
    60 = page ground (bezel), 30 = panels (a clearly different tone), 10 = one accent colour for what you act on:
    primary buttons, the active nav item and chips, progress, key numbers, focus rings. Lines and text stay ink.
    Right/wrong keep their own green/red so answers read at a glance. */
 html:root:root{
  --bezel:#23212e;--panel:#e6e8e4;--panel-2:#d6d9d4;
- --a10:#e0531f;--a10-ink:#ffffff;--a10-soft:#f7d9cc;
- --acc:var(--a10);--acc-ink:var(--a10-ink);--acc-t:#b23d10;--acc-text:#b23d10;--acc-soft:var(--a10-soft);
+ --a10:hsl(var(--ah,212) var(--as,62%) var(--al,44%));--a10-ink:var(--acc-ink-l,#ffffff);--a10-soft:hsl(var(--ah,212) var(--as,62%) 92%);
+ --acc:var(--a10);--acc-ink:var(--a10-ink);--acc-t:var(--a10);--acc-text:var(--a10);--acc-soft:var(--a10-soft);
  --accent:var(--a10);--accent-ink:var(--a10-ink);--accent-soft:var(--a10-soft);--focus:var(--a10);--hi:var(--a10);--hi-t:var(--a10-ink);
  --red:#c21f2f;--green:#1f7448;--orange:#a8500c;--ok:#1f7448;--bad:#c21f2f;
 }
 @media(prefers-color-scheme:dark){html:root:root:not([data-theme="light"]){
  --bezel:#08090b;--panel:#17191f;--panel-2:#20232b;
- --a10:#ff8a4c;--a10-ink:#1a0d06;--a10-soft:#3a2318;
+ --a10:hsl(var(--ah,212) var(--as,62%) var(--ad,70%));--a10-ink:#0e0e0f;--a10-soft:hsl(var(--ah,212) calc(var(--as,62%) * .5) 18%);
  --acc:var(--a10);--acc-ink:var(--a10-ink);--acc-t:var(--a10);--acc-text:var(--a10);--acc-soft:var(--a10-soft);
  --accent:var(--a10);--accent-ink:var(--a10-ink);--accent-soft:var(--a10-soft);--focus:var(--a10);--hi:var(--a10);--hi-t:var(--a10-ink);
  --red:#ff8a80;--green:#6fcf9b;--orange:#f4b26a;--ok:#6fcf9b;--bad:#ff8a80;
 }}
 html:root:root[data-theme="dark"]{
  --bezel:#08090b;--panel:#17191f;--panel-2:#20232b;
- --a10:#ff8a4c;--a10-ink:#1a0d06;--a10-soft:#3a2318;
+ --a10:hsl(var(--ah,212) var(--as,62%) var(--ad,70%));--a10-ink:#0e0e0f;--a10-soft:hsl(var(--ah,212) calc(var(--as,62%) * .5) 18%);
  --acc:var(--a10);--acc-ink:var(--a10-ink);--acc-t:var(--a10);--acc-text:var(--a10);--acc-soft:var(--a10-soft);
  --accent:var(--a10);--accent-ink:var(--a10-ink);--accent-soft:var(--a10-soft);--focus:var(--a10);--hi:var(--a10);--hi-t:var(--a10-ink);
  --red:#ff8a80;--green:#6fcf9b;--orange:#f4b26a;--ok:#6fcf9b;--bad:#ff8a80;
