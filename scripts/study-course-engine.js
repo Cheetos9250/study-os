@@ -141,11 +141,20 @@ function renderSum(){
   $('#sumBody').innerHTML = D.sum.filter(s=>scat==='all'||s.cat===scat).map(s=>{
     let h='<div class="sec"><h2><span class="chtag">'+esc(catLabel(s.cat))+'</span>'+esc(s.h)+'</h2>';
     /* note-style summary (owner, 30 Nov 2026): p = lines of text, f = formula box, ex = worked examples [question, answer] */
-    /* note-style summary in cards (owner, 30 Nov 2026): left = text + formula card, right = worked examples */
-    if(s.p||s.f||s.ex){
-      const left=(s.p?'<div class="sum-card"><div class="sum-k">Key idea</div>'+s.p.map(x=>'<p>'+rich(x)+'</p>').join('')+'</div>':'')
-        +(s.f?'<div class="sum-card"><div class="sum-k">Formula</div><div class="sum-f">'+s.f.map(x=>'<div>'+rich(x)+'</div>').join('')+'</div></div>':'');
-      const right=s.ex?s.ex.map(e=>'<div class="ex"><div>'+rich(e[0])+'</div>'+(e[1]?'<div class="ans">= '+rich(e[1])+'</div>':'')+'</div>').join(''):'';
+    /* note-style summary in cards (owner, 30 Nov 2026), same content as the study sheet Claude made:
+       s.cards = [{t:title, items:[[kind,text]]}] with kind p (text), li (bullet), f (formula, monospace), note (small);
+       s.ex = worked examples, a string (==answer== shows red) or [question, answer]. Older s.p / s.f still work. */
+    const ans=x=>rich(x).replace(/==(.+?)==/g,'<span class="ans">$1</span>');
+    let cards=s.cards||[];
+    if(!s.cards&&(s.p||s.f)) cards=(s.p?[{t:'Key idea',items:s.p.map(x=>['p',x])}]:[]).concat(s.f?[{t:'Formula',items:s.f.map(x=>['f',x])}]:[]);
+    if(s.intro) h+='<div class="sum-intro">'+s.intro.map(x=>'<p>'+ans(x)+'</p>').join('')+'</div>';
+    if(cards.length||s.ex){
+      const card=c=>{let h='<div class="sum-card">'+(c.t?'<div class="sum-k">'+ans(c.t)+'</div>':''),ul='';
+        (c.items||[]).forEach(([k,v])=>{ if(k==='li'){ul+='<li>'+ans(v)+'</li>';return;} if(ul){h+='<ul>'+ul+'</ul>';ul='';}
+          h+=k==='f'?'<div class="sum-f">'+ans(v)+'</div>':k==='note'?'<p class="sum-note">'+ans(v)+'</p>':'<p>'+ans(v)+'</p>'; });
+        return h+(ul?'<ul>'+ul+'</ul>':'')+'</div>';};
+      const left=cards.map(card).join('');
+      const right=(s.ex||[]).map(e=>Array.isArray(e)?'<div class="ex"><div>'+ans(e[0])+'</div>'+(e[1]?'<div class="ans">= '+ans(e[1])+'</div>':'')+'</div>':'<div class="ex">'+ans(e)+'</div>').join('');
       h+='<div class="sum-grid'+(left&&right?'':' one')+'">'+(left?'<div class="sum-l">'+left+'</div>':'')+(right?'<div class="sum-ex">'+right+'</div>':'')+'</div>';
     }
     if(s.rows){ h+='<div class="tbl-wrap"><table>'+(s.head?'<tr><th>'+esc(s.head[0])+'</th><th>'+esc(s.head[1])+'</th></tr>':'')+s.rows.map(r=>'<tr><td>'+rich(r[0])+'</td><td>'+rich(r[1])+'</td></tr>').join('')+'</table></div>'; }

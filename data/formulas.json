@@ -807,129 +807,136 @@
    "items": [
     {
      "ch": "c4",
-     "title": "Accuracy · Precision · หน่วย",
+     "title": "1. Precision and Accuracy · หน่วย",
      "formula": "1 in = 2.54 cm · 1 ft = 12 in · 1 yd = 3 ft",
      "src": "sum",
-     "ref": "Accuracy · Precision · หน่วย"
+     "ref": "1. Precision and Accuracy · หน่วย"
     },
     {
      "ch": "c4",
-     "title": "Accuracy · Precision · หน่วย",
+     "title": "1. Precision and Accuracy · หน่วย",
      "formula": "1 km = 1000 m · 1 m = 100 cm · 1 mi ≈ 1.609 km",
      "src": "sum",
-     "ref": "Accuracy · Precision · หน่วย"
+     "ref": "1. Precision and Accuracy · หน่วย"
     },
     {
      "ch": "c4",
-     "title": "Tip",
-     "formula": "ยิงเป้า: กระจุกกลางเป้า = แม่น+เที่ยง · กระจุกแต่ไม่กลาง = เที่ยงแต่ไม่แม่น",
-     "src": "sum",
-     "ref": "Accuracy · Precision · หน่วย"
-    },
-    {
-     "ch": "c4",
-     "title": "เส้นรอบรูป (Perimeter)",
+     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
      "formula": "สามเหลี่ยมด้านเท่า P = 3s",
      "src": "sum",
-     "ref": "เส้นรอบรูป (Perimeter)"
+     "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "เส้นรอบรูป (Perimeter)",
-     "formula": "ผืนผ้า P = 2L + 2w",
+     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "formula": "สี่เหลี่ยมผืนผ้า P = 2L + 2w",
      "src": "sum",
-     "ref": "เส้นรอบรูป (Perimeter)"
+     "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "เส้นรอบรูป (Perimeter)",
-     "formula": "จัตุรัส P = 4s",
+     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "formula": "สี่เหลี่ยมจัตุรัส P = 4s",
      "src": "sum",
-     "ref": "เส้นรอบรูป (Perimeter)"
+     "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "เส้นรอบรูป (Perimeter)",
+     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
      "formula": "วงกลม C = πd = 2πr (π ≈ 3.14 หรือ 22/7)",
      "src": "sum",
-     "ref": "เส้นรอบรูป (Perimeter)"
+     "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "พื้นที่ (Area) — หน่วย²",
+     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
      "formula": "ผืนผ้า A = Lw · จัตุรัส A = s²",
      "src": "sum",
-     "ref": "พื้นที่ (Area) — หน่วย²"
+     "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "พื้นที่ (Area) — หน่วย²",
-     "formula": "ด้านขนาน A = bh · สามเหลี่ยม A = ½bh",
+     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "formula": "สี่เหลี่ยมด้านขนาน A = bh",
      "src": "sum",
-     "ref": "พื้นที่ (Area) — หน่วย²"
+     "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "พื้นที่ (Area) — หน่วย²",
-     "formula": "คางหมู A = ½h(b + B) · วงกลม A = πr²",
+     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "formula": "สามเหลี่ยม A = ½bh",
      "src": "sum",
-     "ref": "พื้นที่ (Area) — หน่วย²"
+     "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "ปริมาตร · ความจุ — หน่วย³",
+     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "formula": "คางหมู A = ½h(b + B)",
+     "src": "sum",
+     "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
+    },
+    {
+     "ch": "c4",
+     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "formula": "วงกลม A = πr²",
+     "src": "sum",
+     "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
+    },
+    {
+     "ch": "c4",
+     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
      "formula": "ลูกบาศก์ V = s³ · กล่อง V = Lwh",
      "src": "sum",
-     "ref": "ปริมาตร · ความจุ — หน่วย³"
+     "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "ปริมาตร · ความจุ — หน่วย³",
+     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
      "formula": "1 yd³ = 27 ft³ · 1 ft³ ≈ 7.48 gal",
      "src": "sum",
-     "ref": "ปริมาตร · ความจุ — หน่วย³"
+     "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "ปริมาตร · ความจุ — หน่วย³",
+     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
      "formula": "US: gal · qt = ¼ gal · oz = 1/128 gal",
      "src": "sum",
-     "ref": "ปริมาตร · ความจุ — หน่วย³"
+     "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "ปริมาตร · ความจุ — หน่วย³",
+     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
      "formula": "Metric: L · kL = 1000 L · mL = 1/1000 L",
      "src": "sum",
-     "ref": "ปริมาตร · ความจุ — หน่วย³"
+     "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "น้ำหนัก · อุณหภูมิ",
+     "title": "5. Mass, Weight, Temperature",
      "formula": "US: oz · lb = 16 oz · ton = 2000 lb",
      "src": "sum",
-     "ref": "น้ำหนัก · อุณหภูมิ"
+     "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "น้ำหนัก · อุณหภูมิ",
+     "title": "5. Mass, Weight, Temperature",
      "formula": "Metric: g · mg = 1/1000 g · kg = 1000 g",
      "src": "sum",
-     "ref": "น้ำหนัก · อุณหภูมิ"
+     "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "น้ำหนัก · อุณหภูมิ",
-     "formula": "(T°F − 32)/9 = T°C/5",
+     "title": "5. Mass, Weight, Temperature",
+     "formula": "(TF − 32)/9 = TC/5",
      "src": "sum",
-     "ref": "น้ำหนัก · อุณหภูมิ"
+     "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "แปลงหน่วย (Converting units)",
-     "formula": "1 tbsp = 3 tsp · 1 oz = 2 tbsp = 6 tsp · 1 cup = 8 oz",
+     "title": "6. Converting Units (แปลงหน่วย)",
+     "formula": "ครัว: 1 tbsp = 3 tsp · 1 oz = 2 tbsp = 6 tsp · 1 cup = 8 oz",
      "src": "sum",
-     "ref": "แปลงหน่วย (Converting units)"
+     "ref": "6. Converting Units (แปลงหน่วย)"
     },
     {
      "ch": "c5",
@@ -981,101 +988,80 @@
     },
     {
      "ch": "c5",
-     "title": "Ratio · Proportion",
-     "formula": "a/b = c/d ⇔ b × c = a × d (means = extremes / คูณไขว้)",
-     "src": "sum",
-     "ref": "Ratio · Proportion"
-    },
-    {
-     "ch": "c5",
-     "title": "Percent",
-     "formula": "A is P% of W → P/100 = A/W",
-     "src": "sum",
-     "ref": "Percent"
-    },
-    {
-     "ch": "c5",
-     "title": "ส่วนลด · ราคาขาย · ภาษี",
+     "title": "3. Discount, Sale price, Sales tax",
      "formula": "d = p × m (ส่วนลด = ราคาเดิม × %ลด)",
      "src": "sum",
-     "ref": "ส่วนลด · ราคาขาย · ภาษี"
+     "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "ส่วนลด · ราคาขาย · ภาษี",
-     "formula": "s = p − d = p × c · c = 1 − m",
+     "title": "3. Discount, Sale price, Sales tax",
+     "formula": "s = p − d = p × c",
      "src": "sum",
-     "ref": "ส่วนลด · ราคาขาย · ภาษี"
+     "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "ส่วนลด · ราคาขาย · ภาษี",
+     "title": "3. Discount, Sale price, Sales tax",
      "formula": "p = s / c · c = s / p",
      "src": "sum",
-     "ref": "ส่วนลด · ราคาขาย · ภาษี"
+     "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "ส่วนลด · ราคาขาย · ภาษี",
+     "title": "3. Discount, Sale price, Sales tax",
+     "formula": "c (complement) = 1 − m",
+     "src": "sum",
+     "ref": "3. Discount, Sale price, Sales tax"
+    },
+    {
+     "ch": "c5",
+     "title": "3. Discount, Sale price, Sales tax",
      "formula": "Tax = ราคา × อัตรา · Total = ราคา × (1 + อัตรา) (ไทย 7%)",
      "src": "sum",
-     "ref": "ส่วนลด · ราคาขาย · ภาษี"
+     "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "ดอกเบี้ยเชิงเดียว (Simple interest)",
+     "title": "4. Simple interest (ดอกเบี้ยเชิงเดียว)",
      "formula": "I = Prt (t เป็นปี)",
      "src": "sum",
-     "ref": "ดอกเบี้ยเชิงเดียว (Simple interest)"
+     "ref": "4. Simple interest (ดอกเบี้ยเชิงเดียว)"
     },
     {
      "ch": "c5",
-     "title": "ดอกเบี้ยเชิงเดียว (Simple interest)",
+     "title": "4. Simple interest (ดอกเบี้ยเชิงเดียว)",
      "formula": "A = P + I = P(1 + rt)",
      "src": "sum",
-     "ref": "ดอกเบี้ยเชิงเดียว (Simple interest)"
+     "ref": "4. Simple interest (ดอกเบี้ยเชิงเดียว)"
     },
     {
      "ch": "c5",
-     "title": "ดอกเบี้ยเชิงเดียว (Simple interest)",
-     "formula": "ไม่ครบปี: Ordinary t = วัน/360 (ใช้บ่อย) · Exact t = วัน/365",
+     "title": "5. Buying on credit",
+     "formula": "I = Prt · A = P(1 + rt) · N = 12t · m = A/N",
      "src": "sum",
-     "ref": "ดอกเบี้ยเชิงเดียว (Simple interest)"
+     "ref": "5. Buying on credit"
     },
     {
      "ch": "c5",
-     "title": "ผ่อนชำระ · บัตรเครดิต",
-     "formula": "Add-on: I = Prt · A = P(1 + rt) · N = 12t · m = A/N",
-     "src": "sum",
-     "ref": "ผ่อนชำระ · บัตรเครดิต"
-    },
-    {
-     "ch": "c5",
-     "title": "ผ่อนชำระ · บัตรเครดิต",
-     "formula": "บัตร: ยอดเฉลี่ยรายวัน = Σ(ยอด × วัน) ÷ วันในรอบ",
-     "src": "sum",
-     "ref": "ผ่อนชำระ · บัตรเครดิต"
-    },
-    {
-     "ch": "c5",
-     "title": "ผ่อนชำระ · บัตรเครดิต",
+     "title": "5. Buying on credit",
      "formula": "I = ยอดเฉลี่ย × r × (วันในรอบ/365)",
      "src": "sum",
-     "ref": "ผ่อนชำระ · บัตรเครดิต"
+     "ref": "5. Buying on credit"
     },
     {
      "ch": "c5",
-     "title": "ดอกเบี้ยทบต้น · เงินเฟ้อ",
-     "formula": "A = P(1 + i)^N · i = r/n · N = nt",
+     "title": "6. Compound interest (ทบต้น) & inflation",
+     "formula": "A = P(1 + i)ᴺ i = r/n · N = nt",
      "src": "sum",
-     "ref": "ดอกเบี้ยทบต้น · เงินเฟ้อ"
+     "ref": "6. Compound interest (ทบต้น) & inflation"
     },
     {
      "ch": "c5",
-     "title": "ดอกเบี้ยทบต้น · เงินเฟ้อ",
-     "formula": "ต้องฝากวันนี้: P = A / (1 + i)^N",
+     "title": "6. Compound interest (ทบต้น) & inflation",
+     "formula": "หาเงินที่ต้องฝากวันนี้: P = A/(1 + i)ᴺ",
      "src": "sum",
-     "ref": "ดอกเบี้ยทบต้น · เงินเฟ้อ"
+     "ref": "6. Compound interest (ทบต้น) & inflation"
     },
     {
      "ch": "c6",
@@ -1087,31 +1073,24 @@
     },
     {
      "ch": "c6",
-     "title": "สับเซต · Union · Intersection · Complement",
-     "formula": "จำนวนสับเซต = 2ⁿ · proper = 2ⁿ − 1",
+     "title": "2. Subsets & 3. Operations",
+     "formula": "จำนวนสับเซต = 2n · proper = 2n − 1",
      "src": "sum",
-     "ref": "สับเซต · Union · Intersection · Complement"
+     "ref": "2. Subsets & 3. Operations"
     },
     {
      "ch": "c6",
-     "title": "สับเซต · Union · Intersection · Complement",
-     "formula": "A ∪ B = อยู่ใน A หรือ B · A ∩ B = อยู่ทั้งคู่ · A′ = ใน U แต่ไม่ใน A",
-     "src": "sum",
-     "ref": "สับเซต · Union · Intersection · Complement"
-    },
-    {
-     "ch": "c6",
-     "title": "สับเซต · Union · Intersection · Complement",
+     "title": "2. Subsets & 3. Operations",
      "formula": "(A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′",
      "src": "sum",
-     "ref": "สับเซต · Union · Intersection · Complement"
+     "ref": "2. Subsets & 3. Operations"
     },
     {
      "ch": "c6",
-     "title": "โจทย์สำรวจ (Venn 3 วง)",
+     "title": "4. Venn diagrams & 5. Survey problems",
      "formula": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
      "src": "sum",
-     "ref": "โจทย์สำรวจ (Venn 3 วง)"
+     "ref": "4. Venn diagrams & 5. Survey problems"
     },
     {
      "ch": "c7",
@@ -1155,66 +1134,52 @@
     },
     {
      "ch": "c7",
-     "title": "ความน่าจะเป็น",
+     "title": "1. Probability",
      "formula": "P(E) = s / n (ผลที่สนใจ / ผลทั้งหมด)",
      "src": "sum",
-     "ref": "ความน่าจะเป็น"
+     "ref": "1. Probability"
     },
     {
      "ch": "c7",
-     "title": "ความน่าจะเป็น",
-     "formula": "\"or\" = ∪ · \"and\" = ∩",
-     "src": "sum",
-     "ref": "ความน่าจะเป็น"
-    },
-    {
-     "ch": "c7",
-     "title": "ความน่าจะเป็น",
-     "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
-     "src": "sum",
-     "ref": "ความน่าจะเป็น"
-    },
-    {
-     "ch": "c7",
-     "title": "Mean · Median · Mode",
+     "title": "2. Statistics: central tendency",
      "formula": "GPA = Σ(หน่วยกิต × เกรด) ÷ Σหน่วยกิต",
      "src": "sum",
-     "ref": "Mean · Median · Mode"
+     "ref": "2. Statistics: central tendency"
     },
     {
      "ch": "c7",
-     "title": "Range · Variance · SD",
+     "title": "Dispersion: range, variance, SD",
      "formula": "Range = max − min",
      "src": "sum",
-     "ref": "Range · Variance · SD"
+     "ref": "Dispersion: range, variance, SD"
     },
     {
      "ch": "c7",
-     "title": "Range · Variance · SD",
-     "formula": "σ² = Σ(x − mean)² / N · σ = √σ²",
+     "title": "Measures of position: quartiles & percentiles",
+     "formula": "ตำแหน่ง Qr = r(N + 1)/4 (r = 1, 2, 3)",
      "src": "sum",
-     "ref": "Range · Variance · SD"
+     "ref": "Measures of position: quartiles & percentiles"
     },
     {
      "ch": "c7",
-     "title": "Quartile · Percentile · Class rank",
-     "formula": "ตำแหน่ง Qr = r(N + 1)/4 (r = 1,2,3) · Q2 = median",
-     "src": "sum",
-     "ref": "Quartile · Percentile · Class rank"
-    },
-    {
-     "ch": "c7",
-     "title": "Quartile · Percentile · Class rank",
+     "title": "Measures of position: quartiles & percentiles",
      "formula": "Percentile rank = (จำนวนที่ต่ำกว่า / N) × 100",
      "src": "sum",
-     "ref": "Quartile · Percentile · Class rank"
+     "ref": "Measures of position: quartiles & percentiles"
     },
     {
      "ch": "c7",
-     "title": "Quartile · Percentile · Class rank",
-     "formula": "ตำแหน่งจาก percentile = (x/100) × N · Class rank = N − (x/100 × N)",
+     "title": "Measures of position: quartiles & percentiles",
+     "formula": "ตำแหน่งจาก percentile = (x/100) × N",
      "src": "sum",
-     "ref": "Quartile · Percentile · Class rank"
+     "ref": "Measures of position: quartiles & percentiles"
+    },
+    {
+     "ch": "c7",
+     "title": "Measures of position: quartiles & percentiles",
+     "formula": "Class rank = N − (x/100 × N)",
+     "src": "sum",
+     "ref": "Measures of position: quartiles & percentiles"
     }
    ]
   }

@@ -31,7 +31,8 @@ for (const [c, name] of COURSES) {
       add({ ch: s.cat, title: label, formula: f, src: 'sum', ref: s.h });
     });
     /* note-style summaries: each formula-box line with '=' (owner, 30 Nov 2026) */
-    (s.f || []).forEach(line => {
+    const cardF = (s.cards || []).flatMap(c => (c.items || []).filter(it => it[0] === 'f').flatMap(it => String(it[1]).split('\n')));
+    (s.f || []).concat(cardF).forEach(line => {
       const f = clean(line);
       if (f.length > 170 || !/[=÷×]/.test(f)) return;
       add({ ch: s.cat, title: s.h, formula: f, src: 'sum', ref: s.h });
