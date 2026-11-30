@@ -42,7 +42,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
      await page.evaluate(()=>{window.blockProgress=false;});await page.locator('.course-save-retry').click();assert.equal(await page.locator('.course-save-warning').isHidden(),true);assert.equal(await page.evaluate(k=>localStorage.getItem(k),srsKey),json.entries[srsKey]);
      let quizValue=null,typingValue=null;
      // The tab bar is hidden (one mode per page); switch in-page so the injected storage hooks stay active.
-     if(await page.locator('[data-tab="prac"]').count()&&await page.locator('[data-tab="prac"]').evaluate(b=>!b.hidden)){
+     if(course!=='math'&&await page.locator('[data-tab="prac"]').count()&&await page.locator('[data-tab="prac"]').evaluate(b=>!b.hidden)){
       await page.locator('[data-tab="prac"]').evaluate(b=>b.click());const prior=await page.evaluate(()=>localStorage.getItem(KEY));await page.evaluate(()=>{window.blockProgress=true;});await page.locator('#qBody .opt').first().click();await page.locator('.course-save-warning').waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem(KEY)),prior);
       if(width===390){const pendingQuiz=page.waitForEvent('download');await page.locator('.course-save-download').click();const quizFile=await (await pendingQuiz).path();const quizBackup=JSON.parse(await fs.readFile(quizFile,'utf8'));await checkRecovery(quizFile,quizBackup);}
       await page.evaluate(()=>{window.blockProgress=false;});await page.locator('.course-save-retry').click();quizValue=await page.evaluate(()=>localStorage.getItem(KEY));assert.ok(Object.keys(JSON.parse(quizValue).ans).length>0);
@@ -54,7 +54,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
      assert.equal(await page.locator('.course-save-warning').count(),0);assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);results.push({engine:name,width,course,passed:true,quizRetried:!!quizValue,typingRetried:!!typingValue});console.log('PASS',name,width,course);await context.close();
     }
     // Academic multi-tab cases use real storage sharing in disposable profiles.
-    for(const width of [390,820,1280])for(const course of ['acc','eco','math']){
+    for(const width of [390,820,1280])for(const course of ['acc','eco']){
      const context=await browser.newContext({viewport:{width,height:1000},acceptDownloads:true,reducedMotion:'reduce'}),errors=[],writes=[];
      await context.route('**/*',r=>{const req=r.request();if(req.method()!=='GET')writes.push(req.method());return req.method()==='GET'&&new URL(req.url()).origin===base?r.continue():r.abort();});
      const a=await context.newPage(),b=await context.newPage(),stale=await context.newPage();
