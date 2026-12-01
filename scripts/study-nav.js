@@ -15,6 +15,7 @@
   /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
      Share with Gemini and Feedback left the menu (pages still open by link). */
   {href:'calendar.html',label:'Calendar',icon:'calendar'},
+  {href:'hub.html#archive',label:'Archive',icon:'archive'},
   /* Back up / Restore left the menu (owner, 1 Dec 2026): pages stay, cloud sync covers it */
  ];
  var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
@@ -24,6 +25,7 @@
  var active=course||{'':'today','index.html':'today','flashcards.html':'cards','practice.html':'practice','accounting-textbook.html':'practice','pdf-sets.html':'practice','mock.html':'practice','hub.html':'lessons','calendar.html':'calendar','today.html':'calendar','grades.html':'','classroom.html':'today'}[file]||'';
  /* Line icons, 24px grid, 1.8 stroke. */
  var ICONS={
+  archive:'<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/>',
   today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   cards:'<rect x="3.5" y="6.5" width="13" height="14" rx="2"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v12"/>',
   practice:'<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',

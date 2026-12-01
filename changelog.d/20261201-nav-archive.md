@@ -1,0 +1,1 @@
+- Archive (finished courses) is now in the sidebar under More.
