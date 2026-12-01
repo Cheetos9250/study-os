@@ -1,0 +1,1 @@
+- Pomodoro: sound and subject pickers hidden (timer still logs as Any subject; a saved sound stays off unless chosen before).
