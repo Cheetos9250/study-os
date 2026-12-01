@@ -1,0 +1,1 @@
+- iPad speed: versioned files open from the saved copy at once; pages wait at most 350 ms for a fresher copy. New Bento app icon. Warm paper theme now has its own Bento colours.

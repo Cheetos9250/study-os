@@ -21,7 +21,8 @@ const CORE = [
   'data/textbook-sos/ch8.json', 'data/textbook-sos/ch9.json',
   'data/math-written/ch5.json', 'data/math-written/ch6.json', 'data/math-written/ch7.json'
 ];
-const WAIT_MS = 1500;   // pages wait a little longer than files, see below
+const WAIT_MS = 1500;   // unversioned files
+const PAGE_WAIT_MS = 350; // pages: a quick network still wins, otherwise the saved page opens at once
 const SKIP = /\/data\/config\.json$/;
 const FILE = /\.(html|js|css|json|webmanifest|png|svg|ico|jpg|jpeg|gif|webp|woff2?)$/i;
 
@@ -76,7 +77,10 @@ self.addEventListener('fetch', event => {
     });
     const saved = await cache.match(req);
     if (saved) {
-      const wait = req.mode === 'navigate' ? WAIT_MS + 1000 : WAIT_MS;
+      /* iPad speed (owner, 1 Dec 2026: "still waits to load"): a file whose link carries ?v= is fixed for that
+         version, so the saved copy shows at once; pages wait only PAGE_WAIT_MS for a fresher copy. */
+      const u = new URL(req.url);
+      const wait = /(^|[?&])v=/.test(u.search.slice(1)) ? 0 : req.mode === 'navigate' ? PAGE_WAIT_MS : WAIT_MS;
       const slow = new Promise(r => setTimeout(() => r(null), wait));
       const first = await Promise.race([net.catch(() => null), slow]);
       if (first) return first;

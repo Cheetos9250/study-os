@@ -149,3 +149,10 @@ body,body :is(h1,h2,h3,h4,b,strong,button,input,select,a,.n,.hx-n,.clock){font-f
 .subj{padding-top:6px}
 .exam .n{font-size:20px!important;line-height:1.1!important}
 #txRow{display:none!important}
+/* Warm paper theme (Theme menu) in the Bento style: cream ground, warm tiles, coral accent */
+html:root:root:root.warm{
+ --bezel:#fbf7f0;--bezel-ink:#3a2e22;--bezel-mute:#7a6a58;--bg:#fbf7f0;--paper:#fffdf8;--panel:#f3ece0;--panel-2:#e9dfcf;
+ --text:#3a2e22;--muted:#7a6a58;--ink:#3a2e22;--line:#e6dccb;--line-soft:#eee6d8;--line-strong:#d9cdb8;
+ --a10:#e07a5f;--a10-ink:#ffffff;--a10-soft:#f9e0d6;--blue:#6b8f71;--blue-soft:#e4ecdc;
+ --acc:#e07a5f;--acc-ink:#fff;--acc-t:#b8553c;--acc-soft:#f9e0d6;--link:#8a5a3c;--focus:#e07a5f;--accent:#3a2e22;--accent-ink:#fffdf8;
+ color-scheme:light}
