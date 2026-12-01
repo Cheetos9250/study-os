@@ -148,7 +148,7 @@
   /* More tools toggle removed (owner, 1 Dec 2026): Grades and Calendar show directly */
   MORE.forEach(function(m){h+='<a href="'+m.href+'" title="'+esc(m.label)+'">'+svg(m.icon)+'<span>'+esc(m.label)+'</span></a>';});
   h+='</div>';
-  nav.innerHTML=h;document.body.appendChild(nav);if(!document.querySelector('link[href*="Zen+Maru+Gothic"],style[data-world]')){/* Course pages: load only the glyphs the nav shows (Google Fonts text=), a few KB instead of whole Japanese fonts. */var tx=nav.textContent.replace(/\s+/g,'');var u={};tx.split('').forEach(function(c){u[c]=1;});var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=Zen+Maru+Gothic:wght@700;900&display=swap&text='+encodeURIComponent(Object.keys(u).sort().join('')+'0123456789');document.head.appendChild(fl);}document.documentElement.classList.add('sn-on');
+  nav.innerHTML=h;document.body.appendChild(nav);/* web fonts dropped (1 Dec 2026): Bento uses the device's own font */document.documentElement.classList.add('sn-on');
   var xt=nav.querySelector('.sn-xt');
   if(xt){var cur=[].some.call(nav.querySelectorAll('.sn-x'),function(a){return (a.getAttribute('href')||'').split('?')[0].toLowerCase()===file;});
    function setX(o){nav.classList.toggle('sn-xopen',o);xt.setAttribute('aria-expanded',String(o));}
