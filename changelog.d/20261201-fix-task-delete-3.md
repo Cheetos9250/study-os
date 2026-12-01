@@ -1,0 +1,1 @@
+- Fix: task × acts on press, so a sync that redraws the list can no longer swallow the tap.

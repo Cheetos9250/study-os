@@ -489,7 +489,9 @@ $('#tasks').addEventListener('change',e=>{const id=e.target.dataset&&e.target.da
  /* repeating task: ticking it adds the next one (daily or weekly), once */
  if(t.done&&(t.rep==='d'||t.rep==='w')&&window.StudyTodayX){const nd=StudyTodayX.nextDate(t.date,t.rep,today),nid=String(t.id).replace(/~\d{4}-\d{2}-\d{2}$/,'')+'~'+nd;if(nd&&!st.tasks.some(x=>x.id===nid)){const n=Object.assign({},t,{id:nid,date:nd,done:false});st.tasks.push(n);}}
  save();renderAll();}});
-$('#tasks').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-del]'),id=b&&b.dataset.del;if(!id)return;const t=st.tasks.find(x=>x.id===id);if(t&&confirm('Delete "'+t.title+'"?')){st.tasks=st.tasks.filter(x=>x.id!==id);save();renderAll();}});
+/* delete on press (pointerdown), not on release: a sync can rebuild the list between press and release (owner: new tasks needed a wait). Keyboard still uses click. */
+const delTask=e=>{const b=e.target.closest&&e.target.closest('[data-del]'),id=b&&b.dataset.del;if(!id)return;e.preventDefault();const t=st.tasks.find(x=>x.id===id);if(t&&confirm('Delete "'+t.title+'"?')){st.tasks=st.tasks.filter(x=>x.id!==id);save();renderAll();}};
+$('#tasks').addEventListener('pointerdown',e=>{if(e.button===0)delTask(e);});$('#tasks').addEventListener('click',e=>{if(e.detail===0)delTask(e);});
 $('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#tTitle').value.trim(),date=$('#tDate').value;if(!title||!date)return;
  const m=/(บัญชี|acc)/i.test(title)?'acc':/(เศรษฐ|eco)/i.test(title)?'eco':/(คณิต|math)/i.test(title)?'math':undefined;
  const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:title.slice(0,80),date,pri:$('#tPri').value,done:false};if(m)t.course=m;if($('#tRep').value)t.rep=$('#tRep').value;
