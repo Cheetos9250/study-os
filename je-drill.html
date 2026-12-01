@@ -84,7 +84,7 @@ function load(){try{return J.normalize(JSON.parse(localStorage.getItem(J.KEY)||'
 function save(){try{localStorage.setItem(J.KEY,JSON.stringify(st));}catch(e){}if(window.StudyCloud)StudyCloud.dirty();}
 function score(ok){if(scored)return;scored=true;st=J.record(load(),cur.id,ok,dayKey(Date.now()));save();paintScore();}
 function chips(){
- $('#chs').innerHTML='<button type="button" class="chip" data-ch="" aria-pressed="'+(!chs.length&&!only)+'">All</button>'+J.CHAPTERS.map(([n,l])=>'<button type="button" class="chip" data-ch="'+n+'" aria-pressed="'+(chs.includes(n)&&!only)+'">'+esc(l)+'</button>').join('');
+ $('#chs').innerHTML='<button type="button" class="chip" data-ch="" aria-pressed="'+(!chs.length&&!only)+'">All</button>'+J.CHAPTERS.map(([n,l])=>'<button type="button" class="chip" data-ch="'+n+'" aria-pressed="'+(chs.includes(n)&&!only)+'">'+esc(l)+'</button>').join('')+'<a class="chip" href="cycle.html" style="display:inline-flex;align-items:center;text-decoration:none">Full cycle →</a>';
  $('#chs').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;only=null;const n=Number(b.dataset.ch);
   chs=!n?[]:chs.includes(n)?chs.filter(x=>x!==n):chs.concat(n).sort();chips();next();};
 }
