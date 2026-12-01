@@ -31,13 +31,32 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 
 `TASKS.md` lists numbered tasks the owner hands to agents ("ทำข้อ 3 ใน TASKS.md" = do task 3). Follow its "How to work a task" section and change only your own task's status line.
 
+## Directory map (pages moved into folders, 1 Dec 2026)
+
+```
+index.html            Today (must stay at the root: GitHub Pages start page, Home Screen app start_url)
+pages/                app pages: hub (Lessons), calendar, grades, stats, archive, tutor, gemini, classroom,
+                      feedback, desk, progress-backup, progress-restore
+study/                study modes: flashcards, practice, mock, mistakes, formulas, pdf-sets
+subjects/             subject pages: acc, eco, math, eng, zh (course engine), excel, je-drill, cycle
+today.html, accounting-textbook.html   old redirects, stay at the root
+404.html              sends old root addresses (e.g. flashcards.html?x#y) to the new folder
+sw.js, manifest.webmanifest, desk.webmanifest   must stay at the root (service worker scope)
+assets/ scripts/ data/ vocabloom/ tests/ workers/ experiments/ docs/ changelog.d/
+```
+
+- **Put a new page in one of the three folders, never at the root.** Add it to `scripts/study-pages.js` (`FOLDERS`) and to the map in `404.html` (a test checks they match); add it to `CORE` in `sw.js` if it should open offline.
+- Every page in a folder starts with `<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script>`. Because of the base, write every link, script, style and data path **from the site root** (`assets/…`, `data/…`, `study/practice.html`), exactly as on `index.html`. `scripts/study-folder.js` keeps in-page `#part` links on the page; for `history.replaceState` use `location.pathname+location.search+'#…'`, never a bare `'#…'`.
+- Shared scripts link to pages with the folder (`subjects/acc.html?tab=prac`). `studyos.last.v1` still stores plain names (`acc.html?…`); `StudyLast.path()` adds the folder.
+- Tests: `tests/course-source.cjs` still finds course pages from an old root path; `tests/page-folders.test.cjs` checks the layout, links, `404.html`, `sw.js` and the Desk manifest.
+
 ## Where things are (details: `docs/agents-reference.md`)
 
 Read the matching section of **`docs/agents-reference.md`** before you change a page, a storage key or sync. It has the full page table, every localStorage key, the sync/Worker status and the open items.
 
-- Pages: `index.html` Today · `flashcards.html` · `practice.html` · `hub.html` Lessons · `calendar.html` · `mock.html` · `je-drill.html` · `mistakes.html` · `stats.html` · `tutor.html` AI tutor (hidden from the menu, 1 Dec 2026) · `formulas.html` · `archive.html` · `cycle.html` · `gemini.html` · `classroom.html` · `grades.html` · `pdf-sets.html` · `excel.html` · `feedback.html` · `progress-backup.html` / `progress-restore.html` · `vocabloom/` Language OS (was WordNest; folder and storage keys keep the `vocabloom` name).
+- Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `tutor.html` AI tutor (hidden from the menu, 1 Dec 2026) · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `eng` `zh` `excel` `je-drill` `cycle` (.html) · `vocabloom/` Language OS (was WordNest; folder and storage keys keep the `vocabloom` name).
 - Menu (1 Dec 2026): Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Other pages open by link only.
-- Course pages `acc/eco/math/eng/zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
+- Course pages `subjects/acc|eco|math|eng|zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
 - Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (Bento look, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).
 - Every localStorage key that holds progress is in `scripts/study-progress-backup.js` `KEYS` (rule 2). Key list with meanings: `docs/agents-reference.md`.
 - Workers (`workers/`, `experiments/prod-progress-cas/`) are live services: deploy only through their workflows and only after the owner says yes (rule 5).

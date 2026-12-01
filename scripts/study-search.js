@@ -18,7 +18,7 @@
   const out=[],name=k=>(COURSES.find(c=>c[0]===k)||[k,k])[1];
   const add=(type,course,title,sub,href)=>{title=plain(title);if(title)out.push({type,course,title,sub:plain(sub).slice(0,160),href,text:fold(title+' '+sub)});};
   for(const [k,D] of Object.entries(src.courses||{})){
-   if(!D)continue;const page=k+'.html',cat=id=>(D.cats||[]).find(c=>c[0]===id),lab=id=>(cat(id)||[id,''])[1];
+   if(!D)continue;const page='subjects/'+k+'.html',cat=id=>(D.cats||[]).find(c=>c[0]===id),lab=id=>(cat(id)||[id,''])[1];
    (D.quiz||[]).forEach((q,i)=>add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
    (D.cards||[]).forEach(c=>add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
    (D.sum||[]).forEach(s=>add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
@@ -28,15 +28,15 @@
    const hit=(D.cats||[]).find(c=>c[1]===r.Chapter);if(!hit)continue;
    if(/[฀-๿]/.test([r.Question,r.Correct].join(' ')))continue;
    const id='n-'+String(r.page_id||r.url||r.Question).split('?')[0].split('/').pop();
-   add('q',k,r.Question,name(k)+' · '+hit[1],k+'.html?tab=prac&q='+enc(id));
+   add('q',k,r.Question,name(k)+' · '+hit[1],'subjects/'+k+'.html?tab=prac&q='+enc(id));
   }
-  for(const m of (src.accMcq||[]))if(m&&m.id&&m.q)add('q','acc',m.q,'Accounting · textbook style '+(m.ref||''),'acc.html?tab=prac&q='+enc(m.id));
-  for(const it of (src.written||[]))if(it&&it.id)add('q','acc',it.title||it.id,'Accounting · written · '+it.id+' · '+plain(it.prompt).slice(0,90),'acc.html?tab=prac&q='+enc('tbw-'+it.id));
-  for(const it of (src.textbook||[]))if(it&&it.id&&!it.sectionOnly)add('tb','acc',it.id+' '+(it.title||''),'Textbook exercises · Ch'+(it.chapter||''),'pdf-sets.html?book=1&q='+enc(it.id));
+  for(const m of (src.accMcq||[]))if(m&&m.id&&m.q)add('q','acc',m.q,'Accounting · textbook style '+(m.ref||''),'subjects/acc.html?tab=prac&q='+enc(m.id));
+  for(const it of (src.written||[]))if(it&&it.id)add('q','acc',it.title||it.id,'Accounting · written · '+it.id+' · '+plain(it.prompt).slice(0,90),'subjects/acc.html?tab=prac&q='+enc('tbw-'+it.id));
+  for(const it of (src.textbook||[]))if(it&&it.id&&!it.sectionOnly)add('tb','acc',it.id+' '+(it.title||''),'Textbook exercises · Ch'+(it.chapter||''),'study/pdf-sets.html?book=1&q='+enc(it.id));
   for(const [key,v] of Object.entries(src.notes||{})){
    const m=/^([a-z]+):([A-Za-z0-9_-]+)$/.exec(key);if(!m||!v||typeof v.text!=='string'||!v.text.trim())continue;
    const k=m[1],D=(src.courses||{})[k],lab=D&&(D.cats||[]).find(c=>c[0]===m[2]);
-   add('note',k,v.text.split('\n')[0].slice(0,90),name(k)+(lab?' · '+lab[1]:'')+' · '+v.text.slice(0,120),k+'.html?tab=prac'+(lab?'&cat='+enc(m[2]):''));
+   add('note',k,v.text.split('\n')[0].slice(0,90),name(k)+(lab?' · '+lab[1]:'')+' · '+v.text.slice(0,120),'subjects/'+k+'.html?tab=prac'+(lab?'&cat='+enc(m[2]):''));
   }
   return out;
  }

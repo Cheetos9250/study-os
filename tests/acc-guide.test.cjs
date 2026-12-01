@@ -38,14 +38,14 @@ test('guide filter chips on the accounting practice page only (engine reads Stud
   const e=R('scripts/study-course-engine.js');
   assert.match(e,/data-qguide/);assert.match(e,/\(!qguide\|\|guideOf\(q\)===qguide\)/);
   assert.match(R('scripts/acc-topics.js'),/guide:guideOf/);
-  for(const c of ['eco','math','eng','zh']) assert.doesNotMatch(R(c+'.html'),/acc-topics/);
+  for(const c of ['eco','math','eng','zh']) assert.doesNotMatch(R('subjects/'+c+'.html'),/acc-topics/);
 });
 
 test('enough in-guide questions for the guide mock: A 10+10, B 10, C 10, D 10, and no duplicates picked from one case more than twice',()=>{
   const vis=all.filter(e=>!e.hide);
   const n=c=>vis.filter(e=>e.row[0]===c&&topics.guide({cat:c,q:e.row[1],case:e.row[5]||'',opts:e.row[2],right:e.row[3]})==='in').length;
   ['c5','c6','c7','c8','c9'].forEach(c=>assert.ok(n(c)>=40,c+' has '+n(c)));
-  const m=R('mock.html');
+  const m=R('study/mock.html');
   assert.match(m,/A:\{label:'A · Inventory & merchandising',cats:\['c5','c6'\],n:20\}/);
   assert.match(m,/B:\{[^}]*n:10\}/);assert.match(m,/C:\{[^}]*n:10\}/);assert.match(m,/D:\{[^}]*n:10\}/);
   assert.match(m,/180\*60000/);assert.match(m,/\(cases\[ck\]\|\|0\)>=2/);

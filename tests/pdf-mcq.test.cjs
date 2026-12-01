@@ -22,7 +22,7 @@ test('pageLines groups text items into lines top to bottom',()=>{
  assert.deepEqual(M.pageLines(tc,7).map(l=>l.t),['1. Q','a. x b. y']);
 });
 test('My PDF sets: written / multiple-choice menus; chapter quizzes reuse the textbook file',()=>{
- const s=read('pdf-sets.html');
+ const s=read('study/pdf-sets.html');
  assert.match(s,/<script src="scripts\/pdf-mcq\.js\?v=\d+"><\/script>/);
  assert.match(s,/id="exW"[^>]*>Written<\/button><button class="ps-btn" id="exM"[^>]*>Multiple choice<\/button>/);
  assert.match(s,/const TYPES=\['Quick Study','Exercise','Problem A','Problem B'\];/);

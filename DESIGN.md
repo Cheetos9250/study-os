@@ -150,7 +150,7 @@ Rules:
 
 These are hidden with CSS or removed from the menu; the data and pages stay:
 - Cover image and subject cover images; mascot; keyboard hints.
-- Every "Ask AI" entry point and the AI tutor menu item (`tutor.html` still opens by link).
+- Every "Ask AI" entry point and the AI tutor menu item (`pages/tutor.html` still opens by link).
 - Pinned formulas panel (the Formulas page has them all; pins stay saved).
 - Today: + New word, the quick tools row, the separate Quiz review tile, the Archive row, the separate Exams list (#327).
 - Pomodoro background sound and subject pickers.

@@ -48,9 +48,9 @@ test('checkers accept the right answer and point at the wrong cell',()=>{
  assert.ok(C.checkIncome(p,a.income).ok);assert.ok(!C.checkIncome(p,Object.assign({},a.income,{ni:a.income.ni+1})).ok);
 });
 test('page: loads the engine and the journal grid, keeps the score in the JE Drill key only, linked from JE Drill and Practice',()=>{
- const h=rd('cycle.html');
+ const h=rd('subjects/cycle.html');
  assert.match(h,/scripts\/study-cycle\.js\?v=\d+/);assert.match(h,/scripts\/je-grid\.js\?v=\d+/);assert.match(h,/scripts\/study-je-drill\.js\?v=\d+/);
  assert.doesNotMatch(h,/localStorage\.setItem\((?!J\.KEY)/,'only the JE Drill score is written to localStorage');
- assert.match(rd('je-drill.html'),/href="cycle\.html"/);assert.match(rd('practice.html'),/cycle\.html/);
- assert.match(rd('sw.js'),/'cycle\.html'/);
+ assert.match(rd('subjects/je-drill.html'),/href="subjects\/cycle\.html"/);assert.match(rd('study/practice.html'),/cycle\.html/);
+ assert.match(rd('sw.js'),/'subjects\/cycle\.html'/);
 });

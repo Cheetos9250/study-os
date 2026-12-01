@@ -1,4 +1,4 @@
-// WordNest + mock exam offline: install sw.js, go offline, WordNest (English, Chinese games) and mock.html still open.
+// WordNest + mock exam offline: install sw.js, go offline, WordNest (English, Chinese games) and study/mock.html still open.
 const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..');
 const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=path.join(root,decodeURIComponent(u.endsWith('/')?u+'index.html':u)); // folders serve index.html, like GitHub Pages
@@ -16,14 +16,14 @@ srv.listen(0,async()=>{
  await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;});
  await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000});
  const keys=await p.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);return (await c.keys()).map(r=>new URL(r.url).pathname);});
- ok(keys.some(k=>k.endsWith('/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
+ ok(keys.some(k=>k.endsWith('/subjects/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
  ok(!keys.some(k=>k.endsWith('/data/config.json')),'config.json never cached');
  await p.goto(base+'/vocabloom/?lang=zh');await p.waitForTimeout(1500);                 // cache the decks (runtime, with ?t=)
  await ctx.setOffline(true);
  for(const [u,check,label] of [
   ['/vocabloom/?lang=en',()=>!!document.querySelector('.sidebar .brand')&&/english/i.test(document.title),'WordNest English'],
   ['/vocabloom/?lang=zh&game=match',()=>document.querySelectorAll('[data-action=zg-left]').length>=2,'WordNest Chinese match game with words'],
-  ['/mock.html?course=eco',()=>!!document.querySelector('#go'),'mock exam setup with Economics loaded']]){
+  ['/study/mock.html?course=eco',()=>!!document.querySelector('#go'),'mock exam setup with Economics loaded']]){
   let loaded=false;try{const r=await p.goto(base+u,{timeout:15000});loaded=!!r&&r.ok();}catch(e){}
   let ready=false;if(loaded){try{await p.waitForFunction(check,null,{timeout:8000});ready=true;}catch(e){}}
   ok(loaded&&ready,'offline: '+label);

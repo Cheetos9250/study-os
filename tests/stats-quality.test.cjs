@@ -24,7 +24,7 @@ test('weekly target defaults and limits',()=>{
   assert.match(R('scripts/study-progress-restore.js'),/Invalid Pomodoro history/);
 });
 test('pages: range switcher, sort, Practice weakest, habits, Pomodoro subject and generated sound',()=>{
-  const s=R('stats.html');for(const x of ['data-tf="7"','data-tf="all"','id="sortCh"','id="habits"','id="wtarget"','Practice weakest'])assert.ok(s.includes(x),x);
+  const s=R('pages/stats.html');for(const x of ['data-tf="7"','data-tf="all"','id="sortCh"','id="habits"','id="wtarget"','Practice weakest'])assert.ok(s.includes(x),x);
   const i=R('index.html');assert.match(i,/<select id="pSub"/);assert.match(i,/<select id="pSound"/);assert.match(i,/createBufferSource\(\)/);
   assert.match(i,/o\.bySub\[d\]=b;/);assert.doesNotMatch(i,/\.mp3|\.ogg|https?:\/\/[^"']*sound/i,'no downloaded audio');
 });

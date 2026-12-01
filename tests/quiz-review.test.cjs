@@ -26,7 +26,7 @@ test('earlier answers get a schedule without touching answers; only answered, du
   delete store.ans.b;assert.deepEqual(R.dueIds(store,now),[]);
 });
 test('quiz pages keep review state inside the backed-up study-<course> key and carry it through sync',()=>{
-  for(const f of ['acc.html','eco.html','math.html']){const s=read(f);
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){const s=read(f);
     assert.match(s,/<script src="scripts\/study-review\.js\?v=\d+"><\/script>\n<script src="scripts\/study-progress-backup\.js/,f);
     assert.match(s,/StudyReview\.record\(store,q\.id,store\.ans\[q\.id\]===q\.right,Date\.now\(\)\); save\(\);/,f);
     assert.match(s,/id="revBtn"/,f);assert.match(s,/\[\?&\]review=1/,f);
@@ -35,7 +35,7 @@ test('quiz pages keep review state inside the backed-up study-<course> key and c
     assert.doesNotMatch(s,/localStorage\.setItem\(['"]studyos\.quiz/,f);}
 });
 test('Today and Practice show questions due for review',()=>{
-  for(const f of ['index.html','practice.html']){const s=read(f);
+  for(const f of ['index.html','study/practice.html']){const s=read(f);
     assert.match(s,/<script src="scripts\/study-review\.js\?v=\d+"><\/script>/,f);
     assert.match(s,/StudyReview\.countRaw\(read\('study-'\+c\.key\),now\)/,f);
     assert.match(s,/&review=1/,f);}

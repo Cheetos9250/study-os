@@ -1,4 +1,4 @@
-/* AI tutor (tutor.html + scripts/study-tutor.js): Gemini or any OpenAI-compatible API (Hermes), key on this device only. */
+/* AI tutor (pages/tutor.html + scripts/study-tutor.js): Gemini or any OpenAI-compatible API (Hermes), key on this device only. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const A=require('../scripts/study-tutor.js'),R=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 test('settings keep the key per provider, drop junk and refuse non-https base URLs',()=>{
@@ -33,7 +33,7 @@ test('course notes come from the chosen chapter and stay short',()=>{
   const s=A.system({course:'Accounting',chapter:'05',notes:n});assert.match(s,/Debit \| Credit/);assert.match(s,/Thai or English/);
 });
 test('the page keeps the key out of backups, links and the repo',()=>{
-  const h=R('tutor.html');
+  const h=R('pages/tutor.html');
   assert.match(h,/scripts\/study-tutor\.js/);assert.match(h,/type="password" id="key"/);assert.match(h,/not<\/b> backed up/);
   assert.doesNotMatch(h,/AIza[0-9A-Za-z_-]{20,}|sk-or-[0-9a-z-]{20,}/);
   assert.doesNotMatch(R('scripts/study-progress-backup.js'),/studyos\.tutor/);

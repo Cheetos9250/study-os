@@ -1,6 +1,6 @@
 /* "Continue where I left off": the last place you studied (page + question), shown on Today.
    Stored in studyos.last.v1, a screen setting like studyos.pomo.v1: not study data, not backed up, not synced.
-   Only plain page links inside this site are kept (e.g. "acc.html?tab=prac&q=123"). */
+   Only plain page links inside this site are kept (e.g. "acc.html?tab=prac&q=123"; stored without the folder, StudyLast.path() adds it). */
 (function(root){
  'use strict';
  var KEY='studyos.last.v1',SAFE=/^[a-z0-9-]+\.html(\?[A-Za-z0-9_.~%&=+-]*)?$/;
@@ -13,7 +13,11 @@
  function get(){
   try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&SAFE.test(String(v.href))&&Number.isFinite(v.t)?v:null;}catch(e){return null;}
  }
- var api={KEY:KEY,mark:mark,get:get,strip:strip};
+ /* the stored link has no folder (old records too); add it for the page link */
+ var FOLDER={acc:'subjects',cycle:'subjects',eco:'subjects',eng:'subjects',excel:'subjects','je-drill':'subjects',math:'subjects',zh:'subjects',
+  flashcards:'study',formulas:'study',mistakes:'study',mock:'study','pdf-sets':'study',practice:'study'};
+ function path(href){var m=/^([a-z0-9-]+)\.html/.exec(String(href||''));return m&&FOLDER[m[1]]?FOLDER[m[1]]+'/'+href:String(href||'');}
+ var api={KEY:KEY,mark:mark,get:get,strip:strip,path:path};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.StudyLast=api;
 })(typeof window!=='undefined'?window:null);

@@ -15,6 +15,6 @@ test('edge cases: no pace, no exam, bank finished, bad numbers',()=>{
   assert.equal(M.readiness({total:30,answered:0,right:0,last7:7,examDays:0}).needPerDay,30,'exam today: everything left today');
 });
 test('Stats page shows the readiness panel before the heatmap and links to practice',()=>{
-  const s=R('stats.html');assert.ok(s.indexOf('id="ready"')>0&&s.indexOf('id="ready"')<s.indexOf('id="heat"'));
+  const s=R('pages/stats.html');assert.ok(s.indexOf('id="ready"')>0&&s.indexOf('id="ready"')<s.indexOf('id="heat"'));
   assert.match(s,/M\.readiness\(\{total:/);assert.match(s,/c\.page\+'\?tab=prac'/);
 });

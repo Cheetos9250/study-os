@@ -7,7 +7,7 @@ test('swipe script presses the page Previous/Next buttons and stays out of the s
   assert.match(s,/closest\('\.qcard'\)/);assert.match(s,/getElementById\(dx<0\?'qnext':'qprev'\)/);
   assert.match(s,/tag==='CANVAS'\|\|tag==='TEXTAREA'\|\|tag==='INPUT'/);assert.match(s,/t\.clientX>innerWidth-EDGE/);
   assert.doesNotMatch(s,/localStorage|sessionStorage/,'stores nothing');
-  for(const f of ['acc.html','eco.html','math.html'])assert.match(R(f),/<script src="scripts\/study-quiz-touch\.js\?v=\d+"><\/script>/,f);
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html'])assert.match(R(f),/<script src="scripts\/study-quiz-touch\.js\?v=\d+"><\/script>/,f);
 });
 test('a right answer moves to the next question after a moment; a wrong one stays',()=>{
   const s=R('scripts/study-course-engine.js');

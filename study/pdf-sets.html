@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — practise from your own PDF question sets">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -105,7 +105,7 @@ input[type=file]{display:none}
        <div class="ps-bar"><button class="ps-btn" type="button" id="exAddJe">+ Journal table</button><button class="ps-btn" type="button" id="exAddFs">+ Statement table</button></div>
        <label class="ps-note" for="exAnswer">My answer / working for this exercise</label>
        <textarea id="exAnswer" class="ps-notes" maxlength="15000" placeholder="Calculations, explanations, true/false answers…"></textarea>
-       <div class="ps-bar"><button class="ps-btn" type="button" id="exPrev">← Previous</button><button class="ps-btn" type="button" id="exNext">Next →</button><a class="ps-btn" id="exMcq" href="acc.html?tab=prac" hidden>Multiple-choice practice</a></div>
+       <div class="ps-bar"><button class="ps-btn" type="button" id="exPrev">← Previous</button><button class="ps-btn" type="button" id="exNext">Next →</button><a class="ps-btn" id="exMcq" href="subjects/acc.html?tab=prac" hidden>Multiple-choice practice</a></div>
        <div class="ps-check" id="exCheckBox" hidden><div class="ps-bar"><button class="ps-btn" type="button" id="exCheck">Check final answer</button><button class="ps-btn" type="button" id="exShow">Show answer</button></div><p class="ps-mcnote" id="exCheckHint"></p><div class="ps-fb" id="exFeedback" role="status" hidden></div></div>
       </section>
      </div>
@@ -249,7 +249,7 @@ async function openExercise(id){
   $('exAnswer').value=typeof rec.notes==='string'?rec.notes:'';
   /* final-answer check for the questions with a reviewed answer (moved here from Textbook Exercises) */
   /* textbook-style multiple-choice practice for this exercise (scripts/acc-textbook-mcq.js), as on the old Textbook Exercises page */
-  const mc=(window.ACC_TB_MCQ||[]).filter(m=>m.ref===id); $('exMcq').hidden=!mc.length; if(mc.length) $('exMcq').href='acc.html?tab=prac&q='+encodeURIComponent(mc[0].id);
+  const mc=(window.ACC_TB_MCQ||[]).filter(m=>m.ref===id); $('exMcq').hidden=!mc.length; if(mc.length) $('exMcq').href='subjects/acc.html?tab=prac&q='+encodeURIComponent(mc[0].id);
   const A=window.StudyAccountingCheck,can=!!(A&&A.supports(id)); $('exCheckBox').hidden=!can; $('exFeedback').hidden=true;
   if(can) $('exCheckHint').textContent='Checks the final answer only, e.g. '+A.describe(id).example+'. Put it on the last line: Final answer: '+A.describe(id).example;
   window.StudyLast&&StudyLast.mark({href:'pdf-sets.html?book=1&q='+encodeURIComponent(id),title:'Accounting · Textbook',sub:item.id.replace(/-/,' ')+' · '+clean(item.title),course:'acc'});

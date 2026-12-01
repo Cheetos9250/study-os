@@ -16,10 +16,10 @@ srv.listen(0,async()=>{
  await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;});
  await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000});
  const keys=await p.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);return (await c.keys()).map(r=>new URL(r.url).pathname);});
- ok(keys.some(k=>k.endsWith('/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
+ ok(keys.some(k=>k.endsWith('/subjects/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
  ok(!keys.some(k=>k.endsWith('/data/config.json')),'config.json never cached');
  await ctx.setOffline(true);
- for(const u of ['/index.html','/acc.html?tab=prac','/calendar.html','/practice.html']){
+ for(const u of ['/index.html','/subjects/acc.html?tab=prac','/pages/calendar.html','/study/practice.html']){
   let loaded=false;try{const r=await p.goto(base+u,{timeout:15000});loaded=!!r&&r.ok();}catch(e){}
   ok(loaded&&await p.locator('#studyNav').count()===1,'offline: '+u+' opens with the nav');
  }

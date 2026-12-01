@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('My PDF sets written panel: answers with Textbook Exercises, tables for book exercises (no answer check)',()=>{
- const s=read('pdf-sets.html');
+ const s=read('study/pdf-sets.html');
  assert.match(s,/const TBP='studyos\.accounting\.textbook\.progress\.v1';/);
  assert.match(s,/StudyJE\.mount\(\$\('pjeBox'\),\{answer:\[\],rows:rec\.bje\|\|\[\],noCheck:true/);
  assert.match(s,/StudyFS\.mount\(\$\('pfsBox'\),\{answer:\{title:tb\.title\|\|'Statement',rows:\[\]\},rows:rec\.bfs\|\|\[\],noCheck:true/);

@@ -28,6 +28,6 @@ test('client: extra subject after home, skipped while the Worker answers 404; Ex
  assert.match(s,/list\.push\(\{ id: 'extra' \}\);/);
  assert.match(s,/if \(r\.status === 404 && \(s\.id === 'home' \|\| s\.id === 'extra'\)\) return false;/);
  assert.match(s,/EBASEK = 'study-sync-extra-base-v1'/);
- for(const f of ['excel.html','pdf-sets.html']){const h=read(f);assert.match(h,/<script src="scripts\/study-cloud\.js\?v=\d+"><\/script>/,f);assert.match(h,/StudyCloud\.dirty\(\)/,f);}
+ for(const f of ['subjects/excel.html','study/pdf-sets.html']){const h=read(f);assert.match(h,/<script src="scripts\/study-cloud\.js\?v=\d+"><\/script>/,f);assert.match(h,/StudyCloud\.dirty\(\)/,f);}
  assert.ok(!require('../scripts/study-progress-backup.js').keys.includes('study-sync-extra-base-v1'));
 });

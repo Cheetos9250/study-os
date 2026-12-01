@@ -5,7 +5,7 @@
    Perpetual inventory and the special-journal columns of the course textbook (Wild & Shaw, Fundamental Accounting
    Principles): the sales journal has a Cost of Goods Sold Dr. / Inventory Cr. column; purchase discounts reduce
    Inventory (gross method). Names and amounts are made up from a seed, so a problem can be reopened from its seed.
-   Pure functions (testable in Node). No storage here: cycle.html keeps the score in studyos.jedrill.v1. */
+   Pure functions (testable in Node). No storage here: subjects/cycle.html keeps the score in studyos.jedrill.v1. */
 (function(root,factory){
  'use strict';const api=factory();
  if(typeof module==='object'&&module.exports)module.exports=api;

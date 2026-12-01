@@ -8,7 +8,7 @@ const vm=require('node:vm');
 
 const root=join(__dirname,'../..');
 const text=path=>__cs.read(join(root,path),'utf8');
-const subjects=['acc.html','eco.html','math.html','eng.html','zh.html'];
+const subjects=['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'];
 const originalApi='https://study-api.kasidit09022550.workers.dev';
 const futureApi='https://example-progress-worker.invalid';
 const config=JSON.parse(text('data/config.json'));

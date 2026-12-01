@@ -19,7 +19,7 @@ test('a reply is recognised as a question file only with the inbox layout',()=>{
   assert.equal(A.isQFile('Here are some questions:\nSubject: Accounting'),false);
 });
 test('tutor page has the photo button, copy button',()=>{
-  const h=R('tutor.html');
+  const h=R('pages/tutor.html');
   assert.match(h,/data-quick="qfile">Questions from my photo/);assert.match(h,/data-copyq=/);
   assert.match(h,/Add a photo of your notes first/);
 });

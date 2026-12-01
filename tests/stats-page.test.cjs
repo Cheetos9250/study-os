@@ -19,7 +19,7 @@ test('streak counts back from today, or from yesterday when today is still empty
 test('Pomodoro history is a new backed-up key with a label and restore validation',()=>{
  const k='studyos.pomolog.v1';
  assert.ok(B.keys.includes(k));assert.equal(B.labelForKey(k),'Pomodoro history');
- assert.match(read('progress-restore.html'),/"studyos\.pomolog\.v1"\) return "Pomodoro history"/);
+ assert.match(read('pages/progress-restore.html'),/"studyos\.pomolog\.v1"\) return "Pomodoro history"/);
  const mem=()=>{const m=new Map();return{getItem:x=>m.has(x)?m.get(x):null,setItem:(x,v)=>m.set(x,v),removeItem:x=>m.delete(x)};};
  const snap=v=>JSON.stringify({format:'study-os-progress-local-backup',version:1,origin:'https://x.test',createdAt:new Date().toISOString(),entries:{[k]:JSON.stringify(v)}});
  assert.deepEqual(R.restoreMissing(mem(),snap({days:{'2026-11-17':50},lastEnd:1}),'https://x.test'),{restored:1,alreadyPresent:0});
@@ -31,9 +31,9 @@ test('Pomodoro history is a new backed-up key with a label and restore validatio
  assert.match(s,/logPomo\(endAt,m,psub\);(?:if\(m===25&&window\.StudyTodayX\)StudyTodayX\.sessionDone\(psub,endAt\);)?left=0;stop\(\);/);assert.match(s,/else if\(s\.endAt\)\{logPomo\(s\.endAt,mins,psub\);/);
 });
 test('Stats page left the menu (owner, 1 Dec 2026) and cached for offline use',()=>{
- assert.doesNotMatch(read('scripts/study-nav.js'),/\{href:'stats\.html'/);
- assert.match(read('sw.js'),/'stats\.html'/);
- const s=read('stats.html');
+ assert.doesNotMatch(read('scripts/study-nav.js'),/\{href:'pages\/stats\.html'/);
+ assert.match(read('sw.js'),/'pages\/stats\.html'/);
+ const s=read('pages/stats.html');
  assert.match(s,/<script src="scripts\/study-stats\.js\?v=\d+"><\/script>/);
  assert.doesNotMatch(s,/localStorage\.removeItem/);assert.deepEqual(s.match(/localStorage\.setItem\([^,]+/g),["localStorage.setItem('studyos.home.v1'"],'Stats only writes the weekly target');
 });

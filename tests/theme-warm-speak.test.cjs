@@ -16,6 +16,6 @@ test('read aloud picks Thai or English per piece and splits long text',()=>{
   const S=require('../scripts/study-speak.js');
   assert.equal(S.lang('ต้นทุนขาย Cost of goods sold คือ'),'th-TH');assert.equal(S.lang('Cost of goods sold'),'en-US');
   const c=S.chunks('A. '.repeat(200),220);assert.ok(c.length>1&&c.every(x=>x.length<=220));
-  for(const f of ['acc','eco','math'])assert.match(R(f+'.html'),/scripts\/study-speak\.js/);
+  for(const f of ['acc','eco','math'])assert.match(R('subjects/'+f+'.html'),/scripts\/study-speak\.js/);
   assert.doesNotMatch(R('scripts/study-speak.js'),/localStorage|fetch\(/);
 });

@@ -22,7 +22,7 @@ test('broken stored data reads as empty and a full browser reports false',()=>{
 test('scratch key is backed up, labelled and validated on restore',()=>{
   const B=require('../scripts/study-progress-backup.js'),R=require('../scripts/study-progress-restore.js'),ORIGIN='https://cheetos9250.github.io';
   assert.ok(B.keys.includes('studyos.scratch.v1'));assert.equal(B.labelForKey('studyos.scratch.v1'),'Scratchpad working');
-  assert.match(rd('progress-restore.html'),/studyos\.scratch\.v1"\) return "Scratchpad working"/);
+  assert.match(rd('pages/progress-restore.html'),/studyos\.scratch\.v1"\) return "Scratchpad working"/);
   const snap=raw=>B.createSnapshot({getItem:k=>k==='studyos.scratch.v1'?raw:null},ORIGIN,new Date('2026-11-22T12:00:00Z'));
   const ok=JSON.stringify({'acc:ps-1':[stroke()]});const t=mem();
   assert.deepEqual(R.restoreMissing(t,snap(ok),ORIGIN),{restored:1,alreadyPresent:0});assert.equal(t.getItem('studyos.scratch.v1'),ok);
@@ -32,6 +32,6 @@ test('scratch key is backed up, labelled and validated on restore',()=>{
 test('engine and course pages wire the scratchpad (acc, eco, math only, not the fresh-problem batch)',()=>{
   const e=rd('scripts/study-course-engine.js');
   assert.match(e,/const scrOn=!!window\.StudyScratch&&!q\.gen/);assert.match(e,/StudyScratch\.mount\(sx,scrId/);
-  for(const c of['acc','eco','math'])assert.match(rd(c+'.html'),/scripts\/study-scratch\.js\?v=\d+/);
-  for(const c of['eng','zh'])assert.doesNotMatch(rd(c+'.html'),/study-scratch/);
+  for(const c of['acc','eco','math'])assert.match(rd('subjects/'+c+'.html'),/scripts\/study-scratch\.js\?v=\d+/);
+  for(const c of['eng','zh'])assert.doesNotMatch(rd('subjects/'+c+'.html'),/study-scratch/);
 });

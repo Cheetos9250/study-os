@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — calendar and exam schedule">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -251,14 +251,14 @@ function renderWeek(){
   f.querySelector('[data-cdel]').onclick=()=>{if(!confirm('Delete this class?'))return;settings.timetable=settings.timetable.filter(x=>x.id!==id);save();render();};});
 }
 $('#addClass').onclick=()=>{const id='c'+Date.now().toString(36);settings.timetable=T.normalizeTimetable(settings.timetable.concat([{id,day:1,start:'08:00',end:'09:00',name:'New class',code:'',course:'',skip:false}]));save();render();const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;};
-/* One-time import from a link: calendar.html#timetable=<base64url JSON>. The data stays in the link fragment (never sent to the server) and is saved only in this browser.
+/* One-time import from a link: pages/calendar.html#timetable=<base64url JSON>. The data stays in the link fragment (never sent to the server) and is saved only in this browser.
    Home-screen apps on iPad keep separate storage from Safari, so the same link can also be pasted with "Import from link". */
 function importTimetable(text){const m=String(text||'').trim().match(/#timetable=([A-Za-z0-9_-]{8,8000})\s*$/);if(!m)return false;
  let list=null;try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');list=T.normalizeTimetable(JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4))))));}catch{}
  if(!list||!list.length){$('#ttStatus').textContent='The timetable link could not be read.';return true;}
  if(settings.timetable.length&&!confirm('Replace your timetable with '+list.length+' classes from the link?'))return true;
  settings.timetable=list;if(save())$('#ttStatus').textContent='Imported '+list.length+' classes.';return true;}
-/* Exam schedule from a link (owner, 1 Dec 2026): calendar.html#exams=<base64url JSON [{title,date:'YYYY-MM-DD',course}]>.
+/* Exam schedule from a link (owner, 1 Dec 2026): pages/calendar.html#exams=<base64url JSON [{title,date:'YYYY-MM-DD',course}]>.
    Add-only: an exam already there (same date and same subject or title) is skipped; nothing is changed or removed. */
 function importExams(text){const m=String(text||'').trim().match(/#exams=([A-Za-z0-9_-]{8,8000})\s*$/);if(!m)return false;
  let list=null;try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));}catch{}

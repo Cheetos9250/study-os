@@ -12,7 +12,7 @@ test('system prompt includes the progress block only when given',()=>{
  assert.ok(A.system({progress:'x'.repeat(20000)}).length<14000);
 });
 test('tutor page has the toggle, reads progress read-only and loads the summary helper',()=>{
- const h=read('tutor.html');
+ const h=read('pages/tutor.html');
  assert.match(h,/id="live"/);assert.match(h,/scripts\/study-gemini\.js/);
  assert.match(h,/progress:cfg\.live\?await liveProgress\(\):''/);
  const fn=h.slice(h.indexOf('async function liveProgress'),h.indexOf('/* ---------- chat ---------- */'));

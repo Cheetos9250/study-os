@@ -7,12 +7,12 @@ test('Today links accounting chapter tasks to that textbook chapter in My PDF se
 });
 test('the old Textbook Exercises address redirects (with validated ?q= / ?ch=) to My PDF sets',()=>{
  const s=read('accounting-textbook.html');
- assert.match(s,/location\.replace\(u\)/);assert.match(s,/u='pdf-sets\.html\?book=1'/);
+ assert.match(s,/location\.replace\(u\)/);assert.match(s,/u='study\/pdf-sets\.html\?book=1'/);
  assert.match(s,/\^\[A-Z\]\{1,2\}-\\d\{1,2\}-\\d\{1,3\}\[A-Z\]\?\$/);assert.match(s,/\^\[1-9\]\$/);
  assert.doesNotMatch(s,/localStorage|indexedDB/,'the redirect never touches saved answers or the PDF');
 });
 test('My PDF sets opens the book from links and keeps the reviewed final-answer checks and MCQ links',()=>{
- const s=read('pdf-sets.html');
+ const s=read('study/pdf-sets.html');
  assert.match(s,/const u=new URLSearchParams\(location\.search\); if\(!u\.get\('book'\)\) return;/);
  assert.match(s,/<script src="scripts\/accounting-answer-check\.js\?v=[^"]+"><\/script>/);
  assert.match(s,/StudyAccountingCheck\.check\(exCur\.id,\$\('exAnswer'\)\.value\)/);

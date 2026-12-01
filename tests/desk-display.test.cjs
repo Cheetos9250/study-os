@@ -1,5 +1,5 @@
 'use strict';
-/* Desk display page (desk.html): agenda merge, month grid, PM2.5 bands, saved state, backup/restore, source rules. */
+/* Desk display page (pages/desk.html): agenda merge, month grid, PM2.5 bands, saved state, backup/restore, source rules. */
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const D = require('../scripts/study-desk.js');
@@ -93,7 +93,7 @@ test('saved state is validated and defaults are filled in', () => {
 test('desk key is backed up, labelled and validated on restore', () => {
   const B = require('../scripts/study-progress-backup.js'); assert.ok(B.keys.includes('studyos.desk.v1'));
   assert.equal(B.labelForKey('studyos.desk.v1'), 'Desk display events and settings');
-  assert.match(rd('progress-restore.html'), /studyos\.desk\.v1"\) return "Desk display events and settings"/);
+  assert.match(rd('pages/progress-restore.html'), /studyos\.desk\.v1"\) return "Desk display events and settings"/);
   const R = require('../scripts/study-progress-restore.js'), ORIGIN = 'https://cheetos9250.github.io';
   const snap = raw => B.createSnapshot({ getItem: k => k === 'studyos.desk.v1' ? raw : null }, ORIGIN, new Date('2026-11-22T12:00:00Z'));
   const mem = () => { const m = {}; return { getItem: k => k in m ? m[k] : null, setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; } }; };
@@ -104,11 +104,11 @@ test('desk key is backed up, labelled and validated on restore', () => {
 });
 
 test('desk page: English UI, own keys only, Open-Meteo only, separate manifest, cached offline', () => {
-  const html = rd('desk.html'), ui = rd('scripts/study-desk-ui.js'), pure = rd('scripts/study-desk.js');
+  const html = rd('pages/desk.html'), ui = rd('scripts/study-desk-ui.js'), pure = rd('scripts/study-desk.js');
   for (const f of [html, ui, pure]) assert.doesNotMatch(f, /[฀-๿]/);
   assert.match(html, /<link rel="manifest" href="desk\.webmanifest">/);
   const m = JSON.parse(rd('desk.webmanifest'));
-  assert.equal(m.start_url, './desk.html'); assert.equal(m.display, 'standalone'); assert.notEqual(m.id, JSON.parse(rd('manifest.webmanifest')).id);
+  assert.equal(m.start_url, './pages/desk.html'); assert.equal(m.display, 'standalone'); assert.notEqual(m.id, JSON.parse(rd('manifest.webmanifest')).id);
   for (const i of m.icons) assert.ok(fs.existsSync(path.join(ROOT, i.src)), i.src);
   assert.deepEqual([...ui.matchAll(/\bwr\(([^,]+),/g)].map(x => x[1]).sort(), ['CK', 'D.KEY', 'HOMEK']);
   assert.equal((ui.match(/localStorage\.setItem/g) || []).length, 1); assert.match(ui, /var wr = function \(k, v\) \{ try \{ localStorage\.setItem\(k, v\)/);
@@ -117,8 +117,8 @@ test('desk page: English UI, own keys only, Open-Meteo only, separate manifest, 
   assert.deepEqual([...hosts].sort(), ['https://air-quality-api.open-meteo.com', 'https://api.open-meteo.com', 'https://geocoding-api.open-meteo.com']);
   assert.doesNotMatch(ui, /method:\s*['"](POST|PUT|PATCH|DELETE)/i);
   assert.doesNotMatch(pure, /localStorage|sessionStorage|fetch\(|document\./);
-  assert.match(rd('sw.js'), /'desk\.html', 'desk\.webmanifest'/);
-  // desk.html left the menu (owner, 1 Dec 2026); the page still opens by link
+  assert.match(rd('sw.js'), /'pages\/desk\.html', 'desk\.webmanifest'/);
+  // pages/desk.html left the menu (owner, 1 Dec 2026); the page still opens by link
   for (const id of ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'pgSel', 'bLeft', 'bNext', 'evDlg', 'setDlg', 'grid', 'agList']) assert.match(html, new RegExp('id="' + id + '"'), id);
 });
 

@@ -15,5 +15,5 @@ test('one add is capped at 60 s and old days are dropped',()=>{
   assert.ok(Object.keys(U.read(s).secs).length<=120); });
 test('format',()=>{assert.equal(U.fmt(45),'45 s');assert.equal(U.fmt(600),'10 min');assert.equal(U.fmt(7500),'2 h 5 min');});
 test('feedback page shows time and the script only counts use',()=>{
-  const f=fs.readFileSync(path.join(__dirname,'../feedback.html'),'utf8');assert.match(f,/U\.fmt/);
+  const f=fs.readFileSync(path.join(__dirname,'../pages/feedback.html'),'utf8');assert.match(f,/U\.fmt/);
   const u=fs.readFileSync(path.join(__dirname,'../scripts/study-usage.js'),'utf8');assert.match(u,/doc\.hidden/);assert.match(u,/IDLE/); });

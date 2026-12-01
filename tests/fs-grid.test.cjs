@@ -29,8 +29,8 @@ test('every statement solution checks as correct against itself',()=>{
  }
  assert.ok(n>=15,'statement questions: '+n);
 });
-test('acc.html shows the statement table and stores rows as fs in the textbook record (validated on restore)',()=>{
- const s=__cs.read(path.join(root,'acc.html'),'utf8');
+test('subjects/acc.html shows the statement table and stores rows as fs in the textbook record (validated on restore)',()=>{
+ const s=__cs.read(path.join(root,'subjects/acc.html'),'utf8');
  assert.match(s,/<script src="scripts\/fs-grid\.js\?v=\d+"><\/script>/);
  assert.match(s,/fs:window\.StudyFS\?StudyFS\.parse\(it\.solution\|\|''\)/);assert.match(s,/rec\.fs=rows/);
  const R=require('../scripts/study-progress-restore.js');
@@ -48,5 +48,5 @@ test('balance sheet: net receivables may be typed as its parts; title says Balan
  assert.match(__cs.read(path.join(root,'scripts/fs-grid.js'),'utf8'),/'Balance sheet · '\+x/);
 });
 test('"All correct" for the number checks stays hidden until the numbers are checked',()=>{
- assert.match(__cs.read(path.join(root,'acc.html'),'utf8'),/\.tb-row\[hidden\]\{display:none\}/);
+ assert.match(__cs.read(path.join(root,'subjects/acc.html'),'utf8'),/\.tb-row\[hidden\]\{display:none\}/);
 });

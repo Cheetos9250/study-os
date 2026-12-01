@@ -2,7 +2,7 @@ const __cs=require('./course-source.cjs');
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
 const R=p=>__cs.read(path.join(__dirname,'..',p),'utf8');
 test('accounting practice includes the written textbook exercises, self-marked, sharing working with the textbook page',()=>{
-  const s=R('acc.html');
+  const s=R('subjects/acc.html');
   assert.match(s,/scripts\/textbook-sos-render\.js/); assert.match(s,/\(OPT\.writtenDir\|\|'data\/textbook-sos\/ch'\)\+ch\+'\.json'/);
   assert.match(s,/const id='tbw-'\+it\.id/); assert.match(s,/TBP_KEY='studyos\.accounting\.textbook\.progress\.v1'/);
   assert.match(s,/id="tbShow"/); assert.match(s,/id="tbGot"/); assert.match(s,/id="tbMiss"/);

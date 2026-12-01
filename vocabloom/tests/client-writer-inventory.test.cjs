@@ -11,6 +11,7 @@ const read=path=>__cs.read(join(ROOT,path),'utf8');
 function published(){
  return [
   ...readdirSync(ROOT).filter(x=>x.endsWith('.html')),
+  ...['pages','study','subjects'].flatMap(d=>readdirSync(join(ROOT,d)).filter(x=>x.endsWith('.html')).map(x=>d+'/'+x)),
   ...readdirSync(join(ROOT,'vocabloom')).filter(x=>/\.html$|\.js$/.test(x))
    .map(x=>'vocabloom/'+x)
  ].sort();
@@ -25,7 +26,7 @@ function signatures(source){
  };
 }
 const authorized={
- ...Object.fromEntries(SUBJECTS.map(s=>[s+'.html',{direct:2,conditional:0}])),
+ ...Object.fromEntries(SUBJECTS.map(s=>['subjects/'+s+'.html',{direct:2,conditional:0}])),
  'vocabloom/unified-progress.js':{direct:1,conditional:0},
  'vocabloom/staging-check.html':{direct:0,conditional:2},
  'vocabloom/staging-accounting-import.html':{direct:0,conditional:4}

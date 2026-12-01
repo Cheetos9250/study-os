@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
-const pages=['acc.html','eco.html','math.html','eng.html','zh.html'];
+const pages=['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'];
 const root=path.join(__dirname,'../..');
 function iife(src){
  const start=src.lastIndexOf('window.__xs=(()=>{');

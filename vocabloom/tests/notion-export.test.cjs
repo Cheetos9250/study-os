@@ -12,7 +12,7 @@ const quiz=JSON.parse(read('data/quiz.json'));
 const app=read('vocabloom/index.html');
 const integration=read('vocabloom/study-integration.js');
 const exporter=read('scripts/sync_notion.py');
-const pages=['acc.html','eco.html','math.html','eng.html','zh.html'];
+const pages=['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'];
 const pidPattern=/^[0-9a-f]{32}$/;
 function extract(code,start,end){
  const i=code.indexOf(start),j=code.indexOf(end,i+start.length);

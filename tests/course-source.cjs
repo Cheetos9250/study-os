@@ -1,4 +1,4 @@
-/* Test helper: course pages (acc/eco/math/eng/zh.html) load their data and the shared engine as separate files
+/* Test helper: course pages (subjects/acc|eco|math|eng|zh.html) load their data and the shared engine as separate files
    since 18 Nov 2026. readSource() returns a course page with those <script src> tags replaced by one inline
    <script> holding the same code, in load order, so source checks see what the browser runs. Other files are
    returned unchanged. */
@@ -14,15 +14,20 @@ function inline(html){
   return (extra||'')+'<script>\n'+parts.join('\n')+opts+'\n'+file('scripts/study-course-engine.js')+'</script>';
  });
 }
+/* course pages live in subjects/ since 1 Dec 2026; an old root path still finds them */
+function course(abs){
+ const d=path.dirname(abs);
+ return COURSE.test(path.basename(abs))&&(d===ROOT||d===path.join(ROOT,'subjects'))?path.join(ROOT,'subjects',path.basename(abs)):null;
+}
 function readSource(rel){
- const abs=path.isAbsolute(rel)?rel:path.join(ROOT,rel),t=fs.readFileSync(abs,'utf8');
- return COURSE.test(path.basename(abs))&&path.dirname(abs)===ROOT?inline(t):t;
+ const abs=path.isAbsolute(rel)?rel:path.join(ROOT,rel),c=course(abs);
+ return c?inline(fs.readFileSync(c,'utf8')):fs.readFileSync(abs,'utf8');
 }
 module.exports={readSource,inline,ROOT};
 /* drop-in for fs.readFileSync in source tests: course pages come back inlined, everything else is read as usual */
 module.exports.read=function(p,enc){
- const abs=path.resolve(String(p));
- if(COURSE.test(path.basename(abs))&&path.dirname(abs)===ROOT)return inline(fs.readFileSync(abs,'utf8'));
+ const c=course(path.resolve(String(p)));
+ if(c)return inline(fs.readFileSync(c,'utf8'));
  return fs.readFileSync(p,enc);
 };
 /* data/courses/acc-extra.js: the extra accounting practice sets and the hidden near-duplicates */

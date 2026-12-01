@@ -3,7 +3,7 @@ const R=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 test('Excel lesson progress is backed up, labelled and validated',()=>{
   const B=require('../scripts/study-progress-backup.js'); assert.ok(B.keys.includes('studyos.excel.v1'));
   assert.match(R('scripts/study-progress-backup.js'),/"studyos\.excel\.v1"\) return "Excel lesson progress"/);
-  assert.match(R('progress-restore.html'),/"studyos\.excel\.v1"\) return "Excel lesson progress"/);
+  assert.match(R('pages/progress-restore.html'),/"studyos\.excel\.v1"\) return "Excel lesson progress"/);
   const recovery=require('../scripts/study-progress-restore.js'),ORIGIN='https://cheetos9250.github.io';
   const snap=raw=>B.createSnapshot({getItem:k=>k==='studyos.excel.v1'?raw:null},ORIGIN,new Date('2026-11-16T12:00:00Z'));
   const store=()=>{const db=new Map();return{getItem:k=>db.has(k)?db.get(k):null,setItem:(k,v)=>db.set(k,String(v)),removeItem:k=>db.delete(k),db};};
@@ -12,7 +12,7 @@ test('Excel lesson progress is backed up, labelled and validated',()=>{
   for(const bad of [{done:{a1:'yes'}},{ans:{x1:'b'}},{done:[]}]){const s2=store();assert.throws(()=>recovery.restoreMissing(s2,snap(JSON.stringify(bad)),ORIGIN),/Excel/);assert.equal(s2.db.size,0);}
 });
 test('Excel page: steps, quiz ids and storage stay in step with the validator',()=>{
-  const s=R('excel.html');
+  const s=R('subjects/excel.html');
   assert.match(s,/const KEY='studyos\.excel\.v1'/);
   const ids=[...s.matchAll(/\{id:'([a-z]\d{1,2})'/g)].map(m=>m[1]);
   assert.ok(ids.length>=15); assert.equal(new Set(ids).size,ids.length,'step ids unique');
@@ -24,6 +24,6 @@ test('Excel page: steps, quiz ids and storage stay in step with the validator',(
   assert.doesNotMatch(s,/[฀-๿]/,'UI stays English');
 });
 test('Excel is linked from Practice and Lessons',()=>{
-  assert.match(R('practice.html'),/href="excel\.html"/);
-  assert.match(R('hub.html'),/href="excel\.html"/);
+  assert.match(R('study/practice.html'),/href="subjects\/excel\.html"/);
+  assert.match(R('pages/hub.html'),/href="subjects\/excel\.html"/);
 });

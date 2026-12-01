@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — AI tutor">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -231,7 +231,7 @@ $('#photo').onchange=()=>{const f=$('#photo').files[0];$('#photo').value='';if(!
   image={mime:'image/jpeg',data:d.split(',')[1]};$('#thumb').innerHTML='<img alt="Photo to send" src="'+d+'"><button type="button" class="b" id="dropPhoto">Remove</button>';$('#thumb').hidden=false;$('#dropPhoto').onclick=dropPhoto;};
  img.onerror=()=>{URL.revokeObjectURL(url);say('#state','That file is not a photo this browser can read',true);};img.src=url;};
 function dropPhoto(){image=null;$('#thumb').hidden=true;$('#thumb').innerHTML='';}
-/* deep link: tutor.html?course=acc&cat=c5&q=<question text> fills the box; nothing is sent until you tap Send */
+/* deep link: pages/tutor.html?course=acc&cat=c5&q=<question text> fills the box; nothing is sent until you tap Send */
 (async function(){const u=new URLSearchParams(location.search);let ctx={};try{ctx=JSON.parse(getS('studyos.tutor.ctx')||'{}')||{};}catch(e){}
  const c=u.get('course')||ctx.c||'';if(COURSES.some(x=>x.key===c))$('#course').value=c;
  await paintCats(u.get('cat')||ctx.k||'');

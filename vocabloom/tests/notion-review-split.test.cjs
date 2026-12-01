@@ -9,7 +9,7 @@ const ROOT=join(__dirname,'../..');
 const read=path=>__cs.read(join(ROOT,path),'utf8');
 const ORIGINAL='https://study-api.kasidit09022550.workers.dev';
 const NEW='https://example-progress-worker.invalid';
-const SUBJECTS=['acc.html','eco.html','math.html','eng.html','zh.html'];
+const SUBJECTS=['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'];
 function extractReview(path){
  const src=read(path);
  const start=src.indexOf('async function syncViaApi(){');

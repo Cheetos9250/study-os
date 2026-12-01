@@ -5,7 +5,7 @@ const T=require('../scripts/study-today.js');
 const read=f=>__cs.read(path.join(__dirname,'..',f),'utf8');
 const at=d=>Date.parse(d+'T03:00:00Z');
 test('on an exam day the plan still schedules a chapter for the next exam, with how many days are left',()=>{
-  const D=T.parseCourseData(read('acc.html'));const now=at('2026-11-16'),sum={acc:T.summarize(D,null,null,now)};
+  const D=T.parseCourseData(read('subjects/acc.html'));const now=at('2026-11-16'),sum={acc:T.summarize(D,null,null,now)};
   const cats=D.cats.slice(4,6).map(c=>c[0]);
   const exams=[{id:'q',course:'acc',title:'Quiz',date:'2026-11-16',cats:[],confirmed:true},{id:'f',course:'acc',title:'Final',date:'2026-11-26',cats,confirmed:true}];
   const t=T.buildPlan(exams,sum,T.loadSettings(null),now).tasks;

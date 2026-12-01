@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<html lang="en"><head><meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Study OS">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
-<title>Economics</title>
+<title>Math for Life</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="assets/study-course-icons.css">
 <link rel="stylesheet" href="assets/study-course-layout.css">
@@ -21,18 +21,18 @@
 <style>
 /* Layout: tabbed study sheet (cards / summary / practice) in one centred column. */
 :root{
-  --paper:#f6f3ec; --surface:#ffffff; --ink:#1a2320; --muted:#5b6a64; --line:#d3dcd7;
-  --accent:#b0602a; --accent-soft:#f2e1d2; --known:#e6f2d5; --ok:#1c7c4a; --ok-soft:#e2f3e9; --bad:#b3261e; --bad-soft:#fbe6e4;
+  --paper:#f2f4f8; --surface:#ffffff; --ink:#1a2320; --muted:#5b6a64; --line:#d3dcd7;
+  --accent:#2f5fb3; --accent-soft:#dbe5f6; --known:#e6f2d5; --ok:#1c7c4a; --ok-soft:#e2f3e9; --bad:#b3261e; --bad-soft:#fbe6e4;
   --ui:"DM Sans","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
   --heading:"Outfit","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#e8a574; --accent-soft:#3b2a1d; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}}
+  --accent:#8fb2f2; --accent-soft:#1f2e4a; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#e8a574; --accent-soft:#3b2a1d; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}
+  --accent:#8fb2f2; --accent-soft:#1f2e4a; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16.5px;line-height:1.65}
 .wrap{max-width:800px;margin:0 auto;padding-block:26px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -127,10 +127,12 @@ td:first-child{font-weight:500;min-width:7.5em}
 .cell.cur{outline:2px solid var(--ink);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){.card,.qbar i{transition:none}}
 .sos-tbl{overflow-x:auto;margin:6px 0}.sos-tbl table{border-collapse:collapse;font-size:14px}.sos-tbl th,.sos-tbl td{border:1px solid rgba(127,127,127,.35);padding:5px 8px;text-align:left}.sos-tbl th{background:rgba(127,127,127,.1);white-space:nowrap}.sos-tbl td.n,.sos-tbl th.n{text-align:right;font-variant-numeric:tabular-nums}.qcase p{margin:0 0 6px}
+.sos-body{line-height:1.6;overflow-wrap:anywhere}.sos-body p{margin:0 0 8px}.sos-body ul,.sos-body ol{margin:0 0 8px;padding-left:22px}.sos-body h4{margin:10px 0 6px}.sos-tbl{overflow-x:auto;margin:6px 0 10px;-webkit-overflow-scrolling:touch}.sos-tbl table{border-collapse:collapse;font-size:14px}.sos-tbl th,.sos-tbl td{border:1px solid rgba(127,127,127,.35);padding:5px 8px;text-align:left;vertical-align:top}.sos-tbl th{background:rgba(127,127,127,.1);white-space:nowrap}.sos-tbl td.n,.sos-tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tb-ans{width:100%;min-height:140px;box-sizing:border-box;margin:6px 0 10px;padding:10px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit;font:inherit;font-size:15px}.tb-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tb-row[hidden]{display:none}.tb-ans.tb-ans-sm{min-height:70px}
+.sos-checks{border:1px dashed rgba(127,127,127,.5);border-radius:10px;padding:10px 12px;margin:10px 0}.sos-checks-h{font-weight:700;margin-bottom:6px}.sos-chk{display:grid;grid-template-columns:1fr minmax(110px,150px) auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}.sos-chk input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid rgba(127,127,127,.45);background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;text-align:right}.sos-res{font-style:normal;font-size:13px;min-width:70px}.sos-res.ok{color:#1a7f37}.sos-res.no{color:#c4321c}.sos-chk-bar{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}.sos-sum{font-size:13px;opacity:.8}@media (max-width:520px){.sos-chk{grid-template-columns:1fr auto}.sos-chk span{grid-column:1/-1}}
 </style>
 <script src="scripts/study-theme.js?v=7"></script>
 <div class="wrap">
-  <header><h1 class="course-title course-eco">Economics</h1><span>สรุป · แฟลชการ์ด · แบบฝึก — Macro</span></header>
+  <header><h1 class="course-title course-math">Math for Life</h1><span>สรุป · แฟลชการ์ด · แบบฝึก Ch05–07 (การเงิน · เซต · ความน่าจะเป็นและสถิติ)</span></header>
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="cards">Flashcards</button>
     <button role="tab" aria-selected="false" data-tab="sum">Lessons</button>
@@ -176,17 +178,14 @@ td:first-child{font-weight:500;min-width:7.5em}
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-progress-backup.js?v=20261113-compare"></script>
 <script src="scripts/study-course-storage.js?v=20261114-cross-tab"></script>
-<script src="scripts/eco-practice-mcq.js?v=1"></script>
-<script src="scripts/eco-exam-mcq.js?v=1"></script>
-<script src="scripts/eco-adas-pics.js?v=1"></script>
+<script src="scripts/math-practice-mcq.js?v=2"></script>
 <script src="scripts/textbook-sos-render.js?v=1"></script>
 <script src="scripts/study-scratch.js?v=2"></script>
 <script src="scripts/study-tutor.js?v=4"></script>
 <script src="scripts/study-ask-inline.js?v=2"></script>
 <script src="scripts/study-qdiff.js?v=1"></script>
-<script src="data/courses/eco.js?v=1"></script>
-<script src="data/courses/eco-snapshot.js?v=1"></script>
-<script>window.StudyCourseOpts={hideCats:['c2','c3'],mcq:{list:'ECO_PRACTICE_MCQ',seed:2101,md:true,cat:['f','Macro · Fiscal Policy']}};</script>
+<script src="data/courses/math.js?v=2"></script>
+<script>window.StudyCourseOpts={mcq:{list:'MATH_PRACTICE_MCQ',seed:3101,md:true},written:[5,6,7],writtenDir:'data/math-written/ch',writtenTag:'Written'};</script>
 <script src="scripts/study-qsets.js?v=3"></script>
 <script src="scripts/study-inbox.js?v=1"></script>
 <script src="scripts/study-course-engine.js?v=19"></script>

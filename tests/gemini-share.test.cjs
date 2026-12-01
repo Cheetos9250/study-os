@@ -21,7 +21,7 @@ test('buildContext writes exams, chapter table, weak chapters and wrong question
  assert.doesNotMatch(md,/\*\*/);
 });
 test('gemini page is read-only, sends nothing and is linked from the nav',()=>{
- const h=read('gemini.html');
+ const h=read('pages/gemini.html');
  /* the only thing the page may store is the Drive-inbox Web app URL and its cache (owner, 25 Nov 2026); never progress */
  assert.deepEqual([...new Set((h.match(/localStorage\.(?:setItem|removeItem)\(\s*([A-Za-z]+)/g)||[]).map(x=>x.replace(/.*\(\s*/,'')))].sort(),['C','K']);
  assert.match(h,/var K='studyos\.inbox\.url\.v1',C='studyos\.inbox\.cache\.v1'/);

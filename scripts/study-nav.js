@@ -5,18 +5,18 @@
  if(typeof document==='undefined'||document.getElementById('studyNav'))return;
  var TABS=[
   {id:'today',href:'index.html',icon:'today',label:'Today'},
-  {id:'cards',href:'flashcards.html',icon:'cards',label:'Flashcards'},
-  {id:'practice',href:'practice.html',icon:'practice',label:'Practice'},
-  {id:'lessons',href:'hub.html',icon:'lessons',label:'Lessons'}
+  {id:'cards',href:'study/flashcards.html',icon:'cards',label:'Flashcards'},
+  {id:'practice',href:'study/practice.html',icon:'practice',label:'Practice'},
+  {id:'lessons',href:'pages/hub.html',icon:'lessons',label:'Lessons'}
  ];
  var MORE=[
-  {href:'grades.html',label:'Grades',icon:'grades'},
+  {href:'pages/grades.html',label:'Grades',icon:'grades'},
   /* Stats left the menu (owner, 1 Dec 2026): Today shows the key numbers; page still opens by link */
   /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
      Share with Gemini and Feedback left the menu (pages still open by link). */
-  {href:'calendar.html',label:'Calendar',icon:'calendar'},
-  {href:'formulas.html',label:'Formulas',icon:'formula'},
-  {href:'archive.html',label:'Archive',icon:'archive'},
+  {href:'pages/calendar.html',label:'Calendar',icon:'calendar'},
+  {href:'study/formulas.html',label:'Formulas',icon:'formula'},
+  {href:'pages/archive.html',label:'Archive',icon:'archive'},
   /* Back up / Restore left the menu (owner, 1 Dec 2026): pages stay, cloud sync covers it */
  ];
  var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();

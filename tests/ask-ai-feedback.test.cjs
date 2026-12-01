@@ -19,10 +19,10 @@ test('Save to note appends, keeps pictures and other notes, refuses past 20,000 
 test('engine shows Ask AI on multiple-choice questions and the notes panel reloads after a save',()=>{
   const e=rd('scripts/study-course-engine.js');assert.match(e,/StudyAskInline\.mount\(ax,/);assert.match(e,/opts:q\.order\.map/);
   const n=rd('scripts/study-quiz-notes.js');assert.match(n,/studyos:notes-flush/);assert.match(n,/studyos:notes-changed/);
-  for(const c of['acc','eco','math'])assert.match(rd(c+'.html'),/study-ask-inline\.js\?v=\d+[\s\S]*study-course-engine/);
+  for(const c of['acc','eco','math'])assert.match(rd('subjects/'+c+'.html'),/study-ask-inline\.js\?v=\d+[\s\S]*study-course-engine/);
 });
 test('page-open counts: page ids, 120-day cap, summary',()=>{
-  assert.equal(U.pageId('/study-os/acc.html','?tab=prac&cat=c5'),'acc-prac');assert.equal(U.pageId('/study-os/','') ,'index');assert.equal(U.pageId('/x/mock.html',''),'mock');
+  assert.equal(U.pageId('/study-os/subjects/acc.html','?tab=prac&cat=c5'),'acc-prac');assert.equal(U.pageId('/study-os/','') ,'index');assert.equal(U.pageId('/x/study/mock.html',''),'mock');
   const s=mem();const d=new Date('2026-11-24T10:00:00');U.record(s,'acc-prac',d);U.record(s,'acc-prac',d);U.record(s,'index',d);
   assert.deepEqual(U.summary(s,14,d).pages,[['acc-prac',2],['index',1]]);
   for(let i=0;i<130;i++){const x=new Date(2026,0,1+i);U.record(s,'index',x);}assert.equal(Object.keys(U.read(s).days).length,120);
@@ -30,5 +30,5 @@ test('page-open counts: page ids, 120-day cap, summary',()=>{
 test('usage counts are not backed up (not study progress, would make every restore look different); nav loads it and links Feedback',()=>{
   const B=require('../scripts/study-progress-backup.js');assert.ok(!B.keys.includes('studyos.usage.v1'));assert.ok(U.SKIP['progress-backup']&&U.SKIP['progress-restore'],'backup/restore pages stay read-only');
   const nav=rd('scripts/study-nav.js');assert.match(nav,/study-usage\.js\?v=1/);/* Feedback left the menu (owner, 1 Dec 2026) */
-  const f=rd('feedback.html');assert.match(f,/github\.com\/cheetos9250\/study-os\/issues\/new/);assert.doesNotMatch(f,/[฀-๿]/);assert.doesNotMatch(f,/localStorage\.setItem/);
+  const f=rd('pages/feedback.html');assert.match(f,/github\.com\/cheetos9250\/study-os\/issues\/new/);assert.doesNotMatch(f,/[฀-๿]/);assert.doesNotMatch(f,/localStorage\.setItem/);
 });

@@ -128,7 +128,7 @@
   const A=find(lang,a),B=find(lang,b);if(!A||!B)return;const on=(links()[linkKey(lang,a)]||[]).includes(linkKey(lang,b)),d=dlg();
   const q=lang==='zh'?'อธิบายความต่างของ '+A.hz+' ('+A.py+') กับ '+B.hz+' ('+B.py+') พร้อมประโยคตัวอย่างคู่กัน มีพินอินและคำแปลไทย':'Explain the difference between "'+A.en+'" and "'+B.en+'" with a pair of example sentences each and Thai translations, and a tip to remember which is which.';
   d.innerHTML='<h2 id="wnDlgT">Don\'t mix them up</h2><div class="wn-compare">'+side(lang,A)+side(lang,B)+'</div>'
-   +'<div class="pill-row mt20"><button type="button" class="btn '+(on?'btn-outline':'btn-primary')+'" data-action="wn-link" data-lang="'+lang+'" data-a="'+esc(a)+'" data-b="'+esc(b)+'" aria-pressed="'+on+'">'+(on?'Linked ✓ (tap to unlink)':'Link these two')+'</button><a class="btn btn-outline" href="../tutor.html?course='+(lang==='zh'?'zh':'eng')+'&q='+encodeURIComponent(q)+'">✦ Ask AI</a><button type="button" class="btn btn-outline" data-dlg-close>Close</button></div>';
+   +'<div class="pill-row mt20"><button type="button" class="btn '+(on?'btn-outline':'btn-primary')+'" data-action="wn-link" data-lang="'+lang+'" data-a="'+esc(a)+'" data-b="'+esc(b)+'" aria-pressed="'+on+'">'+(on?'Linked ✓ (tap to unlink)':'Link these two')+'</button><a class="btn btn-outline" href="../pages/tutor.html?course='+(lang==='zh'?'zh':'eng')+'&q='+encodeURIComponent(q)+'">✦ Ask AI</a><button type="button" class="btn btn-outline" data-dlg-close>Close</button></div>';
   show(d);
  }
  /* link any word: search box inside a dialog */

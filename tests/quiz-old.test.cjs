@@ -23,7 +23,7 @@ test('earlier answers count: any stored streak of 1 or more is old; unanswered o
   assert.equal(R.countRaw(JSON.stringify({ans:{a:1,c:1},rv:{a:[1,now-DAY],c:[0,now-DAY]}}),now),1,'Today counts only non-old due questions');
 });
 test('quiz pages hide old questions from the normal deck and show only them under Old questions',()=>{
-  for(const f of ['acc.html','eco.html','math.html']){const s=read(f);
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){const s=read(f);
     assert.match(s,/&&\(reviewOnly\|\|\(showOld\?isOldQ\(q\):!isOldQ\(q\)\)\)&&/,f);
     assert.match(s,/>Old questions<span class="n">/,f);assert.match(s,/showOld=!showOld/,f);
     assert.match(s,/StudyReview\.isOld\(store,q\.id\)/,f);}

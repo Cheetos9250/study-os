@@ -13,7 +13,7 @@ test('final score needed per letter: final is the open item named final; other o
  assert.equal(G.finalNeeds(course([{name:'Only',weight:100,got:null}])).item.name,'Only');
 });
 test('grades page shows final targets and a weakest-chapter practice link; course pages open ?cat=',()=>{
- const s=read('grades.html');
+ const s=read('pages/grades.html');
  assert.match(s,/\+finalHtml\(c\)\+weakHtml\(c\);/);
  assert.match(s,/const href=w\.C\.page\+'\?tab=prac&cat='\+encodeURIComponent\(w\.p\.id\);/);
  assert.match(s,/<script src="scripts\/study-today\.js/);

@@ -33,8 +33,8 @@ test('known answers',()=>{
   assert.match(by('ex-b7').q,/unemployment rate/i);
   assert.equal(by('ex-g16').opts[0].includes('137.5'),true);
 });
-test('eco.html loads the exam file right after the practice file',()=>{
-  const h=fs.readFileSync(path.join(ROOT,'eco.html'),'utf8');
+test('subjects/eco.html loads the exam file right after the practice file',()=>{
+  const h=fs.readFileSync(path.join(ROOT,'subjects/eco.html'),'utf8');
   const a=h.indexOf('scripts/eco-practice-mcq.js'),b=h.indexOf('scripts/eco-exam-mcq.js');
   assert.ok(a>0&&b>a);
 });

@@ -9,4 +9,4 @@ test('a picture under the question only when the question names that journal',()
 test('a picture that waits for the answer is never for a stem that names the journal',()=>{ for(const [id,ks] of Object.entries(P.AFTER)){ const q=rows[id].row[1]; for(const k of ks) assert.doesNotMatch(q,NAME[k],id+' would be shown early'); } });
 test('html helper and engine wiring',()=>{ assert.match(P.html('ps-123','before'),/assets\/journals\/sales\.svg/); assert.equal(P.html('ps-123','after'),''); assert.equal(P.html('nope','before'),'');
   const e=fs.readFileSync(path.join(__dirname,'../scripts/study-course-engine.js'),'utf8'); assert.match(e,/jpics\(q,'before'\)/); assert.match(e,/jpics\(q,'after'\)/);
-  assert.match(fs.readFileSync(path.join(__dirname,'../acc.html'),'utf8'),/scripts\/acc-journal-pics\.js/); });
+  assert.match(fs.readFileSync(path.join(__dirname,'../subjects/acc.html'),'utf8'),/scripts\/acc-journal-pics\.js/); });

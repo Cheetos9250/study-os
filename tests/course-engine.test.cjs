@@ -4,15 +4,15 @@ const ROOT=path.join(__dirname,'..'),R=p=>fs.readFileSync(path.join(ROOT,p),'utf
 const T=require('../scripts/study-today.js');
 const PAGES=['acc','eco','math','eng','zh'];
 test('each course page loads its data file, then the shared engine; no course data or engine left inline',()=>{
-  for(const c of PAGES){const h=R(c+'.html');
+  for(const c of PAGES){const h=R('subjects/'+c+'.html');
     assert.ok(h.length<40000,c+'.html stays small ('+h.length+')');
     assert.doesNotMatch(h,/^const D = /m,c);assert.doesNotMatch(h,/function buildDeck/,c);
     const d=h.indexOf('src="data/courses/'+c+'.js'),o=h.indexOf('window.StudyCourseOpts='),e=h.indexOf('src="scripts/study-course-engine.js');
     assert.ok(d>0&&o>d&&e>o,c+': data, options, engine in that order');
     for(const after of ['study-course-mode.js','study-course-nav.js','study-quiz-notes.js','study-cloud.js','study-nav.js']) if(h.includes(after)) assert.ok(h.indexOf(after)>e,c+': '+after+' after the engine');
   }
-  assert.match(R('acc.html'),/src="data\/courses\/acc-snapshot\.js[^"]*"><\/script>\n<script src="data\/courses\/acc-extra\.js/);
-  assert.match(R('eco.html'),/src="data\/courses\/eco-snapshot\.js/);
+  assert.match(R('subjects/acc.html'),/src="data\/courses\/acc-snapshot\.js[^"]*"><\/script>\n<script src="data\/courses\/acc-extra\.js/);
+  assert.match(R('subjects/eco.html'),/src="data\/courses\/eco-snapshot\.js/);
 });
 test('data files keep the one-line D that Today, Lessons, Grades, Calendar, Stats and search parse',()=>{
   for(const c of T.COURSES.concat(T.LANGS)){
@@ -20,7 +20,7 @@ test('data files keep the one-line D that Today, Lessons, Grades, Calendar, Stat
     const D=T.parseCourseData(R(c.data));
     assert.equal(D.key,c.key);assert.equal(D.markKey,c.mark);assert.ok(Array.isArray(D.cards)&&D.cards.length);
   }
-  for(const p of ['index.html','practice.html','flashcards.html','hub.html','calendar.html','grades.html','stats.html']){
+  for(const p of ['index.html','study/practice.html','study/flashcards.html','pages/hub.html','pages/calendar.html','pages/grades.html','pages/stats.html']){
     const s=R(p);assert.doesNotMatch(s,/fetch\((c|l|C)\.page/,p);assert.match(s,/fetch\((c|l|C)\.data/,p);
   }
 });
@@ -31,8 +31,8 @@ test('the engine is shared: course differences come from options, not from cours
   assert.match(e,/\(missedOnly\|\|unansOnly\)\?'No questions match this filter'/,'empty-deck message uses missedOnly (was an undefined name on acc)');
   assert.doesNotMatch(e,/\(missed\|\|unansOnly\)/);
   assert.match(e,/const EMBQ_ROWS=typeof EMBQ!=='undefined'/);
-  assert.equal(R('acc.html').includes('written:[5,6,7,8,9]'),true);
-  for(const c of ['eco','eng','zh']) assert.doesNotMatch(R(c+'.html'),/written:/,c);
+  assert.equal(R('subjects/acc.html').includes('written:[5,6,7,8,9]'),true);
+  for(const c of ['eco','eng','zh']) assert.doesNotMatch(R('subjects/'+c+'.html'),/written:/,c);
 });
 test('extra accounting sets keep their ids and seeds (saved answers and option order depend on them)',()=>{
   const ctx={window:{}};vm.runInNewContext(R('data/courses/acc-extra.js'),ctx);const X=ctx.window.StudyCourseExtra;

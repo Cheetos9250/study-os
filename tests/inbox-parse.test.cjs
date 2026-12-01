@@ -72,7 +72,7 @@ test('the prompt Gemini gets matches the parser: its own layout, filled in, pars
 });
 test('course pages load the parser before the engine and the engine uses Drive inbox rows as questions that skip the sets',()=>{
   const cs=require('./course-source.cjs');
-  for(const f of ['acc.html','eco.html','math.html']){const raw=fs.readFileSync(path.join(__dirname,'..',f),'utf8');
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){const raw=fs.readFileSync(path.join(__dirname,'..',f),'utf8');
     assert.ok(raw.indexOf('study-inbox.js')>0&&raw.indexOf('study-inbox.js')<raw.indexOf('study-course-engine.js'),f);
     const s=cs.read(path.join(__dirname,'..',f),'utf8');assert.match(s,/loadInbox/,f);assert.match(s,/r\._inbox\?\{inbox:true\}/,f);}
 });

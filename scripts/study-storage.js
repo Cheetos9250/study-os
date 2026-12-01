@@ -4,7 +4,7 @@
    - StudyStorage.usage(storage) → { bytes, limit, ratio, top: [[key, bytes], …] } (bytes = UTF-16, 2 per character,
      which is how WebKit counts its quota, so the number is on the safe side).
    - Loaded by scripts/study-nav.js on every page: above WARN (80 %) it shows one small dismissible bar with a link to
-     progress-backup.html#storage, where the full meter lives. */
+     pages/progress-backup.html#storage, where the full meter lives. */
 (function (root) {
   'use strict';
   var LIMIT = 5 * 1024 * 1024, WARN = 0.8, SKEY = 'studyos.storage.warned';
@@ -30,7 +30,7 @@
       bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid currentColor;border-radius:10px;background:var(--panel,#fff);color:var(--ink,#16161b);font:600 14px/1.35 system-ui,sans-serif';
       var t = doc.createElement('span'); t.style.flex = '1';
       t.textContent = 'Storage on this device is ' + Math.round(u.ratio * 100) + '% full (' + fmt(u.bytes) + ' of about 5 MB). Back up now; new answers may not save when it is full.';
-      var a = doc.createElement('a'); a.href = 'progress-backup.html#storage'; a.textContent = 'See what uses it';
+      var a = doc.createElement('a'); a.href = 'pages/progress-backup.html#storage'; a.textContent = 'See what uses it';
       a.style.cssText = 'min-height:44px;display:inline-flex;align-items:center;font-weight:700';
       var x = doc.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Dismiss');
       x.style.cssText = 'min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:18px';

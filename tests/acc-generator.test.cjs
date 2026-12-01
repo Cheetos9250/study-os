@@ -46,10 +46,10 @@ test('fmt keeps cents only when needed',()=>{
   assert.strictEqual(G.fmt(1234),'$1,234');assert.strictEqual(G.fmt(1234.5),'$1,234.50');assert.strictEqual(G.fmt(0.07),'$0.07');
 });
 
-test('acc.html loads the generator and the engine hooks it without storing its answers',()=>{
-  const html=fs.readFileSync(path.join(__dirname,'..','acc.html'),'utf8');
+test('subjects/acc.html loads the generator and the engine hooks it without storing its answers',()=>{
+  const html=fs.readFileSync(path.join(__dirname,'..','subjects/acc.html'),'utf8');
   assert.match(html,/scripts\/acc-generator\.js/);assert.match(html,/gen:\{n:27\}/);
-  const src=readSource(path.join(__dirname,'..','acc.html'));
+  const src=readSource(path.join(__dirname,'..','subjects/acc.html'));
   assert.match(src,/function genLoad\(\)/);
   assert.match(src,/\/\^gen-\/\.test\(id\)\)\s*delete o\[id\]/,'old gen answers are dropped on load');
   assert.match(src,/!q\.gen\|\|qcats\.has\('g'\)/,'only shown when the Fresh problems chapter is chosen');
