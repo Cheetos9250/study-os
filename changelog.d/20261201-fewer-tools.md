@@ -1,0 +1,1 @@
+- Menu: fewer tools (Calendar moved into More; Formulas, Desk display, Share with Gemini, Feedback removed from the menu, pages still open by link). Mistakes: Cram Mode link removed.

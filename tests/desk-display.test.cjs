@@ -118,7 +118,7 @@ test('desk page: English UI, own keys only, Open-Meteo only, separate manifest, 
   assert.doesNotMatch(ui, /method:\s*['"](POST|PUT|PATCH|DELETE)/i);
   assert.doesNotMatch(pure, /localStorage|sessionStorage|fetch\(|document\./);
   assert.match(rd('sw.js'), /'desk\.html', 'desk\.webmanifest'/);
-  assert.match(rd('scripts/study-nav.js'), /href:'desk\.html'/);
+  // desk.html left the menu (owner, 1 Dec 2026); the page still opens by link
   for (const id of ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'pgSel', 'bLeft', 'bNext', 'evDlg', 'setDlg', 'grid', 'agList']) assert.match(html, new RegExp('id="' + id + '"'), id);
 });
 

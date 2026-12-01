@@ -29,5 +29,5 @@ test('gemini page is read-only, sends nothing and is linked from the nav',()=>{
  assert.doesNotMatch(h,/fetch\((?!c\.data|u\+\(u\.indexOf\('\?'\)<0\?'\?':'&'\)\+'fresh=1',\{cache:'no-store'\}|'docs\/gemini-question-prompt\.md')/);
  assert.doesNotMatch(h,/method\s*:|body\s*:/);
  assert.match(h,/study-eink-base\.css/);
- assert.match(read('scripts/study-nav.js'),/gemini\.html/);
+ // Gemini page left the menu (owner, 1 Dec 2026)
 });
