@@ -46,14 +46,13 @@ label.sl input{width:22px;height:22px}
 <main>
 <div class="fbar"><div class="tf" id="tabs" role="group" aria-label="Subject"></div><input id="q" type="search" placeholder="Search a formula…" aria-label="Search formulas"></div>
 <div id="out"><p class="note">Loading…</p></div>
-<p class="note">Formulas come from the teachers' slides and from the lesson summaries and flashcards in Study OS. A formula that appears in more than one place is shown once (the slide version is kept). The tag shows where it came from: <b>Slide</b>, <b>Summary</b> (lesson summary table) or <b>Card</b> (flashcard). Read-only; nothing is stored.</p>
 </main>
 </div>
 <script src="scripts/study-nav.js?v=18"></script>
 <script>
 (function(){
 'use strict';
-var DATA=null,course='acc',TAG={slide:'Slide',sum:'Summary',card:'Card'};
+var DATA=null,course='acc';
 var tabs=document.getElementById('tabs'),out=document.getElementById('out'),q=document.getElementById('q');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function render(){
@@ -63,7 +62,7 @@ function render(){
   var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
   var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('div','f');d.appendChild(el('b',null,i.title));d.appendChild(el('pre',null,i.formula));d.appendChild(el('small',null,TAG[i.src]+(i.ref&&i.src!=='card'?' · '+i.ref:'')));p.appendChild(d);shown++;});
+  items.forEach(function(i){var d=el('div','f');d.appendChild(el('b',null,i.title));d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));

@@ -1,1 +1,1 @@
-- Formulas: a formula that appears in several places is shown once (slide version kept); removed the Slide-cited only box.
+- Formulas: one entry per formula; removed the Slide-cited only box and the source labels for a cleaner page.
