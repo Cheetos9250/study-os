@@ -48,6 +48,22 @@ for (const [c, name] of COURSES) {
   extra.forEach(e => { if (!order.includes(e.ch)) throw new Error('bad chapter ' + e.ch); });
   list.unshift(...extra);
   list.sort((a, b) => order.indexOf(a.ch) - order.indexOf(b.ch));
+  /* one entry per formula (owner, 1 Dec 2026): in a chapter, drop a repeat of a formula already listed (slide one kept).
+     Same = same first line once a plain name before '=' is dropped ("ROA = X" = "X"), or same specific title
+     (a title used for several different summary rows, like a section heading, is not specific). */
+  const nt = s => String(s).toLowerCase().replace(/คืออะไร|คำนวณอย่างไร|ทำไม.*$/g, '').replace(/[^a-z0-9\u0e00-\u0e7f]/g, '');
+  const nf = s => { let l = String(s).split('\n')[0].toLowerCase().replace(/average/g, 'avg'); const i = l.indexOf('=');
+    if (i > 0 && !/[÷×+−\-\/*()\d]/.test(l.slice(0, i))) l = l.slice(i + 1); return l.replace(/[\s.,;:'"`·]/g, ''); };
+  const tcount = {}; list.filter(x => x.src !== 'slide').forEach(x => { const k = x.ch + '|' + nt(x.title); tcount[k] = (tcount[k] || 0) + 1; });
+  const kept = [], seenT = new Set(), seenF = new Set();
+  for (const e of [...list.filter(x => x.src === 'slide'), ...list.filter(x => x.src !== 'slide')]) {
+    const t = e.ch + '|' + nt(e.title), f = e.ch + '|' + nf(e.formula);
+    const specific = !/^(tip|formula)$/i.test(e.title) && nt(e.title).length > 1 && (e.src === 'slide' || tcount[t] === 1);
+    if ((specific && seenT.has(t)) || seenF.has(f)) continue;
+    if (specific) seenT.add(t); seenF.add(f); kept.push(e);
+  }
+  kept.sort((a, b) => order.indexOf(a.ch) - order.indexOf(b.ch));
+  list.length = 0; list.push(...kept);
   out.courses[c] = { name, cats, items: list };
 }
 fs.writeFileSync(path.join(root, 'data/formulas.json'), JSON.stringify(out, null, 1) + '\n');

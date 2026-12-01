@@ -44,26 +44,25 @@ label.sl input{width:22px;height:22px}
 <div class="page">
 <h1>Formulas</h1>
 <main>
-<div class="fbar"><div class="tf" id="tabs" role="group" aria-label="Subject"></div><input id="q" type="search" placeholder="Search a formula…" aria-label="Search formulas"><label class="sl"><input type="checkbox" id="slide"> Slide-cited only</label></div>
+<div class="fbar"><div class="tf" id="tabs" role="group" aria-label="Subject"></div><input id="q" type="search" placeholder="Search a formula…" aria-label="Search formulas"></div>
 <div id="out"><p class="note">Loading…</p></div>
-<p class="note">Every formula is copied from the lesson summaries and flashcards already in Study OS (nothing added by hand). The tag shows where it came from: <b>Slide</b> = a flashcard that cites a slide, <b>Summary</b> = lesson summary table, <b>Card</b> = flashcard without a slide number. Read-only; nothing is stored.</p>
 </main>
 </div>
 <script src="scripts/study-nav.js?v=18"></script>
 <script>
 (function(){
 'use strict';
-var DATA=null,course='acc',TAG={slide:'Slide',sum:'Summary',card:'Card'};
-var tabs=document.getElementById('tabs'),out=document.getElementById('out'),q=document.getElementById('q'),sl=document.getElementById('slide');
+var DATA=null,course='acc';
+var tabs=document.getElementById('tabs'),out=document.getElementById('out'),q=document.getElementById('q');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function render(){
  out.textContent='';if(!DATA)return;
- var C=DATA.courses[course],term=q.value.trim().toLowerCase(),only=sl.checked,empty=[],shown=0;
+ var C=DATA.courses[course],term=q.value.trim().toLowerCase(),empty=[],shown=0;
  C.cats.forEach(function(cat){
-  var items=C.items.filter(function(i){return i.ch===cat[0]&&(!only||i.src==='slide')&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
+  var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
   var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('div','f');d.appendChild(el('b',null,i.title));d.appendChild(el('pre',null,i.formula));d.appendChild(el('small',null,TAG[i.src]+(i.ref&&i.src!=='card'?' · '+i.ref:'')));p.appendChild(d);shown++;});
+  items.forEach(function(i){var d=el('div','f');d.appendChild(el('b',null,i.title));d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));
@@ -73,7 +72,7 @@ fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j)
  DATA=j;Object.keys(j.courses).forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
  render();
 }).catch(function(){out.textContent='Could not load formulas.';});
-q.addEventListener('input',render);sl.addEventListener('change',render);
+q.addEventListener('input',render);
 })();
 </script>
 </body>

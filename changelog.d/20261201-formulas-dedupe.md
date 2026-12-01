@@ -1,0 +1,1 @@
+- Formulas: one entry per formula; removed the Slide-cited only box and the source labels for a cleaner page.
