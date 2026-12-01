@@ -7,8 +7,8 @@ test('search lists tags written in notes, most used first',()=>{
   assert.deepEqual(t,[['#ออกสอบชัวร์',2],['#จุดหลอก',1],['#สูตรลัด',1]]);
   const n=R('scripts/study-nav.js');assert.match(n,/\(e\.key==='k'\|\|e\.key==='K'\)&&\(e\.ctrlKey\|\|e\.metaKey\)/);
 });
-test('warm paper theme is the light theme with .warm tokens',()=>{
-  const t=R('scripts/study-theme.js');assert.match(t,/NEXT=\{auto:'dark',dark:'light',light:'warm',warm:'auto'\}/);
+test('warm paper theme left the cycle (owner, 1 Dec 2026); a saved warm reads as auto',()=>{
+  const t=R('scripts/study-theme.js');assert.match(t,/NEXT=\{auto:'dark',dark:'light',light:'auto',warm:'auto'\}/);assert.match(t,/v==='dark'\|\|v==='light'\?v:'auto'/);
   assert.match(t,/root\.classList\.toggle\('warm',m==='warm'\)/);assert.match(t,/setAttribute\('data-theme',m==='warm'\?'light':m\)/);
   assert.match(R('assets/study-world.css'),/:root\.warm\{--bg:/);assert.match(R('assets/study-unify.css'),/:root\.warm\{--paper:/);
 });
