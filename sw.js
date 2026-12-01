@@ -12,7 +12,7 @@
 const VERSION = 'studyos-v1';
 const CACHE = VERSION + '-files';
 const CORE = [
-  './', 'index.html', 'flashcards.html', 'practice.html', 'hub.html', 'calendar.html', 'grades.html', 'stats.html',
+  './', 'index.html', 'flashcards.html', 'practice.html', 'hub.html', 'calendar.html', 'grades.html', 'stats.html', 'archive.html',
   'acc.html', 'eco.html', 'math.html', 'eng.html', 'zh.html', 'excel.html',
   'pdf-sets.html', 'tutor.html', 'classroom.html', 'progress-backup.html', 'progress-restore.html', 'mock.html', 'je-drill.html', 'mistakes.html', 'desk.html', 'desk.webmanifest',
   'vocabloom/', 'vocabloom/index.html', 'vocabloom/study-decks.json',
