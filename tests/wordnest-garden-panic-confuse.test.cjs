@@ -69,7 +69,7 @@ test('WordNest pages load the tools and the extras; storage stays in existing ke
 
 test('Today: WordNest plan task ticks itself at the goal; + New word appends to My words only',()=>{
  const h=read('index.html');
- assert.match(h,/kind:'words',title:'Review vocabulary \(WordNest\)'.*auto:wg\.met/);
+ assert.match(h,/kind:'words',title:'Review vocabulary \(Language OS\)'.*auto:wg\.met/);
  assert.match(h,/done=t\.kind==='chapter'\?t\.done:!!\(doneToday\[t\.id\]\|\|t\.auto\)/);
  assert.match(h,/\(t\.auto\?' disabled':''\)/);
  assert.match(h,/id="wordAdd"/);assert.match(h,/category:'personal',level:'B1',syncTs:t/);

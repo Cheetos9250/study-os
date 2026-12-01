@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const dir=path.join(__dirname,'..'),js=fs.readFileSync(path.join(dir,'wordnest.js'),'utf8'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 test('WordNest replaces the VocaBloom name and loads last',()=>{
- assert.match(html,/<title>WordNest<\/title>/);assert.doesNotMatch(html,/<title>VocaBloom/);
+ assert.match(html,/<title>Language OS<\/title>/);/* renamed Language OS (owner, 1 Dec 2026) */assert.doesNotMatch(html,/<title>VocaBloom/);
  assert.match(html,/<script src="\.\/unified-progress\.js"><\/script>\s*<script src="\.\/wordnest\.js"><\/script>/);
 });
 test('language comes from ?lang and maps to one existing deck each',()=>{

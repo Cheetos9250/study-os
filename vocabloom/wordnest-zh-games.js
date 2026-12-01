@@ -1,4 +1,4 @@
-/* WordNest Chinese games (?lang=zh): Match, Listen, Pinyin, Meaning, Tones, Type pinyin and Speak over the 279 Chinese
+/* Language OS Chinese games (?lang=zh): Match, Listen, Pinyin, Meaning, Tones, Type pinyin and Speak over the 279 Chinese
    flashcards, for all words or only the ones I keep missing.
    Progress goes into the Chinese flashcard schedule (zh-vocab-v1-srs, already backed up and synced):
    - a wrong answer counts as "Again" (the word comes back soon);

@@ -334,7 +334,7 @@ async function cFullRestore(file){
  try{
   if(Number(file.size)>8*1024*1024)throw Error('File is larger than 8 MB');
   const payload=JSON.parse(await file.text());
-  if(payload?.type!=='vocabloom-unified-study-backup'||payload.version!==1)throw Error('Not a WordNest Full backup file');
+  if(payload?.type!=='vocabloom-unified-study-backup'||payload.version!==1)throw Error('Not a Language OS Full backup file');
   const v=payload.vocabloom,subs=payload.subjects;
   if(!v||!v.progress||!v.days||!Array.isArray(v.custom)||!v.settings||!subs||typeof subs!=='object')throw Error('Backup structure incomplete');
   const writes={};

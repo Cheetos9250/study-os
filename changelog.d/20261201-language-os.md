@@ -1,0 +1,2 @@
+- WordNest is now called **Language OS** (same words and progress; only the name changed).
+- Language OS uses the Study OS Bento look (pastel tiles, pink accent, system font; decorations removed).

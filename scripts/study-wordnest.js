@@ -1,9 +1,9 @@
-/* WordNest daily goal and streak, shared by Today (index.html), Stats and WordNest (vocabloom/).
+/* Language OS daily goal and streak, shared by Today (index.html), Stats and Language OS (vocabloom/).
    Read-only: it only reads keys that already exist and are backed up:
-   - vocabloom_mvp_v1: settings.goal (WordNest daily goal, default 10) and days[YYYY-MM-DD].answered (every WordNest
+   - vocabloom_mvp_v1: settings.goal (Language OS daily goal, default 10) and days[YYYY-MM-DD].answered (every Language OS
      answer: English games and cards, Chinese games and cards; all devices after a sync);
    - eng-vocab-v1-srs / zh-vocab-v1-srs: flashcard schedules ({s: {id: {due, ts, …}}}) for the words due now.
-     Entries starting "vb/" are WordNest sync shadows, not cards, and are skipped. */
+     Entries starting "vb/" are Language OS sync shadows, not cards, and are skipped. */
 (function (root) {
   'use strict';
   var DAY = 864e5, TZ = 7 * 36e5;

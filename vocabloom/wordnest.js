@@ -1,4 +1,4 @@
-/* WordNest: language layer over the former VocaBloom app.
+/* Language OS: language layer over the former VocaBloom app.
    ?lang=en (default) keeps the English games and English flashcards.
    ?lang=zh shows the Chinese flashcards (same progress key as before: zh-vocab-v1-srs).
    Reads/writes no new storage keys. */
@@ -6,7 +6,7 @@
 (function(){
  const LANG=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en';
  const DECK=LANG==='zh'?'zh':'eng';
- const NAME=LANG==='zh'?'WordNest Chinese':'WordNest English';
+ const NAME=LANG==='zh'?'Language OS · Chinese':'Language OS · English';
  window.WORDNEST={lang:LANG,deck:DECK};
  document.documentElement.lang=LANG==='zh'?'zh':'en';
  document.body.classList.add('wn-'+LANG);
@@ -14,11 +14,11 @@
 
  // Brand and language switch
  const brand=document.querySelector('.sidebar .brand');
- if(brand)brand.innerHTML='<span class="brand-symbol">'+(LANG==='zh'?'🀄':'🪺')+'</span><span>word<span class="brand-green">nest</span><small>'+(LANG==='zh'?'CHINESE':'ENGLISH')+'</small></span>';
+ if(brand)brand.innerHTML='<span class="brand-symbol">'+(LANG==='zh'?'🀄':'🌐')+'</span><span>Language<span class="brand-green"> OS</span><small>'+(LANG==='zh'?'CHINESE':'ENGLISH')+'</small></span>';
  const mobileLogo=document.querySelector('.mobile-logo');
- if(mobileLogo)mobileLogo.innerHTML=(LANG==='zh'?'🀄':'🪺')+' word<span>nest</span>';
+ if(mobileLogo)mobileLogo.innerHTML=(LANG==='zh'?'🀄':'🌐')+' Language<span> OS</span>';
  const footer=document.querySelector('.main-footer');
- if(footer)footer.innerHTML='WordNest · Learn a little, every day.';
+ if(footer)footer.innerHTML='Language OS · Learn a little, every day.';
  const css=document.createElement('style');
  css.textContent=''
  +'.wn-switch{display:flex;gap:6px;margin:0 0 14px}'

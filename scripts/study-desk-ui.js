@@ -1,5 +1,5 @@
 /* Study OS Desk display: rendering, weather/air fetch (Open-Meteo, no key), own events, settings.
-   Reads: studyos.today.v1 (exams, timetable), studyos.home.v1 (tasks, goal), quiz answers, WordNest, Pomodoro log.
+   Reads: studyos.today.v1 (exams, timetable), studyos.home.v1 (tasks, goal), quiz answers, Language OS, Pomodoro log.
    Writes: studyos.home.v1 (only ticking a task, through StudyDesk.tickTask; everything else in it is kept),
            studyos.desk.v1 (own events, city, air-quality list, pages, options; backed up) and
            studyos.desk.cache.v1 (last weather/air answer so the page works offline; not backed up).
@@ -267,7 +267,7 @@
     var wg = W ? W.read(now) : null, pomo = St.pomoPerDay(rd('studyos.pomolog.v1'))[today] || 0;
     $('#prBox').innerHTML = '<div><div class="hd">Goal streak</div><div class="big" style="font-size:calc(var(--u)*20)">' + streak + '<small> day' + (streak === 1 ? '' : 's') + '</small></div><div class="seg" role="img" aria-label="Last 7 days">' + week + '</div><div class="muted" style="font:700 calc(var(--u)*2.6)/1.3 var(--ui)">Last 7 days · filled = daily goal met</div></div>' +
       '<div><div class="hd">Questions today</div><div class="row2"><span class="big" style="font-size:calc(var(--u)*9)">' + done + '</span><span>/ ' + g + ' goal</span></div>' + bars(Math.min(1, done / g), 4) +
-      (wg && wg.started ? '<div class="hd">Words today</div><div class="row2"><span class="big" style="font-size:calc(var(--u)*9)">' + wg.done + '</span><span>/ ' + wg.goal + ' WordNest</span></div>' + bars(Math.min(1, wg.done / wg.goal), 4) : '') +
+      (wg && wg.started ? '<div class="hd">Words today</div><div class="row2"><span class="big" style="font-size:calc(var(--u)*9)">' + wg.done + '</span><span>/ ' + wg.goal + ' Language OS</span></div>' + bars(Math.min(1, wg.done / wg.goal), 4) : '') +
       '<div class="row2" style="margin-top:auto"><span class="tag">Focus</span><span>' + pomo + ' min today</span></div></div>';
   }
 

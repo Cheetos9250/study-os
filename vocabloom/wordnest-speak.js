@@ -1,4 +1,4 @@
-/* WordNest English speaking check: a 🎤 button next to each English word's listen button. Tap it, say the word,
+/* Language OS English speaking check: a 🎤 button next to each English word's listen button. Tap it, say the word,
    and the browser's speech recognition (Safari on iPad: Dictation on) says whether it heard that word.
    Feedback only: nothing is saved and nothing is sent anywhere by this page (the browser's own recognizer may use
    Apple's or Google's speech service, like Dictation). Chinese speaking is the Speak game in wordnest-zh-games.js. */

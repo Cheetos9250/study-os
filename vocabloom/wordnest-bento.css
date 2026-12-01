@@ -1,0 +1,20 @@
+/* Language OS in the Study OS Bento look (owner, 1 Dec 2026). Loaded after ../assets/study-bento.css. */
+/* decorations off: kicker lines, sparkles, breadcrumb, date, music note, avatar, illustration, footer */
+.hero-art,.hero-kicker,.eyebrow,.page-intro h1>span,.topbar-date,#soundToggle,.avatar,.breadcrumb,.nav-section-label,.main-footer,.sidebar-footer{display:none!important}
+/* hero: the same soft blue → pink tile as Study OS Today */
+.hero{background:var(--hero-g)!important;color:var(--text)!important;box-shadow:none!important;min-height:0!important;padding:28px 30px!important;border:0!important;border-radius:var(--r)!important;background-image:var(--hero-g)!important}
+.hero::before,.hero::after{display:none!important}
+.hero *{color:var(--text)!important}
+.hero-text{max-width:none!important}
+.hero .btn,.hero button,.hero a.btn{background:var(--a10)!important;color:var(--a10-ink)!important;border:0!important;border-radius:var(--r-s)!important}
+/* sidebar: active item and brand in the accent pink */
+.sidebar{background:var(--bg)!important}
+.nav-item.active,body.dark .nav-item.active{background:var(--a10)!important;color:var(--a10-ink)!important}
+.nav-item.active *{color:inherit!important}
+.brand-symbol{background:none!important;width:auto!important}
+.brand-green,.mobile-logo span{color:var(--a10)!important}
+.brand small{color:var(--muted)!important}
+/* tiles */
+.panel,.stat-card,.path-card,.game-card,.u-summary,.u-subject,.sidebar-target{border-radius:var(--r)!important;box-shadow:none!important}
+.btn,button,select,input{border-radius:var(--r-s)!important}
+.topbar{background:var(--bg)!important}
