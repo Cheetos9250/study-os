@@ -103,3 +103,18 @@ details{border-radius:var(--r)!important;border-style:dashed}
 .card[role=button]{border-width:1px!important;box-shadow:var(--sh)!important;outline:0!important;background:var(--paper)!important}
 .card[role=button]::before,.card[role=button]::after{display:none!important}
 #studyNav button[aria-pressed=true]{background:transparent!important}
+/* ---- clean (owner: "remove whatever is cluttered, as clean as possible") ----
+   Hides decoration and hints only; every feature still works (keys F/W/? still open the tools). */
+.page *,.sb,.box,.cont,.wng,.pomo,.exam,.subj,.cls,.tx-card,.card,.hx,.bubble{box-shadow:none!important}
+h2::after,main>h2::after{display:none!important}
+kbd,.pomo .mascot,.avatar:not(.img),p.keys{display:none!important}
+.cover-tools button{background:rgba(255,255,255,.75)!important;border:0!important;backdrop-filter:blur(6px);color:#1c1f2b!important;font-size:13px}
+.cont .k,.wng .k,.qg .k{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;color:var(--muted)!important}
+.cont .cd,.qg .qgo,.wng .wdue{border-left:0!important}
+details{border-style:solid!important}
+.tx-row button{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;padding:0 8px!important}
+.wng-add{background:transparent!important;border-color:transparent!important;color:var(--muted)!important;padding:0 8px!important}
+main>h2{margin-top:36px!important}
+.page{row-gap:12px}
+#txRow button,#wordAdd{border-color:transparent!important;background:transparent!important}
+.page .clock{background:transparent!important}
