@@ -125,3 +125,19 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a,button,.card,.sb,.subj{transition:background-color .15s,color .15s,transform .12s}
 button:active,.acts a:active,a.sb:active,.subj:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---- Today bento grid (scripts/study-bento-today.js) ---- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(118px,auto);gap:12px;margin:18px 0 0}
+.bt{background:var(--panel);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;color:var(--text);text-decoration:none;min-width:0}
+.bt small{font-size:13px;font-weight:600;color:var(--muted)}
+.bt b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}.bt b i{font-style:normal;font-size:15px;font-weight:600;color:var(--muted)}
+.bt-hero{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,var(--blue-soft),var(--acc-soft));padding:22px 24px}
+.bt-hero .hx{background:none!important;border:0!important;padding:0!important;margin:0!important}
+.bt-hero .hx-n{color:var(--acc-t)!important}
+.bt-go{align-self:flex-start;margin-top:14px;background:var(--a10);color:var(--a10-ink);border-radius:99px;padding:10px 18px;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bt-due{background:var(--text);color:var(--paper)}.bt-due small{color:var(--paper);opacity:.7}
+.bt-ring{align-self:flex-end;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--a10) 0 var(--p),var(--panel-2) var(--p) 100%);display:grid;place-items:center}
+.bt-ring span{width:48px;height:48px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:13px;font-weight:800}
+@media(max-width:700px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(104px,auto);gap:10px}.bt-hero{grid-row:auto;min-height:190px}}
+#qGoal{display:none!important}
+.bt-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.bt-set{min-height:36px;padding:0 12px;border:0!important;border-radius:99px!important;background:var(--panel-2)!important;color:var(--muted)!important;font:600 13px var(--ui);cursor:pointer}
