@@ -501,7 +501,7 @@ function cDashboardExtra(){
  const counts=USTATE.decks.map(d=>({name:d.name,...uStats(d)}));
  const total=counts.reduce((a,x)=>a+x.total,0),seen=counts.reduce((a,x)=>a+x.seen,0),due=counts.reduce((a,x)=>a+x.due,0);
  const d=CLOUD.studyMergedDays?.[cDate()]||CLOCAL.studyDays[cDate()]||{answered:0};
- return '<div class="panel mt20"><div class="panel-header"><h3>Unified Study Progress</h3><span class="badge">ALL SUBJECTS</span></div><div class="progress-tiles mt20"><div class="mini-metric"><strong>'+total+'</strong><small>Flashcards</small></div><div class="mini-metric"><strong>'+seen+'</strong><small>Cards reviewed</small></div><div class="mini-metric"><strong>'+due+'</strong><small>Cards due</small></div><div class="mini-metric"><strong>'+(Number(d.answered)||0)+'</strong><small>Other subject reviews today</small></div></div><p class="footnote mt20">English cards and word games share status for the same word; other subjects keep their own review keys</p></div>';
+ return '<div class="panel mt20 u-unified"><div class="panel-header"><h3>Unified Study Progress</h3><span class="badge">ALL SUBJECTS</span></div><div class="progress-tiles mt20"><div class="mini-metric"><strong>'+total+'</strong><small>Flashcards</small></div><div class="mini-metric"><strong>'+seen+'</strong><small>Cards reviewed</small></div><div class="mini-metric"><strong>'+due+'</strong><small>Cards due</small></div><div class="mini-metric"><strong>'+(Number(d.answered)||0)+'</strong><small>Other subject reviews today</small></div></div><p class="footnote mt20">English cards and word games share status for the same word; other subjects keep their own review keys</p></div>';
 }
 let ORIGINAL_VOCA_RECORD=null;
 function cInstall(){
