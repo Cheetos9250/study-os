@@ -7,17 +7,15 @@
   {id:'today',href:'index.html',icon:'today',label:'Today'},
   {id:'cards',href:'flashcards.html',icon:'cards',label:'Flashcards'},
   {id:'practice',href:'practice.html',icon:'practice',label:'Practice'},
-  {id:'lessons',href:'hub.html',icon:'lessons',label:'Lessons'},
-  {id:'calendar',href:'calendar.html',icon:'calendar',label:'Calendar'}
+  {id:'lessons',href:'hub.html',icon:'lessons',label:'Lessons'}
  ];
  var MORE=[
   {href:'grades.html',label:'Grades',icon:'grades'},
   {href:'stats.html',label:'Stats',icon:'stats'},
-  {href:'formulas.html',label:'Formulas',icon:'lessons'},
-  {href:'desk.html',label:'Desk display',icon:'desk'},
+  /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
+     Share with Gemini and Feedback left the menu (pages still open by link). */
+  {href:'calendar.html',label:'Calendar',icon:'calendar'},
   {href:'tutor.html',label:'AI tutor',icon:'tutor'},
-  {href:'gemini.html',label:'Share with Gemini',icon:'tutor'},
-  {href:'feedback.html?from='+((location.pathname.split('/').pop()||'index').replace(/\.html$/i,'')||'index'),label:'Feedback',icon:'feedback'},
   {href:'progress-backup.html',label:'Back up',icon:'backup'},
   {href:'progress-restore.html',label:'Restore',icon:'restore'}
  ];
