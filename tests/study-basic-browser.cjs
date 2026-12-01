@@ -44,7 +44,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
             assert.ok(Object.keys(JSON.parse(stored).s).length>0);
             await page.reload();await page.locator('.front-t').waitFor();
             assert.equal(await page.evaluate(()=>localStorage.getItem(D.markKey+'-srs')),stored,'rating did not survive reload');
-            assert.equal(await page.locator('#studyNav a[href="progress-backup.html"]').count(),1);
+            assert.equal(await page.locator('#studyNav a[href="progress-backup.html"]').count(),0,'Back up left the menu (owner, 1 Dec 2026)');
             // Math has no stored practice questions (owner, 30 Nov 2026); they only arrive from the Drive inbox.
             if(course!=='math'&&await page.locator('[data-tab="prac"]').count()&&!(await page.locator('[data-tab="prac"]').evaluate(b=>b.hidden))){
               // Modes are separate pages now: open the Practice mode by URL; the tab bar stays hidden.
@@ -79,7 +79,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           await page.goto(base+'/index.html');await page.locator('#welcome-title').waitFor();
           evidence.push({engine,width,textbookAnswerPersistence:'passed',pdfSelected:false});
           await page.evaluate(()=>{localStorage.setItem('study-sync-key','SYNTHETIC-SECRET');localStorage.setItem('study-sync-progress-key-v1','SYNTHETIC-SECRET');});
-          await page.locator('#studyNav a[href="progress-backup.html"]').evaluate(a=>a.click());await page.waitForURL(u=>u.pathname.endsWith('/progress-backup.html'));
+          await page.goto(new URL('progress-backup.html',page.url()).href);
           const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
           const downloadPromise=page.waitForEvent('download');
           await page.locator('#download').click();const download=await downloadPromise;
