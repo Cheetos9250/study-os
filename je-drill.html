@@ -38,6 +38,18 @@
 .jd-stat{border:2px solid var(--ink);border-radius:var(--r-s,8px);padding:10px;text-align:center}.jd-stat b{display:block;font:700 28px/1.1 var(--num)}
 .jd-weak{list-style:none;margin:10px 0 0;padding:0}.jd-weak li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line-soft);flex-wrap:wrap}
 h2{font-size:20px;margin:0 0 8px}
+/* clean look (owner, 1 Dec 2026): no intro text, no chapter tag or hint button (Show answer has the hint),
+   no Date column (dates are not checked here), chapter chips without a box */
+.page>.lead,.jd-meta,#jdHint,#jeBox .je-h,.jd-empty{display:none!important}
+.panel.jd-chips{background:none!important;border:0!important;padding:0!important;margin:10px 0 4px!important}
+#jeBox.je{border:0;padding:0;margin:4px 0}
+#jeBox .je-row .d,#jeBox .je-head span:first-child{display:none}
+#jeBox .je-row,#jeBox .je-tot{grid-template-columns:minmax(0,1fr) 110px 110px 36px}
+#jeBox .je-tot .lab{grid-column:1/2}
+@media (max-width:560px){#jeBox .je-row,#jeBox .je-tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;grid-template-areas:"acct acct x" "dr cr ."}
+ #jeBox .je-tot{grid-template-areas:"lab lab ." "dr cr ."}}
+@container (max-width:560px){#jeBox .je-row,#jeBox .je-tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;grid-template-areas:"acct acct x" "dr cr ."}
+ #jeBox .je-tot{grid-template-areas:"lab lab ." "dr cr ."}}
 </style>
 <script src="scripts/study-theme.js?v=7"></script>
 <script src="scripts/study-accent.js?v=2"></script>
@@ -49,7 +61,7 @@ h2{font-size:20px;margin:0 0 8px}
 <div class="page">
 <h1>JE Drill</h1>
 <p class="lead">Journal entries for the accounting final (Ch5–9): a new transaction every time, checked line by line. Types you miss come back more often.</p>
-<section class="panel"><div class="chips" id="chs" role="group" aria-label="Chapters"></div></section>
+<section class="panel jd-chips"><div class="chips" id="chs" role="group" aria-label="Chapters"></div></section>
 <main id="app"><p class="muted">Loading…</p></main>
 <section class="panel" id="score"></section>
 </div>
@@ -99,7 +111,7 @@ function out(h){$('#jdOut').innerHTML=h;}
 function paintScore(){
  const d=st.days[dayKey(Date.now())]||{a:0,c:0},all=Object.values(st.days).reduce((s,x)=>({a:s.a+x.a,c:s.c+x.c}),{a:0,c:0}),weak=J.weak(st,3);
  $('#score').innerHTML='<h2>Your drills</h2><div class="jd-stats"><div class="jd-stat"><b>'+d.c+' / '+d.a+'</b><span class="muted">right today</span></div><div class="jd-stat"><b>'+all.a+'</b><span class="muted">done in all</span></div><div class="jd-stat"><b>'+(all.a?Math.round(all.c/all.a*100)+'%':'–')+'</b><span class="muted">right first time</span></div></div>'
-  +(weak.length?'<h2 style="margin-top:14px">Practise these</h2><ul class="jd-weak">'+weak.map(w=>'<li><span>'+esc(w.title)+' <span class="muted">· '+w.right+' of '+w.tries+' right</span></span><a class="b" href="je-drill.html?t='+esc(w.id)+'">Practise</a></li>').join('')+'</ul>':'<p class="muted" style="margin:10px 0 0">Types you get wrong will be listed here.</p>');
+  +(weak.length?'<h2 style="margin-top:14px">Practise these</h2><ul class="jd-weak">'+weak.map(w=>'<li><span>'+esc(w.title)+' <span class="muted">· '+w.right+' of '+w.tries+' right</span></span><a class="b" href="je-drill.html?t='+esc(w.id)+'">Practise</a></li>').join('')+'</ul>':'');
 }
 chips();paintScore();next();
 window.addEventListener('studycloud:applied',()=>{st=load();paintScore();});
