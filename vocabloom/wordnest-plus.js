@@ -1,4 +1,4 @@
-/* WordNest extras (18 Nov 2026), English and Chinese:
+/* Language OS extras (18 Nov 2026), English and Chinese:
    - EN / 中文 switch in the top bar; 拼音 on/off (hides prompt pinyin to practise reading characters);
    - word garden: New / Learning / Mastered, a plant that grows as words are mastered, Panic Review (3 minutes,
      10 most-missed or newest words) and Review weakest 10;

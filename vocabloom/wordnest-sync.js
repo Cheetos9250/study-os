@@ -1,17 +1,17 @@
-/* WordNest → Study OS Cloud sync (18 Nov 2026).
-   WordNest's word-game progress (words, daily answers per device, my words) already travels inside the English
+/* Language OS → Study OS Cloud sync (18 Nov 2026).
+   Language OS's word-game progress (words, daily answers per device, my words) already travels inside the English
    flashcard schedule (eng-vocab-v1-srs) as "vb/v1/…" shadow entries, which the main Cloud sync (scripts/study-cloud.js,
    subject 'eng') merges entry by entry with compare-and-set. This file:
-   - writes those shadow entries to eng-vocab-v1-srs after every change (before, only the old WordNest "Sync now" did);
+   - writes those shadow entries to eng-vocab-v1-srs after every change (before, only the old Language OS "Sync now" did);
    - reads them back when the page opens and after the main sync brings changes from another device;
-   - hands "Sync now" / auto sync to StudyCloud, so WordNest has no separate writer any more.
-   Reads/writes no new storage keys. The old WordNest sync code stays in unified-progress.js but never runs. */
+   - hands "Sync now" / auto sync to StudyCloud, so Language OS has no separate writer any more.
+   Reads/writes no new storage keys. The old Language OS sync code stays in unified-progress.js but never runs. */
 'use strict';
 (function(){
  const ENG='eng-vocab-v1-srs';
  const SC=()=>window.StudyCloud||null;
  function readSrs(){try{const o=JSON.parse(localStorage.getItem(ENG)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch{return {};}}
- /* copy WordNest progress into the English schedule as shadow entries (only newer entries replace older ones) */
+ /* copy Language OS progress into the English schedule as shadow entries (only newer entries replace older ones) */
  function persist(){
   if(typeof cShadowFromLocal!=='function')return false;
   const raw=localStorage.getItem(ENG),o=readSrs();
@@ -26,14 +26,14 @@
   if(localStorage.getItem(ENG)!==raw)return false;                        // another tab wrote meanwhile; next change retries
   try{localStorage.setItem(ENG,JSON.stringify(o));return true;}catch{return false;}
  }
- /* bring shadow entries from the schedule (another device's progress after a sync) into WordNest */
+ /* bring shadow entries from the schedule (another device's progress after a sync) into Language OS */
  function pull(){
   if(typeof cApplyShadows!=='function')return;
   try{cApplyShadows(readSrs().s||{});}catch{}
   const e=(readSrs().s||{})['vb/v1/links'];
   if(e&&e.value&&typeof e.value==='object'&&!Array.isArray(e.value)&&+e.ts>(+data.settings.linksTs||0)){data.settings.links=e.value;data.settings.linksTs=+e.ts;store();}
  }
- /* one WordNest answer that is not an English word game (Chinese games and cards): counts toward the day like English
+ /* one Language OS answer that is not an English word game (Chinese games and cards): counts toward the day like English
     answers do (data.days for this device's view, and the per-device day log that syncs) */
  function count(correct,id){
   if(typeof dayData!=='function'||typeof today!=='function')return;
@@ -45,7 +45,7 @@
   if(typeof cCloudDebounce==='function')cCloudDebounce();
  }
  window.WordNestSync={persist,pull,count};
- // Chinese flashcards rated in WordNest count too
+ // Chinese flashcards rated in Language OS count too
  if(typeof uRate==='function'){
   const baseRate=uRate;
   uRate=function(d,rating){
@@ -56,7 +56,7 @@
   };
  }
 
- // The old WordNest writer never runs on its own any more.
+ // The old Language OS writer never runs on its own any more.
  if(typeof CLOUD==='object'){CLOUD.enabled=false;clearTimeout(CLOUD.timer);}
  if(typeof cCloudDebounce==='function'){
   cCloudDebounce=function(){persist();const s=SC();if(s)s.dirty();};
@@ -80,7 +80,7 @@
  }
  const paintLabel=()=>{const el=document.getElementById('cloudSyncState'),s=SC();if(el&&s&&el.closest('.wn-cloud'))el.textContent=s.label();};
  if(SC()&&SC().onStatus)SC().onStatus(paintLabel);
- // Changes from another device: merge the shadows into WordNest and repaint.
+ // Changes from another device: merge the shadows into Language OS and repaint.
  addEventListener('studycloud:applied',e=>{
   const subs=(e.detail&&e.detail.subjects)||[];
   if(subs.includes('eng')){persist();pull();}

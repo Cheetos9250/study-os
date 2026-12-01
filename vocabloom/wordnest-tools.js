@@ -1,4 +1,4 @@
-/* WordNest pure helpers (no DOM, no storage): typo diff, CSV, confusable words, word status, bloom stage,
+/* Language OS pure helpers (no DOM, no storage): typo diff, CSV, confusable words, word status, bloom stage,
    goal heatmap cells and picking words for Panic Review / weakest 10. Used by wordnest-plus.js, the Chinese games
    and tests. */
 (function (root) {

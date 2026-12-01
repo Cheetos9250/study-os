@@ -1,4 +1,4 @@
-/* WordNest → AI tutor (tutor.html). An "Ask AI" button on each word (word library, learn and game screens,
+/* Language OS → AI tutor (tutor.html). An "Ask AI" button on each word (word library, learn and game screens,
    flashcards, Chinese games) opens three ready questions:
    - example sentences, - how it differs from similar words, - /quiz on the words I get wrong most often.
    Each one opens tutor.html?course=eng|zh&q=<question>; the tutor only fills the box, nothing is sent until Send.

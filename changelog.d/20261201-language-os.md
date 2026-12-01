@@ -1,0 +1,1 @@
+- WordNest is now called **Language OS** (same words and progress; only the name changed).

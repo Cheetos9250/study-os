@@ -118,7 +118,7 @@ h1{margin:8px 0 0}
 <main>
 <h2>Subjects</h2>
 <section class="grid" id="courses" aria-label="Flashcards by subject"></section>
-<h2>Languages · WordNest</h2>
+<h2>Languages · Language OS</h2>
 <section class="grid" id="langs" aria-label="Language flashcards"></section>
 </main>
 </div>
@@ -148,7 +148,7 @@ function render(){
   if(due.s.reviewNow){wideKey=due.c.key;lead('Review '+due.s.reviewNow+' '+esc(due.c.name)+' cards',why(due)||'Due cards first, then new ones',link(due.c,'cards'),'Study '+due.c.name);}
   else{const x=ex||sums.find(y=>y.s.newToday)||sums[0];wideKey=x.c.key;lead(x.s.newToday?'Learn '+x.s.newToday+' new '+esc(x.c.name)+' cards':'All '+esc(x.c.name)+' cards done',why(x)||'Nothing due right now',link(x.c,'cards'),'Study '+x.c.name);}
   $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)).join('')+'';}
- $('#langs').innerHTML=T.LANGS.map(l=>box(LANGICON[l.key],l.name,langData[l.key]?T.summarize(langData[l.key],read(l.mark+'-srs'),null,now):null,'<a class="main" href="'+l.app+'">Open WordNest</a>',false)).join('').replace(/class="pc"/g,'class="pc strip"');
+ $('#langs').innerHTML=T.LANGS.map(l=>box(LANGICON[l.key],l.name,langData[l.key]?T.summarize(langData[l.key],read(l.mark+'-srs'),null,now):null,'<a class="main" href="'+l.app+'">Open Language OS</a>',false)).join('').replace(/class="pc"/g,'class="pc strip"');
 }
 render();
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{failed.push(c.key);}))).then(render);

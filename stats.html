@@ -77,10 +77,10 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <main>
 <div class="tf" role="group" aria-label="Time range for the charts"><button type="button" data-tf="7">7 days</button><button type="button" data-tf="30" aria-pressed="true">30 days</button><button type="button" data-tf="all">All time</button></div>
 <section class="panel" aria-labelledby="qh"><h3 id="qh">Questions answered</h3><p class="sub"><span class="tfl">Last 30 days</span> · each question counts on the day you last answered it</p><div class="chart" id="qChart"></div></section>
-<section class="panel" aria-labelledby="wh"><h3 id="wh">WordNest words</h3><p class="sub" id="wsub"><span class="tfl">Last 30 days</span> · English and Chinese answers in WordNest</p><div class="chart" id="wChart"></div></section>
+<section class="panel" aria-labelledby="wh"><h3 id="wh">Language OS words</h3><p class="sub" id="wsub"><span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS</p><div class="chart" id="wChart"></div></section>
 <section class="panel" aria-labelledby="ph"><h3 id="ph">Pomodoro minutes</h3><p class="sub"><span class="tfl">Last 30 days</span> · finished 25-minute sessions</p><div class="chart" id="pChart"></div></section>
 <section class="panel" aria-labelledby="rh"><h3 id="rh">Exam readiness</h3><p class="sub">How much of each question bank you have done and got right, and whether your pace finishes it before the exam</p><div id="ready" class="ready"><p class="note">Loading…</p></div></section>
-<section class="panel" aria-labelledby="hh"><h3 id="hh">Study heatmap</h3><p class="sub" id="hsub">Questions answered and WordNest words per day</p><div id="heat"></div></section>
+<section class="panel" aria-labelledby="hh"><h3 id="hh">Study heatmap</h3><p class="sub" id="hsub">Questions answered and Language OS words per day</p><div id="heat"></div></section>
 <section class="panel" aria-labelledby="kh"><h3 id="kh">This week</h3><p class="sub" id="ksub">Monday to today, against the same days last week</p><div id="week"></div><div id="wtarget" class="wtarget"></div></section>
 <section class="panel" aria-labelledby="ih"><h3 id="ih">Study habits</h3><p class="sub">From the time of your answers and your Pomodoro subjects</p><div id="habits" class="habits"><p class="note">Loading…</p></div></section>
 <section class="panel" aria-labelledby="bh"><h3 id="bh">Badges</h3><p class="sub" id="bsub">Earned from what you have already done</p><div id="badges" class="badges"></div></section>
@@ -91,8 +91,8 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <script src="scripts/study-today.js?v=3"></script>
 <script src="scripts/study-stats.js?v=1"></script>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-motivation.js?v=1"></script>
-<script src="scripts/study-wordnest.js?v=2"></script>
+<script src="scripts/study-motivation.js?v=2"></script>
+<script src="scripts/study-wordnest.js?v=4"></script>
 <script src="scripts/study-nav.js?v=18"></script>
 <script>
 (function(){
@@ -140,7 +140,7 @@ function chart(el,map,unit){
  svg.addEventListener('pointerleave',()=>{tip.hidden=true;});svg.addEventListener('focusout',()=>{tip.hidden=true;});
 }
 function charts(){chart($('#qChart'),answered,'questions');chart($('#wChart'),words,'words');chart($('#pChart'),pomo,'minutes');}
-if(wn)$('#wsub').innerHTML='<span class="tfl">Last 30 days</span> · English and Chinese answers in WordNest · goal '+wn.goal+' a day'+(wn.streak?' · '+wn.streak+'-day goal streak':'');
+if(wn)$('#wsub').innerHTML='<span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS · goal '+wn.goal+' a day'+(wn.streak?' · '+wn.streak+'-day goal streak':'');
 tiles(null);charts();
 /* time range (TASK 31): 7 days, 30 days or all time (from the first day with data, at most a year) */
 let lastPct=null;
@@ -156,12 +156,12 @@ try{const v=sessionStorage.getItem('studyos.stats.tf');if(v==='7'||v==='all')set
  const per={},raw={};T.COURSES.forEach(c=>{raw[c.key]=read('study-'+c.key);per[c.key]=S.answersPerDay([raw[c.key]]);});
  let home={};try{home=JSON.parse(read('studyos.home.v1')||'{}')||{};}catch(e){}
  const g=M.goal(home.qgoal),weeks=innerWidth<520?17:26,h=M.heatmap([answered,words],now,weeks);
- $('#hsub').textContent='Questions answered and WordNest words per day · last '+weeks+' weeks · '+h.active+' active day'+(h.active===1?'':'s');
+ $('#hsub').textContent='Questions answered and Language OS words per day · last '+weeks+' weeks · '+h.active+' active day'+(h.active===1?'':'s');
  $('#heat').innerHTML='<div class="heat" role="img" aria-label="Study heatmap: '+h.active+' active days, '+h.total+' answers in the last '+weeks+' weeks">'
   +h.cells.map(c=>c.level<0?'<i class="fut"></i>':'<i class="l'+c.level+'" title="'+esc(fmtDay(c.d)+': '+c.n)+'"></i>').join('')+'</div>'
   +'<div class="heat-key" aria-hidden="true">Less <i style="background:var(--line-soft)"></i><i class="l1" style="background:color-mix(in srgb,var(--acc) 30%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--acc) 55%,var(--panel))"></i><i style="background:color-mix(in srgb,var(--acc) 78%,var(--panel))"></i><i style="background:var(--acc)"></i> More</div>';
  const hs=$('#heat .heat');if(hs)hs.scrollLeft=hs.scrollWidth;
- const NAME={};T.COURSES.forEach(c=>NAME[c.key]=c.name);NAME.words='WordNest words';NAME.pomo='Pomodoro minutes';
+ const NAME={};T.COURSES.forEach(c=>NAME[c.key]=c.name);NAME.words='Language OS words';NAME.pomo='Pomodoro minutes';
  const wk=M.weekly(Object.assign({},per,{words,pomo}),now);
  $('#ksub').textContent='Monday to today ('+wk.days+' day'+(wk.days===1?'':'s')+'), against the same days last week';
  $('#week').innerHTML='<table class="wk"><thead><tr><th>What</th><th class="n">This week</th><th class="n">Last week</th><th class="n">Change</th></tr></thead><tbody>'

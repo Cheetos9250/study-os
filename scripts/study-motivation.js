@@ -1,6 +1,6 @@
 /* Motivation helpers (TASKS 19–22, 18 Nov 2026): daily practice goal, study heatmap, badges, weekly summary.
    Everything is computed from data the site already keeps (quiz answer times in study-<course>, the Pomodoro log,
-   WordNest days, the review schedule). The only stored setting is the practice goal, `qgoal` in studyos.home.v1
+   Language OS days, the review schedule). The only stored setting is the practice goal, `qgoal` in studyos.home.v1
    (backed up and synced with the owner's tasks). Days are Bangkok days, weeks start on Monday. */
 (function(root,factory){
  'use strict';const api=factory();
@@ -47,7 +47,7 @@
    B('goal7','🎯','Goal getter','Meet the daily practice goal on 7 days',x.goalDays,7),
    B('ret50','🧠','Locked in','50 questions retired (right 4 times in a row)',x.retired,50),
    B('pomo10','⏱️','Deep focus','10 hours of finished Pomodoros',Math.floor(x.pomoMin/60),10),
-   B('words500','🪺','Word collector','500 WordNest answers',x.words,500)
+   B('words500','🪺','Word collector','500 Language OS answers',x.words,500)
   ];
  }
  /* longest run of active days in a {day: n} map */
