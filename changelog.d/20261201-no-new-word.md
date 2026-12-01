@@ -1,0 +1,1 @@
+- Today: + New word removed (words can still be added in WordNest).
