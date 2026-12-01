@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap");
 /* Bento · Pastel white (owner chose "D", 1 Dec 2026). Loaded LAST on a page to repaint it:
    white ground, soft blue-grey tiles, big rounded corners, no heavy ink frames or hatching.
    Accent = pink (one main action), second tone = light blue. Light + dark. No layout or data changes. */
@@ -11,8 +10,8 @@ html:root:root:root{
  --hero-g:linear-gradient(140deg,#e0efff,#fde4f0);
  --hatch:none;--hatch-ink:none;--dots:none;--halftone:transparent;
  --bw:1px;--r:22px;--r-s:12px;
- --ui:'Inter','IBM Plex Sans Thai','Sukhumvit Set',system-ui,-apple-system,sans-serif;
- --num:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;--heading:var(--num);--mono:var(--ui);
+ --ui:-apple-system,BlinkMacSystemFont,'Segoe UI','Sukhumvit Set','Noto Sans Thai',system-ui,sans-serif;
+ --num:var(--ui);--heading:var(--num);--mono:var(--ui);
  --sh:0 1px 2px rgba(28,31,43,.04),0 6px 20px -12px rgba(60,80,140,.18);
 }
 @media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){
@@ -118,3 +117,11 @@ main>h2{margin-top:36px!important}
 .page{row-gap:12px}
 #txRow button,#wordAdd{border-color:transparent!important;background:transparent!important}
 .page .clock{background:transparent!important}
+/* ---- smooth + simple (owner: smoothest, cleanest, easiest) ---- */
+#cover,.cover{display:none!important}
+.hero{display:block!important}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button,.card,.sb,.subj{transition:background-color .15s,color .15s,transform .12s}
+button:active,.acts a:active,a.sb:active,.subj:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
