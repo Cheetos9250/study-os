@@ -9,7 +9,7 @@ test('focus mode is a screen setting, on unless turned off, applied in <head> an
 });
 test('in focus mode the nav drops Flashcards and offers a toggle; Today and Lessons drop summary/card links and stats',()=>{
   const n=read('scripts/study-nav.js');
-  assert.match(n,/if\(FOCUS&&t\.id==='cards'&&active!=='cards'\)return;/);assert.match(n,/class="sn-focus"/);
+  assert.match(n,/if\(FOCUS&&t\.id==='cards'&&active!=='cards'\)return;/);assert.doesNotMatch(n,/class="sn-focus"/);
   const t=read('index.html');
   assert.match(t,/acts=\(FOCUS\?'':'<a href="'\+link\(c,'sum',t\.cat\)/);assert.match(t,/plan\.tasks=plan\.tasks\.filter\(t=>t\.kind!=='review'\)/);
   assert.match(t,/<b>'\+a\+'<\/b>done<\/div>/);

@@ -145,7 +145,7 @@
   var FOCUS=!!(window.StudyTheme&&window.StudyTheme.focus&&window.StudyTheme.focus());
   TABS.forEach(function(t){if(FOCUS&&t.id==='cards'&&active!=='cards')return;h+='<a class="sn-tab" data-sn="'+t.id+'" href="'+t.href+'"'+(t.id===active?' aria-current="page"':'')+' title="'+esc(t.label)+'">'+svg(t.icon)+'<span>'+esc(t.label)+'</span></a>';});
   h+='<button type="button" class="sn-more" aria-expanded="false" aria-controls="snFoot">'+svg('more')+'<span>More</span></button></div>';
-  h+='<div class="sn-foot" id="snFoot"><button type="button" class="sn-find-m">'+svg('search')+'<span>Search</span></button><button type="button" class="sn-theme"></button>'+(window.StudyTheme&&window.StudyTheme.setFocus?'<button type="button" class="sn-focus" aria-pressed="'+FOCUS+'" title="Show or hide summaries and flashcards">'+svg('cards')+'<span>'+(FOCUS?'Show cards &amp; summaries':'Hide cards &amp; summaries')+'</span></button>':'')+((course||window.StudyCloud)?'<button type="button" class="sn-sync">'+svg('sync')+'<span>Cloud sync</span></button>':'');
+  h+='<div class="sn-foot" id="snFoot"><button type="button" class="sn-find-m">'+svg('search')+'<span>Search</span></button><button type="button" class="sn-theme"></button>'+((course||window.StudyCloud)?'<button type="button" class="sn-sync">'+svg('sync')+'<span>Cloud sync</span></button>':'');
   var KEEP={'grades.html':1,'stats.html':1};
   h+='<button type="button" class="sn-xt" aria-expanded="false">'+svg('more')+'<span>More tools</span></button>';
   MORE.forEach(function(m){var k=KEEP[m.href]?'':' class="sn-x"';h+='<a'+k+' href="'+m.href+'" title="'+esc(m.label)+'">'+svg(m.icon)+'<span>'+esc(m.label)+'</span></a>';});
