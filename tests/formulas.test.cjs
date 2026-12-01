@@ -23,6 +23,6 @@ test('page, nav link',()=>{
 });
 test('slide-PDF formulas carry their PDF name',()=>{
  const s=JSON.parse(fs.readFileSync(path.join(root,'data/formulas-slides.json'),'utf8'));
- for(const c of Object.keys(s).filter(k=>k!=='note'))for(const e of s[c]){assert.ok(e.ch&&e.title&&e.formula&&/\.pdf$/.test(e.ref),e.title);}
+ for(const c of Object.keys(s).filter(k=>k!=='note'&&k!=='cats'))for(const e of s[c]){assert.ok(e.ch&&e.title&&e.formula&&/\.pdf$/.test(e.ref),e.title);}
  assert.ok(F().courses.eco.items.filter(i=>/\.pdf$/.test(i.ref)).length===s.eco.length);
 });
