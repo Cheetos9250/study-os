@@ -1,0 +1,1 @@
+- AGENTS.md: design principle (easy to use, clean, easy on the eyes, friendly).
