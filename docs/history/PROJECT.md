@@ -1,6 +1,6 @@
 # Study OS
 
-> **Historical record (Nov 2026).** Kept for reference; it may not match the site now. Current state: [HANDOFF.md](HANDOFF.md), [AGENTS.md](AGENTS.md), `docs/agents-reference.md`; recent changes: `changelog.d/`.
+> **Historical record (Nov 2026).** Kept for reference; it may not match the site now. Current state: [HANDOFF.md](../../HANDOFF.md), [AGENTS.md](../../AGENTS.md), `docs/agents-reference.md`; recent changes: `changelog.d/`.
 
 Study OS provides course flashcards, lesson summaries, practice questions and local learning-progress tracking. VocaBloom remains a separate language-learning destination.
 
@@ -17,7 +17,7 @@ Study OS provides course flashcards, lesson summaries, practice questions and lo
 - Basic implementation is published; physical iPad Safari/Files verification is still pending. The separate planner/dashboard PR #44 is not part of this release.
 
 ## Evidence and continuity
-Read `PROGRESS.md` for code release SHAs and CI runs, and `NEXT_STEPS.md` for remaining work. GitHub is the source of truth. Do not use real progress for destructive QA or dispatch Notion sync as a frontend test.
+Read `docs/history/PROGRESS.md` for code release SHAs and CI runs, and `docs/history/NEXT_STEPS.md` for remaining work. GitHub is the source of truth. Do not use real progress for destructive QA or dispatch Notion sync as a frontend test.
 
 ## Accounting textbook workspace
 `accounting-textbook.html` supports the published chapters 1–9 reader. The user selects the original PDF privately in the browser. Saved textbook answers/status are included in the main backup/recovery alongside the reader's separate export. The original PDF is excluded and must be selected separately. Question crop completeness and physical iPad PDF persistence remain unverified.

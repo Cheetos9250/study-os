@@ -17,7 +17,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
    - get the same label in `progress-restore.html`.
 3. **Avoid merge conflicts.**
    - Put new tests in a **new test file**. Appending to the same file from two PRs conflicts.
-   - Do not edit `CHANGELOG.md` or `NEXT_STEPS.md`.
+   - Do not edit `CHANGELOG.md`.
    - Add a fragment `changelog.d/YYYYMMDD-short-name.md` instead.
    - Do not stack PRs. If an open PR already touches the same files, add to that PR.
 4. **Merging:** the owner allows the agent to merge its own PRs. Merge only when all CI checks pass and the PR is mergeable. After a merge, check the `main` CI and the Pages deploy, and fix any breakage right away.
