@@ -1,0 +1,1 @@
+- Removed the More tools toggle; Grades and Calendar show directly in More.
