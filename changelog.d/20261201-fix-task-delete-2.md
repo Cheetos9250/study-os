@@ -1,0 +1,1 @@
+- Fix: a new task can be deleted at once (a no-change sync no longer rebuilds the list under your finger).
