@@ -1,0 +1,1 @@
+- Today no longer shows the Archive row; finished courses stay in Lessons.
