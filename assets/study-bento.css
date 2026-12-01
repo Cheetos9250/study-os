@@ -148,3 +148,4 @@ body,body :is(h1,h2,h3,h4,b,strong,button,input,select,a,.n,.hx-n,.clock){font-f
 .exam .n *{color:inherit!important}
 .subj{padding-top:6px}
 .exam .n{font-size:20px!important;line-height:1.1!important}
+#txRow{display:none!important}
