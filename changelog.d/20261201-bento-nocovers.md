@@ -1,0 +1,1 @@
+- Clean: subject covers and the add-cover buttons removed; one system font everywhere; softer exam day badge.
