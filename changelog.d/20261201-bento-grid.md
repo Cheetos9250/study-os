@@ -1,0 +1,1 @@
+- Today: Bento grid like the design sample: big exam tile with Practice, goal ring (tap Goal to change), Review due, Streak, Answered today. Read-only; the separate goal bar is folded into the ring.
