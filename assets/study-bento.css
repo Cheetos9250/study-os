@@ -1,0 +1,62 @@
+/* Bento · Pastel white (owner chose "D", 1 Dec 2026). Loaded LAST on a page to repaint it:
+   white ground, soft blue-grey tiles, big rounded corners, no heavy ink frames or hatching.
+   Accent = pink (one main action), second tone = light blue. Light + dark. No layout or data changes. */
+html:root:root:root{
+ --bezel:#ffffff;--bezel-ink:#1c1f2b;--bezel-mute:#6b7084;--bg:#ffffff;--paper:#ffffff;--panel:#f5f7fb;--panel-2:#eaeef6;
+ --text:#1c1f2b;--muted:#6b7084;--ink:#1c1f2b;--line:#e3e8f1;--line-soft:#eceff5;--line-strong:#d5dbe7;
+ --a10:#ec4899;--a10-ink:#ffffff;--a10-soft:#fde4f0;--blue:#3b82f6;--blue-soft:#e0efff;
+ --acc:#ec4899;--acc-ink:#ffffff;--acc-t:#c0267a;--acc-soft:#fde4f0;--link:#2f6fd6;--focus:#3b82f6;
+ --accent:#1c1f2b;--accent-ink:#ffffff;
+ --hero-g:linear-gradient(140deg,#e0efff,#fde4f0);
+ --hatch:none;--hatch-ink:none;--dots:none;--halftone:transparent;
+ --bw:1px;--r:22px;--r-s:12px;
+ --ui:'Inter','IBM Plex Sans Thai','Sukhumvit Set',system-ui,-apple-system,sans-serif;
+ --num:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;
+ --sh:0 1px 2px rgba(28,31,43,.04),0 6px 20px -12px rgba(60,80,140,.18);
+}
+@media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){
+ --bezel:#0f1117;--bezel-ink:#eef0f6;--bezel-mute:#a1a6b8;--bg:#0f1117;--paper:#0f1117;--panel:#181b24;--panel-2:#212532;
+ --text:#eef0f6;--muted:#a1a6b8;--ink:#eef0f6;--line:#272b38;--line-soft:#222632;--line-strong:#313646;
+ --a10:#f9a8d4;--a10-ink:#2a0f1e;--a10-soft:#3a1d2e;--blue:#93c5fd;--blue-soft:#1b2a40;
+ --acc:#f9a8d4;--acc-ink:#2a0f1e;--acc-t:#f9a8d4;--acc-soft:#3a1d2e;--link:#93c5fd;--focus:#93c5fd;
+ --accent:#eef0f6;--accent-ink:#0f1117;
+ --hero-g:linear-gradient(140deg,#1b2a40,#3a1d2e);
+ --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.6);
+}}
+html:root:root:root[data-theme="dark"]{
+ --bezel:#0f1117;--bezel-ink:#eef0f6;--bezel-mute:#a1a6b8;--bg:#0f1117;--paper:#0f1117;--panel:#181b24;--panel-2:#212532;
+ --text:#eef0f6;--muted:#a1a6b8;--ink:#eef0f6;--line:#272b38;--line-soft:#222632;--line-strong:#313646;
+ --a10:#f9a8d4;--a10-ink:#2a0f1e;--a10-soft:#3a1d2e;--blue:#93c5fd;--blue-soft:#1b2a40;
+ --acc:#f9a8d4;--acc-ink:#2a0f1e;--acc-t:#f9a8d4;--acc-soft:#3a1d2e;--link:#93c5fd;--focus:#93c5fd;
+ --accent:#eef0f6;--accent-ink:#0f1117;
+ --hero-g:linear-gradient(140deg,#1b2a40,#3a1d2e);
+ --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.6);
+}
+html,body{background:var(--bg)!important}
+body{font-family:var(--ui)}
+/* frames: soft hairlines instead of ink, everything rounded */
+.page *{border-color:var(--line)!important}
+.page :is(.box,.sb,.cont,.wng,.bk,.pomo,.exam,.subj,.cls,.tx-card,.clock,.hx){border-radius:var(--r)!important;box-shadow:var(--sh)}
+.page :is(button,select,input,.acts a,.sec-link,.moreBtn,.lk){border-radius:var(--r-s)!important}
+.page :is(.bar){border-color:transparent!important;background:var(--panel-2)!important}
+.page .bar i{background:var(--a10)!important;border-radius:99px}
+/* bento tiles */
+.sb{background:var(--panel)!important}
+.sb.next{background:var(--hero-g)!important}
+.sb.next .bub{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 6px!important}
+.sb.next .bub .n,.sb.alert .n,.cont .cd.hot .n{color:var(--acc-t)!important}
+.sb.next .s{background:var(--paper)!important;border-radius:99px!important;padding:4px 12px!important}
+.cover{border-radius:var(--r);overflow:hidden}
+.pomo{background:var(--panel)!important}
+.clock{background:var(--paper)!important}
+.pomo .tab[aria-pressed=true]{background:var(--blue-soft)!important;color:var(--text)!important}
+.pbtn button:not(.ghost),.qg .qgo a:first-child,#qnext,.primary{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important}
+.subj .cv:not(.has){background:linear-gradient(140deg,var(--blue-soft),var(--acc-soft))!important}
+.subj .cv .cvm{border-radius:10px 10px 0 0}
+.cls.now{background:var(--blue-soft)!important}
+.cont .cd,.qg .qgo,.wng .wdue{border-left-color:var(--line)!important}
+h1,h2{letter-spacing:-.02em}
+/* the nav sat on a dark bezel; on white it uses a soft hover tint */
+#studyNav{--sn-hi:rgba(60,80,140,.07)!important;border-right:1px solid var(--line)}
+#studyNav .sn-tab[aria-current="page"]{border-radius:12px!important}
+.wng-add{background:var(--panel)!important;color:var(--text)!important}
