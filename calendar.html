@@ -153,7 +153,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 <h2>Exam schedule</h2>
 <section class="box" aria-label="Exam schedule">
  <div id="examList"></div>
- <div class="btns" style="margin-top:12px"><button type="button" class="add" id="addExam">+ Add exam</button><button type="button" class="add" id="icsExams">Add to iPad Calendar</button><button type="button" class="add" id="resetExams" style="color:var(--red)">Reset</button></div>
+ <div class="btns" style="margin-top:12px"><button type="button" class="add" id="addExam">+ Add exam</button><button type="button" class="add" id="pasteExams">Import from link</button><button type="button" class="add" id="icsExams">Add to iPad Calendar</button><button type="button" class="add" id="resetExams" style="color:var(--red)">Reset</button></div>
  <p class="status" id="saveStatus" role="status"></p>
 </section>
 </main>
@@ -261,6 +261,22 @@ function importTimetable(text){const m=String(text||'').trim().match(/#timetable
  if(!list||!list.length){$('#ttStatus').textContent='The timetable link could not be read.';return true;}
  if(settings.timetable.length&&!confirm('Replace your timetable with '+list.length+' classes from the link?'))return true;
  settings.timetable=list;if(save())$('#ttStatus').textContent='Imported '+list.length+' classes.';return true;}
+/* Exam schedule from a link (owner, 1 Dec 2026): calendar.html#exams=<base64url JSON [{title,date:'YYYY-MM-DD',course}]>.
+   Add-only: an exam already there (same date and same subject or title) is skipped; nothing is changed or removed. */
+function importExams(text){const m=String(text||'').trim().match(/#exams=([A-Za-z0-9_-]{8,8000})\s*$/);if(!m)return false;
+ let list=null;try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');list=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));}catch{}
+ const keys=T.COURSES.concat(T.LANGS).map(c=>c.key);
+ const ok=Array.isArray(list)?list.filter(e=>e&&typeof e.title==='string'&&e.title.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')).slice(0,40):[];
+ if(!ok.length){$('#saveStatus').textContent='The exam link could not be read.';return true;}
+ const lc=x=>String(x).trim().toLowerCase();let added=0;
+ for(const e of ok){const course=keys.includes(e.course)?e.course:'other',title=String(e.title).trim().slice(0,80);
+  if(settings.exams.some(x=>x.date===e.date&&((course!=='other'&&x.course===course)||lc(x.title)===lc(title))))continue;
+  settings.exams.push({id:'imp-'+e.date+'-'+Math.random().toString(36).slice(2,8),course,title,date:e.date,cats:[],confirmed:false});added++;}
+ settings.exams=T.normalizeExams(settings.exams);
+ if(!added){$('#saveStatus').textContent='Those exams are already in your schedule.';return true;}
+ if(save())$('#saveStatus').textContent='Added '+added+' exam'+(added>1?'s':'')+'.';return true;}
+if(/^#exams=/.test(location.hash)){importExams(location.hash);history.replaceState(null,'',location.pathname+location.search);}
+$('#pasteExams').onclick=()=>{const v=prompt('Paste the exam schedule link');if(v===null)return;if(!importExams(v))$('#saveStatus').textContent='That is not an exam link.';render();};
 if(/^#timetable=/.test(location.hash)){importTimetable(location.hash);history.replaceState(null,'',location.pathname+location.search);}
 $('#pasteClass').onclick=()=>{const v=prompt('Paste the timetable link');if(v===null)return;if(!importTimetable(v))$('#ttStatus').textContent='That is not a timetable link.';render();};
 function renderLead(){
