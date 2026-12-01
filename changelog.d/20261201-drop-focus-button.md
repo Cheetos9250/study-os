@@ -1,0 +1,1 @@
+- Removed the Hide/Show cards & summaries button from the menu.
