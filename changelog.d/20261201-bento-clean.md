@@ -1,0 +1,1 @@
+- Clean pass: no shadows, no section rules, no mascot or key hints; small tools become plain text links.
