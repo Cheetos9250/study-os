@@ -165,3 +165,4 @@ html:root:root:root.warm{
 .cr-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cr-t{flex:1;min-width:0;display:flex;flex-direction:column}.cr-t b{font-size:15px}.cr-t small{font-size:12.5px;color:var(--muted)}
 .cr-go{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-weight:700;text-decoration:none}
+.cr-x{flex:none;width:40px;min-height:40px;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--muted)!important;font-size:20px;cursor:pointer}
