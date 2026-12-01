@@ -95,8 +95,8 @@
  }
  /* practice.html: pins for each course with tabs */
  function mountPractice(el){css();const keys=Object.keys(NAMES);let c=keys[0];
-  if(!keys.some(k=>parsePins(pinText(k)).length)){/* nothing pinned: no empty box, only the Cram Mode links */
-   el.innerHTML='<div class="sp-tabs" role="group" aria-label="Cram Mode">'+keys.map(k=>'<a class="sp-b" href="'+k+'.html?tab=prac&cram=1">Cram Mode · '+NAMES[k]+'</a>').join('')+'</div>';return;}
+  /* nothing pinned: show nothing (owner, 1 Dec 2026: the Cram Mode buttons were never used; ?cram=1 still works) */
+  if(!keys.some(k=>parsePins(pinText(k)).length)){el.innerHTML='';el.hidden=true;return;}
   try{const s=sessionStorage.getItem('studyos.pins.tab');if(NAMES[s])c=s;}catch(e){}
   el.innerHTML='<div class="sp-tabs" role="group" aria-label="Subject">'+keys.map(k=>'<button type="button" data-c="'+k+'" aria-pressed="'+(k===c)+'">'+NAMES[k]+'</button>').join('')+'</div><div></div>';
   const box=pinsBox(el.lastElementChild,c,true);
