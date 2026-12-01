@@ -1,0 +1,1 @@
+- Menu: AI tutor removed (page still opens by link).

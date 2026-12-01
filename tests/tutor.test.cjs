@@ -37,6 +37,6 @@ test('the page keeps the key out of backups, links and the repo',()=>{
   assert.match(h,/scripts\/study-tutor\.js/);assert.match(h,/type="password" id="key"/);assert.match(h,/not<\/b> backed up/);
   assert.doesNotMatch(h,/AIza[0-9A-Za-z_-]{20,}|sk-or-[0-9a-z-]{20,}/);
   assert.doesNotMatch(R('scripts/study-progress-backup.js'),/studyos\.tutor/);
-  assert.match(R('scripts/study-nav.js'),/\{href:'tutor\.html',label:'AI tutor',icon:'tutor'\}/);
+  // AI tutor left the menu (owner, 1 Dec 2026); the page still opens by link
   assert.doesNotMatch(h,/location\.(hash|search)[^;]*key/i);
 });
