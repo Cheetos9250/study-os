@@ -39,5 +39,5 @@ test('restore accepts imported tasks and rejects a non-Classroom link',()=>{
 test('page and Today wiring',()=>{
   const h=R('classroom.html');assert.match(h,/accounts\.google\.com\/gsi\/client/);assert.match(h,/initTokenClient/);
   assert.doesNotMatch(h,/localStorage\.setItem\([^)]*token/i,'the access token is never stored');
-  assert.match(R('index.html'),/href="classroom\.html"/);assert.match(R('index.html'),/classroom\\\.google\\\.com/);
+  assert.doesNotMatch(R('index.html'),/href="classroom\.html"/,'link removed: Classroom is automatic (1 Dec 2026)');assert.match(R('index.html'),/classroom\\\.google\\\.com/);
 });
