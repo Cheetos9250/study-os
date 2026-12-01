@@ -378,7 +378,8 @@ const Sound=(()=>{let ctx=null,src=null;
   const g=ctx.createGain();g.gain.value=kind==='white'?0.04:kind==='rain'?0.18:0.12;node.connect(g);g.connect(ctx.destination);src.start();}catch{}}
  return {start,stop};})();
 const SOUND_KEY='studyos.pomosound.v1';
-function soundPick(){try{const v=localStorage.getItem(SOUND_KEY);return ['rain','white','brown'].includes(v)?v:'off';}catch{return 'off';}}
+/* owner, 1 Dec 2026: no background sound (the picker is hidden; a saved choice is ignored, not deleted) */
+function soundPick(){return 'off';}
 const clock=$('#clock'),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function savePomo(){try{localStorage.setItem(POMO_KEY,JSON.stringify(endAt?{mins,endAt,sub:psub}:{mins,left,sub:psub}));}catch{}}
 function showClock(){clock.textContent=fmt(Math.max(0,left));document.title=(endAt?fmt(Math.max(0,left))+' · ':'')+'Today — Study OS';}

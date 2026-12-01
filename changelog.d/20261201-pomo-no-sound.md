@@ -1,0 +1,1 @@
+- Pomodoro: no background sound any more (a saved rain/noise choice is ignored).
