@@ -141,7 +141,7 @@ function subjects(now){
  cards.push('<a class="card subj strip t-math" href="excel.html"><h3><span class="jersey sm" aria-hidden="true">XLS</span>Excel</h3><p class="full">Basic dashboard · steps + quiz</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-eng" href="vocabloom/index.html?lang=en"><h3><span class="jersey sm" aria-hidden="true">EN</span>English</h3><p class="full">WordNest</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-zh" href="vocabloom/index.html?lang=zh"><h3><span class="jersey sm" aria-hidden="true">ZH</span>Chinese</h3><p class="full">WordNest</p><span class="go">Open →</span></a>');
- $('#view').className='grid3';$('#view').innerHTML=cards.join('')+(()=>{const A=T.COURSES.filter(c=>T.archived().has(c.key));return A.length?'<details class="arch" id="archive"'+(location.hash==='#archive'?' open':'')+' style="grid-column:1/-1;border:2px dashed var(--line-soft,rgba(127,127,127,.4));border-radius:10px;padding:10px 14px"><summary style="cursor:pointer;font-weight:800;min-height:32px">Archive · '+A.map(c=>esc(c.name)).join(', ')+'</summary><p style="margin:4px 0;font-size:13px;opacity:.8">Finished courses (final exam passed). Everything is kept.</p><ul style="margin:6px 0 0;padding-left:18px;line-height:2">'+A.map(c=>'<li><b>'+esc(c.name)+'</b> <a href="'+link(c,'sum')+'">Summary</a> · <a href="hub.html#'+c.key+'">Lessons</a></li>').join('')+'</ul></details>':'';})();
+ $('#view').className='grid3';$('#view').innerHTML=cards.join('')+'';
 }
 function chapters(c,now){
  const D=data[c.key],s=summaries[c.key];
@@ -187,6 +187,5 @@ Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)
  .then(html=>{data[c.key]=T.parseCourseData(html);}).catch(()=>{errors.push(c.key);}))).then(render);
 })();
 </script>
-<script>if(location.hash==='#archive')addEventListener('load',function(){setTimeout(function(){var a=document.getElementById('archive');if(a){a.open=true;a.scrollIntoView({block:'start'});}},300);});</script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+- Archive is its own page (sidebar → Archive); removed from Lessons and Practice.

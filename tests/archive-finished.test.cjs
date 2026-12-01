@@ -9,7 +9,9 @@ test('archivedKeys: past final and nothing ahead',()=>{
 });
 test('pages list archived courses under Archive and leave them out of counts',()=>{
  const r=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
- for(const f of ['index.html','flashcards.html','practice.html','hub.html']){const s=r(f);assert.match(s,/T\.archived\(/,f);assert.match(s,/Archive · /,f);}
+ for(const f of ['index.html','flashcards.html','practice.html','hub.html']){const s=r(f);assert.match(s,/T\.archived\(/,f);}
+ /* Archive is its own page (owner, 1 Dec 2026) */
+ assert.match(r('archive.html'),/T\.archived\(\)/);assert.match(r('scripts/study-nav.js'),/href:'archive\.html'/);
  assert.match(r('index.html'),/const LIVE=\(\)=>/);
  assert.match(r('index.html'),/T\.buildPlan\(settings\.exams,\(\(\)=>\{const a=T\.archived\(now\)/);
 });
