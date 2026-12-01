@@ -97,6 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .day{min-height:56px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 2px;font:500 14px var(--mono)}
 .day.out{opacity:.4}.day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.day[aria-pressed=true]{background:var(--blue-soft)}
 .dots{display:flex;gap:3px;margin-top:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent)}.dots i.e{background:var(--red)}.dots i.d{background:var(--muted)}
+.day .ev{display:block;margin-top:3px;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:600;line-height:1.35;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--blue-soft,#e0efff);color:var(--text)}.day .ev-e{background:var(--acc-soft,#fde4f0);color:var(--acc-t,#c0267a)}.day .ev-d{opacity:.55;text-decoration:line-through}.day .ev.more{background:none;color:var(--muted)}.day:has(.ev) .dots{display:none}@media(max-width:560px){.day .ev{display:none}.day:has(.ev) .dots{display:flex}}
 .dayList{margin-top:12px}.dayList h3{font-size:15px;margin:0 0 6px}
 .dayList li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;list-style:none}.dayList ul{margin:0;padding:0}
 .page{padding-top:max(24px,env(safe-area-inset-top))}
@@ -185,7 +186,7 @@ function renderCal(){
  let h=DOW.map(d=>'<div class="dow">'+d+'</div>').join('');
  for(let i=0;i<startDow;i++)h+='<div></div>';
  for(let d=1;d<=dim;d++){const iso=isoUTC(new Date(Date.UTC(vy,vm,d))),it=itemsOn(iso),ex=it.filter(x=>x.k==='e').length,tk=it.filter(x=>x.k==='t'||x.k==='d').length;
-  h+='<button type="button" class="day'+(iso===today?' today':'')+'" data-iso="'+iso+'" aria-pressed="'+(iso===sel)+'" aria-label="'+d+' '+MO[vm]+(ex?', '+ex+' exam':'')+(tk?', '+tk+' task':'')+'">'+d+'<span class="dots">'+(ex?'<i class="e"></i>':'')+(tk?'<i></i>':'')+'</span></button>';}
+  h+='<button type="button" class="day'+(iso===today?' today':'')+'" data-iso="'+iso+'" aria-pressed="'+(iso===sel)+'" aria-label="'+d+' '+MO[vm]+(ex?', '+ex+' exam':'')+(tk?', '+tk+' task':'')+'">'+d+'<span class="dots">'+(ex?'<i class="e"></i>':'')+(tk?'<i></i>':'')+'</span>'+it.filter(x=>x.k!=='c').slice(0,2).map(x=>'<span class="ev ev-'+x.k+'">'+esc(x.text)+'</span>').join('')+(it.filter(x=>x.k!=='c').length>2?'<span class="ev more">+'+(it.filter(x=>x.k!=='c').length-2)+'</span>':'')+'</button>';}
  $('#cal').innerHTML=h;
  const it=itemsOn(sel);
  $('#dayList').innerHTML='<h3>'+shortDay(sel)+(sel===today?' · Today':'')+'</h3>'+(it.length?'<ul>'+it.map(x=>'<li><span class="kind k-'+x.k+'">'+(x.k==='e'?'Exam':x.k==='c'?'Class':'Task')+'</span>'+esc(x.text)+'</li>').join('')+'</ul>':'<p class="empty" style="padding:4px 0">Nothing.</p>');
