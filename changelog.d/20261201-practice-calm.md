@@ -1,0 +1,1 @@
+- Practice: JE Drill card has just Start and Full cycle (chapters are inside JE Drill); English games card shortened.
