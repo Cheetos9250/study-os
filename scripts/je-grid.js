@@ -171,6 +171,19 @@
    if(result){result=null;row.classList.remove('ok','no');const w=row.querySelector('.je-why');if(w)w.remove();const s=box.querySelector('.je-sum');if(s){s.textContent='';s.className='je-sum';}const g=box.querySelector('[data-got]');if(g)g.remove();}
    totalsOnly();save();
   });
+  /* Arrow keys move between boxes like a spreadsheet (owner, 1 Dec 2026). Left/Right only at the text edge;
+     Up/Down in Account only when the box is empty or already a full account name (else they pick a suggestion). */
+  box.addEventListener('keydown',e=>{
+   const t=e.target,k=e.key;if(!t.dataset||t.dataset.c==null||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   if(!/^Arrow(Up|Down|Left|Right)$/.test(k))return;
+   const r=+t.closest('[data-r]').dataset.r,c=+t.dataset.c,v=t.value,a=t.selectionStart,b=t.selectionEnd;
+   let nr=r,nc=c;
+   if(k==='ArrowLeft'){if(a!==0||b!==0)return;nc=c-1;}
+   else if(k==='ArrowRight'){if(a!==v.length||b!==v.length)return;nc=c+1;}
+   else{if(c===1&&v&&!accounts(answer).some(x=>x.name.toLowerCase()===v.trim().toLowerCase()))return;nr=r+(k==='ArrowUp'?-1:1);}
+   const n=box.querySelector('[data-r="'+nr+'"] [data-c="'+nc+'"]');if(!n)return;
+   e.preventDefault();n.focus();const L=n.value.length;try{n.setSelectionRange(k==='ArrowLeft'?L:k==='ArrowRight'?0:L,k==='ArrowLeft'?L:k==='ArrowRight'?0:L);}catch(_){}
+  });
   box.addEventListener('keydown',e=>{
    if(e.key!=='Enter'||!e.target.dataset.c)return;e.preventDefault();
    const i=+e.target.closest('[data-r]').dataset.r;
