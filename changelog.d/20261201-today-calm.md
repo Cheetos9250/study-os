@@ -1,0 +1,1 @@
+- Today: no separate Exams list (the big card shows the next exam; all exams are in Calendar); subject cards say just Vocabulary.

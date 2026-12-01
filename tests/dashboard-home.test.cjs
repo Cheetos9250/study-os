@@ -16,7 +16,7 @@ test('navigation (Today · Flashcards · Practice · Lessons · Calendar) reache
  assert.doesNotMatch(nav,/localStorage|sessionStorage|fetch\(/);
 });
 test('home answers: today, exams, tasks, subjects (calendar has its own page)',()=>{
- for(const s of ['Today','Exams','Tasks','Subjects'])assert.ok(html.includes('<h2>'+s),s);
+ for(const s of ['Today','Tasks','Subjects'])assert.ok(html.includes('<h2>'+s),s);assert.ok(html.includes('<h2 hidden>Exams'),'Exams list hidden on Today (owner, 1 Dec 2026)');
  for(const id of ['planBox','exams','tasks','taskForm','subjects','chips','pStart'])assert.match(html,new RegExp('id="'+id+'"'),id);
  assert.match(html,/d left/);assert.match(html,/d late/);
  const cal=read('calendar.html');for(const id of ['cal','dayList','examList','addExam'])assert.match(cal,new RegExp('id="'+id+'"'),id);
