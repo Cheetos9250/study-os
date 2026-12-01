@@ -67,20 +67,6 @@
      "id": "fx-1"
     },
     {
-     "ch": "c1",
-     "title": "สมการบัญชี",
-     "formula": "Assets = Liabilities + Equity",
-     "src": "sum",
-     "ref": "พื้นฐานการบัญชี"
-    },
-    {
-     "ch": "c1",
-     "title": "ROA",
-     "formula": "Net income ÷ Avg total assets",
-     "src": "sum",
-     "ref": "พื้นฐานการบัญชี"
-    },
-    {
      "ch": "c2",
      "title": "Debt ratio คำนวณอย่างไร ค่าสูงหมายถึงอะไร",
      "formula": "Debt ratio = Total Liabilities ÷ Total Assets\nสูง = มีโอกาสชำระหนี้ไม่ได้ในอนาคตมากขึ้น (ความเสี่ยงหนี้สูง)",
@@ -160,13 +146,6 @@
      "id": "fx-7"
     },
     {
-     "ch": "c4",
-     "title": "Current ratio",
-     "formula": "Current assets ÷ Current liabilities",
-     "src": "sum",
-     "ref": "Classified balance sheet"
-    },
-    {
      "ch": "c5",
      "title": "COGS",
      "formula": "Beginning inventory + Net purchases = Merchandise available for sale\nCOGS = Available for sale − Ending inventory",
@@ -208,13 +187,6 @@
     },
     {
      "ch": "c5",
-     "title": "Gross margin ratio",
-     "formula": "(Net sales − COGS) ÷ Net sales",
-     "src": "sum",
-     "ref": "อัตราส่วน"
-    },
-    {
-     "ch": "c5",
      "title": "Acid-test",
      "formula": "Quick assets ÷ Current liabilities",
      "src": "sum",
@@ -250,20 +222,6 @@
      "src": "card",
      "ref": "Formula",
      "id": "fx-10"
-    },
-    {
-     "ch": "c6",
-     "title": "Inventory turnover",
-     "formula": "COGS ÷ Avg inventory",
-     "src": "sum",
-     "ref": "การวัดมูลค่าและอัตราส่วน"
-    },
-    {
-     "ch": "c6",
-     "title": "Days' sales in inventory",
-     "formula": "Ending inv ÷ COGS × 365",
-     "src": "sum",
-     "ref": "การวัดมูลค่าและอัตราส่วน"
     },
     {
      "ch": "c6",
@@ -546,41 +504,11 @@
     },
     {
      "ch": "g",
-     "title": "GDP แบบ Expenditure approach",
-     "formula": "GDP = C + I + G + (X − M)\nC ครัวเรือน · I ธุรกิจลงทุน · G รัฐ · X ส่งออก · M นำเข้า",
-     "src": "card",
-     "ref": "GDP",
-     "id": "m1-9"
-    },
-    {
-     "ch": "g",
      "title": "GDP chain price index (Deflator) และสูตร Real GDP",
      "formula": "ดัชนีเทียบราคาสินค้าขั้นสุดท้ายทั้งหมดกับปีฐาน\nReal GDP = Nominal GDP ÷ GDP chain price index × 100",
      "src": "card",
      "ref": "GDP",
      "id": "m1-19"
-    },
-    {
-     "ch": "g",
-     "title": "Net exports",
-     "formula": "Net exports = X − M (ส่งออก − นำเข้า)\nบวก = เกินดุลการค้า · ลบ = ขาดดุล",
-     "src": "card",
-     "ref": "Formula",
-     "id": "fx-1"
-    },
-    {
-     "ch": "g",
-     "title": "ด้านรายจ่าย",
-     "formula": "GDP = C + I + G + (X − M)",
-     "src": "sum",
-     "ref": "GDP: นับอะไร ไม่นับอะไร"
-    },
-    {
-     "ch": "g",
-     "title": "Real GDP",
-     "formula": "Nominal GDP ÷ GDP Deflator × 100",
-     "src": "sum",
-     "ref": "GDP vs GNP · Real GDP · อัตราแลกเปลี่ยน"
     },
     {
      "ch": "g",
@@ -735,13 +663,6 @@
      "id": "fx-5"
     },
     {
-     "ch": "d",
-     "title": "GDP per capita",
-     "formula": "GDP ÷ จำนวนประชากรทั้งหมด",
-     "src": "sum",
-     "ref": "วัดความกินดีอยู่ดี: GDP per capita, IACs vs LDCs"
-    },
-    {
      "ch": "m",
      "title": "Money multiplier",
      "formula": "Money multiplier = 1 ÷ rr\nเงินฝากเพิ่มสูงสุด = เงินฝากใหม่ × (1 ÷ rr)",
@@ -772,20 +693,6 @@
      "src": "card",
      "ref": "Formula",
      "id": "fx-7"
-    },
-    {
-     "ch": "m",
-     "title": "Money multiplier",
-     "formula": "1 ÷ rr",
-     "src": "sum",
-     "ref": "Money & Banking"
-    },
-    {
-     "ch": "m",
-     "title": "Quantity theory",
-     "formula": "M × V = P × Y",
-     "src": "sum",
-     "ref": "Money & Banking"
     },
     {
      "ch": "f",
@@ -848,24 +755,10 @@
     },
     {
      "ch": "f",
-     "title": "Tax multiplier",
-     "formula": "−MPC ÷ (1 − MPC)",
-     "src": "sum",
-     "ref": "Fiscal Policy"
-    },
-    {
-     "ch": "f",
      "title": "Balanced budget",
      "formula": "multiplier = 1",
      "src": "sum",
      "ref": "Fiscal Policy"
-    },
-    {
-     "ch": "f",
-     "title": "Spending multiplier",
-     "formula": "1 ÷ (1 − MPC) = 1 ÷ MPS",
-     "src": "sum",
-     "ref": "Fiscal policy: เครื่องมือ, multiplier, supply-side"
     },
     {
      "ch": "f",

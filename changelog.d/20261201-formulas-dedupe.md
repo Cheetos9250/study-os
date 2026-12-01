@@ -1,0 +1,1 @@
+- Formulas: a formula that appears in several places is shown once (slide version kept); removed the Slide-cited only box.
