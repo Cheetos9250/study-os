@@ -143,7 +143,7 @@ button:active,.acts a:active,a.sb:active,.subj:active{transform:scale(.97)}
 .bt-set{min-height:36px;padding:0 12px;border:0!important;border-radius:99px!important;background:var(--panel-2)!important;color:var(--muted)!important;font:600 13px var(--ui);cursor:pointer}
 /* ---- cleanest (owner, 1 Dec): no subject covers, no "add cover" buttons, one font ---- */
 .subj .cv,.subj .pic,[data-img],#coverPick{display:none!important}
-body,body :is(h1,h2,h3,h4,b,strong,button,input,select,a,.n,.hx-n,.clock){font-family:var(--ui)!important}
+body,body *:not(code,pre,kbd,samp,svg,svg *){font-family:var(--ui)!important}
 .exam .n{background:var(--acc-soft)!important;color:var(--acc-t)!important;border:0!important;border-radius:14px!important;font-weight:800!important;padding:6px 10px}
 .exam .n *{color:inherit!important}
 .subj{padding-top:6px}

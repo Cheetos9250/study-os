@@ -1,0 +1,1 @@
+- Dropped Google web fonts on every page: Bento uses the device's own font, so pages load faster.

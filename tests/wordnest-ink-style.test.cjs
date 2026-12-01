@@ -6,8 +6,7 @@ test("WordNest loads the Study OS theme and ink look, in this order",()=>{
   const a=h.indexOf("../scripts/study-theme.js"),b=h.indexOf("../assets/study-world.css"),c=h.indexOf("./wordnest-ink.css");
   assert.ok(a>0&&b>a&&c>b,"theme script, then study-world.css, then wordnest-ink.css");
   assert.ok(h.indexOf("</style>")<b,"WordNest's own CSS comes first so the ink look wins");
-  assert.match(h,/Kaisei\+Decol/);
-  assert.match(h,/Zen\+Maru\+Gothic/);
+  assert.doesNotMatch(h,/fonts\.googleapis/,"web fonts dropped (1 Dec 2026)");
 });
 test("WordNest colours follow the Study OS theme, not a private dark switch",()=>{
   const h=R("vocabloom/index.html");
