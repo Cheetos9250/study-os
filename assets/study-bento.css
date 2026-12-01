@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap");
 /* Bento · Pastel white (owner chose "D", 1 Dec 2026). Loaded LAST on a page to repaint it:
    white ground, soft blue-grey tiles, big rounded corners, no heavy ink frames or hatching.
    Accent = pink (one main action), second tone = light blue. Light + dark. No layout or data changes. */
@@ -11,7 +12,7 @@ html:root:root:root{
  --hatch:none;--hatch-ink:none;--dots:none;--halftone:transparent;
  --bw:1px;--r:22px;--r-s:12px;
  --ui:'Inter','IBM Plex Sans Thai','Sukhumvit Set',system-ui,-apple-system,sans-serif;
- --num:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;
+ --num:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;--heading:var(--num);--mono:var(--ui);
  --sh:0 1px 2px rgba(28,31,43,.04),0 6px 20px -12px rgba(60,80,140,.18);
 }
 @media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){
@@ -35,7 +36,7 @@ html:root:root:root[data-theme="dark"]{
 html,body{background:var(--bg)!important}
 body{font-family:var(--ui)}
 /* frames: soft hairlines instead of ink, everything rounded */
-.page *{border-color:var(--line)!important}
+body *:not(#studyNav *){border-color:var(--line)!important}
 .page :is(.box,.sb,.cont,.wng,.bk,.pomo,.exam,.subj,.cls,.tx-card,.clock,.hx){border-radius:var(--r)!important;box-shadow:var(--sh)}
 .page :is(button,select,input,.acts a,.sec-link,.moreBtn,.lk){border-radius:var(--r-s)!important}
 .page :is(.bar){border-color:transparent!important;background:var(--panel-2)!important}
@@ -60,3 +61,45 @@ h1,h2{letter-spacing:-.02em}
 #studyNav{--sn-hi:rgba(60,80,140,.07)!important;border-right:1px solid var(--line)}
 #studyNav .sn-tab[aria-current="page"]{border-radius:12px!important}
 .wng-add{background:var(--panel)!important;color:var(--text)!important}
+/* site-wide: drop the e-ink / manga decorations */
+h2::after,main>h2::after{height:1px!important;background:var(--line)!important;border:0!important;opacity:1!important}
+.bub{border-radius:var(--r)!important;border:0!important;background:transparent!important;padding:4px 0!important;text-align:left!important}
+.bub::before,.bub::after{display:none!important}
+.lead-panel,.lead-panel *{text-align:left}
+:is(.card,.panel,.lead-panel,.tile,.box){border-radius:var(--r)!important}
+.grid>.wide,.grid3>.wide{background:var(--panel)!important}
+.cls.now{background:var(--blue-soft)!important;color:var(--text)!important}.cls.now b{color:var(--text)!important}
+#studyNav{border-right-width:1px!important}
+/* ---- UX/UI polish for the Bento theme ---- */
+/* default cover (no own image): soft blue→pink instead of the manga burst; an own image still shows as is */
+#cover:not([style*="url"]){background:linear-gradient(140deg,#cfe4ff,#fbd3e6)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cover:not([style*="url"]){background:linear-gradient(140deg,#1b2a40,#3a1d2e)!important}}
+:root[data-theme="dark"] #cover:not([style*="url"]){background:linear-gradient(140deg,#1b2a40,#3a1d2e)!important}
+.cover{border-left:0!important;border-top:0!important}
+.hero{gap:10px;border:0!important;background:none!important;box-shadow:none!important}
+.hero>.hx{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh)}
+/* buttons: one pink main action; other "dark" buttons become soft blue */
+.acts a.main,.toolbar .primary,.btns .primary,.qg .qgo a:not(:first-child),.subj .acts a:first-child,.card .acts a:first-child,
+.seg [aria-pressed=true],.seg .on,[role=tab][aria-selected=true],button[aria-pressed=true]:not(.tab),.chips .on,.chip.on{
+ background:var(--blue-soft)!important;color:var(--text)!important;border-color:transparent!important}
+button,select,input,.acts a,.chip{border-width:1px!important;font-weight:700}
+button:hover,.acts a:hover{filter:brightness(.97)}
+:is(button,a,select,input):focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+/* pomodoro mascot: keep the friend, drop the comic frame */
+.pomo .mascot svg{color:var(--muted)}
+.bubble{border:0!important;background:var(--paper)!important;border-radius:99px!important;box-shadow:var(--sh)}
+.bubble::before,.bubble::after{display:none!important}
+.clock{border:0!important;border-radius:var(--r)!important;box-shadow:none!important}
+/* flashcards & quiz cards: one thin line, roomier */
+:is(.fc,.flash,.flip,.qcard,.question,.q-card,#card){border-width:1px!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important;outline:0!important}
+/* checkboxes, charts, tables */
+input[type=checkbox]{accent-color:var(--a10)}
+.plan input[type=checkbox]:checked,.row input[type=checkbox]:checked{background:var(--a10)!important}
+svg line[stroke="currentColor"],svg .axis line,svg .axis path{stroke:var(--line-strong)}
+table{border-collapse:separate;border-spacing:0}
+th,td{border-color:var(--line)!important}
+.tag,.badge,.jersey,.k{border-radius:99px!important}
+details{border-radius:var(--r)!important;border-style:dashed}
+.card[role=button]{border-width:1px!important;box-shadow:var(--sh)!important;outline:0!important;background:var(--paper)!important}
+.card[role=button]::before,.card[role=button]::after{display:none!important}
+#studyNav button[aria-pressed=true]{background:transparent!important}
