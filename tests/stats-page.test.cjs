@@ -30,8 +30,8 @@ test('Pomodoro history is a new backed-up key with a label and restore validatio
  assert.match(s,/if\(o\.lastEnd===end\)return;/,'one session counts once');
  assert.match(s,/logPomo\(endAt,m,psub\);(?:if\(m===25&&window\.StudyTodayX\)StudyTodayX\.sessionDone\(psub,endAt\);)?left=0;stop\(\);/);assert.match(s,/else if\(s\.endAt\)\{logPomo\(s\.endAt,mins,psub\);/);
 });
-test('Stats page is linked from the nav footer and cached for offline use',()=>{
- assert.match(read('scripts/study-nav.js'),/\{href:'stats\.html',label:'Stats',icon:'stats'\}/);
+test('Stats page left the menu (owner, 1 Dec 2026) and cached for offline use',()=>{
+ assert.doesNotMatch(read('scripts/study-nav.js'),/\{href:'stats\.html'/);
  assert.match(read('sw.js'),/'stats\.html'/);
  const s=read('stats.html');
  assert.match(s,/<script src="scripts\/study-stats\.js\?v=\d+"><\/script>/);

@@ -1,0 +1,1 @@
+- Stats left the menu; the page still opens by link.
