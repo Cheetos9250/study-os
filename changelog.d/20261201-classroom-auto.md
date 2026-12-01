@@ -1,0 +1,1 @@
+- Tasks from Classroom, automatic: the Classroom Apps Script pushes assignments to the progress Worker (POST /classroom, own token); Today lists open ones under Tasks and the calendar shows them on their due day. Read-only copy in studyos.classroomauto.v1 (cache, not progress).

@@ -131,7 +131,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=14">
+<link rel="stylesheet" href="assets/study-bento.css?v=15">
 </head>
 <body>
 <div class="page">
@@ -160,7 +160,8 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 </div>
 <script src="scripts/study-ics.js?v=1"></script>
 <script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=7"></script>
+<script src="scripts/study-classroom-auto.js?v=1" defer></script>
 <script src="scripts/study-nav.js?v=17"></script>
 <script>
 (function(){
@@ -168,6 +169,8 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 const T=window.StudyToday,$=s=>document.querySelector(s),HOME='studyos.home.v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(k){try{return localStorage.getItem(k);}catch{return null;}}
+/* open Classroom assignments cached by scripts/study-classroom-auto.js (read-only) */
+function classroomTasks(){try{const v=JSON.parse(read('studyos.classroomauto.v1')||'null');return v&&Array.isArray(v.tasks)?v.tasks.filter(t=>!t.done):[];}catch{return [];}}
 function homeTasks(){try{const v=JSON.parse(read(HOME)||'{}');return v&&Array.isArray(v.tasks)?v.tasks:[];}catch{return [];}}
 let settings=T.loadSettings(read(T.SETTINGS_KEY)),data={};
 function save(){try{localStorage.setItem(T.SETTINGS_KEY,JSON.stringify(settings));window.StudyCloud&&StudyCloud.dirty();$('#saveStatus').textContent='';return true;}catch{$('#saveStatus').textContent='Could not save (storage full).';return false;}}
@@ -179,7 +182,8 @@ let now=Date.now(),today=T.dayKey(now);const tp=parts(today);let vy=tp.y,vm=tp.m
 function itemsOn(iso){
  return T.classesOn(settings.timetable,iso).filter(x=>!x.skip).map(x=>({k:'c',text:x.start+'–'+x.end+' '+x.name}))
   .concat(settings.exams.filter(e=>e.date===iso).map(e=>({k:'e',text:e.title})))
-  .concat(homeTasks().filter(t=>t.date===iso).map(t=>({k:t.done?'d':'t',text:t.title+(t.done?' (done)':'')})));
+  .concat(homeTasks().filter(t=>t.date===iso).map(t=>({k:t.done?'d':'t',text:t.title+(t.done?' (done)':'')})))
+  .concat(classroomTasks().filter(t=>t.due&&t.due.slice(0,10)===iso).map(t=>({k:'t',text:t.title})));
 }
 function renderCal(){
  $('#calTitle').textContent=(innerWidth<420?MO[vm].slice(0,3):MO[vm])+' '+vy;
@@ -272,6 +276,7 @@ function renderLead(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(b){const t=document.getElementById(b.dataset.go);if(t)t.click();}});
 function render(){/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
 render();
+document.addEventListener('classroomauto',()=>render());
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(render);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){settings=T.loadSettings(read(T.SETTINGS_KEY));render();}});
 addEventListener('studycloud:applied',()=>{settings=T.loadSettings(read(T.SETTINGS_KEY));render();});

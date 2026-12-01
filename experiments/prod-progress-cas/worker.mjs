@@ -46,6 +46,21 @@ function json(value,status=200,revision){
  }
  return new Response(JSON.stringify(value),{status,headers:h});
 }
+const ISO_DUE=/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)?)?$/;
+function cleanClassroom(list){
+ if(!Array.isArray(list)||list.length>400)return null;
+ const out=[];
+ for(const t of list){
+  if(!record(t))return null;
+  const id=String(t.id||''),title=String(t.title||'').slice(0,160),course=String(t.course||'').slice(0,80);
+  const due=t.due==null?null:String(t.due),url=t.url==null?'':String(t.url);
+  if(!/^[A-Za-z0-9_-]{1,80}$/.test(id)||!title)return null;
+  if(due!==null&&!ISO_DUE.test(due))return null;
+  if(url&&!/^https:\/\/classroom\.google\.com\//.test(url))return null;
+  out.push({id,title,course,due,url,done:t.done===true});
+ }
+ return out;
+}
 function safeEqual(a,b){
  a=String(a||'');b=String(b||'');
  let diff=a.length^b.length;
@@ -128,8 +143,19 @@ export class ProductionProgressDO {
   if(op==='revoke'){const n=Object.keys(sess).length;for(const h of Object.keys(sess))delete sess[h];save();return json({ok:true,revoked:n},200);}
   return json({error:'Unknown endpoint'},404);
  }
+ // Classroom assignments (owner, 1 Dec 2026: "tasks add themselves"): the owner's Apps Script replaces the whole
+ // list; Study OS reads it. It is a copy of Classroom, not study progress, so it never touches the progress records.
+ async classroom(request){
+  if(request.method==='GET'){const v=this.ctx.storage.kv.get('classroom');return json(v||{at:0,tasks:[]},200);}
+  const body=await request.json().catch(()=>null);
+  const tasks=cleanClassroom(body&&body.tasks);
+  if(!tasks)return json({error:'Bad task list'},400);
+  this.ctx.storage.kv.put('classroom',{at:Date.now(),tasks});
+  return json({ok:true,count:tasks.length,open:tasks.filter(t=>!t.done).length},200);
+ }
  async fetch(request){
   const kind=request.headers.get('X-Progress-Subject');
+  if(kind==='classroom')return this.classroom(request);
   if(kind==='image')return this.image(request);
   if(kind==='pair')return this.pair(request);
   const initial=kind==='today'?initialToday:kind==='home'?initialHome:kind==='extra'?initialExtra:initialCourse;
@@ -203,6 +229,15 @@ export default {
   // The computer that wants to sign in has no key yet: start and poll need none (start only from the site itself).
   if(pm&&pm[1]==='start'){if(origin!==ORIGIN)return json({error:'Origin required'},403);return cors(await pairDO('start'));}
   if(pm&&pm[1]==='poll'){const t=request.headers.get('X-Pair-Poll')||'';if(!POLL_TOKEN.test(t))return cors(json({error:'Expired'},404));return cors(await pairDO('poll',{'X-Pair-Poll':t}));}
+  const classroomStub=()=>env.PROD_PROGRESS_DO.get(env.PROD_PROGRESS_DO.idFromName('vocabloom:production-progress:v1:classroom'));
+  const classroomInner=(method,body)=>new Request('https://do/classroom',{method,headers:{'X-Progress-Subject':'classroom','Content-Type':'application/json'},body});
+  if(url.pathname==='/classroom'&&request.method==='POST'){
+   const tok=String(env.CLASSROOM_PUSH_TOKEN||''),auth=request.headers.get('Authorization')||'';
+   if(tok.length<24||!hasDO)return json({error:'Not configured'},503);
+   if(!safeEqual(auth,'Bearer '+tok))return json({error:'Unauthorized'},401);
+   const raw=await request.text();if(raw.length>MAX_BYTES)return json({error:'Payload too large'},413);
+   return classroomStub().fetch(classroomInner('POST',raw));
+  }
   const given=request.headers.get('X-Sync-Key')||'';
   let full=keyOk&&safeEqual(given,env.PROGRESS_SYNC_KEY),session=false;
   if(!full&&keyOk&&hasDO&&SESSION_TOKEN.test(given))session=(await pairDO('check',{'X-Session-Token':given})).status===200;
@@ -222,6 +257,11 @@ export default {
     state:writesEnabled?'writes-enabled':'read-only',
     subjects:SUBJECTS
    },200));
+  if(url.pathname==='/classroom'){
+   if(request.method!=='GET')return cors(json({error:'Method not allowed'},405));
+   if(!hasDO)return cors(json({error:'Not configured'},503));
+   return cors(await classroomStub().fetch(classroomInner('GET')));
+  }
   const im=url.pathname.match(/^\/img\/([a-f0-9]{32})$/);
   if(im){
    if(request.method==='PUT'&&!writesEnabled)
