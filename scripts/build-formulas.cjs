@@ -39,13 +39,16 @@ for (const [c, name] of COURSES) {
     });
     if (s.tip && /^[^,;]{0,40}=[^;]*$/.test(s.tip) && !/\d/.test(s.tip.split('=')[0])) add({ ch: s.cat, title: 'Tip', formula: clean(s.tip), src: 'sum', ref: s.h });
   });
-  const order = D.cats.map(x => x[0]);
+  /* chapters only on slides (owner, 1 Dec 2026): e.g. Math 1–2 (midterm), Eco micro 005–006 */
+  const all = [...((SLIDES.cats || {})[c] || []), ...D.cats], rank = (x, i) => /^c\d+$/.test(x[0]) ? +x[0].slice(1) : 1000 + i;
+  const cats = all.map((x, i) => [x, rank(x, i)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  const order = cats.map(x => x[0]);
   /* formulas typed from the teacher's slide PDFs (data/formulas-slides.json) go first in their chapter */
   const extra = (SLIDES[c] || []).map(e => ({ ch: e.ch, title: e.title, formula: e.formula, src: 'slide', ref: e.ref }));
   extra.forEach(e => { if (!order.includes(e.ch)) throw new Error('bad chapter ' + e.ch); });
   list.unshift(...extra);
   list.sort((a, b) => order.indexOf(a.ch) - order.indexOf(b.ch));
-  out.courses[c] = { name, cats: D.cats, items: list };
+  out.courses[c] = { name, cats, items: list };
 }
 fs.writeFileSync(path.join(root, 'data/formulas.json'), JSON.stringify(out, null, 1) + '\n');
 for (const c in out.courses) console.log(c, out.courses[c].items.length);

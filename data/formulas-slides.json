@@ -1,21 +1,293 @@
 {
  "note": "Typed from the teacher's slide PDFs in Drive folder 'สไลด์เรียน' (27 Nov 2026). Only formulas written on the slides.",
  "eco": [
-  {"ch":"g","title":"GDP (expenditure approach)","formula":"GDP = C + I + G + (X − M)\nC = households · I = firms (gross private domestic investment) · G = government · X = exports · M = imports","ref":"Measuring a Nation's Output.pdf"},
-  {"ch":"g","title":"Net exports","formula":"Net exports = Exports − Imports","ref":"Measuring a Nation's Output.pdf"},
-  {"ch":"g","title":"Real GDP","formula":"Real GDP = Nominal GDP ÷ GDP chain price index (GDP deflator) × 100","ref":"Measuring a Nation's Output.pdf"},
-  {"ch":"b","title":"What causes business cycles","formula":"Real GDP = C + I + G + (X − M)","ref":"Business Cycle and Unemployment.pdf"},
-  {"ch":"b","title":"Unemployment rate","formula":"Unemployment rate = (Unemployed ÷ Civilian labor force) × 100","ref":"Business Cycle and Unemployment.pdf"},
-  {"ch":"b","title":"Full employment (natural rate)","formula":"Natural rate of unemployment = Frictional + Structural\n(about 5% = 3% frictional + 2% structural)","ref":"Business Cycle and Unemployment.pdf"},
-  {"ch":"i","title":"CPI","formula":"CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100","ref":"Inflation.pdf"},
-  {"ch":"i","title":"Annual inflation rate","formula":"Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100","ref":"Inflation.pdf"},
-  {"ch":"i","title":"Real income","formula":"Real income = Nominal income ÷ CPI (as decimal, or CPI/100)","ref":"Inflation.pdf"},
-  {"ch":"d","title":"GDP per capita","formula":"GDP per capita = GDP ÷ Total population","ref":"Growth and Development.pdf"},
-  {"ch":"f","title":"Marginal propensity to consume (MPC)","formula":"MPC = Change in consumption spending ÷ Change in income","ref":"Fiscal Policy.pdf"},
-  {"ch":"f","title":"MPC and MPS","formula":"MPC + MPS = 1","ref":"Fiscal Policy.pdf"},
-  {"ch":"f","title":"Spending multiplier","formula":"Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS","ref":"Fiscal Policy.pdf"},
-  {"ch":"f","title":"Tax multiplier","formula":"Tax multiplier = 1 − Spending multiplier\n(MPC 0.75 → spending multiplier 4 → tax multiplier −3)","ref":"Fiscal Policy.pdf"},
-  {"ch":"n","title":"M1 (money supply)","formula":"M1 = Currency + Checkable deposits","ref":"Monetary Policy.pdf"},
-  {"ch":"n","title":"M2 (money supply)","formula":"M2 = M1 + Savings deposits + Small time deposits (less than $100,000)","ref":"Monetary Policy.pdf"}
+  {
+   "ch": "g",
+   "title": "GDP (expenditure approach)",
+   "formula": "GDP = C + I + G + (X − M)\nC = households · I = firms (gross private domestic investment) · G = government · X = exports · M = imports",
+   "ref": "Measuring a Nation's Output.pdf"
+  },
+  {
+   "ch": "g",
+   "title": "Net exports",
+   "formula": "Net exports = Exports − Imports",
+   "ref": "Measuring a Nation's Output.pdf"
+  },
+  {
+   "ch": "g",
+   "title": "Real GDP",
+   "formula": "Real GDP = Nominal GDP ÷ GDP chain price index (GDP deflator) × 100",
+   "ref": "Measuring a Nation's Output.pdf"
+  },
+  {
+   "ch": "b",
+   "title": "What causes business cycles",
+   "formula": "Real GDP = C + I + G + (X − M)",
+   "ref": "Business Cycle and Unemployment.pdf"
+  },
+  {
+   "ch": "b",
+   "title": "Unemployment rate",
+   "formula": "Unemployment rate = (Unemployed ÷ Civilian labor force) × 100",
+   "ref": "Business Cycle and Unemployment.pdf"
+  },
+  {
+   "ch": "b",
+   "title": "Full employment (natural rate)",
+   "formula": "Natural rate of unemployment = Frictional + Structural\n(about 5% = 3% frictional + 2% structural)",
+   "ref": "Business Cycle and Unemployment.pdf"
+  },
+  {
+   "ch": "i",
+   "title": "CPI",
+   "formula": "CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100",
+   "ref": "Inflation.pdf"
+  },
+  {
+   "ch": "i",
+   "title": "Annual inflation rate",
+   "formula": "Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100",
+   "ref": "Inflation.pdf"
+  },
+  {
+   "ch": "i",
+   "title": "Real income",
+   "formula": "Real income = Nominal income ÷ CPI (as decimal, or CPI/100)",
+   "ref": "Inflation.pdf"
+  },
+  {
+   "ch": "d",
+   "title": "GDP per capita",
+   "formula": "GDP per capita = GDP ÷ Total population",
+   "ref": "Growth and Development.pdf"
+  },
+  {
+   "ch": "f",
+   "title": "Marginal propensity to consume (MPC)",
+   "formula": "MPC = Change in consumption spending ÷ Change in income",
+   "ref": "Fiscal Policy.pdf"
+  },
+  {
+   "ch": "f",
+   "title": "MPC and MPS",
+   "formula": "MPC + MPS = 1",
+   "ref": "Fiscal Policy.pdf"
+  },
+  {
+   "ch": "f",
+   "title": "Spending multiplier",
+   "formula": "Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS",
+   "ref": "Fiscal Policy.pdf"
+  },
+  {
+   "ch": "f",
+   "title": "Tax multiplier",
+   "formula": "Tax multiplier = 1 − Spending multiplier\n(MPC 0.75 → spending multiplier 4 → tax multiplier −3)",
+   "ref": "Fiscal Policy.pdf"
+  },
+  {
+   "ch": "n",
+   "title": "M1 (money supply)",
+   "formula": "M1 = Currency + Checkable deposits",
+   "ref": "Monetary Policy.pdf"
+  },
+  {
+   "ch": "n",
+   "title": "M2 (money supply)",
+   "formula": "M2 = M1 + Savings deposits + Small time deposits (less than $100,000)",
+   "ref": "Monetary Policy.pdf"
+  },
+  {
+   "ch": "c5",
+   "title": "Marginal utility",
+   "formula": "MU = ΔTU ÷ ΔQ",
+   "ref": "005Consumer_ Consumer Choice_S.pdf"
+  },
+  {
+   "ch": "c5",
+   "title": "Marginal utility per dollar",
+   "formula": "MU per $ = MU of good A ÷ Price of good A\ne.g. 32 ÷ $0.50 = 64 utils per dollar",
+   "ref": "005Consumer_ Consumer Choice_S.pdf"
+  },
+  {
+   "ch": "c5",
+   "title": "Consumer equilibrium (2 goods)",
+   "formula": "MUA ÷ PA = MUB ÷ PB   (spend the whole budget)",
+   "ref": "005Consumer_ Consumer Choice_S.pdf"
+  },
+  {
+   "ch": "c5",
+   "title": "Budget line",
+   "formula": "I = PX·X + PY·Y",
+   "ref": "005Consumer_ Consumer Choice_S.pdf"
+  },
+  {
+   "ch": "c5",
+   "title": "Single good with a price",
+   "formula": "Stop where MB = P",
+   "ref": "005Consumer_ Consumer Choice_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Profit",
+   "formula": "Profit = Total revenue − Total cost",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Total cost",
+   "formula": "Total cost = Explicit cost + Implicit cost",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Accounting vs economic profit",
+   "formula": "Accounting profit = TR − Explicit costs\nEconomic profit = TR − (Explicit + Implicit costs)",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Marginal product of labor",
+   "formula": "MPL = ΔQ ÷ ΔL",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Average product",
+   "formula": "AP = TP ÷ L",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Total cost (short run)",
+   "formula": "TC = TFC + TVC",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Average costs",
+   "formula": "AFC = TFC ÷ Q · AVC = TVC ÷ Q · ATC = TC ÷ Q\nATC = AFC + AVC",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Marginal cost",
+   "formula": "MC = ΔTC ÷ ΔQ",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  },
+  {
+   "ch": "c6",
+   "title": "Revenue",
+   "formula": "TR = P × Q · MR = ΔTR ÷ ΔQ · AR = TR ÷ Q",
+   "ref": "006Producer_Production and Cost_S.pdf"
+  }
+ ],
+ "cats": {
+  "math": [
+   [
+    "c1",
+    "01 Arithmetic"
+   ],
+   [
+    "c2",
+    "02 Algebra"
+   ]
+  ],
+  "eco": [
+   [
+    "c5",
+    "Micro · 005 Consumer Choice"
+   ],
+   [
+    "c6",
+    "Micro · 006 Production & Cost"
+   ]
+  ]
+ },
+ "math": [
+  {
+   "ch": "c1",
+   "title": "Order of operations",
+   "formula": "1) Parentheses → 2) Exponents → 3) × and ÷ left to right → 4) + and − left to right\ne.g. 6 ÷ 3 + 4 × 2 = 2 + 8 = 10",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Mixed number ↔ improper fraction",
+   "formula": "Improper → mixed: divide numerator by denominator; remainder over the denominator (20/3 = 6 2/3)\nMixed → improper: (whole × denominator + numerator) / denominator (6 2/3 = (6×3+2)/3 = 20/3)",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Multiplying fractions",
+   "formula": "a/b × c/d = (a × c) / (b × d)",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Dividing fractions (invert and multiply)",
+   "formula": "a/b ÷ c/d = a/b × d/c\ne.g. 2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Adding / subtracting fractions",
+   "formula": "Same denominator: add or subtract the numerators (5/9 + 2/9 = 7/9)\nDifferent: change to the LCD first (1/2 + 1/3 = 3/6 + 2/6 = 5/6)",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Lowest common denominator (LCD)",
+   "formula": "Prime-factor each denominator; take each prime with its largest exponent; LCD = their product\ne.g. 6 = 2 × 3, 4 = 2² → LCD = 2² × 3 = 12",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c1",
+   "title": "Exponent",
+   "formula": "10³ = 10 × 10 × 10 = 1000 (base 10, exponent 3)",
+   "ref": "Chapter 1-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Subtracting integers",
+   "formula": "a − b = a + (−b)   (add the opposite)\ne.g. 7 − 10 = 7 + (−10) = −3",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Signs when multiplying / dividing",
+   "formula": "Pos × Pos = + · Neg × Neg = + · Pos × Neg = − · Neg × Pos = −  (same for ÷)",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Absolute value",
+   "formula": "|6| = |−6| = 6   (distance from 0)",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Addition law of exponents",
+   "formula": "bᵐ × bⁿ = bᵐ⁺ⁿ\ne.g. x² · x³ = x⁵",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Distributive property",
+   "formula": "a(b + c) = ab + ac",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Multiplying binomials",
+   "formula": "(2x + 3)(3x + 5) = 6x² + 10x + 9x + 15 = 6x² + 19x + 15",
+   "ref": "Chapter 2-1-2026.pdf"
+  },
+  {
+   "ch": "c2",
+   "title": "Inequalities: flip the sign",
+   "formula": "Multiply or divide both sides by a negative number → reverse the inequality\nAdding/subtracting or ×/÷ by a positive number keeps it",
+   "ref": "Chapter 2-1-2026.pdf"
+  }
  ]
 }

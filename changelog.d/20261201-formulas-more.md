@@ -1,0 +1,1 @@
+- Formulas: added Math ch1–2 and Economics consumer/producer formulas from the teachers' slides; Formulas is back in the sidebar.
