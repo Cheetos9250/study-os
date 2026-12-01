@@ -15,7 +15,7 @@
   /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
      Share with Gemini and Feedback left the menu (pages still open by link). */
   {href:'calendar.html',label:'Calendar',icon:'calendar'},
-  {href:'hub.html#archive',label:'Archive',icon:'archive'},
+  {href:'archive.html',label:'Archive',icon:'archive'},
   /* Back up / Restore left the menu (owner, 1 Dec 2026): pages stay, cloud sync covers it */
  ];
  var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();

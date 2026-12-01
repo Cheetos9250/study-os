@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Study OS — subjects and chapters">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study OS">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+<title>Archive — Study OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
+.container{max-width:1040px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-right)) 90px max(18px,env(safe-area-inset-left))}
+.ar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px}
+.ar .c{background:var(--panel,#f5f7fb);border-radius:22px;padding:18px}
+.ar h3{margin:0 0 8px}
+.ar a{display:inline-flex;align-items:center;min-height:40px;margin-right:14px;font-weight:700;color:var(--accent,#ec4899);text-decoration:none}
+.why{opacity:.75;margin:4px 0 0}
+</style>
+<link rel="stylesheet" href="assets/study-world.css?v=10">
+<script src="scripts/study-theme.js?v=7"></script>
+<script src="scripts/study-accent.js?v=2"></script>
+<link rel="stylesheet" href="assets/study-eink-base.css?v=1">
+<link rel="stylesheet" href="assets/study-accent.css?v=3">
+<link rel="stylesheet" href="assets/study-bento.css?v=19">
+</head>
+<body>
+<div class="container"><main>
+<h1>Archive</h1>
+<p class="why">Finished courses (final exam passed). Everything is kept; open them any time.</p>
+<div id="ar" class="ar"><p>Loading…</p></div>
+</main></div>
+<script src="scripts/study-today.js?v=3"></script>
+<script src="scripts/study-cloud.js?v=7"></script>
+<script src="scripts/study-nav.js?v=18"></script>
+<script>
+(function(){'use strict';
+const T=window.StudyToday,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=(c,tab)=>c.page+'?tab='+tab;
+const A=T.COURSES.filter(c=>T.archived().has(c.key));
+document.getElementById('ar').innerHTML=A.length?A.map(c=>'<div class="c"><h3>'+esc(c.name)+'</h3><a href="'+link(c,'sum')+'">Summary</a><a href="'+link(c,'prac')+'">Practice</a><a href="hub.html#'+c.key+'">Lessons</a></div>').join(''):'<p>No finished courses yet.</p>';
+})();
+</script>
+</body>
+</html>
