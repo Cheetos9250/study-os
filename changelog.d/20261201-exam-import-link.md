@@ -1,0 +1,1 @@
+- Calendar: exam schedule import link (calendar.html#exams=…) and an Import from link button. Add-only: existing exams are never changed or removed.
