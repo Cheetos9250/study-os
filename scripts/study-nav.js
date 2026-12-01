@@ -15,8 +15,7 @@
   /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
      Share with Gemini and Feedback left the menu (pages still open by link). */
   {href:'calendar.html',label:'Calendar',icon:'calendar'},
-  {href:'progress-backup.html',label:'Back up',icon:'backup'},
-  {href:'progress-restore.html',label:'Restore',icon:'restore'}
+  /* Back up / Restore left the menu (owner, 1 Dec 2026): pages stay, cloud sync covers it */
  ];
  var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
  // Course pages show one mode (?tab=cards|sum|prac); highlight the matching section.
