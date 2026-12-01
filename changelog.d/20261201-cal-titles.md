@@ -1,0 +1,1 @@
+- Calendar: each day now shows its exam and task titles (up to 2, then +n); phones keep the dots.
