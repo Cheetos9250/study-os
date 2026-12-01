@@ -35,9 +35,10 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 
 Read the matching section of **`docs/agents-reference.md`** before you change a page, a storage key or sync. It has the full page table, every localStorage key, the sync/Worker status and the open items.
 
-- Pages: `index.html` Today · `flashcards.html` · `practice.html` · `hub.html` Lessons · `calendar.html` · `mock.html` · `je-drill.html` · `mistakes.html` · `stats.html` · `tutor.html` AI tutor · `gemini.html` · `classroom.html` · `grades.html` · `pdf-sets.html` · `excel.html` · `feedback.html` · `progress-backup.html` / `progress-restore.html` · `vocabloom/` WordNest.
+- Pages: `index.html` Today · `flashcards.html` · `practice.html` · `hub.html` Lessons · `calendar.html` · `mock.html` · `je-drill.html` · `mistakes.html` · `stats.html` · `tutor.html` AI tutor (hidden from the menu, 1 Dec 2026) · `formulas.html` · `archive.html` · `cycle.html` · `gemini.html` · `classroom.html` · `grades.html` · `pdf-sets.html` · `excel.html` · `feedback.html` · `progress-backup.html` / `progress-restore.html` · `vocabloom/` Language OS (was WordNest; folder and storage keys keep the `vocabloom` name).
+- Menu (1 Dec 2026): Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Other pages open by link only.
 - Course pages `acc/eco/math/eng/zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
-- Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-world.css` + `study-eink-*.css` (look, see `DESIGN.md`).
+- Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (Bento look, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).
 - Every localStorage key that holds progress is in `scripts/study-progress-backup.js` `KEYS` (rule 2). Key list with meanings: `docs/agents-reference.md`.
 - Workers (`workers/`, `experiments/prod-progress-cas/`) are live services: deploy only through their workflows and only after the owner says yes (rule 5).
 - Notion is retired (15 Nov 2026): do not re-add Notion loading.
@@ -53,4 +54,4 @@ node tests/auto-sync-browser.cjs
 
 - CI workflows live in `.github/workflows/`.
 - Some browser tests need WebKit, which may be missing locally. CI runs them.
-- Browser tests reach English and Chinese course pages directly, because the home page links languages to WordNest.
+- Browser tests reach English and Chinese course pages directly, because the home page links languages to Language OS.

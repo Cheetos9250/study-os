@@ -9,28 +9,31 @@
 ## เริ่มเซสชันใหม่ — วางข้อความนี้
 > อ่าน AGENTS.md กับ HANDOFF.md ใน repo นี้ แล้วทำงานต่อจากหัวข้อ "สถานะล่าสุด" ตอบเป็นไทยสั้นๆ ห้ามใส่ความลับใน repo หรือแชต
 
-## สถานะล่าสุด (อัปเดต 26 พ.ย. 2026)
+## สถานะล่าสุด (อัปเดต 1 ธ.ค. 2026)
 > **สถานะรวมทุกระบบอยู่ที่ไฟล์เดียว: `STATUS.md` ใน repo private `second-brain` ของเจ้าของ** — อ่านก่อนเริ่ม และอัปเดตที่นั่นเมื่อจบงาน. ที่นี่เก็บแค่รายละเอียดของ Study OS
 
-**เสร็จและใช้งานได้ (merge แล้ว):**
-- Gemini อ่านข้อมูลได้แบบอ่านอย่างเดียว: Worker `study-os-gemini-mcp` + Apps Script ทำ Doc/Sheet (PR #216, #217)
-- Drive question inbox (PR #233, #234)
-- Ask-Gemini Worker `study-os-ask-gemini` (ให้ Claude เรียก Gemini) — โค้ด merge แล้ว PR #238–#240
+**1 ธ.ค. 2026: หน้าตาใหม่ทั้งเว็บ = Bento พาสเทลขาว** (`assets/study-bento.css`, อ่าน `DESIGN.md`) แล้วเจ้าของขอให้ "สะอาดที่สุด": ซ่อนของรก (ปก, Ask AI/AI tutor, Stats/Back up ในเมนู, Pinned formulas, เสียง Pomodoro, + New word ฯลฯ — ข้อมูลไม่หาย). รายการเต็ม: หัวข้อแรกของ `docs/agents-reference.md`
+- WordNest เปลี่ยนชื่อเป็น **Language OS** (#324; โฟลเดอร์ `vocabloom/` และ key เดิม)
+- วิชาที่สอบจบแล้วย้ายไป **Archive** (`archive.html`, #282/#318); `/digest` ส่ง `finished: true` (#281, Gemini MCP Worker deploy แล้ว 30 พ.ย.)
+- งาน Google Classroom ขึ้น Today/Calendar เอง (#299/#300): Apps Script → progress Worker `POST /classroom` (deploy แล้ว 1 ธ.ค.)
+- หน้าใหม่: Formulas (`formulas.html`), Cycle problem (`cycle.html`)
+
+**เสร็จและใช้งานได้ก่อนหน้า:** Gemini อ่านข้อมูลแบบอ่านอย่างเดียว (Worker `study-os-gemini-mcp`, #216/#217), Drive question inbox (#233/#234)
 
 **ค้างอยู่ (ต้องให้ผู้ใช้ทำ):**
-- รัน workflow **Deploy Ask-Gemini** แล้วพิมพ์ `DEPLOY` (รอบก่อน #1–2 ล้มเพราะ Gemini 503/524; แก้แล้วใน #239–240) — ต้องถามผู้ใช้ก่อน deploy
-- เพิ่ม custom connector ใน claude.ai (ผู้ใช้ทำเอง ใช้ token จาก GitHub Secret `CLAUDE_MCP_TOKEN`; ห้ามขอ token ในแชต)
+- Ask-Gemini Worker `study-os-ask-gemini`: โค้ด merge แล้ว (#238–#240) แต่ **ยังไม่ deploy สำเร็จ** (รันล่าสุด 26 พ.ย. ล้ม 2 ครั้ง) — ถามผู้ใช้ก่อนรัน workflow **Deploy Ask-Gemini** อีกครั้ง. ตอนนี้ปุ่ม Ask AI ถูกซ่อนอยู่แล้ว จึงไม่เร่ง
+- PR ที่เปิดค้าง: #68 (เฉลยตำรา, รอเจ้าของตัดสินใจ), #218, #232, #257–#266 (ฟีเจอร์ก่อนเปลี่ยนเป็น Bento; ต้องเช็กว่ายังเข้ากับหน้าตาใหม่ไหม ก่อน merge หรือปิด — ถามเจ้าของ), #325 (หลักออกแบบใน AGENTS.md)
 
 ## การตัดสินใจ 29 พ.ย. 2026 (ระบบรวมของผู้ใช้)
 ยังไม่ได้แก้โค้ดตามนี้ — ถามผู้ใช้ก่อนเริ่มแต่ละข้อ
-- **VocaBLoom แยกเป็น repo ของตัวเอง** (ย้ายออกจาก `vocabloom/`). ต้องใช้ progress Worker ตัวเดิมต่อ ห้ามทำให้ข้อมูลที่ sync ไว้หาย: copy ไป repo ใหม่ให้ใช้งานได้ก่อน แล้วค่อยถอดออกจาก repo นี้
+- **VocaBLoom (ตอนนี้ชื่อ Language OS) แยกเป็น repo ของตัวเอง** (ยังไม่ได้ทำ) (ย้ายออกจาก `vocabloom/`). ต้องใช้ progress Worker ตัวเดิมต่อ ห้ามทำให้ข้อมูลที่ sync ไว้หาย: copy ไป repo ใหม่ให้ใช้งานได้ก่อน แล้วค่อยถอดออกจาก repo นี้
 - **ไม่ใช้ Anki และไม่ใช้ Notion** (ยืนยัน Notion retired ตามเดิม)
-- Life OS จะเล็กลง (แยก Money OS / คลังคลิป ออก) — สัญญา ecosystem/v1 (`/plan`, `/digest`) ยังใช้เหมือนเดิม
+- Life OS จะเล็กลง (แยก Money OS / คลังคลิป ออก; เริ่มแล้ว 1 ธ.ค. ใน repo ของมันเอง) — สัญญา ecosystem/v1 (`/plan`, `/digest`) ยังใช้เหมือนเดิม
 - Google Drive จัดเป็น PARA แล้ว (`01_Projects/<ปี>-<เทอม> Semester/<วิชา>` ฯลฯ). โฟลเดอร์ **`Study OS Questions` และ `Study OS for Gemini` ยังอยู่ที่ root — ห้ามเปลี่ยนชื่อ** (`workers/inbox/study-os-inbox.gs` หาโฟลเดอร์ Questions ด้วยชื่อ)
 - มี Apps Script ใหม่ในบัญชีมหาวิทยาลัยที่ copy ไฟล์จาก Google Classroom เข้าโฟลเดอร์วิชาใน Drive ทุก 6 ชม. (อยู่นอก repo)
 
 ## งานที่เปิดอยู่
-ดู [TASKS.md](TASKS.md) และหัวข้อ "Open items" ใน AGENTS.md (เช่น PR #68 รอผู้ใช้ตัดสินใจ)
+ดู [TASKS.md](TASKS.md) (ค้าง: ข้อ 13 PR #68, ข้อ 26 แชร์ชุดควิซ — ทั้งคู่รอเจ้าของ) และหัวข้อ open items ท้าย `docs/agents-reference.md`
 
 ## ปัญหาที่รู้แล้ว
 - Gemini API ช่วงที่คนใช้เยอะตอบ 429/5xx/524 → Worker retry/fallback ไว้แล้ว
