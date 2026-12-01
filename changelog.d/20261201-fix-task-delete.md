@@ -1,0 +1,1 @@
+- Fix: tapping the × icon on a task now deletes it (the tap landed on the icon, not the button).
