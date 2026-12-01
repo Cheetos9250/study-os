@@ -1,0 +1,1 @@
+- Cover removed from Today; system fonts (instant load, no web-font download); light tap feedback and smooth scrolling.
