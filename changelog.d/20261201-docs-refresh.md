@@ -1,0 +1,1 @@
+- Docs brought up to 1 Dec 2026: DESIGN.md describes the Bento look; AGENTS.md, docs/agents-reference.md, PRODUCT.md, docs/ecosystem.md and HANDOFF.md cover Language OS, Archive, Formulas, Classroom auto and what is hidden; PROJECT.md and PROGRESS.md marked historical.

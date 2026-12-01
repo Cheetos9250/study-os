@@ -28,11 +28,11 @@ Built around one student's real semester: their exam dates and syllabus scope dr
 - Daily ritual: open Today, check classes and countdowns, tick plan items, start a Pomodoro, jump into cards or a quiz.
 - Short review bursts on an iPad held in hand or on a desk; touch is the main input.
 - Static site on GitHub Pages; all personal data stays in the browser (localStorage). Backup/restore moves data between devices.
-- Course pages (`acc/eco/math/eng/zh.html`) and WordNest (`vocabloom/`) are separate surfaces with their own engines.
+- Course pages (`acc/eco/math/eng/zh.html`) and Language OS (`vocabloom/`, formerly WordNest) are separate surfaces with their own engines.
 
 ## Capabilities and Constraints
 
-- Pages in scope for the current redesign: Today (`index.html`), Flashcards, Practice, Lessons (`hub.html`), Calendar, Grades, and the shared navigation (`scripts/study-nav.js`).
+- Core pages: Today (`index.html`), Flashcards, Practice, Lessons (`hub.html`), Calendar, Grades, and the shared navigation (`scripts/study-nav.js`).
 - Static HTML/CSS/vanilla JS; no build step. Shared scripts: `study-nav.js`, `study-theme.js` (auto/dark/light), `study-today.js`, `study-grades.js`.
 - Must keep every function, data key and storage behaviour (see AGENTS.md). Never lose study progress.
 - Must work at iPad landscape (1180×820), portrait (820×1180) and phone (390×844), in dark and light themes, with no horizontal overflow.
@@ -41,8 +41,9 @@ Built around one student's real semester: their exam dates and syllabus scope dr
 
 ## Brand Commitments
 
-- Name: "Study OS". "WordNest" is the language-learning destination.
-- Personalisation the owner chose and must keep: the Today cover image and page icon (local images, animated GIFs, https or Google Drive links), per-subject card images, and the Pomodoro timer.
+- Name: "Study OS". "Language OS" (formerly WordNest) is the language-learning destination.
+- Look (1 Dec 2026): Bento pastel white, one pink accent, device font (`DESIGN.md`). Owner principle: easy to use, clean, easy on the eyes, friendly; hide rather than add.
+- The Pomodoro timer stays. The Today cover image and per-subject card images are hidden since 1 Dec 2026 (owner asked for the cleanest page); their saved data stays.
 
 ## Evidence on Hand
 

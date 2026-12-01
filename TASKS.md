@@ -160,13 +160,13 @@ The owner asked for these in three rounds. Round 1 helps the finals (Accounting 
 
 ### 14. Cram Mode (Thai: โหมดอัดก่อนสอบ)
 
-Status: done (#171)
+Status: done (#171) — Cram Mode buttons removed 1 Dec 2026 (#284, owner); `?cram=1` still works
 
 One page per subject for the last 24 hours before an exam: the questions answered wrong (and low review boxes), each with its right answer and explanation, plus the pinned formulas and the note cards (task 16). Read-only; never changes answers.
 
 ### 15. Pinned formulas (Thai: ปักหมุดสูตร)
 
-Status: done (#171)
+Status: done (#171) — Pinned panel hidden 1 Dec 2026 (#320); the Formulas page has them all, pins stay saved
 
 Pin formulas and journal-entry rules per subject, shown at the top of Practice and on Cram Mode. Store them in the backed-up, synced notes (`studyos.notes.v1`, key `<course>:pins`); no new storage key.
 
@@ -218,7 +218,7 @@ On Stats: this week's questions, accuracy change per subject, and chapters that 
 
 ### 23. Pomodoro sounds and per-subject time (Thai: เสียงฝนและเวลาแยกวิชา)
 
-Status: done (#173)
+Status: done (#173) — sound and subject pickers hidden 1 Dec 2026 (#296, #305)
 
 Rain / white-noise sound during Pomodoro (generated in the browser, no downloads), and minutes per subject in Stats.
 
@@ -230,7 +230,7 @@ Ctrl+K / Cmd+K opens search; tags such as `#ออกสอบชัวร์`, 
 
 ### 25. Warm paper theme and read-aloud (Thai: ธีมถนอมสายตาและอ่านออกเสียง)
 
-Status: done (#174)
+Status: done (#174) — Warm paper removed 1 Dec 2026 (#293)
 
 A warm paper colour theme for night reading, and a button that reads a lesson summary aloud (browser speech).
 
@@ -324,7 +324,7 @@ Status: done
 
 A link on every wrong multiple-choice answer (course pages, Cram Mode, mock exam, Mistakes) that opens the AI tutor with the question, my answer and the right one filled in. Nothing is sent until Send.
 
-Status: done
+Status: done — every Ask AI entry point hidden 1 Dec 2026 (#308)
 
 ### 41. Mistake notebook (Thai: สมุดรวมข้อที่ผิด)
 

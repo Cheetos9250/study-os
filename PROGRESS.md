@@ -1,5 +1,7 @@
 # Study OS progress
 
+> **Historical record (Nov 2026).** Kept for reference; it may not match the site now. Current state: [HANDOFF.md](HANDOFF.md), [AGENTS.md](AGENTS.md), `docs/agents-reference.md`; recent changes: `changelog.d/`.
+
 ## Accounting textbook reader usability improvements (2026-11-13; PR #64)
 - The reader defaults to all four question types, and its search finds questions by identifier/title across all studied Chapters 1–9 even if another chapter/type is selected (e.g. P-6-2B).
 - Remembers the last question separately from the previous answer/status storage and reopens it after reload.

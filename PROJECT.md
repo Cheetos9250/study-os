@@ -1,5 +1,7 @@
 # Study OS
 
+> **Historical record (Nov 2026).** Kept for reference; it may not match the site now. Current state: [HANDOFF.md](HANDOFF.md), [AGENTS.md](AGENTS.md), `docs/agents-reference.md`; recent changes: `changelog.d/`.
+
 Study OS provides course flashcards, lesson summaries, practice questions and local learning-progress tracking. VocaBloom remains a separate language-learning destination.
 
 ## Available basic workflow
