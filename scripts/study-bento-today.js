@@ -27,7 +27,7 @@ function build(){
  var d=data();
  var gl=document.getElementById('bt-goal');gl.innerHTML='<small>Today\'s goal</small><span class="bt-row"><button type="button" class="bt-set" aria-label="Daily goal: '+d.g+' questions. Change">Goal '+d.g+'</button>'+ring(d.done,d.g)+'</span>';
  gl.querySelector('.bt-set').onclick=function(){var b=document.getElementById('qGoalSet');if(b){b.click();build();}};
- var du=document.getElementById('bt-due');du.href='practice.html';du.innerHTML='<small>Review due</small><b>'+d.due+'</b>';
+ var du=document.getElementById('bt-due');var rv=document.querySelector('.sb.sb-rev');du.href=rv?rv.getAttribute('href'):'practice.html';du.innerHTML='<small>Review due</small><b>'+d.due+'</b>';
  var st=document.getElementById('bt-streak');st.href='stats.html';st.innerHTML='<small>Streak</small><b>'+d.streak+'<i> '+(d.streak===1?'day':'days')+'</i></b>';
  var td=document.getElementById('bt-today');td.href='stats.html';td.innerHTML='<small>Answered today</small><b>'+d.done+'</b>';
 }

@@ -1,0 +1,1 @@
+- Today: the separate Quiz review tile is gone (the Review due tile shows the same number and now opens the review).
