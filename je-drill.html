@@ -40,7 +40,7 @@
 h2{font-size:20px;margin:0 0 8px}
 /* clean look (owner, 1 Dec 2026): no intro text, no chapter tag or hint button (Show answer has the hint),
    no Date column (dates are not checked here), chapter chips without a box */
-.page>.lead,.jd-meta,#jdHint,#jeBox .je-h,.jd-empty{display:none!important}
+.page>.lead,.jd-meta,#jdHint,#jeBox .je-h,.jd-empty,#score,#jeBox [data-add]{display:none!important} /* + no score panel, no Add line: 5 lines are enough for every drill */
 .panel.jd-chips{background:none!important;border:0!important;padding:0!important;margin:10px 0 4px!important}
 #jeBox.je{border:0;padding:0;margin:4px 0}
 #jeBox .je-row .d,#jeBox .je-head span:first-child{display:none}
@@ -65,7 +65,7 @@ h2{font-size:20px;margin:0 0 8px}
 <main id="app"><p class="muted">Loading…</p></main>
 <section class="panel" id="score"></section>
 </div>
-<script src="scripts/je-grid.js?v=5"></script>
+<script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/study-je-drill.js?v=1"></script>
 <script src="scripts/study-today.js?v=3"></script>
 <script src="scripts/study-cloud.js?v=7"></script>
@@ -99,7 +99,7 @@ function paint(){
   +'<p class="jd-q">'+esc(cur.text)+'</p><div id="jeBox" class="je" role="group" aria-label="Journal entry"></div><div id="jdOut" aria-live="polite"></div>'
   +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b main" id="jdNext">Next drill</button>'
   +'<a class="b" id="jdAsk" href="#">Ask AI</a></div></section>';
- ctl=E.mount($('#jeBox'),{answer:cur.je,rows:[],btnClass:'b',onAllCorrect:next});
+ ctl=E.mount($('#jeBox'),{answer:cur.je,rows:[],minRows:5,btnClass:'b',onAllCorrect:next});
  $('#jeBox').addEventListener('click',e=>{if(!e.target.closest('[data-check]'))return;const r=E.check(ctl.rows(),cur.je);if(!r.entered)return;
   if(!scored&&!shown)score(r.all);out(r.all?'<p class="jd-res ok">✓ Correct. Tap Next drill for a new one.</p>':'<p class="jd-res">Not yet. Fix the marked lines and check again, or tap Show answer.</p>');});
  $('#jdHint').onclick=()=>out('<div class="jd-hint"><b>Hint:</b> '+esc(cur.hint)+'</div>');

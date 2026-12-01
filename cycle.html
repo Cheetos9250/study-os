@@ -55,7 +55,7 @@ select option{color:#111}
 .cy-lock{opacity:.7}
 .cy-adjq{margin:14px 0 4px;line-height:1.6}
 #cy .je{border:0;padding:0;margin:4px 0}
-#cy .je .je-h{display:none}
+#cy .je .je-h,#cy .je [data-add]{display:none}
 #cy .je-row .d,#cy .je-head span:first-child{display:none}
 #cy .je-row,#cy .je-tot{grid-template-columns:minmax(0,1fr) 110px 110px 36px}
 #cy .je-tot .lab{grid-column:1/2}
@@ -74,7 +74,7 @@ select option{color:#111}
 <h1>Cycle problem</h1>
 <main id="cy" class="cy"><p class="muted">Loading…</p></main>
 </div>
-<script src="scripts/je-grid.js?v=5"></script>
+<script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/study-je-drill.js?v=1"></script>
 <script src="scripts/study-cycle.js?v=1"></script>
 <script src="scripts/study-today.js?v=3"></script>
@@ -168,7 +168,7 @@ function endHTML(){
  return '<section class="panel"><div class="mk-row"><button type="button" class="b main" id="cyNew">New problem</button><span class="muted">'+(t[0]?'Steps right first time: '+t[1]+' of '+t[0]:'Each step counts once, on its first check.')+'</span></div></section>';
 }
 function mountGrid(box,answer,rows,save){
- if(!box)return null;const ctl=E.mount(box,{answer,rows:rows||[],btnClass:'b',save});return ctl;
+ if(!box)return null;return E.mount(box,{answer,rows:rows||[],minRows:4,btnClass:'b',save});
 }
 function mountGE(){
  p.tx.filter(t=>t.j==='G').forEach(t=>{grids['ge'+t.n]=mountGrid($('#ge'+t.n),t.je,d.ge[t.n],rows=>{d.ge[t.n]=rows;saveDraft();});

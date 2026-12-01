@@ -132,7 +132,7 @@
   if(!box)return null;ensureCss(box.ownerDocument);
   const B=opts.btnClass||'btn'; /* noCheck: a free table with live totals only (no answer to compare with) */
   const answer=opts.answer||[],list='jeAcc'+Math.random().toString(36).slice(2,7);
-  let rows=clean(opts.rows);while(rows.length<3)rows.push(['','','','']);
+  let rows=clean(opts.rows);const minRows=Math.min(MAX_ROWS,Math.max(1,opts.minRows||3));while(rows.length<minRows)rows.push(['','','','']); /* minRows: start with this many empty lines */
   let result=null,timer=null;
   const save=()=>{clearTimeout(timer);timer=setTimeout(()=>opts.save&&opts.save(rows.filter(filled).length?rows:[]),300);};
   function paint(focus){
