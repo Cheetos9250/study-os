@@ -18,3 +18,7 @@
 .panel,.stat-card,.path-card,.game-card,.u-summary,.u-subject,.sidebar-target{border-radius:var(--r)!important;box-shadow:none!important}
 .btn,button,select,input{border-radius:var(--r-s)!important}
 .topbar{background:var(--bg)!important}
+/* home without repeats (owner: easy to use, clean): the daily goal stays in the sidebar; no goal calendar,
+   weekly chart, second goal box or second flashcard summary; no empty plant drawing next to Word garden */
+.wn-momentum,.wn-heat-panel,.u-unified,.wn-plant{display:none!important}
+.wn-garden-row{grid-template-columns:1fr!important}

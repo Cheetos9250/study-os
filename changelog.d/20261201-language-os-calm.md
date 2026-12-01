@@ -1,0 +1,1 @@
+- Language OS home: no repeated boxes (goal calendar, weekly chart, second goal box, second flashcard summary) and no empty plant drawing.
