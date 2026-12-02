@@ -1,0 +1,1 @@
+- Smoother page changes: the next page starts loading the moment you touch a link (menu pages load in the background), the top menu stays still and only the page content fades.

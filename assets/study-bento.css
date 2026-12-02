@@ -256,3 +256,10 @@ html.sn-collapsed body::before{display:none!important}}
 #snRight button{background:none;border:0;cursor:pointer;color:var(--sn-fg)}
 @media(max-width:899.98px){#snRight{display:none!important}}
 @media print{#snRight{display:none}}
+/* Page change (owner, 3 Dec 2026): menu stays still, only the page content fades and lifts */
+@media(min-width:900px){html.sn-collapsed #studyNav{view-transition-name:sn-nav-page}html.sn-collapsed #snRight{view-transition-name:sn-right}}
+::view-transition-group(sn-nav-page),::view-transition-group(sn-right){animation:none}
+::view-transition-old(sn-nav-page),::view-transition-old(sn-right){animation:none;opacity:0}
+::view-transition-new(sn-nav-page),::view-transition-new(sn-right){animation:none}
+::view-transition-old(root){animation:sos-out .14s ease-out both}
+::view-transition-new(root){animation:sos-in .24s cubic-bezier(.2,.8,.2,1) both}
