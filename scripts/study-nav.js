@@ -93,7 +93,7 @@
   +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav{background:#1f2027}}:root[data-theme="dark"].sn-collapsed #studyNav{background:#1f2027}'
   +' html.sn-collapsed #studyNav::before,html.sn-collapsed #studyNav::after{display:none}'
   /* solid top band behind the pill, like the GitHub app: content never shows under the clock/battery (owner, 2 Dec 2026) */
-  +' html.sn-collapsed body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 72px);background:var(--bg,#fff);background:color-mix(in srgb,var(--bg,#fff) 70%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(128,128,128,.18);z-index:89;pointer-events:none}'
+  +' html.sn-collapsed body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 72px);background:var(--bg,#fff);background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),color-mix(in srgb,var(--bg,#fff) 70%,transparent) env(safe-area-inset-top));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(128,128,128,.18);z-index:89;pointer-events:none}'
   +' html.sn-collapsed #studyNav{z-index:90}'
   +' html.sn-collapsed #studyNav .sn-brand{display:none}'
   +' html.sn-collapsed #studyNav .sn-tabs{display:flex;flex-direction:row;gap:2px;margin:0;padding:0}'
