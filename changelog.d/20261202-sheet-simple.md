@@ -1,0 +1,1 @@
+- Back up / Restore cards show only the main steps and buttons; the full pages still show every detail.
