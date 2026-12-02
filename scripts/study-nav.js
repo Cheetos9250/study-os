@@ -184,7 +184,6 @@
  if(!INSHEET)document.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var k=sheetKey(a);if(!k)return;
   if(location.pathname.match(/pages\/[\w-]+\.html$/)&&location.pathname.endsWith(k))return;e.preventDefault();var ov=document.getElementById('ssDlg');if(ov)ov.hidden=true;openSheet(k);},true);
  window.StudySheet={open:openSheet,close:function(){}};
- ['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
  if(INSHEET)document.addEventListener('keydown',function(e){if(e.key==='Escape')try{parent.StudySheet.close();}catch(_){}});
  function mount(){
   if(document.getElementById('studyNav'))return;

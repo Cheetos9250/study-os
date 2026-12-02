@@ -238,5 +238,5 @@ html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){an
 @media(prefers-reduced-motion:reduce){html.sn-tog::view-transition-group(*),html.sn-tog::view-transition-old(*),html.sn-tog::view-transition-new(*){animation:none!important}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{-webkit-backdrop-filter:saturate(1.6) brightness(1.25);backdrop-filter:saturate(1.6) brightness(1.25)}}
 html.sn-collapsed #studyNav .sn-tab span{position:relative;z-index:4}
-/* No pinch zoom on iPad (owner, 3 Dec 2026); Safari ignores user-scalable=no, so also block the gesture */
+/* Zoom in allowed, never smaller than the page (owner, 3 Dec 2026) */
 html{touch-action:manipulation}
