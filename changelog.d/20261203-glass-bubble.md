@@ -1,1 +1,2 @@
 - Dragging the tab bubble shows a clear liquid-glass lens with a rainbow rim over the tab text (GitHub style), and the bubble follows the finger exactly.
+- Tab bubble drag is smooth like the GitHub app: the glass lens glides after the finger with a slight stretch, and only the tab under it turns blue.
