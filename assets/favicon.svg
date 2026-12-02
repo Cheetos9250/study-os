@@ -3,8 +3,7 @@
   <rect width="64" height="64" rx="14" fill="#ffffff"/>
   <circle cx="32" cy="32" r="29" fill="#4d6bfe"/>
   <g clip-path="url(#c)"><g transform="translate(32 33) scale(.118) translate(-256 -256)" fill="#ffffff">
-  <ellipse cx="256" cy="410" rx="196" ry="205"/>
-  <path d="M146 196 256 236 366 196V276Q310 282 256 302Q202 282 146 276Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="415" rx="200" ry="240"/>
   <path d="M256 96 444 162 256 228 68 162Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
   <path d="M80 174V240" stroke="#4d6bfe" stroke-width="26" stroke-linecap="round"/><path d="M80 234 60 290Q80 300 100 290Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
   <path d="M80 174V244" stroke="#ffffff" stroke-width="12"/><path d="M80 236 62 288Q80 296 98 288Z"/>
