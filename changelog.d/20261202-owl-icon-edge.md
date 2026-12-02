@@ -1,0 +1,1 @@
+- App icon: the owl now runs to the edge of the blue circle (GitHub mark style).
