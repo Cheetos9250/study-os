@@ -89,7 +89,7 @@
  +' #studyNav .sn-fold:hover{background:var(--sn-hi);color:var(--sn-fg)}'
   +' html.sn-on.sn-collapsed body{padding-left:0!important;padding-top:calc(88px + env(safe-area-inset-top))!important}'
   /* collapsed = floating pill tab bar at the top (owner, 2 Dec 2026: like the GitHub iPad app) */
-  +' html.sn-collapsed #studyNav{top:calc(env(safe-area-inset-top) + 8px);left:0;right:0;margin:0 auto;bottom:auto;width:-webkit-fit-content;width:fit-content;height:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid rgba(128,128,128,.28)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);overflow:visible}'
+  +' html.sn-collapsed #studyNav{top:calc(env(safe-area-inset-top) + 8px);left:0;right:0;margin:0 auto;bottom:auto;width:-webkit-fit-content;width:fit-content;height:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid rgba(128,128,128,.28)!important;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:visible}'
   +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav{background:#1f2027}}:root[data-theme="dark"].sn-collapsed #studyNav{background:#1f2027}'
   +' html.sn-collapsed #studyNav::before,html.sn-collapsed #studyNav::after{display:none}'
   /* solid top band behind the pill, like the GitHub app: content never shows under the clock/battery (owner, 2 Dec 2026) */
@@ -102,7 +102,7 @@
   +' html.sn-collapsed #studyNav .sn-tab span{font-size:17px;font-weight:500;letter-spacing:-.01em}'
   /* glass bubble under the current tab that slides to the tapped tab (owner, 2 Dec 2026) */
   +' html.sn-collapsed #studyNav .sn-tabs{position:relative}'
-  +' html.sn-collapsed #studyNav .sn-tab{position:relative;z-index:1;background:transparent!important;border-color:transparent!important;transition:color .25s}'
+  +' html.sn-collapsed #studyNav .sn-tab{position:relative;z-index:1;background:transparent!important;border-color:transparent!important;color:var(--sn-fg)!important;opacity:1!important;-webkit-font-smoothing:antialiased;transition:color .2s}html.sn-collapsed #studyNav .sn-tabs{touch-action:none}'
   +' html.sn-collapsed #studyNav .sn-tab[aria-current="page"]{color:#0a7cff!important}'
   +' html.sn-collapsed #studyNav a,html.sn-collapsed #studyNav button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-tap-highlight-color:transparent}'
   +' #studyNav .sn-bub{display:none}'
@@ -188,13 +188,19 @@
    nav.addEventListener('dragstart',function(e){e.preventDefault();});nav.addEventListener('contextmenu',function(e){if(document.documentElement.classList.contains('sn-collapsed'))e.preventDefault();});
    [].forEach.call(nav.querySelectorAll('a'),function(a){a.setAttribute('draggable','false');});
    function glass(on){b.classList.toggle('sn-glass',!!on);}
-   tabs.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a.sn-tab');if(a&&a.getAttribute('aria-current'))glass(true);});
-   ['pointerup','pointercancel','pointerleave'].forEach(function(t){tabs.addEventListener(t,function(){if(!b.dataset.go)glass(false);});});
-   [].forEach.call(tabs.querySelectorAll('a.sn-tab'),function(a){a.addEventListener('click',function(e){
-    if(!document.documentElement.classList.contains('sn-collapsed')||e.metaKey||e.ctrlKey||e.shiftKey||a.getAttribute('aria-current'))return;
-    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    e.preventDefault();var c=cur();if(c)c.removeAttribute('aria-current');a.setAttribute('aria-current','page');b.dataset.go='1';glass(true);to(a,true);
-    setTimeout(function(){glass(false);},300);setTimeout(function(){location.href=a.href;},420);});});})();
+   var list=[].slice.call(tabs.querySelectorAll('a.sn-tab')),drag=null;
+   function at(x){var best=null,d=1e9;list.forEach(function(t){var r=t.getBoundingClientRect(),c=(r.left+r.right)/2,k=Math.abs(x-c);if(k<d){d=k;best=t;}});return best;}
+   function go(a){var c=cur();if(a===c){glass(false);place();return;}if(c)c.removeAttribute('aria-current');a.setAttribute('aria-current','page');b.dataset.go='1';to(a,true);setTimeout(function(){glass(false);},280);setTimeout(function(){location.href=a.href;},380);}
+   tabs.addEventListener('pointerdown',function(e){if(!document.documentElement.classList.contains('sn-collapsed'))return;var a=e.target.closest&&e.target.closest('a.sn-tab');if(!a)return;
+    drag={x0:e.clientX,moved:false,id:e.pointerId,start:a};glass(true);to(a,true);try{tabs.setPointerCapture(e.pointerId);}catch(_){}});
+   tabs.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;if(Math.abs(e.clientX-drag.x0)>6)drag.moved=true;if(!drag.moved)return;
+    var tr=tabs.getBoundingClientRect(),w=b.offsetWidth,x=e.clientX-tr.left-w/2;x=Math.max(-4,Math.min(tr.width-w+4,x));b.style.transition='width .25s';b.style.transform='translateX('+x+'px)';
+    var t=at(e.clientX);list.forEach(function(l){l.style.color=l===t?'#0a7cff':'';});});
+   function end(e,cancel){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;b.style.transition='';list.forEach(function(l){l.style.color='';});
+    if(cancel){glass(false);place();return;}var t=d.moved?at(e.clientX):d.start;if(t)go(t);}
+   tabs.addEventListener('pointerup',function(e){end(e,false);});tabs.addEventListener('pointercancel',function(e){end(e,true);});
+   list.forEach(function(a){a.addEventListener('click',function(e){if(document.documentElement.classList.contains('sn-collapsed')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey)e.preventDefault();});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.documentElement.classList.contains('sn-collapsed')){e.preventDefault();location.href=a.href;}});});})();
   var more=nav.querySelector('.sn-more');
   more.onclick=function(e){e.stopPropagation();var o=nav.classList.toggle('sn-open');more.setAttribute('aria-expanded',o?'true':'false');};
   document.addEventListener('click',function(e){if(!nav.contains(e.target)){nav.classList.remove('sn-open');more.setAttribute('aria-expanded','false');}});

@@ -1,0 +1,1 @@
+- Pill tab bar: drag the bubble across tabs like the GitHub app (lift to open); tab text is solid and sharp, softer shadow.
