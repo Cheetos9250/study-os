@@ -206,3 +206,6 @@ html.sn-tog::view-transition-group(root){animation-duration:.42s}
 html:not(.sn-collapsed) #studyNav .sn-right button{width:44px;height:44px;min-height:44px!important;display:grid;place-items:center;border-radius:50%!important;padding:0!important;color:var(--ink,#111)!important}
 html:not(.sn-collapsed) #studyNav .sn-right .sn-r-more{display:none}
 html:not(.sn-collapsed) body{padding-top:calc(env(safe-area-inset-top) + 64px)}}
+/* GitHub app text sizes (owner, 2 Dec 2026): body text 17px, secondary text 15px; headings and big numbers keep their size */
+body :is(p,li,td,th,label,input,select,textarea,button,dd,dt,summary):not(#studyNav *):not(.pomo *):not(h1 *,h2 *,h3 *){font-size:17px!important;line-height:1.4}
+body :is(small,.bt small,.muted,.sub,.hint,.meta,figcaption):not(#studyNav *):not(h1 *,h2 *,h3 *){font-size:15px!important}
