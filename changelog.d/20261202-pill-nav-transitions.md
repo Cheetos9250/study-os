@@ -1,0 +1,1 @@
+- Collapsed sidebar is now a floating pill tab bar at the top (iPad landscape/desktop), and pages fade/slide smoothly when you change page.
