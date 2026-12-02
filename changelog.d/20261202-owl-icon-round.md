@@ -1,0 +1,1 @@
+- App icon: chubby round owl that still meets the circle edge.
