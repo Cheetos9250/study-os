@@ -43,8 +43,8 @@
   feedback:'<path d="M4.5 5.5h15v10h-9l-4 3.5v-3.5h-2z"/><path d="M12 8.2v3.2M12 13.4h.01"/>',
   backup:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 17.5v2h15v-2"/>',
   restore:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 17.5v2h15v-2"/>',
-  fold:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M15.5 9.5 13 12l2.5 2.5"/>',
-  unfold:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15M13 9.5l2.5 2.5L13 14.5"/>',
+  fold:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 8.5h17"/>',
+  unfold:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M5.8 8h1.6M5.8 10.5h1.6M5.8 13h1.6"/>',
   sync:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.2 4.7 4.7 0 0 0 7 18.5z"/>',
   auto:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
   warm:'<path d="M6 3.5h9l3 3v14H6z"/><path d="M15 3.5v3h3M9 11h6M9 14.5h6M9 18h4"/>',
@@ -223,7 +223,9 @@
   tb.onclick=function(){if(T){T.cycle();paint();}};paint();
   var fb=nav.querySelector('.sn-fold');
   function paintFold(){var on=!!(T&&T.collapsed&&T.collapsed());fb.innerHTML=svg(on?'unfold':'fold')+'<span>'+(on?'Expand sidebar':'Collapse sidebar')+'</span>';fb.setAttribute('aria-pressed',String(on));fb.title=on?'Expand sidebar':'Collapse sidebar';}
-  if(!T||!T.setCollapsed)fb.hidden=true;else{fb.onclick=function(){T.setCollapsed(!T.collapsed());paintFold();};paintFold();}
+  if(!T||!T.setCollapsed)fb.hidden=true;else{fb.onclick=function(){var next=!T.collapsed(),R=document.documentElement;function sw(){T.setCollapsed(next);paintFold();}
+   if(!document.startViewTransition||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){sw();return;}
+   R.classList.add('sn-tog');var vt=document.startViewTransition(sw);vt.finished.finally(function(){R.classList.remove('sn-tog');});};paintFold();}
  }
  /* running Pomodoro from Today (state read through StudyTheme.pomo): a small countdown on every other page */
  function pomo(){
