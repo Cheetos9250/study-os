@@ -1,0 +1,1 @@
+- Pill tab bar is sharp (no sub-pixel blur) and has a visible surface in dark mode.

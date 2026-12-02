@@ -89,7 +89,8 @@
  +' #studyNav .sn-fold:hover{background:var(--sn-hi);color:var(--sn-fg)}'
   +' html.sn-on.sn-collapsed body{padding-left:0!important;padding-top:calc(78px + env(safe-area-inset-top))!important}'
   /* collapsed = floating pill tab bar at the top (owner, 2 Dec 2026: like the GitHub iPad app) */
-  +' html.sn-collapsed #studyNav{top:max(12px,env(safe-area-inset-top));left:50%;right:auto;bottom:auto;width:auto;height:auto;transform:translateX(-50%);display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid var(--sn-line)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);overflow:visible}'
+  +' html.sn-collapsed #studyNav{top:max(12px,env(safe-area-inset-top));left:0;right:0;margin:0 auto;bottom:auto;width:-webkit-fit-content;width:fit-content;height:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid rgba(128,128,128,.28)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);overflow:visible}'
+  +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav{background:#1f2027}}:root[data-theme="dark"].sn-collapsed #studyNav{background:#1f2027}'
   +' html.sn-collapsed #studyNav::before,html.sn-collapsed #studyNav::after{display:none}'
   +' html.sn-collapsed #studyNav .sn-brand{display:none}'
   +' html.sn-collapsed #studyNav .sn-tabs{display:flex;flex-direction:row;gap:2px;margin:0;padding:0}'
