@@ -1,0 +1,1 @@
+- App icon: the cap tassel hangs outside the owl so it no longer covers the body.
