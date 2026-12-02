@@ -180,7 +180,7 @@ a[href*="tutor.html"],#jdAsk,.aib{display:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 /* GitHub-app text size (owner, 2 Dec 2026): iOS body 17px */
 body{font-size:17px;-webkit-text-size-adjust:100%}
-#studyNav .sn-right{display:none}
+#snRight{display:none}
 /* Expanded sidebar like the GitHub iPad app (owner, 2 Dec 2026): soft panel, blue icons, grey rounded selection, 17px text */
 @media(min-width:900px){
 html:not(.sn-collapsed) #studyNav{--gh-side:#e7ecf3;background:var(--gh-side)!important;border-right:0!important}
@@ -201,20 +201,20 @@ html.sn-tog #studyNav{view-transition-name:sn-nav}
 html.sn-tog::view-transition-group(sn-nav){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
 html.sn-tog::view-transition-group(root){animation-duration:.42s}
 /* top-right Search pill also when the sidebar is open */
-@media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-right{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 16px);gap:2px;padding:6px;border-radius:999px;background:var(--panel,#fff);border:1px solid rgba(128,128,128,.28);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:90}
-html:not(.sn-collapsed) #studyNav .sn-right button{width:44px;height:44px;min-height:44px!important;display:grid;place-items:center;border-radius:50%!important;padding:0!important;color:var(--ink,#111)!important}
-html:not(.sn-collapsed) #studyNav .sn-right .sn-r-more{display:none}
+@media(min-width:900px){html:not(.sn-collapsed) #snRight{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 16px);gap:2px;padding:6px;border-radius:999px;background:var(--panel,#fff);border:1px solid rgba(128,128,128,.28);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:90}
+html:not(.sn-collapsed) #snRight button{width:44px;height:44px;min-height:44px!important;display:grid;place-items:center;border-radius:50%!important;padding:0!important;color:var(--ink,#111)!important}
+html:not(.sn-collapsed) #snRight .sn-r-more{display:none}
 html:not(.sn-collapsed) body{padding-top:calc(env(safe-area-inset-top) + 64px)}}
 /* GitHub app text sizes (owner, 2 Dec 2026): body text 17px, secondary text 15px; headings and big numbers keep their size */
 body :is(p,li,td,th,label,input,select,textarea,button,dd,dt,summary):not(#studyNav *):not(.pomo *):not(h1 *,h2 *,h3 *){font-size:17px!important;line-height:1.4}
 body :is(small,.bt small,.muted,.sub,.hint,.meta,figcaption):not(#studyNav *):not(h1 *,h2 *,h3 *){font-size:15px!important}
 /* Crisp top bar (owner, 2 Dec 2026): solid light-grey band like GitHub, white pills with a clear edge, no blur layers */
 @media(min-width:900px){
-html.sn-collapsed #studyNav,html #studyNav .sn-right{background:#fff!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sn-collapsed #studyNav,html #snRight{background:#fff!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.sn-collapsed #studyNav .sn-tab span{color:#1f2328;font-weight:500;-webkit-font-smoothing:antialiased}
 }
-@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed body::before{background:#0d1117!important;border-color:rgba(255,255,255,.08)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav,:root:not([data-theme="light"]) #studyNav .sn-right{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
-@media(min-width:900px){:root[data-theme="dark"].sn-collapsed body::before{background:#0d1117!important}:root[data-theme="dark"].sn-collapsed #studyNav,:root[data-theme="dark"] #studyNav .sn-right{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root[data-theme="dark"].sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed body::before{background:#0d1117!important;border-color:rgba(255,255,255,.08)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav,:root:not([data-theme="light"]) #snRight{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
+@media(min-width:900px){:root[data-theme="dark"].sn-collapsed body::before{background:#0d1117!important}:root[data-theme="dark"].sn-collapsed #studyNav,:root[data-theme="dark"] #snRight{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root[data-theme="dark"].sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
 @media(min-width:900px){html.sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#0a7cff!important}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#4c9dff!important}}
 /* Liquid-glass bubble while dragging (owner, 3 Dec 2026: like the GitHub app): a clear lens above the tab text with a rainbow rim */
@@ -245,7 +245,14 @@ html.sn-tog{view-transition-name:none}
 html.sn-tog body{transition:padding-left .45s cubic-bezier(.3,1.1,.4,1),padding-top .45s cubic-bezier(.3,1.1,.4,1)!important}
 /* Top menu slides away while scrolling down (owner, 3 Dec 2026) */
 @media(min-width:900px){
-html.sn-collapsed #studyNav,html.sn-collapsed #studyNav .sn-right{transition:translate .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
-html.sn-collapsed.sn-hide #studyNav,html.sn-collapsed.sn-hide #studyNav .sn-right{translate:0 -160%;opacity:0;pointer-events:none}
+html.sn-collapsed #studyNav,html.sn-collapsed #snRight{transition:translate .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
+html.sn-collapsed.sn-hide #studyNav,html.sn-collapsed.sn-hide #snRight{translate:0 -160%;opacity:0;pointer-events:none}
 html.sn-collapsed body::before{display:none!important}}
-@media(prefers-reduced-motion:reduce){html.sn-collapsed #studyNav,html.sn-collapsed #studyNav .sn-right{transition:none}}
+@media(prefers-reduced-motion:reduce){html.sn-collapsed #studyNav,html.sn-collapsed #snRight{transition:none}}
+/* Top-right pill lives outside the menu so hiding the menu can't move it (owner, 3 Dec 2026) */
+#snRight{--sn-bg:#fff;--sn-fg:#111;--sn-hi:#efefed;z-index:90;font-family:var(--ui)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #snRight{--sn-bg:#0e0e0f;--sn-fg:#f0f0ee;--sn-hi:#232325}}
+:root[data-theme="dark"] #snRight{--sn-bg:#0e0e0f;--sn-fg:#f0f0ee;--sn-hi:#232325}
+#snRight button{background:none;border:0;cursor:pointer;color:var(--sn-fg)}
+@media(max-width:899.98px){#snRight{display:none!important}}
+@media print{#snRight{display:none}}

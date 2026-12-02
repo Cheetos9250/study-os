@@ -1,0 +1,1 @@
+- Search / More pill no longer jumps onto the tab pill while the menu hides on scroll.
