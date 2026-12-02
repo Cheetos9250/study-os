@@ -95,7 +95,7 @@
   +' html.sn-collapsed #studyNav .sn-tabs{display:flex;flex-direction:row;gap:2px;margin:0;padding:0}'
   +' html.sn-collapsed #studyNav .sn-tab,html.sn-collapsed #studyNav .sn-more{width:auto;min-height:44px;padding:0 16px;border-radius:999px!important;margin:0;gap:6px;display:flex;flex:none;flex-direction:row;justify-content:center}'
   +' html.sn-collapsed #studyNav .sn-tab .sn-ic{display:none}'
-  +' html.sn-collapsed #studyNav .sn-tab span{font-size:16px;font-weight:600}'
+  +' html.sn-collapsed #studyNav .sn-tab span{font-size:17px;font-weight:500;letter-spacing:-.01em}'
   +' html.sn-collapsed #studyNav .sn-tab[aria-current="page"]{color:#0a7cff;background:var(--sn-hi)}'
   +' html.sn-collapsed #studyNav .sn-fold{position:static;width:44px;min-height:44px;margin:0;border-radius:50%;border:0!important;background:none;color:var(--sn-fg)}'
   +' html.sn-collapsed #studyNav .sn-fold span,html.sn-collapsed #studyNav .sn-more span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'

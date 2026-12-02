@@ -1,1 +1,2 @@
 - Collapsed sidebar is now a floating pill tab bar at the top (iPad landscape/desktop), and pages fade/slide smoothly when you change page.
+- Text uses the iOS system font at 17px like the GitHub app; pill tabs 17px medium.
