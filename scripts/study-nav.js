@@ -184,6 +184,12 @@
  if(!INSHEET)document.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var k=sheetKey(a);if(!k)return;
   if(location.pathname.match(/pages\/[\w-]+\.html$/)&&location.pathname.endsWith(k))return;e.preventDefault();var ov=document.getElementById('ssDlg');if(ov)ov.hidden=true;openSheet(k);},true);
  window.StudySheet={open:openSheet,close:function(){}};
+ /* Hide the floating top menu while scrolling down, show it on scroll up (owner, 3 Dec 2026: avoids the iPadOS top blur) */
+ (function(){var last=0,tick=0,R=document.documentElement;function on(){tick=0;var y=window.scrollY||0;
+  if(!R.classList.contains('sn-collapsed')||y<40){R.classList.remove('sn-hide');last=y;return;}
+  if(y>last+6){R.classList.add('sn-hide');var n=document.getElementById('studyNav');if(n)n.classList.remove('sn-open');}else if(y<last-6)R.classList.remove('sn-hide');
+  if(Math.abs(y-last)>6)last=y;}
+  window.addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(on);}},{passive:true});})();
  if(INSHEET)document.addEventListener('keydown',function(e){if(e.key==='Escape')try{parent.StudySheet.close();}catch(_){}});
  function mount(){
   if(document.getElementById('studyNav'))return;

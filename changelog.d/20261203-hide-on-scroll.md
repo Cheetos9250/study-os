@@ -1,0 +1,1 @@
+- The floating top menu slides away while you scroll down and comes back when you scroll up, so nothing sits under the iPad status-bar blur.
