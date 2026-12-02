@@ -1,0 +1,2 @@
+- Body text 17px and secondary text 15px like the GitHub app (headings and big numbers unchanged).
+- App icon: white owl inside a blue circle (GitHub mark style).

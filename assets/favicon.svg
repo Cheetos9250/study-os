@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#ffffff"/>
-  <g transform="translate(32 34) scale(.105) translate(-256 -256)" fill="#4d6bfe">
+  <circle cx="32" cy="32" r="26" fill="#4d6bfe"/>
+  <g transform="translate(32 33) scale(.082) translate(-256 -256)" fill="#ffffff">
   <path d="M256 78 404 132 256 186 108 132Z"/>
-  <path d="M384 140 398 222" stroke="#4d6bfe" stroke-width="14" stroke-linecap="round"/><circle cx="399" cy="234" r="17"/>
+  <path d="M384 140 398 222" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/><circle cx="399" cy="234" r="17"/>
   <path d="M256 168c-98 0-136 76-136 152 0 82 58 124 136 124s136-42 136-124c0-76-38-152-136-152Z"/>
-  <circle cx="206" cy="282" r="48" fill="#ffffff"/><circle cx="306" cy="282" r="48" fill="#ffffff"/>
+  <circle cx="206" cy="282" r="48" fill="#4d6bfe"/><circle cx="306" cy="282" r="48" fill="#4d6bfe"/>
   <circle cx="211" cy="287" r="23"/><circle cx="301" cy="287" r="23"/>
-  <path d="M256 318 240 344 256 362 272 344Z" fill="#ffffff"/>
+  <path d="M256 318 240 344 256 362 272 344Z" fill="#4d6bfe"/>
   </g>
 </svg>
