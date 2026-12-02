@@ -1,0 +1,1 @@
+- iPad status bar strip uses the same light grey as the top bar (theme colour), so there is no white haze above the menu.
