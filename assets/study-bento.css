@@ -177,7 +177,6 @@ a[href*="tutor.html"],#jdAsk,.aib{display:none!important}
 ::view-transition-new(root){animation:sos-in .26s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sos-out{to{opacity:0;transform:scale(.985)}}
 @keyframes sos-in{from{opacity:0;transform:translateY(10px)}}
-#studyNav{view-transition-name:study-nav}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 /* GitHub-app text size (owner, 2 Dec 2026): iOS body 17px */
 body{font-size:17px;-webkit-text-size-adjust:100%}
