@@ -1,0 +1,2 @@
+- Sidebar switch is smooth: only the menu morphs, the page slides instead of cross-fading (no double image).
+- Offline cache version bumped so the Home Screen app picks up the new design.

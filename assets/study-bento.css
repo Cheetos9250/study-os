@@ -240,3 +240,6 @@ html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){an
 html.sn-collapsed #studyNav .sn-tab span{position:relative;z-index:4}
 /* Zoom in allowed, never smaller than the page (owner, 3 Dec 2026) */
 html{touch-action:manipulation}
+/* Sidebar switch without ghosting (owner, 3 Dec 2026): only the menu is morphed; the page itself stays live and slides via padding */
+html.sn-tog{view-transition-name:none}
+html.sn-tog body{transition:padding-left .45s cubic-bezier(.3,1.1,.4,1),padding-top .45s cubic-bezier(.3,1.1,.4,1)!important}
