@@ -1,0 +1,1 @@
+- Pill tab bar: a glass bubble marks the current tab and slides to the tapped tab; long-press link preview is turned off on the menu.
