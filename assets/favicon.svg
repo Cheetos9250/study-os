@@ -3,11 +3,12 @@
   <rect width="64" height="64" rx="14" fill="#ffffff"/>
   <circle cx="32" cy="32" r="29" fill="#4d6bfe"/>
   <g clip-path="url(#c)"><g transform="translate(32 33) scale(.118) translate(-256 -256)" fill="#ffffff">
-  <path d="M256 80 404 134 256 188 108 134Z"/>
-  <path d="M384 142 398 224" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/><circle cx="399" cy="236" r="17"/>
   <ellipse cx="256" cy="400" rx="190" ry="205"/>
-  <circle cx="200" cy="320" r="52" fill="#4d6bfe"/><circle cx="312" cy="320" r="52" fill="#4d6bfe"/>
-  <circle cx="205" cy="325" r="25"/><circle cx="307" cy="325" r="25"/>
-  <path d="M256 360 240 386 256 404 272 386Z" fill="#4d6bfe"/>
+  <path d="M176 196v44c0 22 36 40 80 40s80-18 80-40v-44Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 118 412 174 256 230 100 174Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M392 182 406 262" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/><circle cx="407" cy="274" r="17"/>
+  <circle cx="200" cy="330" r="48" fill="#4d6bfe"/><circle cx="312" cy="330" r="48" fill="#4d6bfe"/>
+  <circle cx="205" cy="334" r="23"/><circle cx="307" cy="334" r="23"/>
+  <path d="M256 368 242 392 256 408 270 392Z" fill="#4d6bfe"/>
   </g></g>
 </svg>
