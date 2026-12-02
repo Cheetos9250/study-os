@@ -1,0 +1,1 @@
+- Drive question inbox: new Apps Script file `workers/inbox/study-os-autogen.gs` makes Gemini write new practice questions every morning on its own (key stays in the owner's Script properties).
