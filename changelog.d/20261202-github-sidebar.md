@@ -1,0 +1,1 @@
+- Expanded sidebar looks like the GitHub iPad app: soft panel, blue icons, grey rounded selection, 17px text.

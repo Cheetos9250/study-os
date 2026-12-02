@@ -31,7 +31,7 @@ function moved(url) {
   const to = self.StudyPages && self.StudyPages.MAP[url.pathname.slice(ROOT.length)];
   return to ? new URL(ROOT + to + url.search + url.hash, url.origin).href : null;
 }
-const WAIT_MS = 1500;   // unversioned files
+const WAIT_MS = 400;    // unversioned files
 const PAGE_WAIT_MS = 350; // pages: a quick network still wins, otherwise the saved page opens at once
 const SKIP = /\/data\/config\.json$/;
 const FILE = /\.(html|js|css|json|webmanifest|png|svg|ico|jpg|jpeg|gif|webp|woff2?)$/i;
