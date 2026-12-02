@@ -156,7 +156,7 @@
  /* Red popup when a Pomodoro ends (Today calls it, other pages call it from the nav countdown). */
  function timesUp(mins){
   if(!document.body)return;
-  if(!document.getElementById('studyNavCss')){var st=document.createElement('style');st.id='studyNavCss';st.textContent=css;document.head.appendChild(st);}
+  if(!document.getElementById('studyNavCss')){var st=document.createElement('style');st.id='studyNavCss';st.textContent=css+SHEETCSS;document.head.appendChild(st);}
   var old=document.getElementById('snAlert');if(old)old.remove();
   var brk=mins===5||mins===15,prev=document.activeElement;
   var d=document.createElement('div');d.id='snAlert';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','snAlertT');d.setAttribute('aria-describedby','snAlertM');
@@ -168,10 +168,27 @@
   document.body.appendChild(d);d.querySelector('button').focus();
  }
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ /* Small pages open as a card sheet over the current page, like an iPad form sheet (owner, 2 Dec 2026) */
+ var SHEETCSS='#snSheet{position:fixed;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 16px;background:rgba(0,0,0,0);transition:background .25s}#snSheet.ss-in{background:rgba(0,0,0,.32)}#snSheet .ss-card{width:min(760px,100%);height:min(86vh,900px);height:min(86dvh,900px);display:flex;flex-direction:column;background:#f2f2f7;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.45);transform:translateY(40px);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .2s}#snSheet.ss-in .ss-card{transform:none;opacity:1}#snSheet .ss-head{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;padding:12px 14px 6px}#snSheet .ss-head b{text-align:center;font:600 17px/1.2 -apple-system,system-ui,sans-serif;color:#111}#snSheet .ss-x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,0,0,.08);background:#fff;color:#111;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}#snSheet iframe{flex:1;width:100%;border:0;background:transparent}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #snSheet .ss-card{background:#1c1c1e}:root:not([data-theme="light"]) #snSheet .ss-head b{color:#f2f2f7}:root:not([data-theme="light"]) #snSheet .ss-x{background:#2c2c2e;color:#f2f2f7;border-color:rgba(255,255,255,.1)}}:root[data-theme="dark"] #snSheet .ss-card{background:#1c1c1e}:root[data-theme="dark"] #snSheet .ss-head b{color:#f2f2f7}:root[data-theme="dark"] #snSheet .ss-x{background:#2c2c2e;color:#f2f2f7}html.sn-sheet-open{overflow:hidden}@media(max-width:700px){#snSheet{align-items:flex-end;padding:0}#snSheet .ss-card{width:100%;height:92dvh;border-radius:24px 24px 0 0}}@media(prefers-reduced-motion:reduce){#snSheet,#snSheet .ss-card{transition:none}}html.sn-insheet #studyNav,html.sn-insheet #snPomo{display:none!important}html.sn-insheet body{padding:0 0 24px!important;background:transparent!important}html.sn-insheet body::before{display:none!important}html.sn-insheet a[href="./"]{display:none!important}';
+ var SHEET={'pages/progress-backup.html':'Back up','pages/progress-restore.html':'Restore','pages/stats.html':'Stats'};
+ var INSHEET=(function(){try{return window.self!==window.top&&/[?&]sheet=1/.test(location.search);}catch(e){return false;}})();
+ if(INSHEET)document.documentElement.classList.add('sn-insheet');
+ function sheetKey(a){try{var u=new URL(a.href,location.href);if(u.origin!==location.origin)return null;var m=u.pathname.match(/(pages\/[\w-]+\.html)$/);return m&&SHEET[m[1]]?m[1]:null;}catch(e){return null;}}
+ function openSheet(key){var old=document.getElementById('snSheet');if(old)old.remove();
+  var prev=document.activeElement,d=document.createElement('div');d.id='snSheet';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label',SHEET[key]);
+  d.innerHTML='<div class="ss-card"><div class="ss-head"><button type="button" class="ss-x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>'+esc(SHEET[key])+'</b><span></span></div><iframe title="'+esc(SHEET[key])+'" src="'+key+'?sheet=1"></iframe></div>';
+  document.body.appendChild(d);document.documentElement.classList.add('sn-sheet-open');requestAnimationFrame(function(){d.classList.add('ss-in');});
+  function close(){d.classList.remove('ss-in');document.documentElement.classList.remove('sn-sheet-open');document.removeEventListener('keydown',key2);setTimeout(function(){d.remove();},260);if(prev&&prev.focus)try{prev.focus();}catch(e){}}
+  function key2(e){if(e.key==='Escape')close();}
+  window.StudySheet.close=close;d.querySelector('.ss-x').onclick=close;d.addEventListener('click',function(e){if(e.target===d)close();});document.addEventListener('keydown',key2);d.querySelector('.ss-x').focus();}
+ if(!INSHEET)document.addEventListener('click',function(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var k=sheetKey(a);if(!k)return;
+  if(location.pathname.match(/pages\/[\w-]+\.html$/)&&location.pathname.endsWith(k))return;e.preventDefault();var ov=document.getElementById('ssDlg');if(ov)ov.hidden=true;openSheet(k);},true);
+ window.StudySheet={open:openSheet,close:function(){}};
+ if(INSHEET)document.addEventListener('keydown',function(e){if(e.key==='Escape')try{parent.StudySheet.close();}catch(_){}});
  function mount(){
   if(document.getElementById('studyNav'))return;
   if(course&&typeof URLSearchParams==='function'&&new URLSearchParams(location.search).get('sync')==='1')document.documentElement.classList.add('show-sync');
-  var st=document.createElement('style');st.id='studyNavCss';st.textContent=css;document.head.appendChild(st);
+  var st=document.createElement('style');st.id='studyNavCss';st.textContent=css+SHEETCSS;document.head.appendChild(st);
   var nav=document.createElement('nav');nav.id='studyNav';nav.setAttribute('aria-label','Main');
   var h='<a class="sn-brand" href="index.html" aria-label="Study OS home"><span class="sn-bt">Study</span><b>OS</b></a><button type="button" class="sn-fold" aria-pressed="false"></button><button type="button" class="sn-find" aria-label="Search (press /)">'+svg('search')+'<span>Search</span><kbd>/</kbd></button><div class="sn-tabs">';
   var FOCUS=!!(window.StudyTheme&&window.StudyTheme.focus&&window.StudyTheme.focus());

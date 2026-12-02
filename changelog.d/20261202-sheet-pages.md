@@ -1,0 +1,1 @@
+- Back up, Restore and Stats open as a card over the current page (iPad form-sheet style) with a close button; the pages still open directly by link.
