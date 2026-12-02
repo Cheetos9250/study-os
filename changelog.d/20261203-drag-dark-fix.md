@@ -1,0 +1,1 @@
+- Dark mode tab drag: other tab labels stay visible while the glass bubble moves; labels sit above the lens.

@@ -1,0 +1,1 @@
+- Home Screen app: pages no longer run under the iPad clock/battery (viewport-fit=cover removed), so iOS no longer blurs the top menu.
