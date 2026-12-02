@@ -1,0 +1,1 @@
+- Faster page change: tapping a tab opens the page right away (bubble animates while it loads), and the offline cache waits 0.4 s instead of 1.5 s for a slow network before using the saved copy.
