@@ -180,3 +180,4 @@ a[href*="tutor.html"],#jdAsk,.aib{display:none!important}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 /* GitHub-app text size (owner, 2 Dec 2026): iOS body 17px */
 body{font-size:17px;-webkit-text-size-adjust:100%}
+#studyNav .sn-right{display:none}

@@ -1,0 +1,1 @@
+- Collapsed nav: Search and More (•••) move to their own pill at the top right like the GitHub app; the top band is frosted glass (content blurs behind it).
