@@ -5,7 +5,7 @@
   <g clip-path="url(#c)"><g transform="translate(32 33) scale(.118) translate(-256 -256)" fill="#ffffff">
   <ellipse cx="256" cy="400" rx="190" ry="205"/>
   <path d="M256 120 404 174 256 228 108 174Z" stroke="#4d6bfe" stroke-width="12" stroke-linejoin="round"/>
-  <path d="M384 182 398 262" stroke="#4d6bfe" stroke-width="30" stroke-linecap="round"/><circle cx="399" cy="274" r="26" fill="#4d6bfe"/><path d="M384 182 398 262" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/><circle cx="399" cy="274" r="17"/>
+  <path d="M394 176 430 250" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/><circle cx="433" cy="264" r="17"/>
   <circle cx="200" cy="320" r="52" fill="#4d6bfe"/><circle cx="312" cy="320" r="52" fill="#4d6bfe"/>
   <circle cx="205" cy="325" r="25"/><circle cx="307" cy="325" r="25"/>
   <path d="M256 360 240 386 256 404 272 386Z" fill="#4d6bfe"/>
