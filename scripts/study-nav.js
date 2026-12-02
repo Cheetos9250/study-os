@@ -4,7 +4,7 @@
  'use strict';
  if(typeof document==='undefined'||document.getElementById('studyNav'))return;
  var TABS=[
-  {id:'today',href:'index.html',icon:'today',label:'Today'},
+  {id:'today',href:'index.html',icon:'home',label:'Home'},
   {id:'cards',href:'study/flashcards.html',icon:'cards',label:'Flashcards'},
   {id:'practice',href:'study/practice.html',icon:'practice',label:'Practice'},
   {id:'lessons',href:'pages/hub.html',icon:'lessons',label:'Lessons'}
@@ -34,6 +34,7 @@
   lessons:'<path d="M4 5.5A2 2 0 0 1 6 3.5h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20.5v-15M8 8h7M8 11.5h5"/>',
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   more:'<circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/>',
   tutor:'<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01"/>',
   stats:'<path d="M4 19.5h16"/><path d="M4 15l4.5-4.5 3.5 3 7-7.5"/><path d="M15 6h4v4"/>',
