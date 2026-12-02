@@ -1,4 +1,4 @@
-/* Google Classroom import (classroom.html + scripts/study-classroom.js) into Today's tasks. */
+/* Google Classroom import (pages/classroom.html + scripts/study-classroom.js) into Today's tasks. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const C=require('../scripts/study-classroom.js'),R=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 const restore=require('../scripts/study-progress-restore.js');
@@ -37,7 +37,7 @@ test('restore accepts imported tasks and rejects a non-Classroom link',()=>{
     assert.throws(()=>restore.plan(empty,snap({tasks:[Object.assign({id:'gc-1',title:'A',date:'2026-11-20',pri:'High'},t)]}),O),/task link/);
 });
 test('page and Today wiring',()=>{
-  const h=R('classroom.html');assert.match(h,/accounts\.google\.com\/gsi\/client/);assert.match(h,/initTokenClient/);
+  const h=R('pages/classroom.html');assert.match(h,/accounts\.google\.com\/gsi\/client/);assert.match(h,/initTokenClient/);
   assert.doesNotMatch(h,/localStorage\.setItem\([^)]*token/i,'the access token is never stored');
   assert.doesNotMatch(R('index.html'),/href="classroom\.html"/,'link removed: Classroom is automatic (1 Dec 2026)');assert.match(R('index.html'),/classroom\\\.google\\\.com/);
 });

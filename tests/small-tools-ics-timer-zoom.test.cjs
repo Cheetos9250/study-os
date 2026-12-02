@@ -11,15 +11,15 @@ test('.ics has one all-day event per upcoming exam with two alerts, escaped text
   assert.ok(t.indexOf('20261126')<t.indexOf('20261127'),'sorted by date');
 });
 test('Calendar page has the Add to iPad Calendar button and loads the builder',()=>{
-  const s=R('calendar.html');assert.match(s,/id="icsExams"/);assert.match(s,/scripts\/study-ics\.js\?v=\d+/);assert.match(s,/StudyIcs\.build\(settings\.exams/);
+  const s=R('pages/calendar.html');assert.match(s,/id="icsExams"/);assert.match(s,/scripts\/study-ics\.js\?v=\d+/);assert.match(s,/StudyIcs\.build\(settings\.exams/);
 });
 test('stopwatch is on acc/eco/math practice, reads answers only and stores nothing',()=>{
   const s=R('scripts/study-stopwatch.js');
   assert.doesNotMatch(s,/setItem|sessionStorage/);assert.match(s,/tab=prac/);
-  for(const f of ['acc.html','eco.html','math.html'])assert.match(R(f),/scripts\/study-stopwatch\.js\?v=\d+/,f);
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html'])assert.match(R(f),/scripts\/study-stopwatch\.js\?v=\d+/,f);
 });
 test('PDF viewer has a sticky page + zoom bar beside the pages, zoom redraws pages and is not stored',()=>{
-  const s=R('pdf-sets.html');
+  const s=R('study/pdf-sets.html');
   assert.match(s,/<div class="ps-vcol"><div class="ps-viewer" id="viewer"[^>]*><\/div>\s*<div class="ps-zbar" id="zbar"/);
   for(const id of ['zPrev','zNext','zIn','zOut','zFit','zPage'])assert.match(s,new RegExp('id="'+id+'"'));
   assert.match(s,/rezoom=\(\)=>v\.querySelectorAll\('\.ps-pg'\)/);

@@ -14,7 +14,7 @@ test('a question retires once its FSRS interval reaches a month and comes back o
   assert.equal(R.retiredRaw('bad',now),0);
 });
 test('quiz pages: the Retired view was replaced by Old questions (owner, 23 Nov 2026; see quiz-old.test.cjs)',()=>{
-  for(const f of ['acc.html','eco.html','math.html']){const s=read(f);
+  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){const s=read(f);
     assert.match(s,/id="retBtn"/,f);assert.match(s,/mastered=inCat\.length&&inCat\.every\(isOldQ\)/,f);}
-  assert.match(read('practice.html'),/StudyReview\.oldRaw\(read\('study-'\+c\.key\)\)/);
+  assert.match(read('study/practice.html'),/StudyReview\.oldRaw\(read\('study-'\+c\.key\)\)/);
 });

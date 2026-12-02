@@ -1,5 +1,5 @@
 /* Study OS Desk display: pure helpers (no DOM, no network, no storage access).
-   Used by desk.html / scripts/study-desk-ui.js and by tests.
+   Used by pages/desk.html / scripts/study-desk-ui.js and by tests.
    Own storage key (backed up): studyos.desk.v1 = { events, city, aq, auto, awake }.
    Everything shown on the desk besides weather and air quality is read from keys that already exist
    (studyos.today.v1 exams + timetable, studyos.home.v1 tasks). */

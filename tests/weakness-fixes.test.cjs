@@ -12,7 +12,7 @@ test('usage survives a storage that throws',()=>{assert.strictEqual(S.usage({get
 test('fmt',()=>{assert.strictEqual(S.fmt(2048),'2 KB');assert.strictEqual(S.fmt(3*1048576),'3.00 MB');});
 test('nav loads the storage warning; backup page shows the meter and stays read-only',()=>{
   assert.match(rd('scripts/study-nav.js'),/study-storage\.js\?v=1/);
-  const b=rd('progress-backup.html');assert.match(b,/id="storage"/);assert.match(b,/study-storage\.js/);
+  const b=rd('pages/progress-backup.html');assert.match(b,/id="storage"/);assert.match(b,/study-storage\.js/);
   assert.doesNotMatch(b,/localStorage\.(?:setItem|removeItem)/);assert.match(b,/Not in this file/);
 });
 test('every user page has the script-src CSP and loads scripts only from allowed hosts',()=>{
@@ -25,6 +25,6 @@ test('every user page has the script-src CSP and loads scripts only from allowed
 });
 test('answered questions link to Feedback with the question filled in; feedback reads ?msg=',()=>{
   const e=rd('scripts/study-course-engine.js');assert.match(e,/function reportLink\(q\)/);assert.match(e,/askAI\(q,ch\)\)\+reportLink\(q\)/);
-  assert.match(rd('feedback.html'),/get\('msg'\)/);
+  assert.match(rd('pages/feedback.html'),/get\('msg'\)/);
 });
 test('Notion save box is never shown',()=>{assert.match(rd('scripts/study-course-engine.js'),/Notion is retired[^\n]*\n\s*box\.hidden=true; return;/);});

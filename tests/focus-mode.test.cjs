@@ -13,6 +13,6 @@ test('in focus mode the nav drops Flashcards and offers a toggle; Today and Less
   const t=read('index.html');
   assert.match(t,/acts=\(FOCUS\?'':'<a href="'\+link\(c,'sum',t\.cat\)/);assert.match(t,/plan\.tasks=plan\.tasks\.filter\(t=>t\.kind!=='review'\)/);
   assert.match(t,/<b>'\+a\+'<\/b>done<\/div>/);
-  const h=read('hub.html');assert.match(h,/classList\.contains\('focus'\)\?'<a class="main" href="'\+link\(c,'prac',id\)/);
+  const h=read('pages/hub.html');assert.match(h,/classList\.contains\('focus'\)\?'<a class="main" href="'\+link\(c,'prac',id\)/);
   assert.match(h,/const verb=document\.documentElement\.classList\.contains\('focus'\)\?'Practise ':'Read '/);
 });

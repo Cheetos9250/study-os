@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 test('academic course pages load the deep-link helper, then the shared navigation last',()=>{
- for(const f of ['acc.html','eco.html','math.html']){
+ for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){
   const h=read(f);
   assert.doesNotMatch(h,/href="today\.html"/);
   assert.match(h,/<script src="scripts\/study-course-nav\.js\?v=\d+"><\/script>\s*<script src="scripts\/study-nav\.js\?v=\d+"><\/script>\s*<\/html>\s*$/);

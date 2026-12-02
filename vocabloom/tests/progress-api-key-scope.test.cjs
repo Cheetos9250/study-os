@@ -12,7 +12,7 @@ const FUTURE='https://example-progress-worker.invalid';
 const OLD_KEY='OLD_CONTENT_WORKER_SECRET_SHOULD_NOT_LEAK';
 const NEW_KEY='NEW_PROGRESS_WORKER_SECRET';
 const SCOPED_KEY=JSON.stringify({endpoint:FUTURE,key:NEW_KEY});
-const SUBJECTS=['acc.html','eco.html','math.html','eng.html','zh.html'];
+const SUBJECTS=['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'];
 function config(progress_api){
  return progress_api===null?{api:ORIGINAL}:{api:ORIGINAL,progress_api};
 }

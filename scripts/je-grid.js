@@ -1,7 +1,7 @@
 /* Journal entry grid for written accounting exercises whose solution has a "| Date | Account | Debit | Credit |" table.
    The learner types lines (date, account, debit, credit); the grid shows live Dr/Cr totals and checks the lines
    against the solution: order and dates are ignored, account names are compared loosely (case, punctuation,
-   common short forms). Rows are stored by the page (acc.html keeps them as "je" in the textbook progress record).
+   common short forms). Rows are stored by the page (subjects/acc.html keeps them as "je" in the textbook progress record).
    Correct answers are never shown before the learner asks for the solution. */
 (function(root,factory){
  'use strict';const api=factory();

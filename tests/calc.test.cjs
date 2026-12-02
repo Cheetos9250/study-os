@@ -19,6 +19,6 @@ test('practice calculator does arithmetic without eval',()=>{
  assert.deepEqual([...new Set(src.match(/localStorage\.\w+\(\w+/g))].sort(),['localStorage.getItem(HK','localStorage.setItem(HK'],'only its own history key');
 });
 test('calculator is on the quiz pages and the textbook exercises',()=>{
- for(const f of ['acc.html','eco.html','math.html','pdf-sets.html'])
+ for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html','study/pdf-sets.html'])
   assert.match(fs.readFileSync(path.join(__dirname,'..',f),'utf8'),/scripts\/study-calc\.js\?v=\d+/,f);
 });

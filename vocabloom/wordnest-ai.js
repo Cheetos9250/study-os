@@ -1,7 +1,7 @@
-/* Language OS → AI tutor (tutor.html). An "Ask AI" button on each word (word library, learn and game screens,
+/* Language OS → AI tutor (pages/tutor.html). An "Ask AI" button on each word (word library, learn and game screens,
    flashcards, Chinese games) opens three ready questions:
    - example sentences, - how it differs from similar words, - /quiz on the words I get wrong most often.
-   Each one opens tutor.html?course=eng|zh&q=<question>; the tutor only fills the box, nothing is sent until Send.
+   Each one opens pages/tutor.html?course=eng|zh&q=<question>; the tutor only fills the box, nothing is sent until Send.
    Reads only; no storage keys. */
 'use strict';
 (function(){
@@ -34,7 +34,7 @@
    ['Similar words','Explain the difference between "'+t+'"'+about+' and English words with a similar meaning or spelling. Use a table (word · meaning in Thai · when to use) and give a pair of example sentences for each.'],
    ['Quiz my mistakes','/quiz 10 English vocabulary I often get wrong: '+miss.join(', ')]];
  }
- function link(lang,q){return '../tutor.html?course='+(lang==='zh'?'zh':'eng')+'&q='+encodeURIComponent(q);}
+ function link(lang,q){return '../pages/tutor.html?course='+(lang==='zh'?'zh':'eng')+'&q='+encodeURIComponent(q);}
  function dialog(){
   let d=document.getElementById('wnAiDlg');
   if(!d){d=document.createElement('dialog');d.id='wnAiDlg';d.setAttribute('aria-labelledby','wnAiTitle');d.className='wn-ai-dlg';document.body.appendChild(d);

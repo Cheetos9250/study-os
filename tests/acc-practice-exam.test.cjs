@@ -20,7 +20,7 @@ test('practice exam: spot-check the answer key against known results',()=>{
 });
 
 test('plant assets (c10) are hidden (owner, 20 Nov 2026): no chip, rows kept so saved answers stay',()=>{
-  assert.doesNotMatch(R('acc.html'),/extraCats/);
+  assert.doesNotMatch(R('subjects/acc.html'),/extraCats/);
   const rows=R('data/acc-questions/c10.json').split('\n').map(l=>l.trim().replace(/,$/,'')).filter(l=>l.startsWith('{')).map(JSON.parse);
   assert.equal(rows.length,20);assert.ok(rows.every(e=>e.hide===true));
 });

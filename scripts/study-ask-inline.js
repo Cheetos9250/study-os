@@ -68,7 +68,7 @@
         if (m.role === 'user') { if (i > 0) h += '<p class="aib-u">' + esc(m.show || m.text) + '</p>'; }
         else h += '<div class="aib-a sos-body">' + md(m.text) + '</div>';
       });
-      if (!ready) h += '<div class="aib-row"><span class="aib-s">Add your Gemini key in AI tutor → Settings first.</span><a class="btn" href="tutor.html">Open AI tutor</a></div>';
+      if (!ready) h += '<div class="aib-row"><span class="aib-s">Add your Gemini key in AI tutor → Settings first.</span><a class="btn" href="pages/tutor.html">Open AI tutor</a></div>';
       else if (!st.chat.length) h += '<div class="aib-row"><button class="btn primary" type="button" data-a="ask"' + (st.busy ? ' disabled' : '') + '>' + (ctx.mine === undefined ? 'Solve it step by step' : 'Explain this question') + '</button><span class="aib-s' + (st.err ? ' err' : '') + '">' + esc(st.busy ? 'Thinking…' : st.err || 'Sends this question to your AI.') + '</span></div>';
       else {
         h += '<div class="aib-row"><button class="btn primary" type="button" data-a="save"' + (st.saved ? ' disabled' : '') + '>' + (st.saved ? 'Saved to note ✓' : 'Save to note') + '</button>'

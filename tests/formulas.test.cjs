@@ -18,7 +18,7 @@ test('every formula line exists in the course data (nothing invented)',()=>{
  }
 });
 test('page, nav link',()=>{
- assert.match(fs.readFileSync(path.join(root,'formulas.html'),'utf8'),/data\/formulas\.json/);
+ assert.match(fs.readFileSync(path.join(root,'study/formulas.html'),'utf8'),/data\/formulas\.json/);
  // Formulas left the menu (owner, 1 Dec 2026)
 });
 test('slide-PDF formulas carry their PDF name',()=>{

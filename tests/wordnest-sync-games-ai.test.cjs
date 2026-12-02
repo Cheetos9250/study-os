@@ -63,9 +63,9 @@ test('Chinese games build 4 distinct options with the right answer',()=>{
 });
 
 test('Ask AI opens the tutor with English/Chinese selected and a ready question',()=>{
- const a=read('vocabloom/wordnest-ai.js'),t=read('tutor.html');
+ const a=read('vocabloom/wordnest-ai.js'),t=read('pages/tutor.html');
  assert.match(t,/const COURSES=\(T\?T\.COURSES\.concat\(T\.LANGS\|\|\[\]\):\[\]\);/);
- assert.match(a,/'\.\.\/tutor\.html\?course='\+\(lang==='zh'\?'zh':'eng'\)\+'&q='\+encodeURIComponent\(q\)/);
+ assert.match(a,/'\.\.\/pages\/tutor\.html\?course='\+\(lang==='zh'\?'zh':'eng'\)\+'&q='\+encodeURIComponent\(q\)/);
  assert.doesNotMatch(a,/localStorage\.setItem|sessionStorage|fetch\(/);
  const ctx={window:{WORDNEST:{lang:'en'}},document:{getElementById:()=>null,head:{appendChild(){}},createElement:()=>({})},render(){},handleAction(){},toast(){},
   data:{progress:{apple:{wrong:4,correct:1},pear:{wrong:1,correct:3},kiwi:{correct:2}}},getWord:id=>({en:id}),Math,JSON,String,Number,Object,Array,encodeURIComponent};
@@ -74,5 +74,5 @@ test('Ask AI opens the tutor with English/Chinese selected and a ready question'
  assert.deepEqual([...AI.mistakes('en')],['apple','pear']);
  const p=AI.prompts('en','recipe','สูตรอาหาร');
  assert.equal(p.length,3);assert.match(p[0][1],/"recipe" \(สูตรอาหาร\)/);assert.match(p[2][1],/^\/quiz 10 .*: recipe, apple, pear$/);
- assert.match(AI.link('zh','你好'),/^\.\.\/tutor\.html\?course=zh&q=%E4%BD%A0/);
+ assert.match(AI.link('zh','你好'),/^\.\.\/pages\/tutor\.html\?course=zh&q=%E4%BD%A0/);
 });

@@ -5,7 +5,7 @@
      name and amount;
    - every other amount in the solution: typed somewhere.
    Order does not matter; negative amounts may be typed as (1,200) or 1,200. Rows are stored by the page
-   (acc.html keeps them as "fs" in the textbook progress record). Answers are never shown before Show solution. */
+   (subjects/acc.html keeps them as "fs" in the textbook progress record). Answers are never shown before Show solution. */
 (function(root,factory){
  'use strict';const api=factory();
  if(typeof module==='object'&&module.exports)module.exports=api;

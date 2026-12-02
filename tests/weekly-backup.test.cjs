@@ -10,7 +10,7 @@ test('Today: one-tap backup builds the same file as the backup page, share sheet
  assert.match(s,/err\.name==='AbortError'\)bkSay\('Cancelled/,'cancelling the share sheet does not count as a backup');
  assert.match(s,/a\.download=name/);
  assert.match(s,/'study-os-progress-'\+new Date\(\)\.toISOString\(\)\.slice\(0,10\)\+'\.json'/);
- assert.doesNotMatch(read('progress-backup.html'),/localStorage\.(?:setItem|removeItem)/,'backup page stays read-only');
+ assert.doesNotMatch(read('pages/progress-backup.html'),/localStorage\.(?:setItem|removeItem)/,'backup page stays read-only');
 });
 test('Today lists what cloud sync does not cover, using the backup labels',()=>{
  const s=read('index.html');

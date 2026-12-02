@@ -1,6 +1,6 @@
 const __cs=require('./course-source.cjs');
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
-const src=__cs.read(path.join(__dirname,'..','acc.html'),'utf8');
+const src=__cs.read(path.join(__dirname,'..','subjects/acc.html'),'utf8');
 test('accounting practice is one merged pool (no separate error/case filters)',()=>{
   assert.doesNotMatch(src,/id="(errBtn|bankErrBtn|brcBtn)"/); assert.doesNotMatch(src,/errOnly|bankErrOnly|brcOnly/);
 });

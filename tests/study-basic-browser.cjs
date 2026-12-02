@@ -31,11 +31,11 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
           await page.goto(base+'/');
           for(const course of ['acc','eco','math','eng','zh']){
-            const link=page.locator(`a[href="${course}.html"], a[href^="${course}.html?tab=cards"]`).first();
+            const link=page.locator(`a[href="subjects/${course}.html"], a[href^="subjects/${course}.html?tab=cards"]`).first();
             console.log('Course journey:',engine,width,course);
             // English/Chinese are reached through WordNest now, so open those course pages directly.
             if(await link.count())await Promise.all([page.waitForURL(u=>u.pathname.endsWith("/"+course+".html"),{waitUntil:'domcontentloaded'}),link.click()]);
-            else await page.goto(base+'/'+course+'.html?tab=cards',{waitUntil:'domcontentloaded'});
+            else await page.goto(base+'/subjects/'+course+'.html?tab=cards',{waitUntil:'domcontentloaded'});
             await page.waitForLoadState('domcontentloaded');
             try{await page.locator('.front-t').waitFor();}catch(error){console.error({engine,width,course,url:page.url(),errors,body:await page.locator('body').innerText()});await page.screenshot({path:path.join(output,'failure-'+engine+'-'+width+'-'+course+'.png'),fullPage:true});throw error;}
             await page.locator('.card').click();
@@ -44,12 +44,12 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
             assert.ok(Object.keys(JSON.parse(stored).s).length>0);
             await page.reload();await page.locator('.front-t').waitFor();
             assert.equal(await page.evaluate(()=>localStorage.getItem(D.markKey+'-srs')),stored,'rating did not survive reload');
-            assert.equal(await page.locator('#studyNav a[href="progress-backup.html"]').count(),0,'Back up left the menu (owner, 1 Dec 2026)');
+            assert.equal(await page.locator('#studyNav a[href="pages/progress-backup.html"]').count(),0,'Back up left the menu (owner, 1 Dec 2026)');
             // Math has no stored practice questions (owner, 30 Nov 2026); they only arrive from the Drive inbox.
             if(course!=='math'&&await page.locator('[data-tab="prac"]').count()&&!(await page.locator('[data-tab="prac"]').evaluate(b=>b.hidden))){
               // Modes are separate pages now: open the Practice mode by URL; the tab bar stays hidden.
               assert.equal(await page.locator('.tabs').isVisible(),false,'tab bar should be hidden');
-              await page.goto(base+'/'+course+'.html?tab=prac');await page.locator('#qBody .opt').first().waitFor();
+              await page.goto(base+'/subjects/'+course+'.html?tab=prac');await page.locator('#qBody .opt').first().waitFor();
               const option=page.locator('#qBody .opt').first(),choice=Number(await option.getAttribute('data-oi'));
               await option.click();await page.locator('.explain').waitFor();
               const quiz=await page.evaluate(()=>localStorage.getItem('study-'+D.key));
@@ -79,7 +79,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           await page.goto(base+'/index.html');await page.locator('#welcome-title').waitFor();
           evidence.push({engine,width,textbookAnswerPersistence:'passed',pdfSelected:false});
           await page.evaluate(()=>{localStorage.setItem('study-sync-key','SYNTHETIC-SECRET');localStorage.setItem('study-sync-progress-key-v1','SYNTHETIC-SECRET');});
-          await page.goto(new URL('progress-backup.html',page.url()).href);
+          await page.goto(new URL('pages/progress-backup.html',page.url()).href);
           const before=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
           const downloadPromise=page.waitForEvent('download');
           await page.locator('#download').click();const download=await downloadPromise;
@@ -104,7 +104,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           assert.match(await page.locator('#checkStatus').innerText(),/File check failed/);
           assert.equal(await page.locator('#comparison').isHidden(),true);assert.equal(await page.locator('#compareAgain').isDisabled(),true,'older file must not re-enable compare');
           await page.locator('#backupFile').setInputFiles(file);await page.locator('#comparison').getByText(/Matches this browser now/).waitFor();
-          const other=await context.newPage();await other.goto(base+'/progress-backup.html');
+          const other=await context.newPage();await other.goto(base+'/pages/progress-backup.html');
           await other.evaluate(key=>localStorage.setItem(key,JSON.stringify({'QS-1-1':{notes:'DIFFERENT-SYNTHETIC-ANSWER',status:'doing'}})),textbookKey);
           await page.locator('#checkStatus').getByText(/Browser progress changed/).waitFor();assert.equal(await page.locator('#comparison').isHidden(),true);
           const changed=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
@@ -124,10 +124,10 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           evidence.push({engine,width,backupDownloadCheck:'passed',comparisonAndFileRace:'passed',crossTabInvalidation:'passed',credentialsExcluded:true,storageUnchanged:true,networkWrites:0});
           const recovered=await browser.newContext({viewport:{width,height:1000}});
           await recovered.route('**/*',route=>{const u=new URL(route.request().url());return route.request().method()==='GET'&&u.origin===base?route.continue():route.abort();});
-          const restored=await recovered.newPage();await restored.goto(base+'/progress-backup.html');
+          const restored=await recovered.newPage();await restored.goto(base+'/pages/progress-backup.html');
           await restored.locator('#backupFile').setInputFiles(file);await restored.locator('#comparison').getByText(/In file, missing from this browser/).waitFor();
           assert.doesNotMatch(await restored.locator('#comparison').innerText(),/Matches this browser now/);assert.equal(await restored.evaluate(()=>localStorage.length),0,'file comparison restored progress without consent');
-          await restored.goto(base+'/progress-restore.html');
+          await restored.goto(base+'/pages/progress-restore.html');
           await restored.locator('#file').setInputFiles(file);
           await restored.locator('#status').getByText(/missing data sets can be restored/).waitFor();
           await restored.locator('#preview').getByText('Missing: Accounting textbook answers',{exact:true}).waitFor();

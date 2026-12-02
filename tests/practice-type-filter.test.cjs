@@ -1,6 +1,6 @@
 const __cs=require('./course-source.cjs');
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
-const s=__cs.read(path.join(__dirname,'..','acc.html'),'utf8');
+const s=__cs.read(path.join(__dirname,'..','subjects/acc.html'),'utf8');
 test('accounting practice can show multiple choice and written questions separately',()=>{
   assert.match(s,/\['all','All types'\],\['mcq','Multiple choice'\],\['written','Written'\]/);
   assert.match(s,/deck=QS\.filter\(q=>typeOk\(q\)&&/);

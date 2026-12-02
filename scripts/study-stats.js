@@ -1,4 +1,4 @@
-/* Study OS stats: pure helpers for stats.html. Reads only existing data (quiz answer times, Pomodoro history, plan ticks). */
+/* Study OS stats: pure helpers for pages/stats.html. Reads only existing data (quiz answer times, Pomodoro history, plan ticks). */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.StudyStats=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const DAY=864e5,TZ=7*3600000;

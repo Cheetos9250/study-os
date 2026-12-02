@@ -35,11 +35,11 @@ test('topic filter: at least 95% of Ch5-9 practice questions get a topic, every 
   assert.ok(n>500); assert.ok(other/n<0.05,'other share '+other/n);
   assert.equal(topics.topics('c8').length,new Set(topics.topics('c8')).size); assert.equal(topics.of({cat:'c10',q:'x'}),''); assert.equal(topics.has('c1'),false);
 });
-test('engine and acc.html wire the topic filter; other courses stay unchanged',()=>{
-  const e=fs.readFileSync(path.join(ROOT,'scripts/study-course-engine.js'),'utf8'),h=fs.readFileSync(path.join(ROOT,'acc.html'),'utf8');
+test('engine and subjects/acc.html wire the topic filter; other courses stay unchanged',()=>{
+  const e=fs.readFileSync(path.join(ROOT,'scripts/study-course-engine.js'),'utf8'),h=fs.readFileSync(path.join(ROOT,'subjects/acc.html'),'utf8');
   assert.match(e,/data-qtopic/); assert.match(e,/topicOn=\(\)=>!!window\.StudyAccTopics&&qcats\.size===1/);
   assert.match(e,/\(!qtopic\|\|topicOf\(q\)===qtopic\)/); assert.match(h,/acc-topics\.js\?v=2/);
-  for(const c of ['eco','math','eng','zh']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT,c+'.html'),'utf8'),/acc-topics/);
+  for(const c of ['eco','math','eng','zh']) assert.doesNotMatch(fs.readFileSync(path.join(ROOT,'subjects/'+c+'.html'),'utf8'),/acc-topics/);
   assert.doesNotMatch(e,/localStorage\.setItem\([^)]*qtopic/);
 });
 test('summary: 21 new Ch5-9 sections after the short ones, plain text, two columns',()=>{

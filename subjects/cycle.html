@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — cycle problem">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -99,7 +99,7 @@ function blank(seed){return {seed,picks:[],step1:false,rows:{},tot:{},ge:{},sub:
 function start(seed){
  p=C.make(seed);const old=readDraft();
  d=old&&old.seed===p.seed&&typeof old.rows==='object'?Object.assign(blank(p.seed),old):blank(p.seed);
- try{history.replaceState(null,'','#s='+p.seed);}catch(e){}
+ try{history.replaceState(null,'',location.pathname+location.search+'#s='+p.seed);}catch(e){}
  saveDraft();paint();
 }
 function score(id,ok){

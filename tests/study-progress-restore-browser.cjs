@@ -53,7 +53,7 @@ async function runEngine(name, engine, origin) {
     const ctx = await context();
     const page = await ctx.newPage(), errors = [];
     page.on("pageerror", error => errors.push(error.message));
-    await page.goto(origin + "/progress-backup.html");
+    await page.goto(origin + "/pages/progress-backup.html");
     await page.evaluate(data => {
       for (const [key, value] of Object.entries(data)) localStorage.setItem(key, value);
     }, seed);
@@ -80,7 +80,7 @@ async function runEngine(name, engine, origin) {
 
     const clean = await context(), recovery = await clean.newPage(), recErrors = [];
     recovery.on("pageerror", error => recErrors.push(error.message));
-    await recovery.goto(origin + "/progress-restore.html");
+    await recovery.goto(origin + "/pages/progress-restore.html");
     await recovery.evaluate(async json=>{
       const input=document.getElementById('file');let finish;
       const older=new Promise(resolve=>{finish=resolve;});
@@ -136,7 +136,7 @@ async function runEngine(name, engine, origin) {
     await clean.close();
 
     const conflicting = await context(), blocked = await conflicting.newPage();
-    await blocked.goto(origin + "/progress-restore.html");
+    await blocked.goto(origin + "/pages/progress-restore.html");
     await blocked.evaluate(() => localStorage.setItem("study-acc", "PRESERVE-EXISTING"));
     await blocked.locator("#file").setInputFiles({ name: "safe-backup.json", mimeType: "application/json", buffer: Buffer.from(json) });
     await blocked.locator("#status").getByText(/Blocked: 1 existing data sets differ/).waitFor();

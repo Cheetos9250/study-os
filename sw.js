@@ -7,20 +7,30 @@
    - Never touches study data in browser storage (a service worker cannot read it anyway).
    - Never caches data/config.json or anything from another origin (Workers, fonts, CDNs): those go straight
      to the network, untouched.
+   - Pages moved into pages/, study/ and subjects/ (1 Dec 2026): an old root address is sent to the new one here,
+     online or offline; 404.html does the same when no service worker is running.
    - New deploy: a changed sw.js installs, skips waiting and claims open pages; old caches are deleted. */
 'use strict';
-const VERSION = 'studyos-v1';
+const VERSION = 'studyos-v2'; // v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
 const CACHE = VERSION + '-files';
+importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [
-  './', 'index.html', 'flashcards.html', 'practice.html', 'hub.html', 'calendar.html', 'grades.html', 'stats.html', 'archive.html',
-  'acc.html', 'eco.html', 'math.html', 'eng.html', 'zh.html', 'excel.html',
-  'pdf-sets.html', 'tutor.html', 'classroom.html', 'progress-backup.html', 'progress-restore.html', 'mock.html', 'je-drill.html', 'cycle.html', 'mistakes.html', 'desk.html', 'desk.webmanifest',
+  './', 'index.html', 'study/flashcards.html', 'study/practice.html', 'pages/hub.html', 'pages/calendar.html', 'pages/grades.html', 'pages/stats.html', 'pages/archive.html',
+  'subjects/acc.html', 'subjects/eco.html', 'subjects/math.html', 'subjects/eng.html', 'subjects/zh.html', 'subjects/excel.html',
+  'study/pdf-sets.html', 'pages/tutor.html', 'pages/classroom.html', 'pages/progress-backup.html', 'pages/progress-restore.html', 'study/mock.html', 'subjects/je-drill.html', 'subjects/cycle.html', 'study/mistakes.html', 'pages/desk.html', 'desk.webmanifest',
   'vocabloom/', 'vocabloom/index.html', 'vocabloom/study-decks.json',
   'manifest.webmanifest', 'data/quiz.json', 'data/cards.json', 'data/accounting-textbook-index.json',
   'data/textbook-sos/ch5.json', 'data/textbook-sos/ch6.json', 'data/textbook-sos/ch7.json',
   'data/textbook-sos/ch8.json', 'data/textbook-sos/ch9.json',
   'data/math-written/ch5.json', 'data/math-written/ch6.json', 'data/math-written/ch7.json'
 ];
+const ROOT = new URL('./', self.location.href).pathname; // /study-os/ on GitHub Pages
+/* an old root link such as /study-os/flashcards.html?x#y (bookmark, Home Screen app, old saved page) -> its new folder */
+function moved(url) {
+  if (!url.pathname.startsWith(ROOT)) return null;
+  const to = self.StudyPages && self.StudyPages.MAP[url.pathname.slice(ROOT.length)];
+  return to ? new URL(ROOT + to + url.search + url.hash, url.origin).href : null;
+}
 const WAIT_MS = 1500;   // unversioned files
 const PAGE_WAIT_MS = 350; // pages: a quick network still wins, otherwise the saved page opens at once
 const SKIP = /\/data\/config\.json$/;
@@ -45,7 +55,8 @@ self.addEventListener('install', event => {
         if (!res.ok) return;
         await cache.put(path, res.clone());
         if (!/\.html$|\/$/.test(path)) return;
-        const html = await res.text(), base = new URL(path, self.location.href);
+        const html = await res.text(), page = new URL(path, self.location.href);
+        const b = /<base\s+href="([^"]+)"/i.exec(html), base = b ? new URL(b[1], page) : page; // pages in folders use <base href="../">
         for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
           const u = new URL(m[1], base);
           if (sameOrigin(u) && FILE.test(u.pathname) && !SKIP.test(u.pathname)) extra.add(u.href);
@@ -69,6 +80,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (!wanted(req)) return; // config.json, other origins, POST/PUT: browser default, never cached
+  if (req.mode === 'navigate') {
+    const to = moved(new URL(req.url));
+    if (to) { event.respondWith(Response.redirect(to, 302)); return; }
+  }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const net = fetch(req).then(res => {

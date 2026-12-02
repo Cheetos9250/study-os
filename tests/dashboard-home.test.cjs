@@ -3,26 +3,26 @@ const root=path.join(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const read=f=>fs.readFileSync(path.join(root,f),'utf8'),nav=read('scripts/study-nav.js');
 test('navigation (Today · Flashcards · Practice · Lessons · Calendar) reaches every main destination',()=>{
- for(const h of ['index.html','flashcards.html','practice.html','hub.html','calendar.html'])assert.match(nav,new RegExp("href:'"+h.replace('.','\\.')+"'"),h);
- for(const f of ['index.html','flashcards.html','practice.html','hub.html','calendar.html','progress-backup.html','progress-restore.html','pdf-sets.html','acc.html','eco.html','math.html','eng.html','zh.html'])assert.match(read(f),/scripts\/study-nav\.js/,f);
- const practice=read('practice.html');
- for(const h of ['pdf-sets.html?book=1','vocabloom/'])assert.ok(practice.includes('href="'+h),h);
- assert.match(read('flashcards.html'),/T\.LANGS\.map/);assert.match(read('flashcards.html'),/l\.app/);
+ for(const h of ['index.html','study/flashcards.html','study/practice.html','pages/hub.html','pages/calendar.html'])assert.match(nav,new RegExp("href:'"+h.replace('.','\\.')+"'"),h);
+ for(const f of ['index.html','study/flashcards.html','study/practice.html','pages/hub.html','pages/calendar.html','pages/progress-backup.html','pages/progress-restore.html','study/pdf-sets.html','subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'])assert.match(read(f),/scripts\/study-nav\.js/,f);
+ const practice=read('study/practice.html');
+ for(const h of ['study/pdf-sets.html?book=1','vocabloom/'])assert.ok(practice.includes('href="'+h),h);
+ assert.match(read('study/flashcards.html'),/T\.LANGS\.map/);assert.match(read('study/flashcards.html'),/l\.app/);
  const T=require('../scripts/study-today.js');assert.deepEqual(T.LANGS.map(l=>l.app),['vocabloom/?lang=en','vocabloom/?lang=zh']);
  assert.match(html,/T\.LANGS\[1\]\.app/);
- for(const f of ['index.html','practice.html','hub.html','flashcards.html'])assert.doesNotMatch(read(f),/VocaBloom|href="zh\.html"/,f);
+ for(const f of ['index.html','study/practice.html','pages/hub.html','study/flashcards.html'])assert.doesNotMatch(read(f),/VocaBloom|href="subjects\/zh\.html"/,f);
  assert.match(html,/id="welcome-title"/);
- assert.match(read('today.html'),/url=calendar\.html/);
+ assert.match(read('today.html'),/url=pages\/calendar\.html/);
  assert.doesNotMatch(nav,/localStorage|sessionStorage|fetch\(/);
 });
 test('home answers: today, exams, tasks, subjects (calendar has its own page)',()=>{
  for(const s of ['Today','Tasks','Subjects'])assert.ok(html.includes('<h2>'+s),s);assert.ok(html.includes('<h2 hidden>Exams'),'Exams list hidden on Today (owner, 1 Dec 2026)');
  for(const id of ['planBox','exams','tasks','taskForm','subjects','chips','pStart'])assert.match(html,new RegExp('id="'+id+'"'),id);
  assert.match(html,/d left/);assert.match(html,/d late/);
- const cal=read('calendar.html');for(const id of ['cal','dayList','examList','addExam'])assert.match(cal,new RegExp('id="'+id+'"'),id);
+ const cal=read('pages/calendar.html');for(const id of ['cal','dayList','examList','addExam'])assert.match(cal,new RegExp('id="'+id+'"'),id);
 });
 test('main pages use English UI text',()=>{
- for(const f of ['practice.html','flashcards.html','calendar.html','hub.html','scripts/study-nav.js'])assert.doesNotMatch(read(f),/[\u0E00-\u0E7F]/,f);
+ for(const f of ['study/practice.html','study/flashcards.html','pages/calendar.html','pages/hub.html','scripts/study-nav.js'])assert.doesNotMatch(read(f),/[\u0E00-\u0E7F]/,f);
  assert.deepEqual([...html.matchAll(/[\u0E00-\u0E7F]+/g)].map(m=>m[0]),['บัญชี','เศรษฐ','คณิต']); // only the task subject matcher
 });
 test('profile and cover images accept animated GIFs within a size cap',()=>{
@@ -50,7 +50,7 @@ test('home has iPad-friendly rules',()=>{
  assert.match(html,/min-height:4[4-8]px/);assert.match(themed,/prefers-color-scheme:dark/);assert.match(html,/prefers-reduced-motion/);
 });
 test('English and Chinese are separate decks with their own card images',()=>{
- const T=require('../scripts/study-today.js');assert.deepEqual(T.LANGS.map(l=>l.page),['eng.html','zh.html']);
+ const T=require('../scripts/study-today.js');assert.deepEqual(T.LANGS.map(l=>l.page),['subjects/eng.html','subjects/zh.html']);
  assert.match(html,/'voc','🇬🇧'/);assert.match(html,/'zh','🇨🇳'/);
  assert.match(read('scripts/study-progress-restore.js'),/"voc", "zh"/);
 });

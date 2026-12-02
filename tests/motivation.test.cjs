@@ -29,5 +29,5 @@ test('badges and best streak',()=>{
 test('pages: Today goal card saves qgoal in home data (validated on restore); Stats shows the three panels',()=>{
   const i=R('index.html');assert.match(i,/<div class="wng qg" id="qGoal" hidden><\/div>/);assert.match(i,/st\.qgoal=M\.nextGoal\(g\);save\(\);/);
   assert.match(R('scripts/study-progress-restore.js'),/Invalid daily practice goal/);
-  const s=R('stats.html');for(const id of ['heat','week','badges'])assert.match(s,new RegExp('id="'+id+'"'));assert.match(s,/scripts\/study-motivation\.js/);
+  const s=R('pages/stats.html');for(const id of ['heat','week','badges'])assert.match(s,new RegExp('id="'+id+'"'));assert.match(s,/scripts\/study-motivation\.js/);
 });

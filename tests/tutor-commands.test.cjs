@@ -19,7 +19,7 @@ test('prompts follow the command; quiz count is kept between 1 and 20',()=>{
 });
 test('help lists every command; /help and /new stay on the device',()=>{
   const h=A.help();for(const c of A.COMMANDS)assert.ok(h.includes('| '+c[0]),c[0]);
-  const p=R('tutor.html');
+  const p=R('pages/tutor.html');
   assert.match(p,/const msgs=chat\.filter\(m=>!m\.error&&!m\.local\);/,'local help is never sent to the AI');
   assert.match(p,/runQuick\(cmd\.kind,\{n:cmd\.n,topic:cmd\.topic,show:t\}\)/);
   assert.match(p,/placeholder="Ask anything, or type \/help for commands/);

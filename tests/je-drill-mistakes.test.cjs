@@ -44,7 +44,7 @@ test('score record: normalize drops bad data, record counts, weak types come bac
 test('jedrill key is backed up, labelled and validated on restore',()=>{
  const B=require('../scripts/study-progress-backup.js');assert.ok(B.keys.includes('studyos.jedrill.v1'));
  assert.equal(B.labelForKey('studyos.jedrill.v1'),'JE Drill score');
- assert.match(rd('progress-restore.html'),/studyos\.jedrill\.v1"\) return "JE Drill score"/);
+ assert.match(rd('pages/progress-restore.html'),/studyos\.jedrill\.v1"\) return "JE Drill score"/);
  const R=require('../scripts/study-progress-restore.js'),ORIGIN='https://cheetos9250.github.io';
  const snap=raw=>B.createSnapshot({getItem:k=>k==='studyos.jedrill.v1'?raw:null},ORIGIN,new Date('2026-11-18T12:00:00Z'));
  const mem=()=>{const m={};return {getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};};
@@ -55,21 +55,21 @@ test('jedrill key is backed up, labelled and validated on restore',()=>{
 });
 
 test('JE Drill page writes only its own key; Mistakes page writes nothing',()=>{
- const jd=rd('je-drill.html'),mn=rd('mistakes.html');
+ const jd=rd('subjects/je-drill.html'),mn=rd('study/mistakes.html');
  assert.match(jd,/scripts\/je-grid\.js\?v=\d+/);assert.match(jd,/scripts\/study-je-drill\.js\?v=1/);
  assert.deepEqual([...jd.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(m=>m[1]),['J.KEY']);
  assert.doesNotMatch(mn,/setItem|removeItem/);
  assert.match(mn,/\?tab=prac&q='\+m\.i/);assert.match(mn,/&missed=1/);/* Cram Mode link removed (owner, 1 Dec 2026) */
- const p=rd('practice.html');assert.match(p,/href="je-drill\.html"/);assert.match(p,/href="mistakes\.html"/);
- const sw=rd('sw.js');assert.match(sw,/'je-drill\.html'/);assert.match(sw,/'mistakes\.html'/);
+ const p=rd('study/practice.html');assert.match(p,/href="subjects\/je-drill\.html"/);assert.match(p,/href="study\/mistakes\.html"/);
+ const sw=rd('sw.js');assert.match(sw,/'subjects\/je-drill\.html'/);assert.match(sw,/'study\/mistakes\.html'/);
 });
 
 test('Ask AI why links on wrong answers: course engine, Cram Mode, mock exam, Mistakes',()=>{
  const en=rd('scripts/study-course-engine.js');
  assert.match(en,/\(ok\?'':askAI\(q,ch\)\)/);assert.match(en,/askAI\(q,wrong\?mine:undefined\)/);
- assert.match(en,/href="tutor\.html\?course='\+encodeURIComponent\(D\.key\)/);
- for(const f of ['acc','eco','math','eng','zh'])assert.match(rd(f+'.html'),/study-course-engine\.js\?v=19/);
- assert.match(rd('mock.html'),/Ask AI why<\/a>/);assert.match(rd('mistakes.html'),/Ask AI why<\/a>/);
+ assert.match(en,/href="pages\/tutor\.html\?course='\+encodeURIComponent\(D\.key\)/);
+ for(const f of ['acc','eco','math','eng','zh'])assert.match(rd('subjects/'+f+'.html'),/study-course-engine\.js\?v=19/);
+ assert.match(rd('study/mock.html'),/Ask AI why<\/a>/);assert.match(rd('study/mistakes.html'),/Ask AI why<\/a>/);
  /* the prompt is built from the question data, never sends anything by itself */
  const fn=en.match(/function askPrompt\(q,mine\)\{[\s\S]*?; \}\n/)[0]+'return askPrompt;';
  const askPrompt=new Function(fn)();

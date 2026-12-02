@@ -30,10 +30,10 @@ test('core pages load cloud sync, refresh after it applies, and only use progres
   const src=read('scripts/study-cloud.js');
   assert.match(src,/api = next && next !== original \? next : ''/);
   assert.match(src,/'If-Match': rev/);assert.doesNotMatch(src,/removeItem\((?!PROGRESS_LSK|AUTOK)/);
-  for(const f of ['index.html','calendar.html','practice.html','flashcards.html','hub.html']){const s=read(f);
+  for(const f of ['index.html','pages/calendar.html','study/practice.html','study/flashcards.html','pages/hub.html']){const s=read(f);
     assert.match(s,/<script src="scripts\/study-today\.js\?v=\d+"><\/script>\n<script src="scripts\/study-cloud\.js\?v=\d+"><\/script>/,f);
     assert.match(s,/addEventListener\('studycloud:applied'/,f);}
-  assert.match(read('index.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\)/);assert.match(read('calendar.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\)/);
+  assert.match(read('index.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\)/);assert.match(read('pages/calendar.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\)/);
   const keys=require('../scripts/study-progress-backup.js').keys;
   for(const k of ['study-sync-today-base-v1','study-sync-last-v1'])assert.ok(!keys.includes(k),k+' is a sync cache, not study data');
 });

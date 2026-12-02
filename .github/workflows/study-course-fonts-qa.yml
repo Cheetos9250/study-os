@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - '*.html'
+      - 'pages/*.html'
+      - 'study/*.html'
+      - 'subjects/*.html'
       - assets/study-course-icons.css
       - assets/study-course-layout.css
       - .github/workflows/study-course-fonts-qa.yml
@@ -59,7 +62,7 @@ jobs:
                   return request.method()==='GET'&&(url.origin===base||['fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname))?route.continue():route.abort();
                 });
                 const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-                await page.goto(base+'/'+course+'.html');
+                await page.goto(base+'/subjects/'+course+'.html');
                 await page.locator('.front-t').waitFor();await page.evaluate(()=>document.fonts.ready);
                 const fonts=await page.evaluate(()=>({body:getComputedStyle(document.body).fontFamily,heading:getComputedStyle(document.querySelector('h1')).fontFamily,card:getComputedStyle(document.querySelector('.front-t')).fontFamily,loaded:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family)}));
                 assert.match(fonts.body,/^"?DM Sans/);assert.match(fonts.heading,/^"?Outfit/);assert.match(fonts.card,/^"?Outfit/);

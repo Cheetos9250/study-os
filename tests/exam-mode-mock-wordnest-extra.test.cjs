@@ -43,14 +43,14 @@ test('course pages open the chapters and the Missed filter from the link (?cat=a
 });
 
 test('mock exam: saves answers like practice (ans + ats), no new localStorage key, linked from Practice and nav',()=>{
- const m=read('mock.html');
+ const m=read('study/mock.html');
  const keys=[...m.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(x=>x[1]);
  assert.deepEqual(keys,['k']);assert.match(m,/const k='study-'\+st\.course;/);
  assert.match(m,/o\.ans\[i\]=st\.ans\[i\];o\.ats\[i\]=t;/);
  assert.match(m,/sessionStorage\.setItem\(RUN/);assert.match(m,/RUN='studyos\.mock\.v1'/);
- assert.match(read('practice.html'),/href="mock\.html"/);
+ assert.match(read('study/practice.html'),/href="study\/mock\.html"/);
  assert.match(read('scripts/study-nav.js'),/'mock\.html':'practice'/);
- assert.match(read('sw.js'),/'mock\.html'/);
+ assert.match(read('sw.js'),/'study\/mock\.html'/);
 });
 
 test('pinyin: numbers become tone marks, tones go on the right vowel, letters-only check',()=>{
@@ -82,7 +82,7 @@ test('Chinese games: 7 modes, mistakes filter, answers count toward the daily go
 });
 
 test('Stats shows WordNest words per day and counts them in the streak; Today shows the goal streak',()=>{
- const st=read('stats.html');
+ const st=read('pages/stats.html');
  assert.match(st,/id="wChart"/);assert.match(st,/S\.streak\(now,\[answered,pomo,ticks,words\]\)/);
  assert.match(st,/<script src="scripts\/study-wordnest\.js\?v=\d+"><\/script>/);
  assert.match(read('index.html'),/g\.streak\+'-day streak'/);

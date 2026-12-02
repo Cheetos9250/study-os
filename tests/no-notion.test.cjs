@@ -5,7 +5,7 @@ const COURSES=['acc','eco','math','eng','zh'];
 const visible=s=>s.split('\n').filter(l=>l.length<20000&&!/^const (D|EMBQ)/.test(l)).join('\n');
 test('course pages load cards/questions only from data/ (Notion retired)',()=>{
   for(const c of COURSES){
-    const s=visible(R(c+'.html'));
+    const s=visible(R('subjects/'+c+'.html'));
     assert.doesNotMatch(s,/window\.claude\.use\("mcp"\)/,c);
     assert.doesNotMatch(s,/fetch\(api\+'\/'\+name\)/,c);
     assert.match(s,/fetch\('data\/'\+name\+'\.json'/,c);

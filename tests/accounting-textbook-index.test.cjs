@@ -5,9 +5,9 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'data/accounting-textbook-index.json'),'utf8'));
-const html=fs.readFileSync(path.join(root,'pdf-sets.html'),'utf8');
-const accounting=fs.readFileSync(path.join(root,'acc.html'),'utf8');
-const home=fs.readFileSync(path.join(root,'practice.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'study/pdf-sets.html'),'utf8');
+const accounting=fs.readFileSync(path.join(root,'subjects/acc.html'),'utf8');
+const home=fs.readFileSync(path.join(root,'study/practice.html'),'utf8');
 
 test('source-linked index has nonempty unique stable references',()=>{
   assert.ok(catalog.meta.sourceUrl.startsWith('https://drive.google.com/file/'));
@@ -43,7 +43,7 @@ test('catalog record counts and source pages reconcile',()=>{
 test('study links open the textbook in My PDF sets; answers keep their own namespace',()=>{
   assert.match(html,/data\/accounting-textbook-index\.json/);
   assert.match(html,/studyos\.accounting\.textbook\.progress\.v1/);
-  assert.match(home,/href="pdf-sets\.html\?book=1"/);
+  assert.match(home,/href="study\/pdf-sets\.html\?book=1"/);
   assert.match(home,/403 written exercises \(Quick Study, Exercises &amp; Problems, Ch 1–9\)/);
   assert.doesNotMatch(html,/localStorage\.clear\(/);
 });

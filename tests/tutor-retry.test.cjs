@@ -21,7 +21,7 @@ test('quick asks are Thai prompts for the chosen chapter; the plan lists exams',
   assert.equal(A.quick('nope',o),'');
 });
 test('the page retries busy answers twice, then asks another model once, and shows the buttons',()=>{
-  const h=R('tutor.html');
+  const h=R('pages/tutor.html');
   assert.match(h,/for\(const wait of \[2500,6000\]\)\{if\(out\.status<500\)break;/);
   assert.match(h,/A\.backupModel\('gemini',ids,cfg\.gemini\.model\)/);
   assert.match(h,/finally\{cfg\.gemini\.model=keep;\}/,'the backup model is used for one answer only');

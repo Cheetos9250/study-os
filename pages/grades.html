@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — grades and GPA">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -242,7 +242,7 @@ document.addEventListener('click',e=>{const t=e.target;
  else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=G.num(prompt('Credits',c.credits));c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>0&&cr<=12)c.credits=cr;save();render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-empty-add],[data-empty-import]');if(!b)return;$(b.hasAttribute('data-empty-add')?'#addCourse':'#pasteGrades').click();});
 $('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr=G.num(prompt('Credits','3'));st.courses.push({id:'g'+Date.now().toString(36),name:n.trim().slice(0,60),credits:cr>0&&cr<=12?cr:3,items:[],scale:G.DEFAULT_SCALE});save();render();};
-/* One-time import from a link: grades.html#grades=<base64url JSON>. The fragment never reaches the server. */
+/* One-time import from a link: pages/grades.html#grades=<base64url JSON>. The fragment never reaches the server. */
 /* Same link can be pasted with "Import from link" (home-screen apps keep separate storage from Safari). */
 function importGrades(text){const m=String(text||'').trim().match(/#grades=([A-Za-z0-9_-]{8,12000})\s*$/);if(!m)return false;let inc=null;
  try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');inc=G.load(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));}catch{}

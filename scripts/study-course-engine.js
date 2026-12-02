@@ -1,4 +1,4 @@
-/* Study OS course engine, shared by acc.html, eco.html, math.html, eng.html and zh.html (18 Nov 2026).
+/* Study OS course engine, shared by subjects/acc.html, subjects/eco.html, subjects/math.html, subjects/eng.html and subjects/zh.html (18 Nov 2026).
    Before this file a course page loads:
      data/courses/<course>.js           const D = {...};  cards, summaries, quiz, chapters (one line, parsed as JSON elsewhere)
      data/courses/<course>-snapshot.js  const EMBQ=[...]; saved Notion "Quiz" rows (acc, eco only)
@@ -267,17 +267,17 @@ function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):nu
   if(shuffleOn){ for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; } }
   qpos=0; if(qJump){ const ji=deck.findIndex(x=>String(x.id)===qJump); if(ji>=0) qpos=ji; }
   else if(keepId!==null){ const ki=deck.findIndex(x=>String(x.id)===keepId); qpos=ki>=0?ki:Math.min(keepPos,Math.max(0,deck.length-1)); } }
-/* "Ask AI why" (owner idea, 18 Nov 2026): a link to tutor.html with the question, the options, my answer and the right one.
+/* "Ask AI why" (owner idea, 18 Nov 2026): a link to pages/tutor.html with the question, the options, my answer and the right one.
    Nothing is sent until Send is tapped there (the tutor uses the owner's own key). */
 function askPrompt(q,mine){ const L='ABCDEFGH',o=q.opts.map((t,i)=>L[i]+') '+String(t).replace(/\*\*/g,'')).join('\n'),x=t=>String(t==null?'':t).replace(/\*\*/g,'');
   return 'Practice question: '+x(q.q)+'\n'+o+'\n\n'+(q.opts[mine]!==undefined?'My answer: '+L[mine]+') '+x(q.opts[mine])+'\n':'')+'Correct answer: '+L[q.right]+') '+x(q.opts[q.right])+'\n\nExplain why the correct answer is right, step by step. Do not explain why the other options (or my answer) are wrong. Then give me one similar question to try.'; }
-function askAI(q,mine){ return '<div style="margin-top:8px"><a class="btn" style="min-height:44px;display:inline-flex;align-items:center" href="tutor.html?course='+encodeURIComponent(D.key)+'&cat='+encodeURIComponent(q.cat)+'&q='+encodeURIComponent(askPrompt(q,mine).slice(0,6000))+'">Ask AI why</a></div>'; }
+function askAI(q,mine){ return '<div style="margin-top:8px"><a class="btn" style="min-height:44px;display:inline-flex;align-items:center" href="pages/tutor.html?course='+encodeURIComponent(D.key)+'&cat='+encodeURIComponent(q.cat)+'&q='+encodeURIComponent(askPrompt(q,mine).slice(0,6000))+'">Ask AI why</a></div>'; }
 /* Cram Mode (?tab=prac&cram=1): one read-only page of the questions to fix before the exam — answered wrong now,
    or back in review box 0 — each with its right answer and explanation. Never changes answers. */
 const CRAM=/[?&]cram=1\b/.test(location.search);
-/* "Report a problem" (28 Nov 2026): every answered question links to feedback.html with its id and text filled in,
+/* "Report a problem" (28 Nov 2026): every answered question links to pages/feedback.html with its id and text filled in,
    so a wrong answer key or explanation (e.g. in Drive inbox questions) can be sent as a GitHub issue. Sends nothing by itself. */
-function reportLink(q){ const m='Problem with a '+D.key+' question\nQuestion id: '+q.id+' (chapter '+q.cat+')\n'+String(q.q||'').replace(/\*\*/g,'').slice(0,400)+'\n\nWhat is wrong: '; return '<a class="report" style="display:inline-flex;align-items:center;min-height:44px;font-size:.85em;opacity:.8;color:inherit" href="feedback.html?from='+encodeURIComponent(D.key+'-prac')+'&msg='+encodeURIComponent(m)+'">Report a problem with this question</a>'; }
+function reportLink(q){ const m='Problem with a '+D.key+' question\nQuestion id: '+q.id+' (chapter '+q.cat+')\n'+String(q.q||'').replace(/\*\*/g,'').slice(0,400)+'\n\nWhat is wrong: '; return '<a class="report" style="display:inline-flex;align-items:center;min-height:44px;font-size:.85em;opacity:.8;color:inherit" href="pages/feedback.html?from='+encodeURIComponent(D.key+'-prac')+'&msg='+encodeURIComponent(m)+'">Report a problem with this question</a>'; }
 function cramList(){
   const rv=store.rv||{};
   return QS.filter(q=>!q.open&&!q.gen&&(!qcats.size||qcats.has(q.cat))&&store.ans[q.id]!==undefined&&(store.ans[q.id]!==q.right||(Array.isArray(rv[q.id])&&rv[q.id][0]===0)))
@@ -285,7 +285,7 @@ function cramList(){
 }
 function renderCram(box){
   const list=cramList(),answered=QS.filter(q=>!q.open&&store.ans[q.id]!==undefined).length;
-  let h='<div class="cram-head"><b>Cram Mode</b> · '+list.length+' question'+(list.length===1?'':'s')+' to fix'+(qcats.size?' in the chosen chapters':'')+' · <a href="'+D.key+'.html?tab=prac">Back to practice</a></div>';
+  let h='<div class="cram-head"><b>Cram Mode</b> · '+list.length+' question'+(list.length===1?'':'s')+' to fix'+(qcats.size?' in the chosen chapters':'')+' · <a href="subjects/'+D.key+'.html?tab=prac">Back to practice</a></div>';
   if(!list.length){ box.innerHTML=h+'<div class="empty">'+(answered?'Nothing to fix here: every answered question is right. Practise more questions to find weak spots.':'No answers yet. Do some practice first; the questions you get wrong will show up here.')+'</div>'; return; }
   h+='<ol class="cram-list">'+list.map(({q,wrong})=>{ const right=q.opts[q.right],mine=store.ans[q.id];
     return '<li class="qcard"><div class="qmeta"><span>'+esc(catLabel(q.cat))+'</span>'+(wrong?'<b class="cram-tag">Wrong</b>':'<b class="cram-tag soft">Review</b>')+'</div>'

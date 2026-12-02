@@ -1,9 +1,9 @@
 /* Pinned formulas and note cards (Study OS, 18 Nov 2026).
    - Pins: one per line in the backed-up, synced notes (studyos.notes.v1, key "<course>:pins"), e.g.
        COGS :: Beginning inventory + Net purchases − Ending inventory
-     Shown at the top of Practice (practice.html, editable) and of each course's practice tab.
+     Shown at the top of Practice (study/practice.html, editable) and of each course's practice tab.
    - Note cards: any line "question :: answer" in a chapter note becomes a flip card (in Cram Mode and the Notes panel).
-   - Cram Mode (acc/eco/math.html?tab=prac&cram=1): the engine lists the questions to fix; this file adds the pins and
+   - Cram Mode (subjects/acc|eco|math.html?tab=prac&cram=1): the engine lists the questions to fix; this file adds the pins and
      all of the course's note cards above them.
    No new storage key; notes are only written when the owner edits pins. */
 (function(root,factory){
@@ -64,13 +64,13 @@
  const EXAMPLE={acc:'COGS :: Beginning inventory + Net purchases − Ending inventory\nGross profit :: Net sales − COGS\nAdjusted bank balance :: Bank + Deposits in transit − Outstanding checks',
   eco:'GDP (expenditure) :: C + I + G + (X − M)\nInflation rate :: (CPI now − CPI before) ÷ CPI before × 100\nMoney multiplier :: 1 ÷ reserve ratio',
   math:'Simple interest :: I = P × r × t\nCompound amount :: A = P(1 + r/n)^(nt)\nP(A or B) :: P(A) + P(B) − P(A and B)'};
- /* an editable pins box; c may change (tabs on practice.html) */
+ /* an editable pins box; c may change (tabs on study/practice.html) */
  function pinsBox(el,c,open){
   let editing=false;
   function paint(){const n=parsePins(pinText(c)).length;
    el.innerHTML='<details class="sp-pins"'+(open||editing?' open':'')+'><summary>📌 Pinned formulas · '+esc(NAMES[c]||c)+' <span style="font-weight:500">('+n+')</span></summary>'
     +(editing?'<textarea aria-label="Pinned formulas, one per line" placeholder="'+esc(EXAMPLE[c]||'Title :: formula')+'">'+esc(pinText(c))+'</textarea><div class="sp-row"><button type="button" class="sp-b primary" data-sp="save">Save</button><button type="button" class="sp-b" data-sp="cancel">Cancel</button><span style="font-size:13px">One per line · <code>title :: formula</code> · synced with your notes</span></div>'
-     :pinsHTML(c)+'<div class="sp-row"><button type="button" class="sp-b" data-sp="edit">Edit</button>'+(NAMES[c]?'<a class="sp-b" href="'+c+'.html?tab=prac&cram=1">Cram Mode</a>':'')+'</div>')+'</details>';
+     :pinsHTML(c)+'<div class="sp-row"><button type="button" class="sp-b" data-sp="edit">Edit</button>'+(NAMES[c]?'<a class="sp-b" href="subjects/'+c+'.html?tab=prac&cram=1">Cram Mode</a>':'')+'</div>')+'</details>';
    el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const a=b.dataset.sp;
     if(a==='edit'){editing=true;paint();const t=el.querySelector('textarea');if(t)t.focus();}
     else if(a==='cancel'){editing=false;paint();}
@@ -93,7 +93,7 @@
    wrap.appendChild(box);wireCards(box,list);document.title=(NAMES[key])+' · Cram Mode — Study OS';
    const sub=document.querySelector('header span');if(sub)sub.textContent='Cram Mode';}
  }
- /* practice.html: pins for each course with tabs */
+ /* study/practice.html: pins for each course with tabs */
  function mountPractice(el){css();const keys=Object.keys(NAMES);let c=keys[0];
   /* nothing pinned: show nothing (owner, 1 Dec 2026: the Cram Mode buttons were never used; ?cram=1 still works) */
   if(!keys.some(k=>parsePins(pinText(k)).length)){el.innerHTML='';el.hidden=true;return;}

@@ -15,5 +15,5 @@ test('key-answer checks: well formed, and each value appears in its worked solut
   assert.ok(n>=140,'at least 140 exercises have number checks: '+n);
 });
 test('both pages render the check boxes',()=>{
-  assert.match(R('acc.html'),/StudySosChecks\.html\(q\.checks\)/); assert.match(R('acc.html'),/id=\\"tbGotQuick\\"|id="tbGotQuick"/);
+  assert.match(R('subjects/acc.html'),/StudySosChecks\.html\(q\.checks\)/); assert.match(R('subjects/acc.html'),/id=\\"tbGotQuick\\"|id="tbGotQuick"/);
 });

@@ -11,9 +11,9 @@ test('textbook-style MCQs: English, 4 distinct options, stable unique ids, refs 
   for(const c of ['c5','c6','c7','c8','c9']) assert.ok(Q.some(q=>q.cat===c),c);
 });
 test('accounting practice includes them in the main pool and supports ?q= deep links',()=>{
-  const s=R('acc.html'); assert.match(s,/scripts\/acc-textbook-mcq\.js/); assert.match(s,/mcq:\{list:'ACC_TB_MCQ',seed:1501,tb:true\}/); assert.match(s,/\(OPT\.mcq&&window\[OPT\.mcq\.list\]\|\|\[\]\)\.forEach/);
+  const s=R('subjects/acc.html'); assert.match(s,/scripts\/acc-textbook-mcq\.js/); assert.match(s,/mcq:\{list:'ACC_TB_MCQ',seed:1501,tb:true\}/); assert.match(s,/\(OPT\.mcq&&window\[OPT\.mcq\.list\]\|\|\[\]\)\.forEach/);
   assert.match(s,/get\('q'\)/); assert.match(s,/Textbook style/);
 });
 test('textbook exercises (My PDF sets) link each exercise to its multiple-choice question',()=>{
-  const s=R('pdf-sets.html'); assert.match(s,/scripts\/acc-textbook-mcq\.js/); assert.match(s,/id="exMcq"/); assert.match(s,/acc\.html\?tab=prac&q='/);
+  const s=R('study/pdf-sets.html'); assert.match(s,/scripts\/acc-textbook-mcq\.js/); assert.match(s,/id="exMcq"/); assert.match(s,/acc\.html\?tab=prac&q='/);
 });

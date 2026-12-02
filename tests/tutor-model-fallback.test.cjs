@@ -9,7 +9,7 @@ test('default is the Flash alias; pickModel chooses the highest stable gemini-<n
   assert.equal(A.pickModel('gemini',[]),'');assert.equal(A.pickModel('openai',['x']),'');
 });
 test('the page retries once after a Gemini 404 with the picked model and saves it',()=>{
-  const h=R('tutor.html');
+  const h=R('pages/tutor.html');
   assert.match(h,/if\(out\.status===404&&cfg\.provider==='gemini'\)\{const m=await newestModel\(\);/);
   assert.match(h,/cfg\.gemini\.model=m;saveCfg\(\);/);
   assert.match(h,/async function newestModel\(\)\{return A\.pickModel\(cfg\.provider,await modelIds\(\)\);\}/);

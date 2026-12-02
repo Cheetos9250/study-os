@@ -3,7 +3,7 @@
   "name": "Study OS Desk",
   "short_name": "Desk",
   "description": "Clock, weather, air quality, calendar and what is next, as a desk display.",
-  "start_url": "./desk.html",
+  "start_url": "./pages/desk.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

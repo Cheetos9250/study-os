@@ -42,8 +42,8 @@ test('suggestion list is in chart-of-accounts order (assets, liabilities, equity
  assert.equal(pos('Accounts Receivable — A. Hale'),pos('Accounts Receivable')+1,'subsidiary right after its control account');
  assert.equal(sub[pos('R. Vale, Capital')].cat,'Equity');
 });
-test('acc.html uses the grid for journal questions and stores rows in the textbook record (validated on restore)',()=>{
- const s=__cs.read(path.join(root,'acc.html'),'utf8');
+test('subjects/acc.html uses the grid for journal questions and stores rows in the textbook record (validated on restore)',()=>{
+ const s=__cs.read(path.join(root,'subjects/acc.html'),'utf8');
  assert.match(s,/<script src="scripts\/je-grid\.js\?v=\d+"><\/script>/);
  assert.match(s,/je:window\.StudyJE\?StudyJE\.parse\(it\.solution\|\|''\):\[\]/);
  assert.match(s,/rec\.je=rows/);

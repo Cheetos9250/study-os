@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — journal entry drill">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -84,7 +84,7 @@ function load(){try{return J.normalize(JSON.parse(localStorage.getItem(J.KEY)||'
 function save(){try{localStorage.setItem(J.KEY,JSON.stringify(st));}catch(e){}if(window.StudyCloud)StudyCloud.dirty();}
 function score(ok){if(scored)return;scored=true;st=J.record(load(),cur.id,ok,dayKey(Date.now()));save();paintScore();}
 function chips(){
- $('#chs').innerHTML='<button type="button" class="chip" data-ch="" aria-pressed="'+(!chs.length&&!only)+'">All</button>'+J.CHAPTERS.map(([n,l])=>'<button type="button" class="chip" data-ch="'+n+'" aria-pressed="'+(chs.includes(n)&&!only)+'">'+esc(l)+'</button>').join('')+'<a class="chip" href="cycle.html" style="display:inline-flex;align-items:center;text-decoration:none">Full cycle →</a>';
+ $('#chs').innerHTML='<button type="button" class="chip" data-ch="" aria-pressed="'+(!chs.length&&!only)+'">All</button>'+J.CHAPTERS.map(([n,l])=>'<button type="button" class="chip" data-ch="'+n+'" aria-pressed="'+(chs.includes(n)&&!only)+'">'+esc(l)+'</button>').join('')+'<a class="chip" href="subjects/cycle.html" style="display:inline-flex;align-items:center;text-decoration:none">Full cycle →</a>';
  $('#chs').onclick=e=>{const b=e.target.closest('[data-ch]');if(!b)return;only=null;const n=Number(b.dataset.ch);
   chs=!n?[]:chs.includes(n)?chs.filter(x=>x!==n):chs.concat(n).sort();chips();next();};
 }
@@ -105,13 +105,13 @@ function paint(){
  $('#jdHint').onclick=()=>out('<div class="jd-hint"><b>Hint:</b> '+esc(cur.hint)+'</div>');
  $('#jdShow').onclick=()=>{if(!scored)score(false);shown=true;out('<div class="jd-ans"><b>Answer</b>'+ansTable()+'<p class="muted" style="margin:8px 0 0">'+esc(cur.hint)+'</p></div>');};
  $('#jdNext').onclick=()=>{if(!scored&&ctl.rows().some(r=>r.some(x=>String(x).trim())))score(E.check(ctl.rows(),cur.je).all);next();window.scrollTo({top:0});};
- $('#jdAsk').onclick=e=>{e.preventDefault();location.href='tutor.html?course=acc&cat=c'+cur.ch+'&q='+encodeURIComponent(J.askPrompt(cur,ctl.rows()));};
+ $('#jdAsk').onclick=e=>{e.preventDefault();location.href='pages/tutor.html?course=acc&cat=c'+cur.ch+'&q='+encodeURIComponent(J.askPrompt(cur,ctl.rows()));};
 }
 function out(h){$('#jdOut').innerHTML=h;}
 function paintScore(){
  const d=st.days[dayKey(Date.now())]||{a:0,c:0},all=Object.values(st.days).reduce((s,x)=>({a:s.a+x.a,c:s.c+x.c}),{a:0,c:0}),weak=J.weak(st,3);
  $('#score').innerHTML='<h2>Your drills</h2><div class="jd-stats"><div class="jd-stat"><b>'+d.c+' / '+d.a+'</b><span class="muted">right today</span></div><div class="jd-stat"><b>'+all.a+'</b><span class="muted">done in all</span></div><div class="jd-stat"><b>'+(all.a?Math.round(all.c/all.a*100)+'%':'–')+'</b><span class="muted">right first time</span></div></div>'
-  +(weak.length?'<h2 style="margin-top:14px">Practise these</h2><ul class="jd-weak">'+weak.map(w=>'<li><span>'+esc(w.title)+' <span class="muted">· '+w.right+' of '+w.tries+' right</span></span><a class="b" href="je-drill.html?t='+esc(w.id)+'">Practise</a></li>').join('')+'</ul>':'');
+  +(weak.length?'<h2 style="margin-top:14px">Practise these</h2><ul class="jd-weak">'+weak.map(w=>'<li><span>'+esc(w.title)+' <span class="muted">· '+w.right+' of '+w.tries+' right</span></span><a class="b" href="subjects/je-drill.html?t='+esc(w.id)+'">Practise</a></li>').join('')+'</ul>':'');
 }
 chips();paintScore();next();
 window.addEventListener('studycloud:applied',()=>{st=load();paintScore();});

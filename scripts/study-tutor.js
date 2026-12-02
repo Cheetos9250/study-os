@@ -1,4 +1,4 @@
-/* AI tutor helpers for tutor.html (pure functions, testable in Node).
+/* AI tutor helpers for pages/tutor.html (pure functions, testable in Node).
    Two kinds of provider, both called straight from the browser with the owner's own key:
    - 'gemini': Google AI Studio (Gemini API), POST {base}/models/{model}:generateContent, key in x-goog-api-key;
    - 'openai': any OpenAI-compatible chat API, e.g. OpenRouter or Nous Research (Hermes models),

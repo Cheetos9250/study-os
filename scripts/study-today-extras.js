@@ -70,8 +70,8 @@
   const notes=readJ(NOTES),pins=['acc','eco','math'].map(k=>{const n=notes[k+':pins'];return [k,n&&typeof n.text==='string'?n.text.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('//')):[]];}).filter(([,l])=>l.length);
   const dl=list=>'<dl>'+list.map(([t,b])=>'<dt>'+esc(t)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>';
   d.innerHTML='<h2><span>Formulas</span><button type="button" class="x" aria-label="Close formulas">×</button></h2>'
-   +(pins.length?pins.map(([k,l])=>'<h3>📌 '+esc(NAMES[k])+'</h3>'+dl(l.map(x=>{const i=x.indexOf('::');return i>0?[x.slice(0,i).trim(),x.slice(i+2).trim()]:['',x];}))).join(''):'<p class="sub" style="font-size:13px">Your own pinned formulas show here. Add them on <a href="practice.html">Practice → Pinned formulas</a>.</p>')
-   +'<h3>Accounting basics</h3>'+dl(ACC)+'<h3>Excel</h3>'+dl(EXCEL)+'<p style="font-size:13px;margin-top:14px"><a href="practice.html">Edit your pinned formulas →</a></p>';
+   +(pins.length?pins.map(([k,l])=>'<h3>📌 '+esc(NAMES[k])+'</h3>'+dl(l.map(x=>{const i=x.indexOf('::');return i>0?[x.slice(0,i).trim(),x.slice(i+2).trim()]:['',x];}))).join(''):'<p class="sub" style="font-size:13px">Your own pinned formulas show here. Add them on <a href="study/practice.html">Practice → Pinned formulas</a>.</p>')
+   +'<h3>Accounting basics</h3>'+dl(ACC)+'<h3>Excel</h3>'+dl(EXCEL)+'<p style="font-size:13px;margin-top:14px"><a href="study/practice.html">Edit your pinned formulas →</a></p>';
   d.querySelector('.x').onclick=()=>toggleDrawer(false);d.hidden=false;d.querySelector('.x').focus();}
  /* ---------- quick words ---------- */
  let rows=null;

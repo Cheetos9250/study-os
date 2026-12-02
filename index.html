@@ -261,7 +261,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <div class="tx-card" id="studyTime"></div>
 
 <!-- Exams list hidden on Today (owner principle, 1 Dec 2026): the big card shows the next exam; all exams are in Calendar -->
-<h2 hidden>Exams <a class="sec-link" href="calendar.html">Edit →</a></h2>
+<h2 hidden>Exams <a class="sec-link" href="pages/calendar.html">Edit →</a></h2>
 <div class="exams" id="exams" hidden></div>
 
 <h2>Tasks</h2>
@@ -420,7 +420,7 @@ function readiness(e){const s=summaries[e.course];if(!s||!e.cats.length)return n
 let heroClock=0;
 function renderHero(ne){
  const el=$('#heroExam');clearInterval(heroClock);
- if(!ne){const paint=()=>{const d=new Date(Date.now()+7*3600000);el.innerHTML='<div class="hx-clock">'+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+'</div><p class="hx-m">No exams coming up · <a href="calendar.html">Add one in Calendar</a></p>';};paint();heroClock=setInterval(paint,30000);return;}
+ if(!ne){const paint=()=>{const d=new Date(Date.now()+7*3600000);el.innerHTML='<div class="hx-clock">'+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')+'</div><p class="hx-m">No exams coming up · <a href="pages/calendar.html">Add one in Calendar</a></p>';};paint();heroClock=setInterval(paint,30000);return;}
  const c=course(ne.course),r=readiness(ne),rest=upcoming().slice(1,3),seg=r==null?0:Math.round(r/20);
  el.innerHTML='<a class="hx-top" href="#exams"><span class="hx-n">'+(ne.d===0?'0':ne.d)+'</span><span class="hx-t"><span>'+(ne.d===0?'Exam today':ne.d===1?'day to':'days to')+'</span><b>'+esc(ne.title)+'</b></span></a>'
   +'<p class="hx-m">'+esc(DAYS[dowOf(ne.date)].slice(0,3)+' '+shortDay(ne.date))+(c?' · '+esc(c.name):'')+(ne.cats.length&&c&&data[c.key]?' · '+ne.cats.length+' chapter'+(ne.cats.length>1?'s':''):'')+'</p>'
@@ -434,12 +434,12 @@ function renderChips(){
  const topN=top&&summaries[top.key]?summaries[top.key].reviewNow:0;
  /* quiz review (spaced repetition) comes first: the owner mostly studies with quizzes */
  const qd=LIVE().map(c=>({c,n:window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0})).sort((a,b)=>b.n-a.n),quizDue=qd.reduce((n,x)=>n+x.n,0),qTop=qd[0];
- const cells=[];if(quizDue||(dueTotal&&!FOCUS))cells.push('<a class="sb sb-rev" href="'+(quizDue?link(qTop.c,'prac')+'&review=1':dueTotal&&!FOCUS?link(top,'cards'):'practice.html')+'"><span class="n">'+quizDue+'</span><span class="l">Quiz review</span><span class="s">'+(quizDue?esc(qTop.c.name)+' has '+qTop.n+(dueTotal&&!FOCUS?' · '+dueTotal+' cards due':''):dueTotal&&!FOCUS?dueTotal+' cards due':'All caught up')+'</span></a>');
+ const cells=[];if(quizDue||(dueTotal&&!FOCUS))cells.push('<a class="sb sb-rev" href="'+(quizDue?link(qTop.c,'prac')+'&review=1':dueTotal&&!FOCUS?link(top,'cards'):'study/practice.html')+'"><span class="n">'+quizDue+'</span><span class="l">Quiz review</span><span class="s">'+(quizDue?esc(qTop.c.name)+' has '+qTop.n+(dueTotal&&!FOCUS?' · '+dueTotal+' cards due':''):dueTotal&&!FOCUS?dueTotal+' cards due':'All caught up')+'</span></a>');
  if(open.length)cells.push('<a class="sb'+(late?' alert':'')+'" href="#tasks"><span class="n">'+open.length+'</span><span class="l">Tasks</span><span class="s">'+(late?late+' late':'Open')+'</span></a>');
  /* the next exam is the hero (renderHero); the third cell is the next class from the timetable */
  const nc=nextClass();
- cells.push(nc?'<a class="sb ncls" href="calendar.html"><span class="l">Next class</span><span class="w">'+esc(nc.when)+' · '+nc.x.start+'</span><span class="nm">'+esc(nc.x.name)+'</span>'+(nc.x.code?'<span class="s">'+esc(nc.x.code)+'</span>':'')+'</a>'
-  :'<a class="sb ncls none" href="calendar.html"><span class="l">Next class</span><span class="nm">'+(settings.timetable.length?'None this week':'No timetable')+'</span><span class="s">'+(settings.timetable.length?'Open Calendar':'Import it in Calendar')+'</span></a>');
+ cells.push(nc?'<a class="sb ncls" href="pages/calendar.html"><span class="l">Next class</span><span class="w">'+esc(nc.when)+' · '+nc.x.start+'</span><span class="nm">'+esc(nc.x.name)+'</span>'+(nc.x.code?'<span class="s">'+esc(nc.x.code)+'</span>':'')+'</a>'
+  :'<a class="sb ncls none" href="pages/calendar.html"><span class="l">Next class</span><span class="nm">'+(settings.timetable.length?'None this week':'No timetable')+'</span><span class="s">'+(settings.timetable.length?'Open Calendar':'Import it in Calendar')+'</span></a>');
  renderHero(ne);
  const chips=cells;
  $('#chips').innerHTML=chips.join('');$('#chips').className='chips scoreboard n'+chips.length;
@@ -463,10 +463,10 @@ function renderPlan(){
   if(t.kind==='words')acts='<a class="main" href="vocabloom/?lang='+t.lang+'">Open Language OS</a>';
   if(t.kind==='quiz')acts='<a class="main" href="'+link(t.top,'prac')+'&review=1">Start review</a>';
   else if(t.kind==='review'){const best=LIVE().map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
-  else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');
+  else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="study/pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');
   else if(c&&t.kind==='missed')acts='<a class="main" href="'+link(c,'prac',t.cats.join(','))+'&missed=1">Redo missed</a>';
   else if(c&&t.kind==='weak')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>';
-  else if(c&&t.kind==='final')acts=(FOCUS?'':'<a href="'+link(c,'sum')+'">Summaries</a>')+'<a class="main" href="'+link(c,'prac',(t.cats||[]).join(','))+'">Practice</a><a href="mock.html?course='+c.key+'">Mock exam</a>';
+  else if(c&&t.kind==='final')acts=(FOCUS?'':'<a href="'+link(c,'sum')+'">Summaries</a>')+'<a class="main" href="'+link(c,'prac',(t.cats||[]).join(','))+'">Practice</a><a href="study/mock.html?course='+c.key+'">Mock exam</a>';
   else if(c)acts='<a class="main" href="'+link(c,'prac')+'">Practice</a>';
   return '<li class="'+(done?'done':'')+(t.kind==='chapter'?' stack':'')+'"><input type="checkbox" data-i="'+i+'" id="p'+i+'"'+(done?' checked':'')+(t.auto?' disabled':'')+' aria-label="Done: '+esc(t.title)+'"><div><h3>'+(c&&t.kind!=='quiz'?'<span class="tag t-'+c.key+'">'+esc(c.name)+'</span>':'')+esc(t.title)+'</h3>'+(sub(t)?'<p>'+esc(sub(t))+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';}).join('')+'</ul>'
   :'<p class="empty">Nothing planned. Free time? Go to Practice.</p>';
@@ -506,13 +506,13 @@ function renderSubjects(){
   return '<article class="subj s-'+c.key+' t-'+c.key+'"><div class="cv" data-cv="'+c.key+'" aria-hidden="true"><span class="cvm">'+esc(c.full)+'</span></div><button type="button" class="pic" data-img="'+c.key+'" aria-label="Change '+esc(c.name)+' image">'+DOTS+'</button><div class="b"><h3>'+esc(c.name)+'</h3><p class="sub">'+(ne?'Exam '+(ne.d===0?'today':ne.d===1?'tomorrow':'in '+ne.d+' days'):'&nbsp;')+'</p>'
    +(s&&FOCUS?(()=>{let q=0,a=0,r=0;for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}const qp=q?Math.round(a/q*100):0;if(!a)return '';return '<div class="st"><div><b>'+a+'</b>done</div><div><b>'+(a?Math.round(r/a*100):0)+'%</b>correct</div></div><div class="bar" role="img" aria-label="'+qp+'% of questions done"><i style="width:'+qp+'%"></i></div>';})()
    :s?'<div class="st"><div><b>'+s.reviewNow+'</b>due</div><div><b>'+pct+'%</b>seen</div></div><div class="bar" role="img" aria-label="'+pct+'% seen"><i style="width:'+pct+'%"></i></div>':'<p class="empty" style="padding:0 0 10px">'+(loadFailed?'Could not load':'Loading…')+'</p>')
-   +'<div class="acts">'+(FOCUS?'<a class="main" href="'+link(c,'prac')+'">Practice</a>':'<a class="main" href="'+link(c,'cards')+'">Cards</a><a href="'+link(c,'prac')+'">Practice</a>')+'</div><a class="lk" href="hub.html#'+c.key+'">Lessons →</a></div></article>';});
+   +'<div class="acts">'+(FOCUS?'<a class="main" href="'+link(c,'prac')+'">Practice</a>':'<a class="main" href="'+link(c,'cards')+'">Cards</a><a href="'+link(c,'prac')+'">Practice</a>')+'</div><a class="lk" href="pages/hub.html#'+c.key+'">Lessons →</a></div></article>';});
  const lang=(l,cv,_flag,acts)=>{const ls=langSum[l.key];return '<article class="subj s-'+cv+' t-'+l.key+'"><div class="cv" data-cv="'+cv+'" aria-hidden="true"><span class="cvm">'+(l.key==='eng'?'EN':'ZH')+'</span></div><button type="button" class="pic" data-img="'+cv+'" aria-label="Change '+l.name+' image">'+DOTS+'</button><div class="b"><h3>'+l.name+'</h3><p class="sub">Vocabulary</p>'
   +(ls?'<div class="st"><div><b>'+ls.reviewNow+'</b>due</div><div><b>'+ls.newToday+'</b>new</div></div>':'')+'<div class="acts">'+acts+'</div></div></article>';};
  cards.push(lang(T.LANGS[0],'voc','🇬🇧','<a class="main" href="'+T.LANGS[0].app+'">Language OS</a>'));
  cards.push(lang(T.LANGS[1],'zh','🇨🇳','<a class="main" href="'+T.LANGS[1].app+'">Language OS</a>'));
  const archived=T.COURSES.filter(c=>arch.has(c.key));
- if(false&&archived.length)cards.push('<details class="arch"><summary>Archive · '+archived.map(c=>esc(c.name)).join(', ')+'</summary><p class="why">Finished courses (final exam passed). Everything is kept; open them any time.</p><ul>'+archived.map(c=>'<li><b>'+esc(c.name)+'</b> <a href="'+link(c,'prac')+'">Practice</a> · <a href="hub.html#'+c.key+'">Lessons</a></li>').join('')+'</ul></details>');
+ if(false&&archived.length)cards.push('<details class="arch"><summary>Archive · '+archived.map(c=>esc(c.name)).join(', ')+'</summary><p class="why">Finished courses (final exam passed). Everything is kept; open them any time.</p><ul>'+archived.map(c=>'<li><b>'+esc(c.name)+'</b> <a href="'+link(c,'prac')+'">Practice</a> · <a href="pages/hub.html#'+c.key+'">Lessons</a></li>').join('')+'</ul></details>');
  $('#subjects').innerHTML=cards.join('');paintImages();
 }
 function compute(){now=Date.now();today=T.dayKey(now);summaries={};langSum={};for(const c of T.COURSES)if(data[c.key])summaries[c.key]=T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now);for(const l of T.LANGS)if(langData[l.key])langSum[l.key]=T.summarize(langData[l.key],read(l.mark+'-srs'),null,now);}
@@ -520,12 +520,12 @@ function renderClasses(){
  const list=T.classesOn(settings.timetable,today).filter(x=>!x.skip);
  if(!settings.timetable.length){$('#classes').innerHTML='';return;}
  const d=new Date(now+7*3600000),hm=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
- $('#classes').innerHTML=list.length?list.map(x=>{const c=x.course&&(T.COURSES.concat(T.LANGS).find(k=>k.key===x.course));const href=c?(c.app||link(c,FOCUS?'prac':'sum')):'calendar.html';
+ $('#classes').innerHTML=list.length?list.map(x=>{const c=x.course&&(T.COURSES.concat(T.LANGS).find(k=>k.key===x.course));const href=c?(c.app||link(c,FOCUS?'prac':'sum')):'pages/calendar.html';
   return '<a class="cls'+(hm>=x.start&&hm<x.end?' now':hm>=x.end?' done':'')+(c?' t-'+c.key:'')+'" href="'+href+'">'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full||c.key.toUpperCase())+'</span>':'')+'<b>'+x.start+'–'+x.end+'</b>'+esc(x.name)+(x.code?'<span>'+esc(x.code)+'</span>':'')+'</a>';}).join('')
   :'<span class="cls"><span>No classes today</span></span>';
 }
 /* ---------- weekly backup: iPadOS can clear website data (in-app browsers, 7 days unused in Safari) ----------
-   One tap makes the same JSON file as progress-backup.html (which stays read-only) and opens the iPad share sheet
+   One tap makes the same JSON file as pages/progress-backup.html (which stays read-only) and opens the iPad share sheet
    (save to Files / iCloud Drive), or downloads it on a computer. Today records the time in studyos.backup-meta.v1. */
 const BK_META='studyos.backup-meta.v1',BK=window.StudyProgressBackup;
 /* What cloud sync covers on this device: courses + planner + notes once a sync has worked; tasks/grades once the home subject synced. */
@@ -558,7 +558,7 @@ function renderBackupNudge(){
   +'<p><b>'+(days===null?'No backup yet':'Last backup '+esc(bkDate(last))+' · '+days+' day'+(days===1?'':'s')+' ago')+'</b>'
   +(c.on?(miss.length?'Cloud sync keeps your courses and planner. <span class="bk-miss">Only on this device: '+esc(miss.join(', '))+'.</span>':'Cloud sync covers your data. A weekly file is extra safety.')
    :'Cloud sync is off here, so everything lives only in this browser'+(app?'.':', which can clear it (in-app browsers, or 7 days unused).'))
-  +'</p><div class="acts"><a class="main" href="progress-backup.html" id="bkNow">Back up now</a><a href="progress-backup.html" id="bkCheck">Backup page</a><a href="#" id="bkLater">Later</a></div>'
+  +'</p><div class="acts"><a class="main" href="pages/progress-backup.html" id="bkNow">Back up now</a><a href="pages/progress-backup.html" id="bkCheck">Backup page</a><a href="#" id="bkLater">Later</a></div>'
   +'<p class="bk-msg" role="status" hidden></p>';
  $('#bkNow').onclick=quickBackup;
  /* the backup page stays read-only (CI guard), so Today notes the time when it is opened from here, as before */
@@ -602,7 +602,7 @@ function renderContinue(){
  const L=window.StudyLast&&StudyLast.get();
  if(!L||Date.now()-L.t>21*864e5){el.hidden=true;return;}
  const ex=upcoming(),mine=ex.find(e=>e.course===L.course),ne=mine||ex[0];
- el.href=L.href;el.hidden=false;
+ el.href=StudyLast.path(L.href);el.hidden=false;
  el.setAttribute('aria-label','Continue: '+L.title+(L.sub?', '+L.sub:'')+(ne?'. '+ne.title+(ne.d===0?' is today':' in '+ne.d+' day'+(ne.d===1?'':'s')):''));
  el.innerHTML='<span class="ct"><span class="k">Continue</span><b>'+esc(L.title)+'</b>'+(L.sub?'<span class="q">'+esc(L.sub)+'</span>':'')+'<span class="w">'+esc(ago(L.t))+' →</span></span>'
   +(ne?'<span class="cd'+(ne.d<=3?' hot':'')+'" aria-hidden="true"><span class="n">'+(ne.d===0?'Today':ne.d)+'</span><span class="l">'+(ne.d===0?'':ne.d===1?'day to ':'days to ')+esc(ne.title)+'</span></span>':'');
@@ -651,7 +651,7 @@ function renderPracticeGoal(){
  el.hidden=false;el.classList.toggle('met',met);
  el.innerHTML='<span class="wt"><span class="k">Practice'+(met?' · goal met':' · daily goal')+(streak?' · '+streak+'-day streak':'')+'</span><b>'+done+' / '+g+' questions today</b>'
   +'<span class="q">'+(met?'Goal met. Every extra question still helps.':(g-done)+' more to reach your goal.')+'</span><span class="bar" role="img" aria-label="'+done+' of '+g+' questions"><i style="width:'+pct+'%"></i></span></span>'
-  +'<span class="qgo"><a href="practice.html">Practice →</a><button type="button" id="qGoalSet" aria-label="Daily goal: '+g+' questions. Change">Goal: '+g+'</button></span>';
+  +'<span class="qgo"><a href="study/practice.html">Practice →</a><button type="button" id="qGoalSet" aria-label="Daily goal: '+g+' questions. Change">Goal: '+g+'</button></span>';
  $('#qGoalSet').onclick=()=>{st.qgoal=M.nextGoal(g);save();renderPracticeGoal();};
 }
 function renderAll(){settings=T.loadSettings(read(T.SETTINGS_KEY));renderBackupNudge();renderContinue();renderPracticeGoal();renderWordGoal();renderChips();renderClasses();renderPlan();renderExams();renderTasks();renderSubjects();}

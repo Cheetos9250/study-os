@@ -2,7 +2,7 @@
    Each drill is a short transaction made from a template with random names and amounts; the learner types the entry
    in the journal grid (scripts/je-grid.js) and it is checked line by line. Perpetual inventory, gross method for
    purchase discounts, 360-day year for interest, as in the course textbook.
-   Pure functions here (testable in Node). The page je-drill.html keeps the score in studyos.jedrill.v1:
+   Pure functions here (testable in Node). The page subjects/je-drill.html keeps the score in studyos.jedrill.v1:
    {days: {YYYY-MM-DD: {a, c}}, tpl: {templateId: [tries, right]}} (backed up and validated on restore). */
 (function(root,factory){
  'use strict';const api=factory();

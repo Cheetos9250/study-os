@@ -21,7 +21,7 @@
  --hi:#ffdcdc;--hi-t:#8a1622;--med:#fff0b3;--med-t:#5c4500;--low:#d9efe0;--low-t:#1b5131;--blue-soft:#ececec;
  --t-acc:#8fb2f4;--t-eco:#f4ad7f;--t-math:#b49bf0;--t-eng:#f2909f;--t-zh:#f2cf55;
  --bw:3px;--r:2px;--r-s:6px;
- /* hub.html legacy names */
+ /* pages/hub.html legacy names */
  --purple:var(--acc);--deep:var(--acc);--greenbg:var(--low);--lav:var(--acc-soft);--white:var(--panel);--redbg:var(--hi);--orangebg:var(--med);--shadow:none;
 }
 :root.warm{--bg:#efe6d2;--panel:#fbf4e4;--panel-2:#f1e6cd;--text:#3a2e22;--muted:#6b5a45;--line:#3a2e22;--line-soft:#e0d2b2;--line-strong:#3a2e22;--ink:#3a2e22;--paper:#f6eedb;--halftone:#c9b894;--blue-soft:#efe4cb}

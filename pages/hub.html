@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — subjects and chapters">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -138,7 +138,7 @@ function subjects(now){
   const pct=s.total?Math.round(s.seen/s.total*100):0,chapters=Object.keys(s.per).length;
   return '<a class="card subj t-'+c.key+(c.key===wideKey?' wide':'')+'" href="#'+c.key+'" aria-label="Open '+esc(c.name)+'"><h3><span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>'+esc(c.name)+'</h3><p class="full">'+chapters+' chapters</p>'+(document.documentElement.classList.contains('focus')?(()=>{let q=0,a=0,r=0;for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}const qp=q?Math.round(a/q*100):0;return '<div class="nums"><div><b>'+a+'</b>done</div><div class="new"><b>'+(a?Math.round(r/a*100):0)+'%</b>correct</div></div><div class="bar" aria-hidden="true"><i style="width:'+qp+'%"></i></div>';})():'<div class="nums"><div class="'+(s.reviewNow?'due':'')+'"><b>'+s.reviewNow+'</b>due</div><div class="new"><b>'+pct+'%</b>seen</div></div><div class="bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>')+'<span class="go">Lessons →</span></a>';
  });
- cards.push('<a class="card subj strip t-math" href="excel.html"><h3><span class="jersey sm" aria-hidden="true">XLS</span>Excel</h3><p class="full">Basic dashboard · steps + quiz</p><span class="go">Open →</span></a>');
+ cards.push('<a class="card subj strip t-math" href="subjects/excel.html"><h3><span class="jersey sm" aria-hidden="true">XLS</span>Excel</h3><p class="full">Basic dashboard · steps + quiz</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-eng" href="vocabloom/index.html?lang=en"><h3><span class="jersey sm" aria-hidden="true">EN</span>English</h3><p class="full">Language OS</p><span class="go">Open →</span></a>');
  cards.push('<a class="card subj strip t-zh" href="vocabloom/index.html?lang=zh"><h3><span class="jersey sm" aria-hidden="true">ZH</span>Chinese</h3><p class="full">Language OS</p><span class="go">Open →</span></a>');
  $('#view').className='grid3';$('#view').innerHTML=cards.join('')+'';
@@ -149,7 +149,7 @@ function chapters(c,now){
  if(!D||!s){$('#view').className='list';$('#view').innerHTML='<p class="status'+(errors.includes(c.key)?' err':'')+'">'+(errors.includes(c.key)?'Could not load':'Loading…')+'</p>';return;}
  const rows=D.cats.filter(([id])=>!(c.key==='eco'&&(id==='c2'||id==='c3'))).map(([id,label])=>{
   const p=s.per[id],ex=examFor(c.key,id,now),acc=T.accuracy(p);
-  const book=c.key==='acc'&&/^c\d+$/.test(id)?'<a href="pdf-sets.html?book=1&amp;ch='+id.slice(1)+'">Textbook</a>':'';
+  const book=c.key==='acc'&&/^c\d+$/.test(id)?'<a href="study/pdf-sets.html?book=1&amp;ch='+id.slice(1)+'">Textbook</a>':'';
   return '<div class="card chap"><h3>'+esc(label)+(ex?' <span class="tagx">'+esc(ex.title)+' · '+(ex.days===0?'today':ex.days+'d')+'</span>':'')+'</h3>'
    +'<div class="meta">'+(document.documentElement.classList.contains('focus')?'':'<span class="due">Due <b>'+p.due+'</b></span><span>Cards <b>'+p.seen+'/'+p.cards+'</b></span>')+'<span>Quiz <b>'+(p.quiz?(p.answered?Math.round(acc*100)+'%':'–'):'–')+'</b></span></div>'
    +'<div class="acts">'+(document.documentElement.classList.contains('focus')?'<a class="main" href="'+link(c,'prac',id)+'">Practice</a>':'<a class="main" href="'+link(c,'sum',id)+'">Lesson</a><a href="'+link(c,'cards',id)+'">Cards</a><a href="'+link(c,'prac',id)+'">Practice</a>')+book+noteBtn(c.key+':'+id)+'</div>'+noteBox(c.key+':'+id)+'</div>';

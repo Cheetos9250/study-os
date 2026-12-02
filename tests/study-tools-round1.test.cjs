@@ -12,8 +12,8 @@ test('pins live in the backed-up, synced notes as "<course>:pins" (valid for res
   assert.equal(P.KEY,'studyos.notes.v1');
   assert.match(R('scripts/study-pins.js'),/k=c\+':pins'/);
   assert.ok(/^[a-z]+:[A-Za-z0-9_-]+$/.test('acc:pins'),'matches the restore note-key rule');
-  assert.match(R('practice.html'),/<section id="pinsPanel"/);assert.match(R('practice.html'),/scripts\/study-pins\.js/);
-  for(const c of ['acc','eco','math'])assert.match(R(c+'.html'),/scripts\/study-quiz-notes\.js\?v=4"><\/script>\n<script src="scripts\/study-pins\.js/);
+  assert.match(R('study/practice.html'),/<section id="pinsPanel"/);assert.match(R('study/practice.html'),/scripts\/study-pins\.js/);
+  for(const c of ['acc','eco','math'])assert.match(R('subjects/'+c+'.html'),/scripts\/study-quiz-notes\.js\?v=4"><\/script>\n<script src="scripts\/study-pins\.js/);
 });
 test('Cram Mode is read-only: lists wrong or box-0 questions with the right answer',()=>{
   const e=R('scripts/study-course-engine.js');
@@ -30,7 +30,7 @@ test('Notes panel shows note cards without changing the note',()=>{
 test('calculator keeps 30 results on this device; PDF sets remember the page per PDF',()=>{
   const c=R('scripts/study-calc.js');assert.match(c,/var HK='studyos\.calc\.v1',MAXH=30;/);assert.match(c,/Clear history/);
   const evaluate=require('../scripts/study-calc.js').evaluate;assert.equal(evaluate('2*(3+4)'),14);
-  const p=R('pdf-sets.html');assert.match(p,/const POS_KEY='studyos\.pdfpos\.v1'/);
+  const p=R('study/pdf-sets.html');assert.match(p,/const POS_KEY='studyos\.pdfpos\.v1'/);
   assert.match(p,/await select\(BOOK_ID,\{noResume:!!\(u\.get\('q'\)\|\|u\.get\('ch'\)\)\}\)/,'links to an exercise still open at that exercise');
   const b=R('scripts/study-progress-backup.js');assert.doesNotMatch(b,/studyos\.(calc|pdfpos)\.v1/,'device-only conveniences');
 });

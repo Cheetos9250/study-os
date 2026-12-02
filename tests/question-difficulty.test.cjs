@@ -11,5 +11,5 @@ test('the level is fixed by the question and every bank question gets one of thr
   const seen={};const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'../data/courses/acc.js'),'utf8')+';this.D=D',ctx);
   for(const r of ctx.D.quiz){const l=D.level({q:r[1],opts:r[2]});assert.ok(['Easy','Medium','Hard'].includes(l));seen[l]=1;}
   assert.deepEqual(Object.keys(seen).sort(),['Easy','Hard','Medium']);
-  for(const c of['acc','eco','math'])assert.match(fs.readFileSync(path.join(__dirname,'..',c+'.html'),'utf8'),/study-qdiff\.js\?v=\d+/);
+  for(const c of['acc','eco','math'])assert.match(fs.readFileSync(path.join(__dirname,'..','subjects/'+c+'.html'),'utf8'),/study-qdiff\.js\?v=\d+/);
 });

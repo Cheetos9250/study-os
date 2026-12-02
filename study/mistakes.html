@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Study OS — mistake notebook">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -66,7 +66,7 @@ function mistakes(D,st){const ans=(st&&st.ans)||{},ats=(st&&st.ats)||{},rst=Numb
  (D.quiz||[]).forEach((q,i)=>{const a=ans[i];if(a===undefined||a===null||a===q[3])return;const t=Number(ats[i])||0;if(rst&&t&&t<rst)return;out.push({i,q,a,t});});
  return out.sort((p,r)=>r.t-p.t);}
 function ask(key,q,a){const p='Practice question: '+x(q[1])+'\n'+q[2].map((t,i)=>L[i]+') '+x(t)).join('\n')+'\n\nMy answer: '+L[a]+') '+x(q[2][a])+'\nCorrect answer: '+L[q[3]]+') '+x(q[2][q[3]])+'\n\nExplain why the correct answer is right and why mine is wrong, step by step. Then give me one similar question to try.';
- return 'tutor.html?course='+key+'&cat='+encodeURIComponent(q[0])+'&q='+encodeURIComponent(p.slice(0,6000));}
+ return 'pages/tutor.html?course='+key+'&cat='+encodeURIComponent(q[0])+'&q='+encodeURIComponent(p.slice(0,6000));}
 function chips(){$('#subs').innerHTML=[['all','All']].concat(T.COURSES.map(c=>[c.key,c.name])).map(([k,l])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(sub===k)+'">'+esc(l)+'</button>').join('');
  $('#subs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sub=b.dataset.k;chips();paint();};}
 async function paint(){
@@ -83,7 +83,7 @@ async function paint(){
     :'<p class="muted" style="margin:0">Nothing wrong right now. 🎉</p>')
    +'<div class="mk-row" style="margin-top:10px"><span class="muted">Extra sets and written answers:</span></div></section>';}
  if(sub==='all'||sub==='acc'){const w=J.weak(read(J.KEY),5);
-  h+='<section class="panel"><h2>Journal entries <span class="muted">· JE Drill</span></h2>'+(w.length?w.map(t=>'<div class="mn-q"><p><b>'+esc(t.title)+'</b> <span class="muted">· '+t.right+' of '+t.tries+' right</span></p><a class="b" href="je-drill.html?t='+esc(t.id)+'">Practise</a></div>').join(''):'<div class="mk-row"><span class="muted">No weak entry types yet.</span><a class="b" href="je-drill.html">Start a drill</a></div>')+'</section>';}
+  h+='<section class="panel"><h2>Journal entries <span class="muted">· JE Drill</span></h2>'+(w.length?w.map(t=>'<div class="mn-q"><p><b>'+esc(t.title)+'</b> <span class="muted">· '+t.right+' of '+t.tries+' right</span></p><a class="b" href="subjects/je-drill.html?t='+esc(t.id)+'">Practise</a></div>').join(''):'<div class="mk-row"><span class="muted">No weak entry types yet.</span><a class="b" href="subjects/je-drill.html">Start a drill</a></div>')+'</section>';}
  $('#app').innerHTML=(sub==='all'?'<p class="muted">'+total+' question'+(total===1?'':'s')+' to fix in all.</p>':'')+h;
 }
 chips();paint();

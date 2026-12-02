@@ -17,7 +17,7 @@ test('notes travel inside the planner subject, with a size guard, and pages refr
   const src=read('scripts/study-cloud.js');
   assert.match(src,/NOTESK = 'studyos\.notes\.v1'/);assert.match(src,/today: Object\.assign\(\{\}, merged, \{ notes: notes \}\)/);
   assert.match(src,/> MAXB\) throw Error/);assert.match(src,/ls\.get\(NOTESK\) !== nraw\) return 'retry'/);
-  assert.match(read('practice.html'),/addEventListener\('studycloud:applied',\(\)=>\{if\(!timer&&document\.activeElement!==ta\)load\(\);\}\)/);
-  assert.match(read('practice.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\);\}/);
-  assert.match(read('hub.html'),/localStorage\.setItem\(NOTES_KEY,JSON\.stringify\(notes\)\);window\.StudyCloud&&StudyCloud\.dirty\(\);/);
+  assert.match(read('study/practice.html'),/addEventListener\('studycloud:applied',\(\)=>\{if\(!timer&&document\.activeElement!==ta\)load\(\);\}\)/);
+  assert.match(read('study/practice.html'),/window\.StudyCloud&&StudyCloud\.dirty\(\);\}/);
+  assert.match(read('pages/hub.html'),/localStorage\.setItem\(NOTES_KEY,JSON\.stringify\(notes\)\);window\.StudyCloud&&StudyCloud\.dirty\(\);/);
 });

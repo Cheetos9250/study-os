@@ -2,14 +2,14 @@ name: Accounting textbook answer checks
 on:
   pull_request:
     paths:
-      - pdf-sets.html
+      - study/pdf-sets.html
       - scripts/accounting-answer-check.js
       - tests/accounting-answer-check*.cjs
       - .github/workflows/accounting-answer-check.yml
   push:
     branches: [main]
     paths:
-      - pdf-sets.html
+      - study/pdf-sets.html
       - scripts/accounting-answer-check.js
       - tests/accounting-answer-check*.cjs
       - .github/workflows/accounting-answer-check.yml

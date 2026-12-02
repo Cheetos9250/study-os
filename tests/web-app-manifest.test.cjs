@@ -1,7 +1,7 @@
 "use strict";
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const pages=['index.html','flashcards.html','practice.html','hub.html','calendar.html','grades.html','acc.html','eco.html','math.html','eng.html','zh.html','progress-backup.html','progress-restore.html'];
+const pages=['index.html','study/flashcards.html','study/practice.html','pages/hub.html','pages/calendar.html','pages/grades.html','subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html','pages/progress-backup.html','pages/progress-restore.html'];
 test('Home Screen opens Study OS full screen, inside the site folder',()=>{
   const m=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
   assert.equal(m.display,'standalone');assert.equal(m.start_url,'./index.html');assert.equal(m.scope,'./');

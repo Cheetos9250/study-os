@@ -167,7 +167,7 @@ html:root:root:root.warm{
 .cr-go{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-weight:700;text-decoration:none}
 .cr-x{flex:none;width:40px;min-height:40px;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--muted)!important;font-size:20px;cursor:pointer}
 .wng-tools{display:none!important} /* owner: no + New word on Today */
-/* owner, 1 Dec 2026: no AI tutor anywhere ("Ask AI" links and the inline ask box); tutor.html itself stays */
-a[href^="tutor.html"],a[href*="/tutor.html"],#jdAsk,.aib{display:none!important}
+/* owner, 1 Dec 2026: no AI tutor anywhere ("Ask AI" links and the inline ask box); pages/tutor.html itself stays */
+a[href*="tutor.html"],#jdAsk,.aib{display:none!important}
 /* Pinned formulas hidden (owner, 1 Dec 2026): Formulas page has them all; pins stay saved */
 #pinsPanel,.sp-pins{display:none!important}

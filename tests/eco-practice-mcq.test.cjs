@@ -8,6 +8,6 @@ test('economics macro practice: 83+ English MCQs covering every final topic, sta
   for(const q of Q){ assert.match(q.id,/^ep-[gbiafdmn]\d+$/); assert.equal(q.opts.length,4); assert.equal(new Set(q.opts).size,4); assert.ok(q.exp); assert.doesNotMatch(JSON.stringify(q),/[฀-๿]/); }
 });
 test('eco page loads the set, adds a Fiscal Policy chip and renders case tables',()=>{
-  const s=R('eco.html'); assert.match(s,/scripts\/eco-practice-mcq\.js/); assert.match(s,/mcq:\{list:'ECO_PRACTICE_MCQ',seed:2101,md:true,cat:\['f','Macro · Fiscal Policy'\]\}/); assert.match(s,/CATS\.push\(OPT\.mcq\.cat\.slice\(\)\)/);
+  const s=R('subjects/eco.html'); assert.match(s,/scripts\/eco-practice-mcq\.js/); assert.match(s,/mcq:\{list:'ECO_PRACTICE_MCQ',seed:2101,md:true,cat:\['f','Macro · Fiscal Policy'\]\}/); assert.match(s,/CATS\.push\(OPT\.mcq\.cat\.slice\(\)\)/);
   assert.match(s,/if\(q\.case\) h\+=/); assert.match(s,/scripts\/textbook-sos-render\.js/);
 });

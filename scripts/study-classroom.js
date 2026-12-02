@@ -1,4 +1,4 @@
-/* Google Classroom import helpers for classroom.html (pure functions, testable in Node).
+/* Google Classroom import helpers for pages/classroom.html (pure functions, testable in Node).
    The page signs in with Google Identity Services using the owner's own OAuth client ID (a public id, not a
    secret; saved on this device in studyos.classroom.v1), reads courses, coursework and the owner's own
    submissions with read-only scopes, and adds chosen items to Today's tasks (studyos.home.v1 tasks, which are

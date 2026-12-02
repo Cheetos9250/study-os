@@ -1,7 +1,7 @@
 const __cs=require('./course-source.cjs');
 "use strict";
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-for(const f of ['acc.html','eco.html','math.html'])test(f+': background reloads and cloud sync keep the current question',()=>{
+for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html'])test(f+': background reloads and cloud sync keep the current question',()=>{
  const s=__cs.read(path.join(__dirname,'..',f),'utf8');
  assert.match(s,/function buildDeck\(keep\)\{ const keepId=keep&&deck\[qpos\]\?String\(deck\[qpos\]\.id\):null, keepPos=qpos;/);
  assert.match(s,/else if\(keepId!==null\)\{ const ki=deck\.findIndex\(x=>String\(x\.id\)===keepId\); qpos=ki>=0\?ki:Math\.min\(keepPos,Math\.max\(0,deck\.length-1\)\); \}/);

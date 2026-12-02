@@ -62,7 +62,7 @@ jobs:
                 assert.equal(await page.locator('html').getAttribute('lang'),'en');
                 assert.equal(await page.locator('.symbol svg').count(),3);
                 assert.doesNotMatch(await page.locator('body').innerText(),/[\u0e00-\u0e7f]/);
-                assert.deepEqual(await page.locator('.subject').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),['acc.html','eco.html','math.html']);
+                assert.deepEqual(await page.locator('.subject').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href'))),['subjects/acc.html','subjects/eco.html','subjects/math.html']);
                 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
                 const fonts=await page.evaluate(()=>({body:getComputedStyle(document.body).fontFamily,heading:getComputedStyle(document.querySelector('h1')).fontFamily,loaded:[...document.fonts].filter(font=>font.status==='loaded').map(font=>font.family)}));
                 assert.match(fonts.body,/DM Sans/);assert.match(fonts.heading,/Outfit/);
@@ -81,7 +81,7 @@ jobs:
                 evidence.push({width,colorScheme,language:'en',svgIcons:3,fonts,minimumTextContrast:Math.min(...contrasts.map(item=>item.ratio))});await context.close();
               }
               const destinations=[];
-              for(const target of ['acc.html','eco.html','math.html','eng.html','zh.html','vocabloom/']){
+              for(const target of ['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html','vocabloom/']){
                 const response=await browser.newPage();
                 const request=await response.request.get(base+'/'+target);assert.equal(request.status(),200);
                 destinations.push({target,status:request.status()});await response.close();
