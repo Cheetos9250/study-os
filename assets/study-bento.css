@@ -222,8 +222,7 @@ html.sn-collapsed #studyNav .sn-bub.sn-glass{z-index:3!important;scale:1.2!impor
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}}
 :root[data-theme="dark"].sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}
 html.sn-collapsed #studyNav .sn-bub.sn-glass{scale:var(--sx,1.2) var(--sy,1.2)!important}
-html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:#1f2328!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),:root:not([data-theme="light"]).sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:#e6edf3!important}}
+html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:var(--sn-fg)!important}
 html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.sn-hot span{color:#0a7cff!important}
 /* No solid top bar (owner, 3 Dec 2026): pills float over the page like the GitHub app; only a soft fade under the clock */
 @media(min-width:900px){html.sn-collapsed body::before{background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),transparent 100%)!important;border:0!important;height:calc(env(safe-area-inset-top) + 40px)!important}}
@@ -237,3 +236,5 @@ html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){an
 @keyframes snIn{from{opacity:0;transform:scale(.6);filter:blur(10px)}55%{opacity:1;filter:blur(0)}to{opacity:1;transform:none;filter:none}}
 @keyframes snOut{to{opacity:0;transform:scale(.92);filter:blur(8px)}}
 @media(prefers-reduced-motion:reduce){html.sn-tog::view-transition-group(*),html.sn-tog::view-transition-old(*),html.sn-tog::view-transition-new(*){animation:none!important}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{-webkit-backdrop-filter:saturate(1.6) brightness(1.25);backdrop-filter:saturate(1.6) brightness(1.25)}}
+html.sn-collapsed #studyNav .sn-tab span{position:relative;z-index:4}
