@@ -209,3 +209,12 @@ html:not(.sn-collapsed) body{padding-top:calc(env(safe-area-inset-top) + 64px)}}
 /* GitHub app text sizes (owner, 2 Dec 2026): body text 17px, secondary text 15px; headings and big numbers keep their size */
 body :is(p,li,td,th,label,input,select,textarea,button,dd,dt,summary):not(#studyNav *):not(.pomo *):not(h1 *,h2 *,h3 *){font-size:17px!important;line-height:1.4}
 body :is(small,.bt small,.muted,.sub,.hint,.meta,figcaption):not(#studyNav *):not(h1 *,h2 *,h3 *){font-size:15px!important}
+/* Crisp top bar (owner, 2 Dec 2026): solid light-grey band like GitHub, white pills with a clear edge, no blur layers */
+@media(min-width:900px){
+html.sn-collapsed #studyNav,html #studyNav .sn-right{background:#fff!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:0 1px 3px rgba(0,0,0,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.sn-collapsed #studyNav .sn-tab span{color:#1f2328;font-weight:500;-webkit-font-smoothing:antialiased}
+}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed body::before{background:#0d1117!important;border-color:rgba(255,255,255,.08)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav,:root:not([data-theme="light"]) #studyNav .sn-right{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
+@media(min-width:900px){:root[data-theme="dark"].sn-collapsed body::before{background:#0d1117!important}:root[data-theme="dark"].sn-collapsed #studyNav,:root[data-theme="dark"] #studyNav .sn-right{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root[data-theme="dark"].sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
+@media(min-width:900px){html.sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#0a7cff!important}}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#4c9dff!important}}

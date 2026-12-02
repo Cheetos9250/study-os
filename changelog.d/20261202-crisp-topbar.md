@@ -1,0 +1,1 @@
+- Top bar is crisp: solid light-grey band like GitHub (no blur layer), white pills with a clear edge, dark tab text.
