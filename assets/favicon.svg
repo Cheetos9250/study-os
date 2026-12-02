@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><clipPath id="c"><circle cx="32" cy="32" r="29"/></clipPath></defs>
+  <defs><clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath></defs>
   <rect width="64" height="64" rx="14" fill="#ec4899"/>
   <circle cx="32" cy="32" r="29" fill="#111111"/>
-  <g transform="translate(32 33) scale(.118) translate(-256 -256)" fill="#ec4899">
+  <g clip-path="url(#c)"><g transform="translate(32 33) scale(.118) translate(-256 -256)" fill="#ec4899">
   <ellipse cx="256" cy="415" rx="200" ry="240"/>
   <path d="M256 96 444 162 256 228 68 162Z" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
   <path d="M80 174V240" stroke="#111111" stroke-width="26" stroke-linecap="round"/><path d="M80 234 60 290Q80 300 100 290Z" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
@@ -10,5 +10,5 @@
   <circle cx="198" cy="356" r="48" fill="#111111"/><circle cx="314" cy="356" r="48" fill="#111111"/>
   <circle cx="203" cy="361" r="23"/><circle cx="309" cy="361" r="23"/>
   <path d="M256 394 242 418 256 434 270 418Z" fill="#111111"/>
-  </g>
+  </g></g>
 </svg>
