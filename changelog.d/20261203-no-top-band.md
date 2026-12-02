@@ -1,0 +1,1 @@
+- No solid top bar: the menu pills float over the page with only a soft fade under the iPad clock (theme colour matches the page again).
