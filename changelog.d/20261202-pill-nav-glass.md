@@ -1,0 +1,1 @@
+- Pill tab bar works like the GitHub app: flat grey bubble at rest, glass bubble while pressing/sliding; menu links can no longer be dragged out or long-pressed.
