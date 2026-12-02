@@ -1,0 +1,1 @@
+- Sidebar switch like the GitHub app: window / sidebar icons, the menu morphs between sidebar and pill, and a Search pill sits top right when the sidebar is open.
