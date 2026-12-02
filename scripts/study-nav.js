@@ -87,11 +87,14 @@
  +' #studyNav .sn-fold:hover{filter:brightness(.94)}'
  +' #studyNav .sn-fold span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
  +' #studyNav .sn-fold:hover{background:var(--sn-hi);color:var(--sn-fg)}'
-  +' html.sn-on.sn-collapsed body{padding-left:0!important;padding-top:calc(78px + env(safe-area-inset-top))!important}'
+  +' html.sn-on.sn-collapsed body{padding-left:0!important;padding-top:calc(88px + env(safe-area-inset-top))!important}'
   /* collapsed = floating pill tab bar at the top (owner, 2 Dec 2026: like the GitHub iPad app) */
-  +' html.sn-collapsed #studyNav{top:max(12px,env(safe-area-inset-top));left:0;right:0;margin:0 auto;bottom:auto;width:-webkit-fit-content;width:fit-content;height:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid rgba(128,128,128,.28)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);overflow:visible}'
+  +' html.sn-collapsed #studyNav{top:calc(env(safe-area-inset-top) + 8px);left:0;right:0;margin:0 auto;bottom:auto;width:-webkit-fit-content;width:fit-content;height:auto;transform:none;display:flex;flex-direction:row;align-items:center;gap:2px;padding:6px;border-radius:999px;background:var(--sn-bg);border:1px solid rgba(128,128,128,.28)!important;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);overflow:visible}'
   +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav{background:#1f2027}}:root[data-theme="dark"].sn-collapsed #studyNav{background:#1f2027}'
   +' html.sn-collapsed #studyNav::before,html.sn-collapsed #studyNav::after{display:none}'
+  /* solid top band behind the pill, like the GitHub app: content never shows under the clock/battery (owner, 2 Dec 2026) */
+  +' html.sn-collapsed body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 72px);background:var(--bg,#fff);border-bottom:1px solid rgba(128,128,128,.18);z-index:89;pointer-events:none}'
+  +' html.sn-collapsed #studyNav{z-index:90}'
   +' html.sn-collapsed #studyNav .sn-brand{display:none}'
   +' html.sn-collapsed #studyNav .sn-tabs{display:flex;flex-direction:row;gap:2px;margin:0;padding:0}'
   +' html.sn-collapsed #studyNav .sn-tab,html.sn-collapsed #studyNav .sn-more{width:auto;min-height:44px;padding:0 16px;border-radius:999px!important;margin:0;gap:6px;display:flex;flex:none;flex-direction:row;justify-content:center}'

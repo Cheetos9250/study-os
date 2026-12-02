@@ -1,0 +1,1 @@
+- Pill tab bar sits on a solid top band like the GitHub app, so page content no longer shows blurred under the clock and battery; pill moved closer to the top.
