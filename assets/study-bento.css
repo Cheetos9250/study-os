@@ -199,7 +199,6 @@ html:not(.sn-collapsed) #studyNav .sn-fold{background:#fff!important;border:1px 
 /* Sidebar <-> pill switch animates like the GitHub app (owner, 2 Dec 2026): the menu morphs, the page cross-fades */
 html.sn-tog #studyNav{view-transition-name:sn-nav}
 html.sn-tog::view-transition-group(sn-nav){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
-html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){animation:none}
 html.sn-tog::view-transition-group(root){animation-duration:.42s}
 /* top-right Search pill also when the sidebar is open */
 @media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-right{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 16px);gap:2px;padding:6px;border-radius:999px;background:var(--panel,#fff);border:1px solid rgba(128,128,128,.28);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:90}
@@ -218,3 +217,23 @@ html.sn-collapsed #studyNav .sn-tab span{color:#1f2328;font-weight:500;-webkit-f
 @media(min-width:900px){:root[data-theme="dark"].sn-collapsed body::before{background:#0d1117!important}:root[data-theme="dark"].sn-collapsed #studyNav,:root[data-theme="dark"] #studyNav .sn-right{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root[data-theme="dark"].sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
 @media(min-width:900px){html.sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#0a7cff!important}}
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#4c9dff!important}}
+/* Liquid-glass bubble while dragging (owner, 3 Dec 2026: like the GitHub app): a clear lens above the tab text with a rainbow rim */
+html.sn-collapsed #studyNav .sn-bub.sn-glass{z-index:3!important;scale:1.2!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(.6px) saturate(1.9) brightness(1.08) contrast(1.06);backdrop-filter:blur(.6px) saturate(1.9) brightness(1.08) contrast(1.06);box-shadow:inset 3px 0 6px rgba(255,105,190,.38),inset -3px 0 6px rgba(80,160,255,.38),inset 0 -3px 6px rgba(255,214,102,.32),inset 0 2px 3px rgba(255,255,255,.7),0 10px 26px -8px rgba(0,0,0,.3)!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}}
+:root[data-theme="dark"].sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}
+html.sn-collapsed #studyNav .sn-bub.sn-glass{scale:var(--sx,1.2) var(--sy,1.2)!important}
+html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:#1f2328!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),:root:not([data-theme="light"]).sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:#e6edf3!important}}
+html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.sn-hot span{color:#0a7cff!important}
+/* No solid top bar (owner, 3 Dec 2026): pills float over the page like the GitHub app; only a soft fade under the clock */
+@media(min-width:900px){html.sn-collapsed body::before{background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),transparent 100%)!important;border:0!important;height:calc(env(safe-area-inset-top) + 40px)!important}}
+/* Sidebar: Search lives only in the top-right pill (owner, 3 Dec 2026: no duplicate) */
+@media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-find{display:none!important}}
+/* Sidebar <-> pill: GitHub-style springy pop (owner, 3 Dec 2026): the new menu grows out of the corner with a soft blur and a slight overshoot */
+html.sn-tog::view-transition-group(sn-nav){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1.25,.4,1)}
+html.sn-tog::view-transition-old(sn-nav){animation:snOut .22s ease-in both;transform-origin:top left}
+html.sn-tog::view-transition-new(sn-nav){animation:snIn .5s cubic-bezier(.3,1.35,.4,1) both;transform-origin:top left}
+html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+@keyframes snIn{from{opacity:0;transform:scale(.6);filter:blur(10px)}55%{opacity:1;filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+@keyframes snOut{to{opacity:0;transform:scale(.92);filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){html.sn-tog::view-transition-group(*),html.sn-tog::view-transition-old(*),html.sn-tog::view-transition-new(*){animation:none!important}}

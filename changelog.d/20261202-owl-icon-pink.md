@@ -1,0 +1,1 @@
+- App icon: GitHub-style mark in two colours (pink background, black circle, pink owl).

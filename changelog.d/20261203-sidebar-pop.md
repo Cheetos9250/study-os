@@ -1,0 +1,1 @@
+- Opening/closing the sidebar pops like the GitHub app: the menu grows out of the corner with a soft blur and a slight bounce while the page slides.

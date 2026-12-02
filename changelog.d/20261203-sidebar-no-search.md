@@ -1,0 +1,1 @@
+- Sidebar no longer repeats Search; it lives in the top-right pill.
