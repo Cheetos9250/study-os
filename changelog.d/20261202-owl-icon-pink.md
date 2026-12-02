@@ -1,0 +1,1 @@
+- App icon uses the Study OS pink.
