@@ -1,0 +1,1 @@
+- Top band: the strip under the iPad clock and battery is solid, so page content no longer shows blurred behind them; below it stays frosted.
