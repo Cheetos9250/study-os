@@ -9,7 +9,7 @@
  'use strict';
  const COURSES=[['acc','Accounting'],['eco','Economics'],['math','Math'],['eng','English'],['zh','Chinese']];
  const SUBJ={Accounting:'acc','Math for Life':'math',Economics:'eco','English Vocab':'eng',Chinese:'zh'};
- const TYPE={q:'Question',card:'Card',sum:'Summary',note:'My note',tb:'Textbook'};
+ const TYPE={page:'Page',q:'Question',card:'Card',sum:'Summary',note:'My note',tb:'Textbook'};
  const plain=t=>String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim();
  const fold=t=>plain(t).toLowerCase().normalize('NFKC');
  const enc=encodeURIComponent;
@@ -38,9 +38,11 @@
    const k=m[1],D=(src.courses||{})[k],lab=D&&(D.cats||[]).find(c=>c[0]===m[2]);
    add('note',k,v.text.split('\n')[0].slice(0,90),name(k)+(lab?' · '+lab[1]:'')+' · '+v.text.slice(0,120),'subjects/'+k+'.html?tab=prac'+(lab?'&cat='+enc(m[2]):''));
   }
+  /* pages kept out of the menu still open from search (owner, 2 Dec 2026: Backup without menu clutter) */
+  for(const [t,sub,href] of [['Back up progress','Save a backup file of your progress (backup)','pages/progress-backup.html'],['Restore progress','Load a backup file (restore)','pages/progress-restore.html'],['Stats','Study statistics','pages/stats.html']])add('page','',t,sub,href);
   return out;
  }
- const RANK={note:0,q:1,tb:2,sum:3,card:4};
+ const RANK={page:0,note:0,q:1,tb:2,sum:3,card:4};
  /* tags written in notes, e.g. #ออกสอบชัวร์ #สูตรลัด #จุดหลอก → [[tag, notes using it]] most used first (TASK 24) */
  function tags(notes){const m={};for(const v of Object.values(notes||{})){if(!v||typeof v.text!=='string')continue;
    const seen=new Set();for(const t of v.text.match(/#[^\s#.,;:!?()\[\]{}"'“”]+/gu)||[]){const k=t.normalize('NFKC');if(k.length<2||/^#\d+$/.test(k)||seen.has(k))continue;seen.add(k);m[k]=(m[k]||0)+1;}}

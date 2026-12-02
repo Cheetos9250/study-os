@@ -1,0 +1,1 @@
+- Search finds the Back up, Restore and Stats pages (they stay out of the menu).
