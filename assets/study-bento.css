@@ -228,3 +228,5 @@ html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot
 html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.sn-hot span{color:#0a7cff!important}
 /* No solid top bar (owner, 3 Dec 2026): pills float over the page like the GitHub app; only a soft fade under the clock */
 @media(min-width:900px){html.sn-collapsed body::before{background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),transparent 100%)!important;border:0!important;height:calc(env(safe-area-inset-top) + 40px)!important}}
+/* Sidebar: Search lives only in the top-right pill (owner, 3 Dec 2026: no duplicate) */
+@media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-find{display:none!important}}
