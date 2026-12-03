@@ -1,0 +1,1 @@
+- Grades: each course is one line (name, credits, score, letter); tap to open and edit; no weakest-chapter line.
