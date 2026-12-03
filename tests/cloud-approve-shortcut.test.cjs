@@ -13,5 +13,5 @@ test('a computer without the key starts sign-in by itself, once per browser sess
  /* replaced by the sign-in page (owner, 3 Dec 2026) */assert.match(src,/if \(!bot && !key\(\) && !skip && !\/\\\/pages\\\/signin\\\.html\$\/\.test\(location\.pathname\)\)/);
  assert.match(src,/navigator\.webdriver/,'never under browser automation');
  assert.match(src,/start === 'pair' && api && !key\(\) && !pairing/);
- assert.match(src,/#approve<\/b>/,'the computer tells you the iPad shortcut');
+ assert.match(src,/We sent a sign-in request to your iPad/,'GitHub-style waiting text (owner, 3 Dec 2026)');
 });

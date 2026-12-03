@@ -1,0 +1,1 @@
+- Account button at the top left (Google picture or first letter) opens the account sheet; Cloud sync left the menu; Sync now / Auto sync hidden (sync is automatic); iPad approval looks like GitHub ("New sign-in request", Reject / Approve).
