@@ -395,8 +395,8 @@ function qFilterRow(){ const box=$('#qBody');
         const fb=document.createElement('button');fb.type='button';fb.className='chip qf-btn'+(on&&g2.includes(on)?' qf-on':'');fb.textContent='Filter: '+lab+' ▾';
         let d=document.getElementById('qFilterSheet');
         if(!d){d=document.createElement('dialog');d.id='qFilterSheet';d.setAttribute('aria-label','Filters');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});}
-        const sec=list=>{const w=document.createElement('div');w.className='qf-sec';list.forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>setTimeout(()=>{if(d.open)d.close();},0));w.appendChild(b);});return w;};
-        fb.onclick=()=>{d.innerHTML='<div class="qf-h">Filters<button type="button" class="qf-x" aria-label="Close">✓</button></div>';d.appendChild(sec(g1));d.appendChild(sec(g2));d.querySelector('.qf-x').onclick=()=>d.close();if(d.showModal)d.showModal();else d.setAttribute('open','');};
+        const sec=list=>{const w=document.createElement('div');w.className='qf-sec';list.forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>{if(d.open)d.close();});w.appendChild(b);});return w;};
+        fb.onclick=()=>{d.innerHTML='<div class="qf-h">Filters<button type="button" class="qf-x" aria-label="Close">✓</button></div>';d.appendChild(sec(g1));d.appendChild(sec(g2));d.querySelector('.qf-x').onclick=()=>d.close();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}};
         g1.concat(g2).forEach(b=>b.remove());if(more)more.remove();
         m.after(fb);
       } } }
