@@ -140,7 +140,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <section class="lead-panel" id="lead" aria-label="Next step" hidden></section>
 <main>
 <section id="pinsPanel" aria-label="Pinned formulas"></section>
-<h2>Quizzes</h2>
+<h2 id="quizH">Quizzes</h2>
 <section class="grid" id="courses" aria-label="Quizzes by subject"></section>
 <h2 hidden>Notes</h2>
 <section class="nb" id="nb" aria-label="Practice notes" hidden>
@@ -193,7 +193,9 @@ function render(){
   return '<div class="pc'+(c.key===wideKey?' wide':'')+'"><h3>'+ICON[c.key]+esc(c.name)+'</h3>'+(s?'<div class="big">'+a+'<small>/ '+q+' done</small></div><p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':'No answers yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p>':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p>')
    +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':'<a class="main" href="'+link(c,'prac')+'">Start quiz</a>')+'</div></div>';}).join('')+'';
  const weak=T.weakSpots(sum,8);
- if(!Object.keys(sum).length)return;
+ /* nothing active (every course finished): no empty headings or "Loading…" (owner, 3 Dec 2026) */
+ $('#quizH').hidden=!LIVE.length;
+ if(!Object.keys(sum).length){$('#weakH').hidden=$('#weak').hidden=true;if(!LIVE.length)lead('');return;}
  const ne=nextExam(now),nc=ne&&T.COURSES.find(x=>x.key===ne.course),wk=(nc&&weak.find(w=>w.course===nc.key))||weak[0];
  const rvc=LIVE.slice().sort((a,b)=>due[b.key]-due[a.key])[0];
  if(rvc&&due[rvc.key]){lead('Review '+due[rvc.key]+' '+esc(rvc.name)+' question'+(due[rvc.key]>1?'s':''),'Missed or due again today · spaced repetition',link(rvc,'prac')+'&review=1','Start review');}
