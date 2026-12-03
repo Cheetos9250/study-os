@@ -272,6 +272,6 @@ html body #tab-prac #qBody>.row{flex:0 1 auto!important;display:flex!important;f
 html body #tab-prac #qBody>.row.qsets{flex:1 1 100%!important;align-items:center}
 html body #tab-prac #qBody>.row:empty{display:none!important}
 html body #tab-prac #qBody .row.qsets>.chip,html body #tab-prac #qBody .row.qsets>details>summary.chip{font-size:14px!important;min-height:34px!important;padding:0 12px!important}
-/* course pages: no flash of the Flashcards view before ?tab= picks the mode (owner, 3 Dec 2026); shown anyway after 3 s */
+/* course pages: no flash of the Flashcards view before ?tab= picks the mode (owner, 3 Dec 2026); shown anyway after 10 s */
 @keyframes sbShow{to{visibility:visible}}
-html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow 0s 3s forwards}
+html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow 0s 10s forwards}
