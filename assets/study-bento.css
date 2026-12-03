@@ -268,3 +268,7 @@ html body #tab-prac #qBody>*{flex:1 1 100%}
 html body #tab-prac #qBody>.row{flex:0 1 auto!important;display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 6px!important;width:auto!important}
 #tab-prac #qBody>.score{margin:4px 0 10px!important}
 #tab-prac #qBody>.score b,#tab-prac #qBody>.score strong{font-size:22px!important}
+#tab-prac:has(.qcat-mirror) #qCatsToggle{display:none!important}
+html body #tab-prac #qBody>.row.qsets{flex:1 1 100%!important;align-items:center}
+html body #tab-prac #qBody>.row:empty{display:none!important}
+html body #tab-prac #qBody .row.qsets>.chip,html body #tab-prac #qBody .row.qsets>details>summary.chip{font-size:14px!important;min-height:34px!important;padding:0 12px!important}
