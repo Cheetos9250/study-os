@@ -288,3 +288,5 @@ html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow
 #qFilterSheet .qf-row:disabled{opacity:.45}
 html body #tab-prac .chip.qf-on{background:var(--text)!important;color:var(--bg)!important}
 #qFilterSheet #resetBtn{color:#d6453d}
+/* owner, 3 Dec 2026: no Scratchpad / Ask AI under the question (the floating pencil is the scratchpad) */
+#qscr,#qai{display:none!important}
