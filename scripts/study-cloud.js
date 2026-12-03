@@ -230,7 +230,7 @@
             } else { note(false, j.error || 'Google sign-in failed'); done(null); }
           }, function () { note(false, 'offline'); done(null); });
         } });
-        root.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'rectangular', text: 'continue_with', width: Math.max(200, Math.min(352, el.clientWidth || 352)) });
+        root.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.max(200, Math.min(400, el.clientWidth || 400)) });
         ready(true);
       });
     }).catch(function () { ready(false); });
