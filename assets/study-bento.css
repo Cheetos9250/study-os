@@ -256,3 +256,5 @@ html.sn-collapsed body::before{display:none!important}}
 #snRight button{background:none;border:0;cursor:pointer;color:var(--sn-fg)}
 @media(max-width:899.98px){#snRight{display:none!important}}
 @media print{#snRight{display:none}}
+/* a hidden lead panel stays hidden (owner, 3 Dec 2026: empty bar under the Lessons title) */
+.lead-panel[hidden]{display:none!important}

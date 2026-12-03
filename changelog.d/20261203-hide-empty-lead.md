@@ -1,0 +1,1 @@
+- Lessons (and other pages): an empty "next step" bar no longer shows.
