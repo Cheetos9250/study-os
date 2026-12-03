@@ -36,5 +36,5 @@ test('home document carries them as _pomolog/_jedrill; studyos.home.v1 never get
 test('pages push changes: Pomodoro log, session notes and JE Drill call StudyCloud.dirty',()=>{
  assert.match(read('index.html'),/localStorage\.setItem\(POMOLOG,JSON\.stringify\(o\)\);window\.StudyCloud&&StudyCloud\.dirty\(\)/);
  assert.match(read('scripts/study-today-extras.js'),/addLog\([^;]*;window\.StudyCloud&&StudyCloud\.dirty\(\)/);
- const jd=read('subjects/je-drill.html');assert.match(jd,/study-cloud\.js\?v=7/);assert.match(jd,/StudyCloud\.dirty\(\)/);assert.match(jd,/studycloud:applied/);
+ const jd=read('subjects/je-drill.html');assert.match(jd,/study-cloud\.js\?v=\d+/);assert.match(jd,/StudyCloud\.dirty\(\)/);assert.match(jd,/studycloud:applied/);
 });

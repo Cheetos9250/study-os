@@ -211,6 +211,28 @@
     return fetch(api + path, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr || {}), body: J(body || {}), cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
   }
+  /* Sign in with Google (owner, 3 Dec 2026): the Worker says which Google app to use (GET /auth/google/config);
+     the Google button gives an ID token, the Worker checks it is the owner's address and returns a 30-day session token. */
+  var gcid = null;
+  function googleCfg() { if (gcid !== null) return Promise.resolve(gcid); return fetch(api + '/auth/google/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { gcid = /\.apps\.googleusercontent\.com$/.test(j.clientId || '') ? j.clientId : ''; return gcid; }, function () { return ''; }); }
+  function gsiLoad() { return new Promise(function (ok, no) { if (root.google && root.google.accounts && root.google.accounts.id) return ok(); var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = function () { ok(); }; s.onerror = no; document.head.appendChild(s); }); }
+  function googleButton(el, done) {
+    if (!el || !api) return;
+    googleCfg().then(function (id) {
+      if (!id) return;
+      return gsiLoad().then(function () {
+        root.google.accounts.id.initialize({ client_id: id, auto_select: false, cancel_on_tap_outside: true, callback: function (resp) {
+          post('/auth/google', {}, { credential: resp && resp.credential || '' }).then(function (j) {
+            if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
+              ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+              note(true, 'signed in with Google'); done(syncAll('google'));
+            } else { note(false, j.error || 'Google sign-in failed'); done(null); }
+          }, function () { note(false, 'offline'); done(null); });
+        } });
+        root.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with' });
+      });
+    }).catch(function () {});
+  }
   var pairing = null;                                                         // {code, expires} while this computer waits
   function pairStart(onChange) {
     return post('/pair/start').then(function (j) {
@@ -424,12 +446,13 @@
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
           + (api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
           + (pairing ? '<p style="margin:0 0 6px">Open Study OS on your iPad: it asks you to <b>Approve</b> this code. Or tap Cloud sync → Approve a computer and type</p><p aria-live="polite" style="margin:0 0 6px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p><p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Shortcut: on the iPad open <b>' + (location.host + location.pathname).replace(/[^\w.\/-]/g, '') + '#approve</b> (save it to the Home Screen) and the approve box opens by itself.</p>' : '')
-          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in from another device until ' + new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '. Sign out before you leave a shared computer.</p>' : '')
+          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in until ' + (sessionEnd() - Date.now() > 86400000 ? new Date(sessionEnd()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? '<button type="button" data-a="now" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sync now</button><button type="button" data-a="auto" aria-pressed="' + autoOn() + '" style="' + btn + '">Auto sync: ' + (autoOn() ? 'on' : 'off') + '</button>'
               + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
-            : pairing ? '' : '<button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button>') : '')
+            : pairing ? '' : '<div id="gsiBtn" style="min-height:44px;flex-basis:100%"></div><button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button>') : '')
           + '<button type="button" data-a="close" style="' + btn + '">Close</button></div>';
+        googleButton(d.querySelector('#gsiBtn'), function (p) { paint(); if (p && p.then) p.then(paint); });
         d.querySelectorAll('button').forEach(function (b) {
           b.onclick = function () {
             var a = b.getAttribute('data-a');
