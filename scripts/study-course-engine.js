@@ -260,7 +260,7 @@ function setsRow(){
     return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px">'+pr.sets.map((x,k)=>'<button class="chip" type="button" data-qset="'+k+'" aria-pressed="'+(qset!=='all'&&cur===k)+'"'+(x.open?'':' disabled title="Opens when '+Math.round(StudyQSets.UNLOCK*100)+'% of set '+k+' is answered right"')+'>Set '+(k+1)+(x.done?' ✓':x.open?'':' 🔒')+'<span class="n">'+x.right+'/'+x.n+'</span></button>').join('')
      +'<button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All</button></div>'
      +'<div class="count" style="margin:-2px 0 10px">The next set opens when '+Math.round(StudyQSets.UNLOCK*100)+'% of this set is answered right.'+(SM.hidden.size?' '+SM.hidden.size+' repeated question'+(SM.hidden.size===1?'':'s')+' hidden.':'')+'</div>';}
-  return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px"><button class="chip" type="button" data-qset="auto" aria-pressed="'+(qset!=='all')+'">Current set of each chapter</button><button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All questions</button></div>'
+  return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px"><button class="chip" type="button" data-qset="auto" aria-pressed="'+(qset!=='all')+'" title="Current set of each chapter">Current set</button><button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All questions</button></div>'
    +'';
 }
 function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):null, keepPos=qpos; /* keep: stay on the current question (background reloads and cloud sync) */ if(window.StudyReview&&StudyReview.seed(store,QS,Date.now()))save(); /* questions from data/quiz.json arrive later, so schedule earlier answers here */ dueSet=new Set(window.StudyReview?StudyReview.dueIds(store,reviewStart):[]); const wrong=q=>store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right, none=q=>store.ans[q.id]===undefined; const SM=setsOn()?StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)):null, okSet=SM?StudyQSets.allowed(SM,store,(qtopic||qguide)?'all':qset):null; deck=QS.filter(q=>typeOk(q)&&(!q.gen||qcats.has('g'))&&(!SM||q.open||q.gen||q.inbox||(!SM.hidden.has(String(q.id))&&okSet.has(String(q.id))))&&(!qtopic||topicOf(q)===qtopic)&&(!qguide||guideOf(q)===qguide)&&(!reviewOnly||dueSet.has(String(q.id)))&&(reviewOnly||(showOld?isOldQ(q):!isOldQ(q)))&&(!qcats.size||qcats.has(q.cat))&&(!(missedOnly||unansOnly)||(missedOnly&&wrong(q))||(unansOnly&&none(q))));
@@ -374,6 +374,10 @@ function renderQ(){
     const sx=$('#scrBox'); if(sx) StudyScratch.mount(sx,scrId,has=>{ const b=$('#qscr'); if(b) b.textContent='Scratchpad'+(has?' ✎':''); }); }
   const p=$('#qprev'), n=$('#qnext'); if(p) p.onclick=()=>{qpos--;renderQ()}; if(n) n.onclick=()=>{qpos++;renderQ()};
   wireQ();
+  /* one filter row like the GitHub Inbox (owner, 3 Dec 2026): Chapter + sets + Review/Missed/… share the first row */
+  { const t=document.getElementById('qCatsToggle'),qs=box.querySelector('.row.qsets')||box.querySelector(':scope>.row');
+    if(qs&&t){ qs.classList.add('qsets'); const nx=qs.nextElementSibling; if(nx&&nx.classList.contains('row')&&!nx.classList.contains('qsets'))while(nx.firstChild)qs.appendChild(nx.firstChild);
+      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{t.click();};qs.prepend(m); } }
 }
 function wireQ(){
   document.querySelectorAll('#qBody [data-qguide]').forEach(b=>b.onclick=()=>{ qguide=b.dataset.qguide||''; qJump=null; buildDeck(); renderQ(); });

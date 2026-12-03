@@ -258,3 +258,17 @@ html.sn-collapsed body::before{display:none!important}}
 @media print{#snRight{display:none}}
 /* a hidden lead panel stays hidden (owner, 3 Dec 2026: empty bar under the Lessons title) */
 .lead-panel[hidden]{display:none!important}
+/* course practice filters like the GitHub Inbox (owner, 3 Dec 2026): small pills in one row */
+html body #tab-prac .chip{min-height:32px!important;padding:0 12px!important;border-radius:999px!important;font:600 13px var(--ui)!important;border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:none!important}
+html body #tab-prac .chip[aria-pressed="true"],html body #tab-prac .chip.on,html body #tab-prac .chip.active{background:var(--text)!important;color:var(--bg)!important;border-color:transparent!important}
+#tab-prac .chip small,#tab-prac .chip .n,#tab-prac .chip sup{font-size:11px!important;opacity:.8}
+#tab-prac #qCatsToggle{margin:0 6px 0 0}
+html body #tab-prac #qBody{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+html body #tab-prac #qBody>*{flex:1 1 100%}
+html body #tab-prac #qBody>.row{flex:0 1 auto!important;display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 6px!important;width:auto!important}
+#tab-prac #qBody>.score{margin:4px 0 10px!important}
+#tab-prac #qBody>.score b,#tab-prac #qBody>.score strong{font-size:22px!important}
+#tab-prac:has(.qcat-mirror) #qCatsToggle{display:none!important}
+html body #tab-prac #qBody>.row.qsets{flex:1 1 100%!important;align-items:center}
+html body #tab-prac #qBody>.row:empty{display:none!important}
+html body #tab-prac #qBody .row.qsets>.chip,html body #tab-prac #qBody .row.qsets>details>summary.chip{font-size:14px!important;min-height:34px!important;padding:0 12px!important}
