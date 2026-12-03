@@ -1,0 +1,1 @@
+- Subject pages: no flash of the old Flashcards view while Practice or Lessons loads.
