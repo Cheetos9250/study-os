@@ -1,0 +1,1 @@
+- Course practice: filter buttons are small pills in one row (like the GitHub Inbox).
