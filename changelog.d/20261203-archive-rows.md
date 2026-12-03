@@ -1,0 +1,1 @@
+- Archive: Summary, Practice and Lessons are full-width rows with dividers (tap anywhere on the row).
