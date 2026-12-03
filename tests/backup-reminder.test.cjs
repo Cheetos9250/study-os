@@ -9,7 +9,7 @@ test('Today shows a backup reminder (3 days without cloud sync, weekly with it),
  const s=read('index.html');
  assert.match(s,/id="backupNudge"/);
  assert.match(s,/const every=c\.on\?7:3;/);
- assert.match(s,/if\(!has\|\|snooze===today\|\|\(days!==null&&days<every\)\)\{el\.hidden=true;return;\}/);
+ assert.match(s,/if\(c\.on\|\|!has\|\|snooze===today\|\|\(days!==null&&days<every\)\)\{el\.hidden=true;return;\}/);
  assert.match(s,/href="pages\/progress-backup\.html" id="bkNow">Back up now/);
  assert.doesNotMatch(s,/\.removeItem|\.clear\(/);
 });

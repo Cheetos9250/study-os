@@ -550,7 +550,8 @@ function renderBackupNudge(){
  const last=lastBackup(),days=last?Math.floor((Date.now()-last)/864e5):null,c=cloudState();
  /* weekly when cloud sync already protects the courses and planner; sooner when everything lives only here */
  const every=c.on?7:3;
- if(!has||snooze===today||(days!==null&&days<every)){el.hidden=true;return;}
+ /* signed in to cloud sync: no reminder at all (owner, 3 Dec 2026); the Backup page still opens from Search */
+ if(c.on||!has||snooze===today||(days!==null&&days<every)){el.hidden=true;return;}
  const app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  const miss=notInCloud(c);
  el.hidden=false;
