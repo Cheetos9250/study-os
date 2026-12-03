@@ -26,6 +26,7 @@
  var active=course||{'':'today','index.html':'today','flashcards.html':'cards','practice.html':'practice','accounting-textbook.html':'practice','pdf-sets.html':'practice','mock.html':'practice','hub.html':'lessons','calendar.html':'calendar','today.html':'calendar','grades.html':'','classroom.html':'today'}[file]||'';
  /* Line icons, 24px grid, 1.8 stroke. */
  var ICONS={
+  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
   formula:'<path d="M17 4.5H8l5 7.5-5 7.5h9"/>',
   archive:'<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/>',
   today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
@@ -244,6 +245,23 @@
   more.onclick=function(e){e.stopPropagation();var o=nav.classList.toggle('sn-open');more.setAttribute('aria-expanded',o?'true':'false');};
   document.addEventListener('click',function(e){if(!nav.contains(e.target)){nav.classList.remove('sn-open');more.setAttribute('aria-expanded','false');}});
   [].forEach.call(nav.querySelectorAll('.sn-find,.sn-find-m'),function(b){b.onclick=function(){nav.classList.remove('sn-open');openSearch();};});
+  /* Account button top left, like GitHub (owner, 3 Dec 2026): Google picture or first letter; opens the account sheet
+     (sign out, approve a computer). The old Cloud sync menu item is hidden. */
+  (function(){
+   if(!window.StudyCloud&&!course)return;
+   var cs=document.createElement('style');cs.textContent='#studyNav .sn-sync{display:none!important}'
+    +'#studyAcct{position:fixed;z-index:91;top:calc(env(safe-area-inset-top) + 12px);left:16px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:var(--panel,#f5f7fb);color:var(--text,#1c1f2b);display:grid;place-items:center;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}'
+    +'#studyAcct img{width:100%;height:100%;object-fit:cover}#studyAcct b{font:700 17px var(--ui,system-ui)}#studyAcct svg{width:22px;height:22px}'
+    +'@media(max-width:899px){#studyAcct{left:auto;right:16px}}@media(min-width:900px){html:not(.sn-collapsed) #studyAcct{left:240px}}';
+   document.head.appendChild(cs);
+   var ab=document.createElement('button');ab.type='button';ab.id='studyAcct';ab.setAttribute('aria-label','Account');
+   function face(){var a=window.StudyCloud&&StudyCloud.account?StudyCloud.account():{};var on=!!(window.StudyCloud&&StudyCloud.signedIn&&StudyCloud.signedIn());
+    ab.classList.toggle('off',!on);
+    ab.innerHTML=a.picture?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a.picture)+'">':a.name?'<b>'+esc(a.name.charAt(0).toUpperCase())+'</b>':svg('user');}
+   ab.onclick=function(){if(window.StudyCloud)StudyCloud.open();};
+   document.body.appendChild(ab);face();setTimeout(face,1500);
+   if(window.StudyCloud&&StudyCloud.onStatus)StudyCloud.onStatus(face);
+  })();
   var sy=nav.querySelector('.sn-sync');
   if(sy)sy.onclick=function(){if(!course&&window.StudyCloud){nav.classList.remove('sn-open');window.StudyCloud.open();return;}var on=document.documentElement.classList.toggle('show-sync');nav.classList.remove('sn-open');var bar=document.querySelector('.cloud-sync-bar');if(on&&bar&&bar.scrollIntoView)bar.scrollIntoView({block:'center'});};
   var fo=nav.querySelector('.sn-focus');if(fo)fo.onclick=function(){window.StudyTheme.setFocus(!window.StudyTheme.focus());location.reload();};
@@ -287,7 +305,7 @@
  if(!window.StudyUsage){var us=document.createElement('script');us.src=navSrc?new URL('study-usage.js?v=3',navSrc).href:'scripts/study-usage.js?v=1';document.head.appendChild(us);}
  /* Storage-full warning (scripts/study-storage.js): measures saved-data size only, reads no study data. */
  /* sign-in popups on every page (owner, 30 Nov 2026): pages without sync load study-cloud.js for its popups only */
- if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=10',navSrc).href:'scripts/study-cloud.js?v=10';document.head.appendChild(cl);}
+ if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=11',navSrc).href:'scripts/study-cloud.js?v=11';document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  window.StudyNav={TABS:TABS,active:active,timesUp:timesUp,search:openSearch};
  if(document.body)pomo();else document.addEventListener('DOMContentLoaded',pomo);

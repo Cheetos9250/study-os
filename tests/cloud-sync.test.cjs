@@ -29,7 +29,7 @@ test('planner merge: edits on either device survive, deletes propagate, first sy
 test('core pages load cloud sync, refresh after it applies, and only use progress_api (never the legacy Worker)',()=>{
   const src=read('scripts/study-cloud.js');
   assert.match(src,/api = next && next !== original \? next : ''/);
-  assert.match(src,/'If-Match': rev/);assert.doesNotMatch(src,/removeItem\((?!PROGRESS_LSK|AUTOK)/);
+  assert.match(src,/'If-Match': rev/);assert.doesNotMatch(src,/removeItem\((?!PROGRESS_LSK|AUTOK|ACCT)/);
   for(const f of ['index.html','pages/calendar.html','study/practice.html','study/flashcards.html','pages/hub.html']){const s=read(f);
     assert.match(s,/<script src="scripts\/study-today\.js\?v=\d+"><\/script>\n<script src="scripts\/study-cloud\.js\?v=\d+"><\/script>/,f);
     assert.match(s,/addEventListener\('studycloud:applied'/,f);}
