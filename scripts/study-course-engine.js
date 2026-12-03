@@ -374,10 +374,26 @@ function renderQ(){
     const sx=$('#scrBox'); if(sx) StudyScratch.mount(sx,scrId,has=>{ const b=$('#qscr'); if(b) b.textContent='Scratchpad'+(has?' ✎':''); }); }
   const p=$('#qprev'), n=$('#qnext'); if(p) p.onclick=()=>{qpos--;renderQ()}; if(n) n.onclick=()=>{qpos++;renderQ()};
   wireQ();
+
+}
+function qFilterRow(){ const box=$('#qBody');
   /* one filter row like the GitHub Inbox (owner, 3 Dec 2026): Chapter + sets + Review/Missed/… share the first row */
   { const t=document.getElementById('qCatsToggle'),qs=box.querySelector('.row.qsets')||box.querySelector(':scope>.row');
     if(qs&&t){ qs.classList.add('qsets'); const nx=qs.nextElementSibling; if(nx&&nx.classList.contains('row')&&!nx.classList.contains('qsets'))while(nx.firstChild)qs.appendChild(nx.firstChild);
-      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{t.click();};qs.prepend(m); } }
+      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{t.click();};qs.prepend(m);
+      /* the other filters live in a sheet like the GitHub Inbox Filters (owner, 3 Dec 2026) */
+      const g1=[...qs.querySelectorAll('[data-qset]')],more=qs.querySelector('details.qmore'),g2=[...qs.querySelectorAll(':scope>.chip:not(.qcat-mirror):not([data-qset])')].concat(more?[...more.querySelectorAll('.chip:not(summary)')]:[]);
+      if(g1.length+g2.length){
+        const on=g2.find(b=>b.getAttribute('aria-pressed')==='true'&&b.id!=='shufBtn')||g1.find(b=>b.getAttribute('aria-pressed')==='true');
+        const lab=on?on.childNodes[0].textContent.trim():'All';
+        const fb=document.createElement('button');fb.type='button';fb.className='chip qf-btn'+(on&&g2.includes(on)?' qf-on':'');fb.textContent='Filter: '+lab+' ▾';
+        let d=document.getElementById('qFilterSheet');
+        if(!d){d=document.createElement('dialog');d.id='qFilterSheet';d.setAttribute('aria-label','Filters');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});}
+        const sec=list=>{const w=document.createElement('div');w.className='qf-sec';list.forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>setTimeout(()=>{if(d.open)d.close();},0));w.appendChild(b);});return w;};
+        fb.onclick=()=>{d.innerHTML='<div class="qf-h">Filters<button type="button" class="qf-x" aria-label="Close">✓</button></div>';d.appendChild(sec(g1));d.appendChild(sec(g2));d.querySelector('.qf-x').onclick=()=>d.close();if(d.showModal)d.showModal();else d.setAttribute('open','');};
+        g1.concat(g2).forEach(b=>b.remove());if(more)more.remove();
+        m.after(fb);
+      } } }
 }
 function wireQ(){
   document.querySelectorAll('#qBody [data-qguide]').forEach(b=>b.onclick=()=>{ qguide=b.dataset.qguide||''; qJump=null; buildDeck(); renderQ(); });
@@ -392,6 +408,7 @@ function wireQ(){
   const gb=$('#genBtn'); if(gb) gb.onclick=()=>{genLoad();qJump=null;qpos=0;save();buildDeck();renderQ()};
   const sh=$('#shufBtn'); if(sh) sh.onclick=()=>{shuffleOn=!shuffleOn;buildDeck();renderQ()};
   const r=$('#resetBtn'); if(r) r.onclick=()=>{ if(!window.confirm('Clear all practice answers for this subject? Scores and answer history will be removed.')) return; store.ans={}; store.ats={}; store.rv={}; store.fsrs={}; store.rst=Date.now(); save(); buildDeck(); renderQ(); };
+  qFilterRow();
 }
 
 /* ---------- tabs ---------- */

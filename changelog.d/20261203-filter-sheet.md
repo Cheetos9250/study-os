@@ -1,0 +1,1 @@
+- Course practice: top row is just Chapter ▾ and Filter ▾; Filter opens a sheet like the GitHub Inbox Filters (sets, Review due, Missed, Unanswered, Shuffle, Clear answers).
