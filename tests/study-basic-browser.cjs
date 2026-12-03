@@ -54,7 +54,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
               await option.click();await page.locator('.explain').waitFor();
               const quiz=await page.evaluate(()=>localStorage.getItem('study-'+D.key));
               assert.equal(Object.values(JSON.parse(quiz).ans)[0],choice);
-              page.once('dialog',dialog=>dialog.dismiss());await page.evaluate(()=>{const d=document.querySelector('details.qmore');if(d)d.open=true});await page.locator('#resetBtn').click();
+              page.once('dialog',dialog=>dialog.dismiss());await page.evaluate(()=>{const d=document.querySelector('details.qmore');if(d)d.open=true;const f=document.querySelector('.qf-btn');if(f)f.click();});await page.locator('#resetBtn').click();
               assert.equal(await page.evaluate(()=>localStorage.getItem('study-'+D.key)),quiz,'cancel reset changed quiz history');
               page.once('dialog',dialog=>dialog.accept());await page.evaluate(()=>{const d=document.querySelector('details.qmore');if(d)d.open=true});await page.locator('#resetBtn').click();
               assert.deepEqual(JSON.parse(await page.evaluate(()=>localStorage.getItem('study-'+D.key))).ans,{});

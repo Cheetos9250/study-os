@@ -380,7 +380,13 @@ function qFilterRow(){ const box=$('#qBody');
   /* one filter row like the GitHub Inbox (owner, 3 Dec 2026): Chapter + sets + Review/Missed/… share the first row */
   { const t=document.getElementById('qCatsToggle'),qs=box.querySelector('.row.qsets')||box.querySelector(':scope>.row');
     if(qs&&t){ qs.classList.add('qsets'); const nx=qs.nextElementSibling; if(nx&&nx.classList.contains('row')&&!nx.classList.contains('qsets'))while(nx.firstChild)qs.appendChild(nx.firstChild);
-      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{t.click();};qs.prepend(m);
+      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{ /* chapters in a sheet too; several can be ticked, Done closes (owner, 3 Dec 2026) */
+        let d=document.getElementById('qFilterSheet');
+        if(!d){d=document.createElement('dialog');d.id='qFilterSheet';d.setAttribute('aria-label','Filters');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});}
+        const fill=()=>{d.innerHTML='<div class="qf-h">Chapters<button type="button" class="qf-x" aria-label="Done">✓</button></div>';const w=document.createElement('div');w.className='qf-sec';
+          [...document.querySelectorAll('#qCats>button')].forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>setTimeout(fill,0));w.appendChild(b);});
+          d.appendChild(w);d.querySelector('.qf-x').onclick=()=>d.close();};
+        fill();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');} };qs.prepend(m);
       /* the other filters live in a sheet like the GitHub Inbox Filters (owner, 3 Dec 2026) */
       const g1=[...qs.querySelectorAll('[data-qset]')],more=qs.querySelector('details.qmore'),g2=[...qs.querySelectorAll(':scope>.chip:not(.qcat-mirror):not([data-qset])')].concat(more?[...more.querySelectorAll('.chip:not(summary)')]:[]);
       if(g1.length+g2.length){
