@@ -275,3 +275,18 @@ html body #tab-prac #qBody .row.qsets>.chip,html body #tab-prac #qBody .row.qset
 /* course pages: no flash of the Flashcards view before ?tab= picks the mode (owner, 3 Dec 2026); shown anyway after 10 s */
 @keyframes sbShow{to{visibility:visible}}
 html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow 0s 10s forwards}
+/* Filters sheet (owner, 3 Dec 2026), like the GitHub Inbox */
+#qFilterSheet{width:min(440px,calc(100vw - 32px));max-height:80vh;border:0;border-radius:22px;padding:0;background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#qFilterSheet::backdrop{background:rgba(0,0,0,.35)}
+#qFilterSheet .qf-h{position:relative;text-align:center;font:700 17px var(--ui);padding:16px 56px}
+#qFilterSheet .qf-x{position:absolute;right:12px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--panel-2);color:var(--text);font-size:18px;cursor:pointer}
+#qFilterSheet .qf-sec{border-top:1px solid var(--line);margin-bottom:10px}
+#qFilterSheet .qf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 20px;border:0;border-bottom:1px solid var(--line-soft);background:none;color:var(--text);font:500 16px var(--ui);text-align:left;cursor:pointer}
+#qFilterSheet .qf-row .n{margin-left:auto;color:var(--muted);font-size:14px}
+#qFilterSheet .qf-row[aria-pressed="true"]{color:#2f81f7}
+#qFilterSheet .qf-row[aria-pressed="true"]::after{content:"✓";color:#2f81f7;font-weight:700}
+#qFilterSheet .qf-row:disabled{opacity:.45}
+html body #tab-prac .chip.qf-on{background:var(--text)!important;color:var(--bg)!important}
+#qFilterSheet #resetBtn{color:#d6453d}
+/* owner, 3 Dec 2026: no Scratchpad / Ask AI under the question (the floating pencil is the scratchpad) */
+#qscr,#qai{display:none!important}
