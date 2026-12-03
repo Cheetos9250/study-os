@@ -47,7 +47,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui)}
 <p class="foot">Just looking? <button type="button" id="skip">Use without sync</button></p>
 </div>
 </main>
-<script src="scripts/study-cloud.js?v=12"></script>
+<script src="scripts/study-cloud.js?v=13"></script>
 <script>
 (function(){
 'use strict';
@@ -80,7 +80,7 @@ if(h.get('id_token')||h.get('error')){
  else{msg.textContent='Signing in…';var pl=payload(tok);C.googleSignIn(tok).then(function(r){if(r.ok){if(C.setAccount)C.setAccount({name:pl.name||pl.given_name||'',picture:pl.picture||''});msg.textContent='Signed in. Syncing…';Promise.resolve(r.sync).then(go,go);}else msg.textContent=r.error==='This Google account is not allowed'?'This Google account is not allowed.':r.error;});}
 }else if(new URLSearchParams(location.search).get('go')==='1')start();
 document.getElementById('gGo').onclick=start;
-document.getElementById('other').onclick=function(){C.open();var t=setInterval(function(){if(C.signedIn())(clearInterval(t),go());},1000);};
+document.getElementById('other').onclick=function(){C.open('other');var t=setInterval(function(){if(C.signedIn())(clearInterval(t),go());},1000);};
 document.getElementById('skip').onclick=function(){try{localStorage.setItem('studyos.signin.skip.v1','1');}catch(e){}go();};
 })();
 </script>
