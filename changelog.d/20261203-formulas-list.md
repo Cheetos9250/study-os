@@ -1,0 +1,1 @@
+- Formulas: a list of names like the GitHub app; tap a name to open the formula (search opens every match).
