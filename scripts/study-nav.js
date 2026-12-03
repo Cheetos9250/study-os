@@ -326,7 +326,7 @@
  if(!window.StudyUsage){var us=document.createElement('script');us.src=navSrc?new URL('study-usage.js?v=3',navSrc).href:'scripts/study-usage.js?v=1';document.head.appendChild(us);}
  /* Storage-full warning (scripts/study-storage.js): measures saved-data size only, reads no study data. */
  /* sign-in popups on every page (owner, 30 Nov 2026): pages without sync load study-cloud.js for its popups only */
- if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=14',navSrc).href:'scripts/study-cloud.js?v=14';document.head.appendChild(cl);}
+ if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=15',navSrc).href:'scripts/study-cloud.js?v=15';document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  window.StudyNav={TABS:TABS,active:active,timesUp:timesUp,search:openSearch};
  if(document.body)pomo();else document.addEventListener('DOMContentLoaded',pomo);

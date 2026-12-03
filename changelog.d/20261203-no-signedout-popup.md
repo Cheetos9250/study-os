@@ -1,0 +1,1 @@
+- No sync pop-up when signed out: it goes straight to the sign-in page.

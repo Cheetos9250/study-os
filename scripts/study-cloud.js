@@ -286,6 +286,7 @@
     try { localStorage.removeItem(PROGRESS_LSK); localStorage.removeItem(ACCT); } catch (e) {}
     note(true, 'signed out of this computer');
     /* after Sign out, go straight to the sign-in page (owner, 3 Dec 2026) */
+    var dl = document.getElementById('cloudDlg'); if (dl && dl.open) dl.close();
     var toLogin = function () { location.replace(signinUrl()); };
     return post('/pair/logout', { 'X-Sync-Key': t }).then(toLogin, toLogin);
   }
@@ -451,6 +452,8 @@
   function open(start) {
     var other = start === 'other';
     cfg().then(function () {
+      /* not signed in: never show the old box; the sign-in page is the only way in (owner, 3 Dec 2026) */
+      if (api && !key() && !other && start !== 'pair' && !/\/pages\/signin\.html$/.test(location.pathname)) { location.replace(signinUrl()); return; }
       var d = document.getElementById('cloudDlg');
       if (!d) {
         d = document.createElement('dialog'); d.id = 'cloudDlg';
