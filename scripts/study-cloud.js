@@ -449,19 +449,25 @@
   }
   /* small dialog opened from the nav's Cloud sync button */
   function open(start) {
+    var other = start === 'other';
     cfg().then(function () {
       var d = document.getElementById('cloudDlg');
       if (!d) {
         d = document.createElement('dialog'); d.id = 'cloudDlg';
         d.setAttribute('aria-labelledby', 'cloudTitle');
-        d.style.cssText = 'max-width:min(420px,calc(100vw - 32px));border:3px solid var(--ink,#111);border-radius:10px;padding:18px 18px 16px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
+        d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:0;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px 20px 18px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
         document.body.appendChild(d);
         d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       }
       var btn = 'min-height:44px;padding:0 14px;border:2.5px solid var(--ink,#111);border-radius:8px;background:var(--panel,#fff);color:var(--text,#111);font:700 14px var(--ui,system-ui);cursor:pointer';
       function paint() {
         var has = !!(api && key());
-        d.innerHTML = '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Account</h2>' + (function () { var a = acct(); return has && a.name ? '<p style="margin:0 0 4px;font-weight:600">' + a.name.replace(/</g, '&lt;') + '</p>' : ''; })()
+        var pillB = btn + ';width:100%;border:0;border-radius:999px;min-height:48px;font-size:15px';
+        d.innerHTML = (other && !has) ? '<h2 id="cloudTitle" style="margin:0 0 14px;font:700 20px var(--ui,system-ui);text-align:center">Sign in another way</h2>'
+          + (pairing ? '<p style="margin:0 0 6px;font-weight:600;text-align:center">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px;text-align:center">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555);text-align:center">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>'
+            : '<div style="display:grid;gap:10px"><button type="button" data-a="pair" style="' + pillB + ';background:var(--text,#111);color:var(--bg,#fff)">Approve from iPad</button><button type="button" data-a="key" style="' + pillB + ';background:var(--panel-2,#eaeef6);color:var(--text,#111)">Use a sync key</button></div>')
+          + '<button type="button" data-a="close" style="' + btn + ';width:100%;border:0;background:none;margin-top:8px;color:var(--muted,#555)">Cancel</button>'
+          : '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Account</h2>' + (function () { var a = acct(); return has && a.name ? '<p style="margin:0 0 4px;font-weight:600">' + a.name.replace(/</g, '&lt;') + '</p>' : ''; })()
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
           + (api && has ? '' : api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
           + (pairing ? '<p style="margin:0 0 6px;font-weight:600">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>' : '')
