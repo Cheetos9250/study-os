@@ -1,0 +1,1 @@
+- Grades: a course can have 0 credits (e.g. Intensive English): shown with its score, left out of the GPA.
