@@ -15,7 +15,7 @@ const VERSION = 'studyos-v3'; // v3 (3 Dec 2026): refresh cached copies after th
 const CACHE = VERSION + '-files';
 importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [
-  './', 'index.html', 'study/flashcards.html', 'study/practice.html', 'pages/hub.html', 'pages/calendar.html', 'pages/grades.html', 'pages/stats.html', 'pages/archive.html',
+  './', 'index.html', 'study/flashcards.html', 'study/practice.html', 'pages/hub.html', 'pages/calendar.html', 'pages/grades.html', 'pages/signin.html', 'pages/stats.html', 'pages/archive.html',
   'subjects/acc.html', 'subjects/eco.html', 'subjects/math.html', 'subjects/eng.html', 'subjects/zh.html', 'subjects/excel.html',
   'study/pdf-sets.html', 'pages/tutor.html', 'pages/classroom.html', 'pages/progress-backup.html', 'pages/progress-restore.html', 'study/mock.html', 'subjects/je-drill.html', 'subjects/cycle.html', 'study/mistakes.html', 'pages/desk.html', 'desk.webmanifest',
   'vocabloom/', 'vocabloom/index.html', 'vocabloom/study-decks.json',
