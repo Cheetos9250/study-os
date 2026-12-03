@@ -3,6 +3,7 @@ name: Deploy progress sync Worker (manual)
 # Runs only when the owner starts it from the Actions tab and types DEPLOY.
 # Needs repository secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, PROGRESS_SYNC_KEY (24+ characters).
 # Optional: CLASSROOM_PUSH_TOKEN (24+ characters) turns on POST /classroom for the Classroom Apps Script.
+# Optional: GOOGLE_CLIENT_ID + GOOGLE_ALLOWED_EMAIL turn on Sign in with Google (/auth/google).
 on:
   workflow_dispatch:
     inputs:
@@ -27,6 +28,8 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       PROGRESS_SYNC_KEY: ${{ secrets.PROGRESS_SYNC_KEY }}
       CLASSROOM_PUSH_TOKEN: ${{ secrets.CLASSROOM_PUSH_TOKEN }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_ALLOWED_EMAIL: ${{ secrets.GOOGLE_ALLOWED_EMAIL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -51,6 +54,14 @@ jobs:
         run: |
           if [ ${#CLASSROOM_PUSH_TOKEN} -ge 24 ]; then printf '%s' "$CLASSROOM_PUSH_TOKEN" | npx --yes wrangler@4 secret put CLASSROOM_PUSH_TOKEN
           else echo "CLASSROOM_PUSH_TOKEN not set (24+ characters): Classroom push stays off"; fi
+      # Optional (owner, 3 Dec 2026): Sign in with Google. Both set = on; the address is never printed.
+      - name: Set Google sign-in settings (optional)
+        working-directory: workers/progress
+        run: |
+          if [ -n "$GOOGLE_CLIENT_ID" ] && [ -n "$GOOGLE_ALLOWED_EMAIL" ]; then
+            printf '%s' "$GOOGLE_CLIENT_ID" | npx --yes wrangler@4 secret put GOOGLE_CLIENT_ID
+            printf '%s' "$GOOGLE_ALLOWED_EMAIL" | npx --yes wrangler@4 secret put GOOGLE_ALLOWED_EMAIL
+          else echo "GOOGLE_CLIENT_ID / GOOGLE_ALLOWED_EMAIL not set: Google sign-in stays off"; fi
       - name: Smoke test (read-only GET)
         run: |
           sleep 10
