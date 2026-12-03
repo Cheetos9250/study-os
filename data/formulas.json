@@ -44,7 +44,7 @@
    "items": [
     {
      "ch": "c1",
-     "title": "สมการบัญชีคืออะไร ทำไมต้องสมดุล",
+     "title": "Accounting equation",
      "formula": "Assets = Liabilities + Equity\nสินทรัพย์ทุกบาทได้มาจากเจ้าหนี้หรือเจ้าของ จึงต้องเท่ากันเสมอ",
      "src": "slide",
      "ref": "Slide 20",
@@ -60,7 +60,7 @@
     },
     {
      "ch": "c1",
-     "title": "สมการบัญชีแบบขยาย (Expanded accounting equation)",
+     "title": "Expanded accounting equation",
      "formula": "Assets = Liabilities + (Owner’s capital − Drawings + Revenues − Expenses)\nRevenues เพิ่ม Equity · Expenses และ Drawings ลด Equity",
      "src": "card",
      "ref": "Formula",
@@ -68,7 +68,7 @@
     },
     {
      "ch": "c2",
-     "title": "Debt ratio คำนวณอย่างไร ค่าสูงหมายถึงอะไร",
+     "title": "Debt ratio",
      "formula": "Debt ratio = Total Liabilities ÷ Total Assets\nสูง = มีโอกาสชำระหนี้ไม่ได้ในอนาคตมากขึ้น (ความเสี่ยงหนี้สูง)",
      "src": "slide",
      "ref": "Slide 2-37",
@@ -92,7 +92,7 @@
     },
     {
      "ch": "c3",
-     "title": "Book value ของสินทรัพย์ถาวร",
+     "title": "Book value",
      "formula": "Book value = Cost − Accumulated depreciation",
      "src": "card",
      "ref": "Formula",
@@ -100,7 +100,7 @@
     },
     {
      "ch": "c3",
-     "title": "ตัด Prepaid expense เป็นค่าใช้จ่ายต่องวด",
+     "title": "Prepaid expense (per period)",
      "formula": "จำนวนที่จ่าย ÷ จำนวนเดือนที่คุ้มครอง × จำนวนเดือนที่ใช้ไปแล้ว\nDr. Expense / Cr. Prepaid",
      "src": "card",
      "ref": "Formula",
@@ -108,7 +108,7 @@
     },
     {
      "ch": "c3",
-     "title": "รับรู้ Unearned revenue เป็นรายได้",
+     "title": "Unearned revenue earned",
      "formula": "รายได้รับล่วงหน้า ÷ จำนวนงวดทั้งหมด × งวดที่ให้บริการแล้ว\nDr. Unearned revenue / Cr. Revenue",
      "src": "card",
      "ref": "Formula",
@@ -116,7 +116,7 @@
     },
     {
      "ch": "c3",
-     "title": "ดอกเบี้ยค้างจ่าย/ค้างรับ ณ วันปรับปรุง",
+     "title": "Accrued interest",
      "formula": "Interest = Principal × Rate × Time (เศษส่วนของปี)\nค้างจ่าย: Dr. Interest expense / Cr. Interest payable\nค้างรับ: Dr. Interest receivable / Cr. Interest revenue",
      "src": "card",
      "ref": "Formula",
@@ -124,14 +124,14 @@
     },
     {
      "ch": "c3",
-     "title": "Tip",
+     "title": "Straight-line depreciation",
      "formula": "Straight-line = (Cost − Salvage) ÷ Life",
      "src": "sum",
      "ref": "Adjusting entries 4 แบบ"
     },
     {
      "ch": "c4",
-     "title": "Current ratio คำนวณอย่างไร บอกอะไร",
+     "title": "Current ratio",
      "formula": "Current assets ÷ Current liabilities\nใช้ดูความสามารถชำระหนี้ระยะสั้น",
      "src": "slide",
      "ref": "Slide 4-37",
@@ -155,7 +155,7 @@
     },
     {
      "ch": "c5",
-     "title": "Acid-test ratio คำนวณอย่างไร เกณฑ์เท่าไร",
+     "title": "Acid-test ratio",
      "formula": "(Cash + S-T Investments + Current Receivables) ÷ Current Liabilities\nควร ≥ 1.0 (ไม่รวม Inventory)",
      "src": "slide",
      "ref": "Slide 5-35",
@@ -179,7 +179,7 @@
     },
     {
      "ch": "c5",
-     "title": "Net purchases และต้นทุนสินค้าที่ซื้อมา",
+     "title": "Net purchases",
      "formula": "Net purchases = Purchases − Purchase returns and allowances − Purchase discounts\nCost of merchandise purchased = Net purchases + Freight-in",
      "src": "card",
      "ref": "Formula",
@@ -217,7 +217,7 @@
     },
     {
      "ch": "c6",
-     "title": "หา COGS และ Ending inventory แบบ Periodic",
+     "title": "COGS (periodic)",
      "formula": "Goods available for sale = Beginning inventory + Cost of merchandise purchased\nCOGS = Goods available − Ending inventory\nEnding inventory = Goods available − COGS",
      "src": "card",
      "ref": "Formula",
@@ -225,21 +225,21 @@
     },
     {
      "ch": "c6",
-     "title": "Formula",
+     "title": "Goods available for sale",
      "formula": "Cost of Goods Available for Sale (COGAS) = Beginning Inventory + Net Purchases",
      "src": "sum",
      "ref": "Inventory Costing Methods (วิธีการคำนวณต้นทุนสินค้าคงเหลือ)"
     },
     {
      "ch": "c6",
-     "title": "Formula",
+     "title": "Goods available for sale (check)",
      "formula": "COGAS = Ending Inventory + Cost of Goods Sold (COGS)",
      "src": "sum",
      "ref": "Inventory Costing Methods (วิธีการคำนวณต้นทุนสินค้าคงเหลือ)"
     },
     {
      "ch": "c6",
-     "title": "Formula",
+     "title": "Net realizable value (inventory)",
      "formula": "NRV = Estimated Selling Price - Estimated Costs to Complete and Sell",
      "src": "sum",
      "ref": "Lower-of-Cost-or-Net-Realizable-Value (LCNRV) (การตีราคาสินค้าด้วยราคาทุนหรือมูลค่าสุทธิที่จะได้รับที่ต่ำกว่า)"
@@ -269,7 +269,7 @@
     },
     {
      "ch": "c8",
-     "title": "ตรวจยอด Petty cash",
+     "title": "Petty cash check",
      "formula": "Cash ที่เหลือ + ใบสำคัญจ่ายที่ใช้ไป = ยอด Petty cash fund\nผลต่างคือ Cash over/short",
      "src": "card",
      "ref": "Formula",
@@ -285,7 +285,7 @@
     },
     {
      "ch": "c9",
-     "title": "Net realizable value ของลูกหนี้",
+     "title": "Net realizable value (A/R)",
      "formula": "NRV = Accounts receivable − Allowance for doubtful accounts",
      "src": "card",
      "ref": "Formula",
@@ -293,7 +293,7 @@
     },
     {
      "ch": "c9",
-     "title": "Maturity value ของตั๋วเงินรับ",
+     "title": "Maturity value (note)",
      "formula": "Maturity value = Principal + Interest = P × (1 + R × T)\nInterest = P × R × T (T = วัน ÷ 360 ในวิชานี้)",
      "src": "card",
      "ref": "Formula",
@@ -391,7 +391,7 @@
     },
     {
      "ch": "c5",
-     "title": "Consumer equilibrium (2 goods)",
+     "title": "Consumer equilibrium",
      "formula": "MUA ÷ PA = MUB ÷ PB   (spend the whole budget)",
      "src": "slide",
      "ref": "005Consumer_ Consumer Choice_S.pdf"
@@ -496,7 +496,7 @@
     },
     {
      "ch": "g",
-     "title": "2 วิธีคำนวณ GDP",
+     "title": "GDP: two approaches",
      "formula": "Expenditure approach = รวมรายจ่ายซื้อสินค้าขั้นสุดท้าย\nIncome approach = รวมรายได้ (ค่าตอบแทนแรงงาน ค่าเช่า ดอกเบี้ยสุทธิ กำไร)",
      "src": "card",
      "ref": "GDP",
@@ -504,7 +504,7 @@
     },
     {
      "ch": "g",
-     "title": "GDP chain price index (Deflator) และสูตร Real GDP",
+     "title": "GDP deflator & real GDP",
      "formula": "ดัชนีเทียบราคาสินค้าขั้นสุดท้ายทั้งหมดกับปีฐาน\nReal GDP = Nominal GDP ÷ GDP chain price index × 100",
      "src": "card",
      "ref": "GDP",
@@ -562,7 +562,7 @@
     },
     {
      "ch": "i",
-     "title": "อัตราเงินเฟ้อ",
+     "title": "Inflation rate",
      "formula": "(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100",
      "src": "card",
      "ref": "Inflation",
@@ -612,14 +612,14 @@
     },
     {
      "ch": "b",
-     "title": "Full employment (natural rate)",
+     "title": "Natural rate of unemployment",
      "formula": "Natural rate of unemployment = Frictional + Structural\n(about 5% = 3% frictional + 2% structural)",
      "src": "slide",
      "ref": "Business Cycle and Unemployment.pdf"
     },
     {
      "ch": "b",
-     "title": "Unemployment rate คืออะไร",
+     "title": "Unemployment rate",
      "formula": "% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน\n= Unemployed ÷ Civilian labor force × 100",
      "src": "card",
      "ref": "Business Cycle",
@@ -656,7 +656,7 @@
     },
     {
      "ch": "d",
-     "title": "อัตราการเติบโตของ Real GDP",
+     "title": "Real GDP growth rate",
      "formula": "Growth rate = (Real GDP ปีนี้ − Real GDP ปีก่อน) ÷ Real GDP ปีก่อน × 100",
      "src": "card",
      "ref": "Formula",
@@ -672,7 +672,7 @@
     },
     {
      "ch": "m",
-     "title": "Quantity theory of money (สมการแลกเปลี่ยน)",
+     "title": "Quantity theory of money",
      "formula": "M × V = P × Y\nM = ปริมาณเงิน, V = ความเร็วการหมุนของเงิน, P = ระดับราคา, Y = Real GDP\nถ้า V และ Y คงที่ M เพิ่ม → P เพิ่มในสัดส่วนเดียวกัน",
      "src": "card",
      "ref": "Money & Banking",
@@ -680,7 +680,7 @@
     },
     {
      "ch": "m",
-     "title": "Required reserves และ Excess reserves",
+     "title": "Required & excess reserves",
      "formula": "Required reserves = Deposits × rr\nExcess reserves = Total reserves − Required reserves\nให้กู้ได้สูงสุด = Excess reserves",
      "src": "card",
      "ref": "Formula",
@@ -688,7 +688,7 @@
     },
     {
      "ch": "m",
-     "title": "Velocity ของเงิน (V)",
+     "title": "Velocity of money",
      "formula": "จาก M × V = P × Y → V = (P × Y) ÷ M",
      "src": "card",
      "ref": "Formula",
@@ -696,7 +696,7 @@
     },
     {
      "ch": "f",
-     "title": "Marginal propensity to consume (MPC)",
+     "title": "MPC",
      "formula": "MPC = Change in consumption spending ÷ Change in income",
      "src": "slide",
      "ref": "Fiscal Policy.pdf"
@@ -724,7 +724,7 @@
     },
     {
      "ch": "f",
-     "title": "Spending multiplier (ตัวคูณรายจ่ายรัฐ)",
+     "title": "Spending multiplier",
      "formula": "k = 1 ÷ (1 − MPC) = 1 ÷ MPS\nΔGDP = ΔG × k",
      "src": "card",
      "ref": "Fiscal Policy",
@@ -740,7 +740,7 @@
     },
     {
      "ch": "f",
-     "title": "ดุลงบประมาณ (Budget balance)",
+     "title": "Budget balance",
      "formula": "Budget balance = T − G\nบวก = Surplus · ลบ = Deficit · เท่ากับ 0 = Balanced budget",
      "src": "card",
      "ref": "Formula",
@@ -821,7 +821,7 @@
     },
     {
      "ch": "c1",
-     "title": "Mixed number ↔ improper fraction",
+     "title": "Mixed ↔ improper fraction",
      "formula": "Improper → mixed: divide numerator by denominator; remainder over the denominator (20/3 = 6 2/3)\nMixed → improper: (whole × denominator + numerator) / denominator (6 2/3 = (6×3+2)/3 = 20/3)",
      "src": "slide",
      "ref": "Chapter 1-1-2026.pdf"
@@ -835,21 +835,21 @@
     },
     {
      "ch": "c1",
-     "title": "Dividing fractions (invert and multiply)",
+     "title": "Dividing fractions",
      "formula": "a/b ÷ c/d = a/b × d/c\ne.g. 2/3 ÷ 4/5 = 2/3 × 5/4 = 5/6",
      "src": "slide",
      "ref": "Chapter 1-1-2026.pdf"
     },
     {
      "ch": "c1",
-     "title": "Adding / subtracting fractions",
+     "title": "Adding fractions",
      "formula": "Same denominator: add or subtract the numerators (5/9 + 2/9 = 7/9)\nDifferent: change to the LCD first (1/2 + 1/3 = 3/6 + 2/6 = 5/6)",
      "src": "slide",
      "ref": "Chapter 1-1-2026.pdf"
     },
     {
      "ch": "c1",
-     "title": "Lowest common denominator (LCD)",
+     "title": "LCD",
      "formula": "Prime-factor each denominator; take each prime with its largest exponent; LCD = their product\ne.g. 6 = 2 × 3, 4 = 2² → LCD = 2² × 3 = 12",
      "src": "slide",
      "ref": "Chapter 1-1-2026.pdf"
@@ -870,7 +870,7 @@
     },
     {
      "ch": "c2",
-     "title": "Signs when multiplying / dividing",
+     "title": "Signs (× and ÷)",
      "formula": "Pos × Pos = + · Neg × Neg = + · Pos × Neg = − · Neg × Pos = −  (same for ÷)",
      "src": "slide",
      "ref": "Chapter 2-1-2026.pdf"
@@ -912,140 +912,140 @@
     },
     {
      "ch": "c4",
-     "title": "1. Precision and Accuracy · หน่วย",
+     "title": "US units",
      "formula": "1 in = 2.54 cm · 1 ft = 12 in · 1 yd = 3 ft",
      "src": "sum",
      "ref": "1. Precision and Accuracy · หน่วย"
     },
     {
      "ch": "c4",
-     "title": "1. Precision and Accuracy · หน่วย",
+     "title": "Metric units",
      "formula": "1 km = 1000 m · 1 m = 100 cm · 1 mi ≈ 1.609 km",
      "src": "sum",
      "ref": "1. Precision and Accuracy · หน่วย"
     },
     {
      "ch": "c4",
-     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "title": "Perimeter: triangle",
      "formula": "สามเหลี่ยมด้านเท่า P = 3s",
      "src": "sum",
      "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "title": "Perimeter: rectangle",
      "formula": "สี่เหลี่ยมผืนผ้า P = 2L + 2w",
      "src": "sum",
      "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "title": "Perimeter: square",
      "formula": "สี่เหลี่ยมจัตุรัส P = 4s",
      "src": "sum",
      "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "2. Perimeter / Circumference (เส้นรอบรูป)",
+     "title": "Circumference",
      "formula": "วงกลม C = πd = 2πr (π ≈ 3.14 หรือ 22/7)",
      "src": "sum",
      "ref": "2. Perimeter / Circumference (เส้นรอบรูป)"
     },
     {
      "ch": "c4",
-     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "title": "Area: rectangle & square",
      "formula": "ผืนผ้า A = Lw · จัตุรัส A = s²",
      "src": "sum",
      "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "title": "Area: parallelogram",
      "formula": "สี่เหลี่ยมด้านขนาน A = bh",
      "src": "sum",
      "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "title": "Area: triangle",
      "formula": "สามเหลี่ยม A = ½bh",
      "src": "sum",
      "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "title": "Area: trapezoid",
      "formula": "คางหมู A = ½h(b + B)",
      "src": "sum",
      "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "3. Area (พื้นที่) — หน่วยยกกำลัง 2",
+     "title": "Area: circle",
      "formula": "วงกลม A = πr²",
      "src": "sum",
      "ref": "3. Area (พื้นที่) — หน่วยยกกำลัง 2"
     },
     {
      "ch": "c4",
-     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
+     "title": "Volume: cube & box",
      "formula": "ลูกบาศก์ V = s³ · กล่อง V = Lwh",
      "src": "sum",
      "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
+     "title": "Volume units (US)",
      "formula": "1 yd³ = 27 ft³ · 1 ft³ ≈ 7.48 gal",
      "src": "sum",
      "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
+     "title": "Capacity (US)",
      "formula": "US: gal · qt = ¼ gal · oz = 1/128 gal",
      "src": "sum",
      "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3",
+     "title": "Capacity (metric)",
      "formula": "Metric: L · kL = 1000 L · mL = 1/1000 L",
      "src": "sum",
      "ref": "4. Volume & Capacity (ปริมาตร/ความจุ) — หน่วยยกกำลัง 3"
     },
     {
      "ch": "c4",
-     "title": "5. Mass, Weight, Temperature",
+     "title": "Weight (US)",
      "formula": "US: oz · lb = 16 oz · ton = 2000 lb",
      "src": "sum",
      "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "5. Mass, Weight, Temperature",
+     "title": "Mass (metric)",
      "formula": "Metric: g · mg = 1/1000 g · kg = 1000 g",
      "src": "sum",
      "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "5. Mass, Weight, Temperature",
+     "title": "Temperature",
      "formula": "(TF − 32)/9 = TC/5",
      "src": "sum",
      "ref": "5. Mass, Weight, Temperature"
     },
     {
      "ch": "c4",
-     "title": "6. Converting Units (แปลงหน่วย)",
+     "title": "Kitchen units",
      "formula": "ครัว: 1 tbsp = 3 tsp · 1 oz = 2 tbsp = 6 tsp · 1 cup = 8 oz",
      "src": "sum",
      "ref": "6. Converting Units (แปลงหน่วย)"
     },
     {
      "ch": "c5",
-     "title": "Discount และ Sale price",
+     "title": "Discount & sale price",
      "formula": "d = p × m (markdown)\ns = p − d = p × c (c = complement = 1 − m)",
      "src": "card",
      "ref": "Ch.5",
@@ -1053,7 +1053,7 @@
     },
     {
      "ch": "c5",
-     "title": "Sales tax และ Total price คำนวณอย่างไร? (ยาง 4,500 VAT 7%)",
+     "title": "Sales tax",
      "formula": "Tax = Price × rate · Total = Price × (1 + rate)\n4,500 × 1.07 = 4,815",
      "src": "card",
      "ref": "Ch.5",
@@ -1061,7 +1061,7 @@
     },
     {
      "ch": "c5",
-     "title": "Simple interest และ Future value",
+     "title": "Simple interest",
      "formula": "I = Prt\nA = P + I = P(1 + rt)",
      "src": "card",
      "ref": "Ch.5",
@@ -1085,7 +1085,7 @@
     },
     {
      "ch": "c5",
-     "title": "Present value จากดอกเบี้ยทบต้น",
+     "title": "Present value",
      "formula": "P = A ÷ (1 + i)^N\ni = r/n · N = nt",
      "src": "card",
      "ref": "Formula",
@@ -1093,84 +1093,84 @@
     },
     {
      "ch": "c5",
-     "title": "3. Discount, Sale price, Sales tax",
+     "title": "Discount",
      "formula": "d = p × m (ส่วนลด = ราคาเดิม × %ลด)",
      "src": "sum",
      "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "3. Discount, Sale price, Sales tax",
+     "title": "Sale price",
      "formula": "s = p − d = p × c",
      "src": "sum",
      "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "3. Discount, Sale price, Sales tax",
+     "title": "Original price",
      "formula": "p = s / c · c = s / p",
      "src": "sum",
      "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "3. Discount, Sale price, Sales tax",
+     "title": "Complement rate",
      "formula": "c (complement) = 1 − m",
      "src": "sum",
      "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "3. Discount, Sale price, Sales tax",
+     "title": "Sales tax (total)",
      "formula": "Tax = ราคา × อัตรา · Total = ราคา × (1 + อัตรา) (ไทย 7%)",
      "src": "sum",
      "ref": "3. Discount, Sale price, Sales tax"
     },
     {
      "ch": "c5",
-     "title": "4. Simple interest (ดอกเบี้ยเชิงเดียว)",
+     "title": "Simple interest",
      "formula": "I = Prt (t เป็นปี)",
      "src": "sum",
      "ref": "4. Simple interest (ดอกเบี้ยเชิงเดียว)"
     },
     {
      "ch": "c5",
-     "title": "4. Simple interest (ดอกเบี้ยเชิงเดียว)",
+     "title": "Future value (simple)",
      "formula": "A = P + I = P(1 + rt)",
      "src": "sum",
      "ref": "4. Simple interest (ดอกเบี้ยเชิงเดียว)"
     },
     {
      "ch": "c5",
-     "title": "5. Buying on credit",
+     "title": "Buying on credit",
      "formula": "I = Prt · A = P(1 + rt) · N = 12t · m = A/N",
      "src": "sum",
      "ref": "5. Buying on credit"
     },
     {
      "ch": "c5",
-     "title": "5. Buying on credit",
+     "title": "Credit card interest",
      "formula": "I = ยอดเฉลี่ย × r × (วันในรอบ/365)",
      "src": "sum",
      "ref": "5. Buying on credit"
     },
     {
      "ch": "c5",
-     "title": "6. Compound interest (ทบต้น) & inflation",
+     "title": "Compound interest",
      "formula": "A = P(1 + i)ᴺ i = r/n · N = nt",
      "src": "sum",
      "ref": "6. Compound interest (ทบต้น) & inflation"
     },
     {
      "ch": "c5",
-     "title": "6. Compound interest (ทบต้น) & inflation",
+     "title": "Present value (compound)",
      "formula": "หาเงินที่ต้องฝากวันนี้: P = A/(1 + i)ᴺ",
      "src": "sum",
      "ref": "6. Compound interest (ทบต้น) & inflation"
     },
     {
      "ch": "c6",
-     "title": "นับ |A ∪ B|",
+     "title": "Union count",
      "formula": "|A ∪ B| = |A| + |B| − |A ∩ B|\nคณิต 45 อังกฤษ 41 ทั้งคู่ 12 → 74",
      "src": "card",
      "ref": "Ch.6",
@@ -1178,28 +1178,28 @@
     },
     {
      "ch": "c6",
-     "title": "2. Subsets & 3. Operations",
+     "title": "Number of subsets",
      "formula": "จำนวนสับเซต = 2n · proper = 2n − 1",
      "src": "sum",
      "ref": "2. Subsets & 3. Operations"
     },
     {
      "ch": "c6",
-     "title": "2. Subsets & 3. Operations",
+     "title": "De Morgan's laws",
      "formula": "(A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′",
      "src": "sum",
      "ref": "2. Subsets & 3. Operations"
     },
     {
      "ch": "c6",
-     "title": "4. Venn diagrams & 5. Survey problems",
+     "title": "Venn: union",
      "formula": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
      "src": "sum",
      "ref": "4. Venn diagrams & 5. Survey problems"
     },
     {
      "ch": "c7",
-     "title": "ความน่าจะเป็นเมื่อทุกผลลัพธ์มีโอกาสเท่ากัน",
+     "title": "Probability",
      "formula": "P(E) = s/n\ns = จำนวนที่สนใจ · n = จำนวนใน sample space",
      "src": "card",
      "ref": "Ch.7",
@@ -1215,7 +1215,7 @@
     },
     {
      "ch": "c7",
-     "title": "Class rank จาก percentile",
+     "title": "Class rank",
      "formula": "Class rank = N − ⌊(percentile/100) × N⌋\nLee P85 ห้อง 50 คน → 50 − 42 = 8",
      "src": "card",
      "ref": "Ch.7",
@@ -1223,7 +1223,7 @@
     },
     {
      "ch": "c7",
-     "title": "Mean และ Standard deviation (ประชากร)",
+     "title": "Mean & SD",
      "formula": "Mean μ = Σx ÷ N\nσ = √[ Σ(x − μ)² ÷ N ]",
      "src": "card",
      "ref": "Formula",
@@ -1231,7 +1231,7 @@
     },
     {
      "ch": "c7",
-     "title": "Probability ของ complement (P(A′))",
+     "title": "Complement probability",
      "formula": "P(A′) = 1 − P(A)\nใช้เมื่อหา “อย่างน้อยหนึ่ง” ง่ายกว่าด้วยการหา “ไม่มีเลย”",
      "src": "card",
      "ref": "Formula",
@@ -1239,49 +1239,49 @@
     },
     {
      "ch": "c7",
-     "title": "1. Probability",
+     "title": "Probability (basic)",
      "formula": "P(E) = s / n (ผลที่สนใจ / ผลทั้งหมด)",
      "src": "sum",
      "ref": "1. Probability"
     },
     {
      "ch": "c7",
-     "title": "2. Statistics: central tendency",
+     "title": "Central tendency",
      "formula": "GPA = Σ(หน่วยกิต × เกรด) ÷ Σหน่วยกิต",
      "src": "sum",
      "ref": "2. Statistics: central tendency"
     },
     {
      "ch": "c7",
-     "title": "Dispersion: range, variance, SD",
+     "title": "Range, variance, SD",
      "formula": "Range = max − min",
      "src": "sum",
      "ref": "Dispersion: range, variance, SD"
     },
     {
      "ch": "c7",
-     "title": "Measures of position: quartiles & percentiles",
+     "title": "Quartiles",
      "formula": "ตำแหน่ง Qr = r(N + 1)/4 (r = 1, 2, 3)",
      "src": "sum",
      "ref": "Measures of position: quartiles & percentiles"
     },
     {
      "ch": "c7",
-     "title": "Measures of position: quartiles & percentiles",
+     "title": "Percentile rank",
      "formula": "Percentile rank = (จำนวนที่ต่ำกว่า / N) × 100",
      "src": "sum",
      "ref": "Measures of position: quartiles & percentiles"
     },
     {
      "ch": "c7",
-     "title": "Measures of position: quartiles & percentiles",
+     "title": "Percentile position",
      "formula": "ตำแหน่งจาก percentile = (x/100) × N",
      "src": "sum",
      "ref": "Measures of position: quartiles & percentiles"
     },
     {
      "ch": "c7",
-     "title": "Measures of position: quartiles & percentiles",
+     "title": "Class rank (percentile)",
      "formula": "Class rank = N − (x/100 × N)",
      "src": "sum",
      "ref": "Measures of position: quartiles & percentiles"

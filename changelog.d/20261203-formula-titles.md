@@ -1,0 +1,1 @@
+- Formulas: short English names (e.g. Accounting equation, Current ratio).
