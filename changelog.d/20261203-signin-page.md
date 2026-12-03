@@ -1,0 +1,1 @@
+- New **Sign in** first screen: a device that is not signed in opens a simple page with Sign in with Google; other ways (iPad approval, sync key) and "use without sync" are below. In Cloud sync, the old ways are under "Other ways to sign in".

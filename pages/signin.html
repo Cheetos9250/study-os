@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="description" content="Study OS — sign in">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study OS">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+<title>Sign in — Study OS</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui);display:grid;place-items:center;padding:24px max(18px,env(safe-area-inset-right)) 24px max(18px,env(safe-area-inset-left))}
+.si{width:min(380px,100%);text-align:center}
+.si img{width:88px;height:88px;border-radius:50%;display:block;margin:0 auto 18px}
+.si h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+.si p.lead{color:var(--muted);margin:0 0 26px;line-height:1.5}
+#gBtn{display:flex;justify-content:center;min-height:44px;margin:0 0 12px}
+#gMsg{min-height:20px;font-size:14px;color:var(--muted);margin:0 0 18px}
+.alt{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:8px}
+#studyThemeBtn{display:none!important}
+.alt button{background:none;border:0;color:var(--muted);font:600 14px var(--ui);min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<link rel="stylesheet" href="assets/study-world.css?v=10">
+<script src="scripts/study-theme.js?v=7"></script>
+<link rel="stylesheet" href="assets/study-bento.css?v=20">
+</head>
+<body>
+<main class="si">
+<img src="assets/icon-192.png" alt="">
+<h1>Study OS</h1>
+<p class="lead">Sign in to keep your study in sync on your iPad and computer.</p>
+<div id="gBtn"></div>
+<p id="gMsg" role="status">Loading…</p>
+<div class="alt">
+<button type="button" id="other">Other ways to sign in</button>
+<button type="button" id="skip">Use without sync on this device</button>
+</div>
+</main>
+<script src="scripts/study-cloud.js?v=9"></script>
+<script>
+(function(){
+'use strict';
+/* First screen for a device that is not signed in (owner, 3 Dec 2026). Stores only studyos.signin.skip.v1 ("use
+   without sync", a screen setting, not study data). Signing in is done by scripts/study-cloud.js. */
+var C=window.StudyCloud,msg=document.getElementById('gMsg');
+var next=(function(){var n=new URLSearchParams(location.search).get('next')||'';return /^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^vocabloom\/(?:\?[^<>"']*)?$/.test(n)?n:'index.html';})();
+function go(){location.replace(next);}
+if(C.signedIn&&C.signedIn())return go();
+C.googleButton(document.getElementById('gBtn'),function(p){msg.textContent='Signed in. Syncing…';Promise.resolve(p).then(go,go);},function(ok){msg.textContent=ok?'':'Google sign-in is not available right now. Use another way below.';});
+document.getElementById('other').onclick=function(){C.open();var t=setInterval(function(){if(C.signedIn())(clearInterval(t),go());},1000);};
+document.getElementById('skip').onclick=function(){try{localStorage.setItem('studyos.signin.skip.v1','1');}catch(e){}go();};
+})();
+</script>
+</body>
+</html>
