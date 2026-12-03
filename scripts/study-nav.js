@@ -252,7 +252,7 @@
    var cs=document.createElement('style');cs.textContent='#studyNav .sn-sync{display:none!important}'
     +'#studyAcct{position:fixed;z-index:91;top:calc(env(safe-area-inset-top) + 12px);left:16px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:var(--panel,#f5f7fb);color:var(--text,#1c1f2b);display:grid;place-items:center;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}'
     +'#studyAcct img{width:100%;height:100%;object-fit:cover}#studyAcct b{font:700 17px var(--ui,system-ui)}#studyAcct svg{width:22px;height:22px}'
-    +'@media(max-width:899px){#studyAcct{left:auto;right:16px}}@media(min-width:900px){html:not(.sn-collapsed) #studyAcct{left:240px}}';
+    +'@media(max-width:899px){#studyAcct{left:auto;right:16px}}@media(min-width:900px){html:not(.sn-collapsed) #studyAcct{left:240px}html:not(.sn-collapsed) #studyNav .sn-tabs{margin-top:28px}}';
    document.head.appendChild(cs);
    var ab=document.createElement('button');ab.type='button';ab.id='studyAcct';ab.setAttribute('aria-label','Account');
    function face(){var a=window.StudyCloud&&StudyCloud.account?StudyCloud.account():{};var on=!!(window.StudyCloud&&StudyCloud.signedIn&&StudyCloud.signedIn());
