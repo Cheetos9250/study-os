@@ -1,0 +1,1 @@
+- Cloud sync dialog is a clean iPad sheet: title, status, two big buttons and a round close button (the long explanation is hidden).
