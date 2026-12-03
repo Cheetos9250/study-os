@@ -216,6 +216,16 @@
   var gcid = null;
   function googleCfg() { if (gcid !== null) return Promise.resolve(gcid); return fetch(api + '/auth/google/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { gcid = /\.apps\.googleusercontent\.com$/.test(j.clientId || '') ? j.clientId : ''; return gcid; }, function () { return ''; }); }
   function gsiLoad() { return new Promise(function (ok, no) { if (root.google && root.google.accounts && root.google.accounts.id) return ok(); var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = function () { ok(); }; s.onerror = no; document.head.appendChild(s); }); }
+  function googleSignIn(credential) {
+    return cfg().then(function () { return post('/auth/google', {}, { credential: credential || '' }); }).then(function (j) {
+      if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
+        ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+        note(true, 'signed in with Google'); return { ok: true, sync: syncAll('google') };
+      }
+      note(false, j.error || 'Google sign-in failed'); return { ok: false, error: j.error || 'Google sign-in failed' };
+    }, function () { note(false, 'offline'); return { ok: false, error: 'Offline. Try again.' }; });
+  }
+  function googleClientId() { return cfg().then(function () { return api ? googleCfg() : ''; }); }
   function googleButton(el, done, ready) {
     ready = ready || function () {};
     if (!el) return;
@@ -452,9 +462,8 @@
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? '<button type="button" data-a="now" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sync now</button><button type="button" data-a="auto" aria-pressed="' + autoOn() + '" style="' + btn + '">Auto sync: ' + (autoOn() ? 'on' : 'off') + '</button>'
               + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
-            : pairing ? '' : '<div id="gsiBtn" style="min-height:44px;flex-basis:100%"></div><details style="flex-basis:100%"><summary style="cursor:pointer;min-height:40px;font-size:14px;color:var(--muted,#555)">Other ways to sign in</summary><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"><button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button></div></details>') : '')
+            : pairing ? '' : '<a id="gsiGo" href="' + (root.STUDY_BASE || '') + 'pages/signin.html?go=1&next=' + encodeURIComponent((location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html') + location.search) + '" style="' + btn + ';flex-basis:100%;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;background:var(--ink,#111);color:var(--paper,#fff)">Continue with Google</a><details style="flex-basis:100%"><summary style="cursor:pointer;min-height:40px;font-size:14px;color:var(--muted,#555)">Other ways to sign in</summary><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"><button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button></div></details>') : '')
           + '<button type="button" data-a="close" style="' + btn + '">Close</button></div>';
-        googleButton(d.querySelector('#gsiBtn'), function (p) { paint(); if (p && p.then) p.then(paint); });
         d.querySelectorAll('button').forEach(function (b) {
           b.onclick = function () {
             var a = b.getAttribute('data-a');
@@ -475,7 +484,7 @@
   function creds() { return cfg().then(function () { return api && key() ? { api: api, key: key() } : null; }); }
   /* Classroom assignments pushed by the owner's Apps Script (read-only copy; null when not signed in or offline) */
   function classroom() { return cfg().then(function () { var k = key(); if (!api || !k) return null; return fetch(api + '/classroom', { headers: { 'X-Sync-Key': k }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); }).catch(function () { return null; }); }
-  root.StudyCloud = { googleButton: googleButton, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
+  root.StudyCloud = { googleButton: googleButton, googleSignIn: googleSignIn, googleClientId: googleClientId, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
   /* No more digging for the Cloud sync button (owner, 30 Nov 2026):
      - iPad: opening <page>#approve (or #approve=123456) opens the dialog and the approve box at once.
      - computer (mouse/trackpad) without the key: the dialog opens with a sign-in code once per browser session. */
