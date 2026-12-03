@@ -160,7 +160,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 <p class="status" id="gStatus" role="status"></p>
 </main>
 </div>
-<script src="scripts/study-grades.js?v=2"></script>
+<script src="scripts/study-grades.js?v=3"></script>
 <script src="scripts/study-today.js?v=3"></script>
 <script src="scripts/study-cloud.js?v=15"></script>
 <script src="scripts/study-nav.js?v=22"></script>
@@ -239,9 +239,9 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.matches('[data-add-item]')){course(t).items.push({id:'i'+Date.now().toString(36),name:'Item',weight:0,got:null,max:100});save();render();}
  else if(t.matches('[data-del-item]')){const c=course(t),id=t.closest('[data-item]').dataset.item;c.items=c.items.filter(x=>x.id!==id);save();render();}
  else if(t.matches('[data-del-course]')){const c=course(t);if(confirm('Delete '+c.name+'?')){st.courses=st.courses.filter(x=>x!==c);save();render();}}
- else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=G.num(prompt('Credits',c.credits));c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>0&&cr<=12)c.credits=cr;save();render();}});
+ else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=G.num(prompt('Credits',c.credits));c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>=0&&cr<=12)c.credits=cr;save();render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-empty-add],[data-empty-import]');if(!b)return;$(b.hasAttribute('data-empty-add')?'#addCourse':'#pasteGrades').click();});
-$('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr=G.num(prompt('Credits','3'));st.courses.push({id:'g'+Date.now().toString(36),name:n.trim().slice(0,60),credits:cr>0&&cr<=12?cr:3,items:[],scale:G.DEFAULT_SCALE});save();render();};
+$('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr=G.num(prompt('Credits','3'));st.courses.push({id:'g'+Date.now().toString(36),name:n.trim().slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,items:[],scale:G.DEFAULT_SCALE});save();render();};
 /* One-time import from a link: pages/grades.html#grades=<base64url JSON>. The fragment never reaches the server. */
 /* Same link can be pasted with "Import from link" (home-screen apps keep separate storage from Safari). */
 function importGrades(text){const m=String(text||'').trim().match(/#grades=([A-Za-z0-9_-]{8,12000})\s*$/);if(!m)return false;let inc=null;

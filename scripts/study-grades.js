@@ -10,7 +10,7 @@
  function normItem(it,i){if(!it||typeof it!=='object')return null;const w=num(it.weight),mx=num(it.max),g=it.got==null||it.got===''?null:num(it.got);
   return {id:typeof it.id==='string'&&it.id?it.id.slice(0,40):'i'+i,name:String(it.name||'Item').slice(0,40),weight:w!=null&&w>=0&&w<=100?w:0,max:mx!=null&&mx>0?mx:100,got:g!=null&&g>=0?g:null};}
  function normCourse(c,i){if(!c||typeof c!=='object')return null;const cr=num(c.credits);
-  return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:cr!=null&&cr>0&&cr<=12?cr:3,
+  return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
    items:(Array.isArray(c.items)?c.items:[]).slice(0,40).map(normItem).filter(Boolean),scale:normScale(c.scale)};}
  function load(raw){let o={};try{o=JSON.parse(raw||'{}')||{};}catch{o={};}return {courses:(Array.isArray(o.courses)?o.courses:[]).slice(0,30).map(normCourse).filter(Boolean)};}
  function letterFor(pct,scale){for(const [min,l] of normScale(scale))if(pct>=min)return l;return 'F';}
