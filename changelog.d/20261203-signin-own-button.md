@@ -1,0 +1,1 @@
+- Sign-in: our own Continue with Google pill (same look as the other button); Google sign-in opens Google's page and comes back.
