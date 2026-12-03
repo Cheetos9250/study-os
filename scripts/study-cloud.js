@@ -229,6 +229,7 @@
       note(false, j.error || 'Google sign-in failed'); return { ok: false, error: j.error || 'Google sign-in failed' };
     }, function () { note(false, 'offline'); return { ok: false, error: 'Offline. Try again.' }; });
   }
+  function signinUrl() { return (root.STUDY_BASE || '') + 'pages/signin.html?next=' + encodeURIComponent((location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html') + location.search); }
   function googleClientId() { return cfg().then(function () { return api ? googleCfg() : ''; }); }
   function googleButton(el, done, ready) {
     ready = ready || function () {};
@@ -284,7 +285,9 @@
     var t = key();
     try { localStorage.removeItem(PROGRESS_LSK); localStorage.removeItem(ACCT); } catch (e) {}
     note(true, 'signed out of this computer');
-    return post('/pair/logout', { 'X-Sync-Key': t }).catch(function () {});
+    /* after Sign out, go straight to the sign-in page (owner, 3 Dec 2026) */
+    var toLogin = function () { location.replace(signinUrl()); };
+    return post('/pair/logout', { 'X-Sync-Key': t }).then(toLogin, toLogin);
   }
   var autoOn = function () { var v = ls.get(AUTOK); if (v === null && key()) { ls.set(AUTOK, '1'); return true; } return v === '1'; };
   function last() { try { return JSON.parse(ls.get(LASTK) || 'null'); } catch (e) { return null; } }
@@ -488,7 +491,7 @@
   function creds() { return cfg().then(function () { return api && key() ? { api: api, key: key() } : null; }); }
   /* Classroom assignments pushed by the owner's Apps Script (read-only copy; null when not signed in or offline) */
   function classroom() { return cfg().then(function () { var k = key(); if (!api || !k) return null; return fetch(api + '/classroom', { headers: { 'X-Sync-Key': k }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); }).catch(function () { return null; }); }
-  root.StudyCloud = { account: acct, setAccount: setAcct, googleButton: googleButton, googleSignIn: googleSignIn, googleClientId: googleClientId, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
+  root.StudyCloud = { signinUrl: signinUrl, account: acct, setAccount: setAcct, googleButton: googleButton, googleSignIn: googleSignIn, googleClientId: googleClientId, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
   /* No more digging for the Cloud sync button (owner, 30 Nov 2026):
      - iPad: opening <page>#approve (or #approve=123456) opens the dialog and the approve box at once.
      - computer (mouse/trackpad) without the key: the dialog opens with a sign-in code once per browser session. */
