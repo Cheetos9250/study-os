@@ -1,0 +1,1 @@
+- Cloud sync: **Sign in with Google** (owner's personal Google account only). The Worker checks the Google token and gives the device a 30-day sign-in, like "Approve from iPad". The button appears once the Worker is deployed with its Google settings; the sync key and iPad approval still work.
