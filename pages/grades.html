@@ -208,7 +208,7 @@ function paint(){
   $('#lead').innerHTML='<div class="bub"><b>'+say+'</b><span>'+sub+'</span></div>'+btn;$('#addCourse').hidden=!st.courses.length;}
  $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>estimated GPA</span></div><div class="chip"><b>'+sum.credits+'</b><span>credits counted</span></div>';
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
-  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small></span> '+(r.letter?'<span class="letter">'+r.letter+'</span>':'');
+  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small></span> '+(r.letter?'<span class="letter">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'');
   el.querySelector('.res-more').innerHTML=(r.weightTotal!==100?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
    +finalHtml(c)+weakHtml(c);}
