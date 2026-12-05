@@ -186,7 +186,7 @@
   if(location.pathname.match(/pages\/[\w-]+\.html$/)&&location.pathname.endsWith(k))return;e.preventDefault();var ov=document.getElementById('ssDlg');if(ov)ov.hidden=true;openSheet(k);},true);
  window.StudySheet={open:openSheet,close:function(){}};
  /* Faster page changes (owner, 3 Dec 2026): warm the next page as soon as a finger touches a link, and the menu pages when idle */
- (function(){var done={};function warm(href){try{var u=new URL(href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||done[u.pathname])return;done[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l);}catch(e){}}
+ (function(){var done={};function warm(href){try{var u=new URL(href,document.baseURI);if(u.origin!==location.origin||u.pathname===location.pathname||done[u.pathname])return;done[u.pathname]=1;var l=document.createElement('link');l.rel='prefetch';l.href=u.pathname;document.head.appendChild(l);}catch(e){}}
   document.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target)warm(a.href);},{passive:true,capture:true});
   document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target)warm(a.href);},{passive:true});
   var idle=window.requestIdleCallback||function(f){return setTimeout(f,1500);};idle(function(){TABS.forEach(function(t){warm(t.href);});});})();
