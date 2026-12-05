@@ -9,6 +9,8 @@
 - `bank.json` is built at deploy by `node scripts/build-question-bank.cjs workers/gemini-mcp/bank.json` (same ids as the course engine; not committed). Redeploy after adding questions.
 - `GET /plan` (Bearer token): **ecosystem/v1** open tasks, upcoming exams and the weekly timetable for Life OS (`ecosystem-v1.mjs`, contract in `docs/ecosystem.md`). `GET /digest` also carries `"v":1`.
 - `GET /summary` (Bearer token): overview + today's classes as one Markdown page, for the Google Doc script.
+- **Whole system (5 Dec 2026):** `get_system_map` (how Study OS is built: pages, scripts, data, Workers, workflows + `AGENTS.md` and every Worker README), `list_files`, `read_file` (paged, with line numbers), `search_code`. They read `code.json`, built at deploy by `node scripts/build-code-bundle.cjs workers/gemini-mcp/code.json` from the files git tracks (not committed). Left out: images/fonts/PDFs, `.claude/`, `.impeccable/`, `changelog.d/` and any secret-looking file name (`.dev.vars`, `.env`, `*.pem` …); token-shaped text is replaced by `[redacted]`. Files over 120 KB are only listed and are read from raw.githubusercontent.com at the same commit. Redeploy to refresh the copy.
+- Question bank tools: `list_chapters` (chapters with question count, answered, % right), `search_questions` (word search across subjects).
 - Tools: `get_questions` (whole bank, filter by chapter / wrong / right / unanswered, paged), `get_overview` (exams, per-chapter answered / % right, weak chapters, last practice), `get_wrong_questions` (course, optional chapter, limit), `get_schedule` (exams and the classes on a date).
 - The sync key stays inside the Worker. Clients only hold `MCP_READ_TOKEN`. Change the GitHub secret `GEMINI_MCP_TOKEN` and redeploy to revoke every client.
 

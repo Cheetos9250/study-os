@@ -32,7 +32,7 @@ test('courseDigest: counts, recent accuracy, weak chapters and due reviews, no q
 
 let W;test.before(async()=>{
  const b=path.join(root,'workers/gemini-mcp/bank.json');
- if(!fs.existsSync(b))require('./bank-file.cjs').writeBank();
+ if(!fs.existsSync(b)||!fs.existsSync(path.join(root,'workers/gemini-mcp/code.json')))require('./bank-file.cjs').writeBank();
  W=(await import(path.join(root,'workers/gemini-mcp/worker.mjs'))).default;});
 const get=(e,p,h,m='GET')=>W.fetch(new Request('https://x.workers.dev'+p,{method:m,headers:h||{}}),e);
 

@@ -1,0 +1,1 @@
+- Gemini MCP Worker can now read the whole Study OS, read-only: repo code, docs, Workers and data files (`get_system_map`, `list_files`, `read_file`, `search_code`), chapter lists and question search (`list_chapters`, `search_questions`). The Google Doc summary now points the Gemini app to the questions Sheet and the code Docs. Needs a manual redeploy of the Gemini MCP Worker.

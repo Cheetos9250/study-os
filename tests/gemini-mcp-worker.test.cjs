@@ -25,7 +25,7 @@ test('initialize, notifications and tools/list follow MCP',async()=>{
  assert.equal(init.result.serverInfo.name,'study-os');assert.ok(init.result.capabilities.tools);
  assert.equal((await post(W,e,{jsonrpc:'2.0',method:'notifications/initialized'})).status,202);
  const list=await (await post(W,e,{jsonrpc:'2.0',id:2,method:'tools/list'})).json();
- assert.deepEqual(list.result.tools.map(t=>t.name),['get_questions','get_overview','get_wrong_questions','get_schedule']);
+ assert.deepEqual(list.result.tools.map(t=>t.name),['get_questions','get_overview','get_wrong_questions','list_chapters','search_questions','get_schedule','get_system_map','list_files','read_file','search_code']);
  assert.ok(list.result.tools.every(t=>t.annotations.readOnlyHint));
  const bad=await (await post(W,e,{jsonrpc:'2.0',id:3,method:'nope'})).json();assert.equal(bad.error.code,-32601);
 });
