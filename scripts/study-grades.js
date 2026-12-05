@@ -17,7 +17,7 @@
  function normItem(it,i){if(!it||typeof it!=='object')return null;const w=num(it.weight),mx=num(it.max),g=it.got==null||it.got===''?null:num(it.got);
   return {id:typeof it.id==='string'&&it.id?it.id.slice(0,40):'i'+i,name:String(it.name||'Item').slice(0,40),weight:w!=null&&w>=0&&w<=100?w:0,max:mx!=null&&mx>0?mx:100,got:g!=null&&g>=0?g:null};}
  function normCourse(c,i){if(!c||typeof c!=='object')return null;const cr=num(c.credits);
-  return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
+  return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:/intensive english/i.test(String(c.name||''))?0:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
    items:(Array.isArray(c.items)?c.items:[]).slice(0,40).map(normItem).filter(Boolean),scale:courseScale(c)};}
  function courseScale(c){const sc=normScale(c.scale),n=String(c.name||'');if(!sameScale(sc,DEFAULT_SCALE))return sc;
   return (/english for communication 1/i.test(n)?EC1_SCALE:/spreadsheet/i.test(n)?SHEET_SCALE:sc).map(x=>[...x]);}
@@ -32,7 +32,8 @@
   // Letter = grade on the points earned so far (owner, 5 Dec 2026: no projection; open items count as 0).
   const pctSoFar=doneWeight?earned/doneWeight*100:null;
   const curved=isCurved(c);
-  const letter=curved||!done.length?'':letterFor(earned,scale);
+  const noCredit=c.credits===0&&!curved;/* non-credit course: the registrar gives S / U, not a letter */
+  const letter=curved||!done.length?'':noCredit?(pctSoFar>=50?'S':'U'):letterFor(earned,scale);
   const needs=curved?[]:scale.filter(x=>x[1]!=='F').map(([min,l])=>({letter:l,need:remaining>0?(min-earned)/remaining*100:NaN}));
   return {weightTotal,doneWeight,earned,remaining,pctSoFar,letter,needs,curved,final:remaining===0&&done.length>0};
  }
@@ -48,6 +49,6 @@
   return {item:fin,assumedPct:others.length?rate*100:null,needs:normScale(c.scale).filter(x=>x[1]!=='F').map(([min,l])=>{
    const pct=(min-r.earned-otherPts)/fin.weight*100;return {letter:l,pct,score:pct/100*fin.max};})};
  }
- function gpa(courses){let pts=0,credits=0;for(const c of courses){const r=result(c);if(!r.letter)continue;pts+=POINTS[r.letter]*c.credits;credits+=c.credits;}return {gpa:credits?pts/credits:0,credits};}
+ function gpa(courses){let pts=0,credits=0;for(const c of courses){const r=result(c);if(!r.letter||!c.credits||!(r.letter in POINTS))continue;pts+=POINTS[r.letter]*c.credits;credits+=c.credits;}return {gpa:credits?pts/credits:0,credits};}
  return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,load,result,gpa,letterFor,finalNeeds};
 });
