@@ -29,10 +29,10 @@
   const earned=done.reduce((n,x)=>n+x.weight*Math.min(x.got,x.max*1.5)/x.max,0);
   const remaining=Math.max(0,weightTotal-doneWeight);
   const scale=normScale(c.scale);
-  // Letter: final if everything is graded, otherwise the rate so far (earned out of the graded weight).
+  // Letter = grade on the points earned so far (owner, 5 Dec 2026: no projection; open items count as 0).
   const pctSoFar=doneWeight?earned/doneWeight*100:null;
   const curved=isCurved(c);
-  const letter=curved||!done.length?'':remaining>0?letterFor(pctSoFar,scale):letterFor(earned,scale);
+  const letter=curved||!done.length?'':letterFor(earned,scale);
   const needs=curved?[]:scale.filter(x=>x[1]!=='F').map(([min,l])=>({letter:l,need:remaining>0?(min-earned)/remaining*100:NaN}));
   return {weightTotal,doneWeight,earned,remaining,pctSoFar,letter,needs,curved,final:remaining===0&&done.length>0};
  }

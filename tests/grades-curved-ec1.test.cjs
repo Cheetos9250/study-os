@@ -21,3 +21,7 @@ test('Spreadsheet uses its own cut-offs (A from 79.5, D from 49.5); Economics ke
  assert.equal(L('Spreadsheet for Accounting',79.5),'A');assert.equal(L('Spreadsheet for Accounting',49.5),'D');
  assert.equal(L('Principles of Economics',79.5),'B+');assert.equal(L('Principles of Economics',80),'A');
 });
+test('letter uses points earned so far, no projection (open items count as 0)',()=>{
+ const o={courses:[{name:'Principles of Economics',credits:3,items:[{name:'Mid',weight:65,max:65,got:60.5},{name:'Final',weight:35,max:100,got:null}]}]};
+ const r=G.result(G.load(JSON.stringify(o)).courses[0]);assert.equal(r.letter,'C');assert.equal(r.final,false);
+});
