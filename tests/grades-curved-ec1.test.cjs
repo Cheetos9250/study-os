@@ -16,3 +16,8 @@ test('curved course: no letter, not in GPA, no targets',()=>{
  const g=G.gpa(st.courses);assert.equal(g.credits,3);assert.equal(g.gpa,4);
  assert.equal(G.finalNeeds(st.courses[0]),null);
 });
+test('Spreadsheet uses its own cut-offs (A from 79.5, D from 49.5); Economics keeps the standard ones',()=>{
+ const L=(n,g)=>G.result(G.load(JSON.stringify(mk(n,g))).courses[0]).letter;
+ assert.equal(L('Spreadsheet for Accounting',79.5),'A');assert.equal(L('Spreadsheet for Accounting',49.5),'D');
+ assert.equal(L('Principles of Economics',79.5),'B+');assert.equal(L('Principles of Economics',80),'A');
+});

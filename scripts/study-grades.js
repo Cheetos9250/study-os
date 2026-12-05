@@ -6,6 +6,8 @@
  const DEFAULT_SCALE=[[80,'A'],[75,'B+'],[70,'B'],[65,'C+'],[60,'C'],[55,'D+'],[50,'D'],[0,'F']];
  /* English for Communication 1 syllabus (Classroom, 2026): every cut is 0.5 below the round number */
  const EC1_SCALE=[[84.5,'A'],[79.5,'B+'],[74.5,'B'],[69.5,'C+'],[64.5,'C'],[59.5,'D+'],[54.5,'D'],[0,'F']];
+ /* Using Spreadsheet Software for Accounting syllabus (1201118): every cut is 0.5 below the round number, D from 49.5 */
+ const SHEET_SCALE=[[79.5,'A'],[74.5,'B+'],[69.5,'B'],[64.5,'C+'],[59.5,'C'],[54.5,'D+'],[49.5,'D'],[0,'F']];
  const sameScale=(a,b)=>a.length===b.length&&a.every((x,i)=>x[0]===b[i][0]&&x[1]===b[i][1]);
  /* Curved (group-based) courses have no fixed cut-offs: no letter, not counted in GPA (owner, 5 Dec 2026) */
  const isCurved=c=>/curved|math(ematics)? for life/i.test(String(c&&c.name||''));
@@ -17,7 +19,8 @@
  function normCourse(c,i){if(!c||typeof c!=='object')return null;const cr=num(c.credits);
   return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
    items:(Array.isArray(c.items)?c.items:[]).slice(0,40).map(normItem).filter(Boolean),scale:courseScale(c)};}
- function courseScale(c){const sc=normScale(c.scale);return /english for communication 1/i.test(String(c.name||''))&&sameScale(sc,DEFAULT_SCALE)?EC1_SCALE.map(x=>[...x]):sc;}
+ function courseScale(c){const sc=normScale(c.scale),n=String(c.name||'');if(!sameScale(sc,DEFAULT_SCALE))return sc;
+  return (/english for communication 1/i.test(n)?EC1_SCALE:/spreadsheet/i.test(n)?SHEET_SCALE:sc).map(x=>[...x]);}
  function load(raw){let o={};try{o=JSON.parse(raw||'{}')||{};}catch{o={};}return {courses:(Array.isArray(o.courses)?o.courses:[]).slice(0,30).map(normCourse).filter(Boolean)};}
  function letterFor(pct,scale){for(const [min,l] of normScale(scale))if(pct>=min)return l;return 'F';}
  function result(c){
@@ -46,5 +49,5 @@
    const pct=(min-r.earned-otherPts)/fin.weight*100;return {letter:l,pct,score:pct/100*fin.max};})};
  }
  function gpa(courses){let pts=0,credits=0;for(const c of courses){const r=result(c);if(!r.letter)continue;pts+=POINTS[r.letter]*c.credits;credits+=c.credits;}return {gpa:credits?pts/credits:0,credits};}
- return {KEY,DEFAULT_SCALE,EC1_SCALE,isCurved,POINTS,num,load,result,gpa,letterFor,finalNeeds};
+ return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,load,result,gpa,letterFor,finalNeeds};
 });
