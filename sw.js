@@ -11,7 +11,7 @@
      online or offline; 404.html does the same when no service worker is running.
    - New deploy: a changed sw.js installs, skips waiting and claims open pages; old caches are deleted. */
 'use strict';
-const VERSION = 'studyos-v4'; // v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
+const VERSION = 'studyos-v5'; // v5 (5 Dec 2026): accounting-textbook.html moved into subjects/; v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
 const CACHE = VERSION + '-files';
 importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [

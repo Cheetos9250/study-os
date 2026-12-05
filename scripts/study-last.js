@@ -14,7 +14,7 @@
   try{var v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&SAFE.test(String(v.href))&&Number.isFinite(v.t)?v:null;}catch(e){return null;}
  }
  /* the stored link has no folder (old records too); add it for the page link */
- var FOLDER={acc:'subjects',cycle:'subjects',eco:'subjects',eng:'subjects',excel:'subjects','je-drill':'subjects',math:'subjects',zh:'subjects',
+ var FOLDER={acc:'subjects','accounting-textbook':'subjects',cycle:'subjects',eco:'subjects',eng:'subjects',excel:'subjects','je-drill':'subjects',math:'subjects',zh:'subjects',
   flashcards:'study',formulas:'study',mistakes:'study',mock:'study','pdf-sets':'study',practice:'study'};
  function path(href){var m=/^([a-z0-9-]+)\.html/.exec(String(href||''));return m&&FOLDER[m[1]]?FOLDER[m[1]]+'/'+href:String(href||'');}
  var api={KEY:KEY,mark:mark,get:get,strip:strip,path:path};

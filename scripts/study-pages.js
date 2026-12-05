@@ -1,12 +1,12 @@
 /* Where each page lives (owner, 1 Dec 2026: pages moved from the repo root into three folders).
    One list for the service worker (old links work offline), 404.html (old bookmarks), StudyLast and tests.
-   index.html, today.html and accounting-textbook.html stay at the root. */
+   index.html and today.html stay at the root (accounting-textbook.html moved into subjects/, 5 Dec 2026). */
 (function(root){
  'use strict';
  var FOLDERS={
   pages:['archive','calendar','classroom','desk','feedback','gemini','grades','hub','progress-backup','progress-restore','signin','stats','tutor'],
   study:['flashcards','formulas','mistakes','mock','pdf-sets','practice'],
-  subjects:['acc','cycle','eco','eng','excel','je-drill','math','zh']
+  subjects:['acc','accounting-textbook','cycle','eco','eng','excel','je-drill','math','zh']
  };
  var MAP={};
  Object.keys(FOLDERS).forEach(function(d){FOLDERS[d].forEach(function(n){MAP[n+'.html']=d+'/'+n+'.html';});});
