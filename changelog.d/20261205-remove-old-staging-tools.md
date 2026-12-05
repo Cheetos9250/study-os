@@ -1,0 +1,1 @@
+- Removed old one-off migration tools that nothing links to any more: six `vocabloom/` staging/migration pages, their tests, `vocabloom/PRIVATE-KV-CAPTURE.md`, and the `experiments/study-sync-cas/` staging prototype with its CI workflow. The live progress Worker (`experiments/prod-progress-cas/`) is unchanged.

@@ -1,5 +1,7 @@
 # VocaBLoom Phase 6 — Published client write-surface inventory
 
+> **Historical (5 Dec 2026):** the staging and migration pages (`vocabloom/staging-*.html`, `migration-audit.html`, `private-kv-capture.html`) and `experiments/study-sync-cas/` were removed after the 16 Nov 2026 cutover to `experiments/prod-progress-cas/`. They are still in git history.
+
 **As of 12 November 2026: repository-only evidence, NOT an inventory of deployed or cached clients. Production migration is BLOCKED.**
 
 This manifest separates **score/progress writes**, **Notion Review Step writes**, and **synthetic Staging writes**. An accidental new production writer or route can otherwise create divergent state during a KV → CAS migration.
