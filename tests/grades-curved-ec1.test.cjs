@@ -1,0 +1,18 @@
+const test=require('node:test'),assert=require('node:assert/strict'),G=require('../scripts/study-grades.js');
+const mk=(name,got)=>({courses:[{name,credits:3,items:[{name:'All',weight:100,max:100,got}]}]});
+test('English for Communication 1 uses its own cut-offs (A from 84.5)',()=>{
+ let c=G.load(JSON.stringify(mk('English for Communication 1',82))).courses[0];assert.equal(G.result(c).letter,'B+');
+ c=G.load(JSON.stringify(mk('English for Communication 1',84.5))).courses[0];assert.equal(G.result(c).letter,'A');
+ c=G.load(JSON.stringify(mk('Foundations of Accounting',82))).courses[0];assert.equal(G.result(c).letter,'A');
+});
+test('a saved custom scale is kept for EC1',()=>{
+ const o=mk('English for Communication 1',82);o.courses[0].scale=[[90,'A'],[0,'F']];
+ assert.equal(G.result(G.load(JSON.stringify(o)).courses[0]).letter,'F');
+});
+test('curved course: no letter, not in GPA, no targets',()=>{
+ const o={courses:[...mk('Mathematics for Life (curved)',20).courses,...mk('Foundations of Accounting',90).courses]};
+ const st=G.load(JSON.stringify(o)),r=G.result(st.courses[0]);
+ assert.equal(r.letter,'');assert.equal(r.curved,true);assert.deepEqual(r.needs,[]);
+ const g=G.gpa(st.courses);assert.equal(g.credits,3);assert.equal(g.gpa,4);
+ assert.equal(G.finalNeeds(st.courses[0]),null);
+});
