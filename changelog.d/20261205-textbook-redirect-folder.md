@@ -1,0 +1,1 @@
+- Tidy root: the old Textbook address `accounting-textbook.html` (redirect to My PDF sets) moved into `subjects/`. Old links still work through `404.html` and the service worker (offline cache v5).

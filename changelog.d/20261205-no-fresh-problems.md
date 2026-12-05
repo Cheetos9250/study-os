@@ -1,0 +1,1 @@
+- Accounting practice: the "Fresh problems" chapter is removed from the Chapters list.

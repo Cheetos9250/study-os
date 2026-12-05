@@ -1,0 +1,1 @@
+- Fix: the page-prefetch added on 3 Dec asked for wrong addresses on pages in folders (404s); it now uses the page's base address.

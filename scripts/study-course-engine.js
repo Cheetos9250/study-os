@@ -201,8 +201,9 @@ if(OPT.mcq&&OPT.mcq.cat&&(window[OPT.mcq.list]||[]).some(q=>q.cat===OPT.mcq.cat[
 let qJump=new URLSearchParams(location.search).get('q');
 /* Fresh problems (acc, scripts/acc-generator.js): random-number questions made in the browser. Nothing stored for them:
    answers of earlier visits are dropped on load, so at most one batch (OPT.gen.n) of gen-* ids ever sits in study-<course>. */
-function genLoad(){ if(!OPT.gen||!window.StudyAccGen) return;
+function genLoad(){
   for(const k of ['ans','ats','rv']){ const o=store[k]; if(o&&typeof o==='object') Object.keys(o).forEach(id=>{ if(/^gen-/.test(id)) delete o[id]; }); }
+  if(!OPT.gen||!window.StudyAccGen) return; /* Fresh problems are switched off in acc.html (owner, 5 Dec 2026); leftovers of old batches are still dropped above */
   for(let i=QS.length-1;i>=0;i--) if(QS[i].gen) QS.splice(i,1);
   if(!CATS.some(c=>c[0]==='g')) CATS.push(['g','Fresh problems']);
   StudyAccGen.make((Date.now()%2147483000)+1,OPT.gen.n||30).forEach(q=>QS.push(q)); }

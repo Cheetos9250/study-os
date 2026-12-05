@@ -5,12 +5,12 @@ const R=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const P=require('../scripts/study-pages.js');
 const MOVED=Object.values(P.MAP);
 
-test('every moved page is in its folder and gone from the root; the root keeps index, today and the textbook redirect',()=>{
+test('every moved page is in its folder and gone from the root; the root keeps index and today',()=>{
  for(const [old,now] of Object.entries(P.MAP)){
   assert.ok(fs.existsSync(path.join(ROOT,now)),now);
   assert.ok(!fs.existsSync(path.join(ROOT,old)),old+' still at the root');
  }
- assert.deepEqual(fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')).sort(),['404.html','accounting-textbook.html','index.html','today.html']);
+ assert.deepEqual(fs.readdirSync(ROOT).filter(f=>f.endsWith('.html')).sort(),['404.html','index.html','today.html']);
  for(const d of Object.keys(P.FOLDERS))assert.deepEqual(fs.readdirSync(path.join(ROOT,d)).filter(f=>f.endsWith('.html')).sort(),P.FOLDERS[d].map(n=>n+'.html').sort(),d);
 });
 
@@ -25,7 +25,7 @@ test('moved pages resolve from the site root (<base href="../">) and fix in-page
 });
 
 test('every static link, script, style and picture on every page points at a file that exists',()=>{
- const pages=['index.html','today.html','accounting-textbook.html',...MOVED];
+ const pages=['index.html','today.html',...MOVED];
  const missing=[];
  for(const f of pages){
   const s=R(f),base=/<base href="([^"]+)"/.exec(s);
@@ -57,13 +57,14 @@ test('404.html sends an old address to the new folder with the same ?query and #
  assert.equal(run('/study-os/flashcards.html','?x=1','#a'),'/study-os/study/flashcards.html?x=1#a');
  assert.equal(run('/study-os/desk.html'),'/study-os/pages/desk.html');
  assert.equal(run('/study-os/acc.html','?tab=prac&q=1'),'/study-os/subjects/acc.html?tab=prac&q=1');
+ assert.equal(run('/study-os/accounting-textbook.html','?q=QS-6-1'),'/study-os/subjects/accounting-textbook.html?q=QS-6-1');
  assert.equal(run('/study-os/study/flashcards.html'),null,'no redirect loop inside a folder');
  assert.equal(run('/study-os/nothing.html'),null);
 });
 
 test('service worker: v2 cache, precaches the new paths, redirects old root addresses, reads <base> when precaching',()=>{
  const s=R('sw.js');
- assert.match(s,/const VERSION = 'studyos-v5'/);
+ assert.match(s,/const VERSION = 'studyos-v6'/);
  assert.match(s,/importScripts\('scripts\/study-pages\.js'\)/);
  const core=JSON.parse(/const CORE = (\[[\s\S]*?\]);/.exec(s)[1].replace(/'/g,'"'));
  for(const c of core)if(c!=='./'&&!c.endsWith('/'))assert.ok(fs.existsSync(path.join(ROOT,c)),c);

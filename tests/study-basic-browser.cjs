@@ -74,7 +74,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           const textbookId='QS-1-1';
           await page.evaluate(({key,id,notes})=>{const all=JSON.parse(localStorage.getItem(key)||'{}');all[id]={...(all[id]||{}),notes,status:'doing',updated:new Date().toISOString()};localStorage.setItem(key,JSON.stringify(all));},{key:textbookKey,id:textbookId,notes});
           const textbookSaved=await page.evaluate(key=>localStorage.getItem(key),textbookKey);
-          await page.goto(base+'/accounting-textbook.html');await page.waitForURL(/pdf-sets\.html\?book=1/);
+          await page.goto(base+'/subjects/accounting-textbook.html');await page.waitForURL(/pdf-sets\.html\?book=1/);
           assert.equal(await page.evaluate(key=>localStorage.getItem(key),textbookKey),textbookSaved,'the old address redirects without touching answers');
           await page.goto(base+'/index.html');await page.locator('#welcome-title').waitFor();
           evidence.push({engine,width,textbookAnswerPersistence:'passed',pdfSelected:false});

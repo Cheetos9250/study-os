@@ -39,11 +39,12 @@ Easy to use, clean, easy on the eyes, friendly. Bento pastel-white look (`assets
 
 ```
 index.html            Today (must stay at the root: GitHub Pages start page, Home Screen app start_url)
-pages/                app pages: hub (Lessons), calendar, grades, stats, archive, tutor, gemini, classroom,
+pages/                app pages: hub (Lessons), calendar, grades, stats, archive, gemini, classroom,
                       feedback, desk, progress-backup, progress-restore
 study/                study modes: flashcards, practice, mock, mistakes, formulas, pdf-sets
-subjects/             subject pages: acc, eco, math, eng, zh (course engine), excel, je-drill, cycle
-today.html, accounting-textbook.html   old redirects, stay at the root
+subjects/             subject pages: acc, eco, math, eng, zh (course engine), excel, je-drill, cycle,
+                      accounting-textbook (old redirect to study/pdf-sets.html, moved here 5 Dec 2026)
+today.html            old redirect, stays at the root
 404.html              sends old root addresses (e.g. flashcards.html?x#y) to the new folder
 sw.js, manifest.webmanifest, desk.webmanifest   must stay at the root (service worker scope)
 assets/ scripts/ data/ vocabloom/ tests/ workers/ experiments/ docs/ changelog.d/
@@ -58,7 +59,7 @@ assets/ scripts/ data/ vocabloom/ tests/ workers/ experiments/ docs/ changelog.d
 
 Read the matching section of **`docs/agents-reference.md`** before you change a page, a storage key or sync. It has the full page table, every localStorage key, the sync/Worker status and the open items.
 
-- Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `eng` `zh` `excel` `je-drill` `cycle` (.html) · `vocabloom/` Language OS (was WordNest; folder and storage keys keep the `vocabloom` name).
+- Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `eng` `zh` `excel` `je-drill` `cycle` `accounting-textbook` (redirect) (.html) · `vocabloom/` Language OS (was WordNest; folder and storage keys keep the `vocabloom` name).
 - Menu (1 Dec 2026): Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Other pages open by link only.
 - Course pages `subjects/acc|eco|math|eng|zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
 - Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (Bento look, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).

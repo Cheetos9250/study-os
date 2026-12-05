@@ -6,7 +6,7 @@ test('Today links accounting chapter tasks to that textbook chapter in My PDF se
  assert.match(read('index.html'),/pdf-sets\.html\?book=1&ch='\+t\.cat\.slice\(1\)/);
 });
 test('the old Textbook Exercises address redirects (with validated ?q= / ?ch=) to My PDF sets',()=>{
- const s=read('accounting-textbook.html');
+ const s=read('subjects/accounting-textbook.html');
  assert.match(s,/location\.replace\(u\)/);assert.match(s,/u='study\/pdf-sets\.html\?book=1'/);
  assert.match(s,/\^\[A-Z\]\{1,2\}-\\d\{1,2\}-\\d\{1,3\}\[A-Z\]\?\$/);assert.match(s,/\^\[1-9\]\$/);
  assert.doesNotMatch(s,/localStorage|indexedDB/,'the redirect never touches saved answers or the PDF');
