@@ -349,3 +349,37 @@ Status: done
 ### 44. Tap targets on iPad (Thai: ปุ่มกดง่ายขึ้น)
 
 Status: done
+
+## K. Next term, 5 Dec 2026 (Thai: เตรียมเทอมหน้า)
+
+The first term's finals are over (1 Dec 2026). Accounting, Economics and Math are in Archive with their data kept. Steps and facts needed: `docs/new-term.md`.
+
+### 45. Term rollover check (Thai: ตรวจว่าขึ้นเทอมใหม่ได้โดยข้อมูลไม่หาย)
+
+Finished courses archive themselves, Today shows no old exams, a new exam brings a course back. Tests in `tests/new-term-rollover.test.cjs`; owner steps in `docs/new-term.md`.
+
+Status: done
+
+### 46. Add next term's subjects (Thai: เพิ่มวิชาเทอมหน้า)
+
+Needs, per subject: name and code, chapter list, exam dates with chapters per exam, and the question source (textbook PDF, slides, past papers). Do not guess.
+
+Status: needs owner
+
+### 47. Grades per term (Thai: แยกเกรดตามเทอม)
+
+Grades has no term label, so next term's courses sit next to last term's. Adding one changes the stored grades format (AGENTS.md rule 5).
+
+Status: needs owner
+
+### 48. Fold the old CSS layers into Bento (Thai: รวม CSS เก่าเข้า Bento)
+
+Removing any old layer (`study-world`, `study-eink*`, `study-unify`, `wordnest-ink`) as-is changes how pages look (checked 5 Dec 2026, see `docs/new-term.md`). Move the rules Bento still needs into `assets/study-bento.css` first, one layer per PR, with screenshot comparisons.
+
+Status: todo
+
+### 49. Decide old open PRs (Thai: ตัดสินใจ PR เก่าที่ค้าง)
+
+Extends task 13. Still open from before the Bento look: #68, #218, #232, #257–#266. Each needs a check against the current design, then merge or close.
+
+Status: needs owner
