@@ -11,11 +11,11 @@
      online or offline; 404.html does the same when no service worker is running.
    - New deploy: a changed sw.js installs, skips waiting and claims open pages; old caches are deleted. */
 'use strict';
-const VERSION = 'studyos-v3'; // v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
+const VERSION = 'studyos-v4'; // v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
 const CACHE = VERSION + '-files';
 importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [
-  './', 'index.html', 'study/flashcards.html', 'study/practice.html', 'pages/hub.html', 'pages/calendar.html', 'pages/grades.html', 'pages/stats.html', 'pages/archive.html',
+  './', 'index.html', 'study/flashcards.html', 'study/practice.html', 'pages/hub.html', 'pages/calendar.html', 'pages/grades.html', 'pages/signin.html', 'pages/stats.html', 'pages/archive.html',
   'subjects/acc.html', 'subjects/eco.html', 'subjects/math.html', 'subjects/eng.html', 'subjects/zh.html', 'subjects/excel.html',
   'study/pdf-sets.html', 'pages/tutor.html', 'pages/classroom.html', 'pages/progress-backup.html', 'pages/progress-restore.html', 'study/mock.html', 'subjects/je-drill.html', 'subjects/cycle.html', 'study/mistakes.html', 'pages/desk.html', 'desk.webmanifest',
   'vocabloom/', 'vocabloom/index.html', 'vocabloom/study-decks.json',

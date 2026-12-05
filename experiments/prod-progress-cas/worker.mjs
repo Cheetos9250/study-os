@@ -78,6 +78,39 @@ async function sha32(text){
 }
 const PAIR_MS=5*60_000,SESSION_MS=12*3600_000,MAX_PAIRS=20,MAX_SESSIONS=10;
 const SESSION_TOKEN=/^pst_[a-f0-9]{64}$/,POLL_TOKEN=/^pp_[a-f0-9]{64}$/;
+// Sign in with Google (owner, 3 Dec 2026): the site sends a Google ID token; it must be signed by Google, made for
+// this app (GOOGLE_CLIENT_ID, a public var) and belong to the one allowed address (GOOGLE_ALLOWED_EMAIL, a secret).
+// Then the device gets the same kind of session token (pst_…) as "Approve from iPad", for 30 days. No key leaves the server.
+const GOOGLE_SESSION_MS=30*86400_000,GOOGLE_ISS=new Set(['accounts.google.com','https://accounts.google.com']);
+const GOOGLE_CERTS='https://www.googleapis.com/oauth2/v3/certs';
+let googleJwks={at:0,keys:[]};
+function b64uBytes(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+async function googleKeys(){
+ if(googleJwks.keys.length&&Date.now()-googleJwks.at<3600_000)return googleJwks.keys;
+ const r=await fetch(GOOGLE_CERTS);const j=await r.json().catch(()=>({}));
+ if(Array.isArray(j.keys)&&j.keys.length)googleJwks={at:Date.now(),keys:j.keys};
+ return googleJwks.keys;
+}
+export function googleConfigured(env){
+ return /^[0-9A-Za-z-]+\.apps\.googleusercontent\.com$/.test(String(env.GOOGLE_CLIENT_ID||''))&&/^[^@\s]+@[^@\s]+$/.test(String(env.GOOGLE_ALLOWED_EMAIL||'').trim());
+}
+export async function verifyGoogleIdToken(token,clientId,allowedEmail,keys,now=Date.now()){
+ const no=error=>({ok:false,error});
+ const parts=String(token||'').split('.');if(parts.length!==3||token.length>4096)return no('bad token');
+ let h,p;try{const d=new TextDecoder();h=JSON.parse(d.decode(b64uBytes(parts[0])));p=JSON.parse(d.decode(b64uBytes(parts[1])));}catch{return no('bad token');}
+ if(!h||h.alg!=='RS256')return no('bad token');
+ const jwk=(keys||[]).find(k=>k&&k.kid===h.kid&&k.kty==='RSA');if(!jwk)return no('unknown key');
+ let good=false;
+ try{const key=await crypto.subtle.importKey('jwk',{kty:'RSA',n:jwk.n,e:jwk.e,alg:'RS256',ext:true},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  good=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,b64uBytes(parts[2]),new TextEncoder().encode(parts[0]+'.'+parts[1]));}catch{good=false;}
+ if(!good)return no('bad signature');
+ if(!GOOGLE_ISS.has(p.iss))return no('wrong issuer');
+ if(p.aud!==clientId)return no('wrong app');
+ if(!(Number(p.exp)*1000>now))return no('expired');
+ if(!(p.email_verified===true||p.email_verified==='true'))return no('email not verified');
+ if(String(p.email||'').toLowerCase()!==String(allowedEmail||'').trim().toLowerCase())return no('not allowed');
+ return {ok:true};
+}
 function randomHex(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');}
 function randomCode(){return String(crypto.getRandomValues(new Uint32Array(1))[0]%1_000_000).padStart(6,'0');}
 export class ProductionProgressDO {
@@ -108,7 +141,7 @@ export class ProductionProgressDO {
   const body=request.method==='POST'?await request.json().catch(()=>({})):{};
   const pollHash=op==='poll'?await sha32(request.headers.get('X-Pair-Poll')||''):'';
   const tokenHash=op==='check'||op==='logout'?await sha32(request.headers.get('X-Session-Token')||''):'';
-  const fresh=op==='start'?{code:randomCode(),poll:'pp_'+randomHex(32)}:op==='approve'?{token:'pst_'+randomHex(32)}:null;
+  const fresh=op==='start'?{code:randomCode(),poll:'pp_'+randomHex(32)}:op==='approve'||op==='grant'?{token:'pst_'+randomHex(32)}:null;
   const freshHash=fresh?await sha32(fresh.poll||fresh.token):'';
   // No await below this line: synchronous kv get + put is atomic in a SQLite-backed Durable Object.
   const pairs=this.ctx.storage.kv.get('pairs')||{},sess=this.ctx.storage.kv.get('sessions')||{};
@@ -127,6 +160,12 @@ export class ProductionProgressDO {
    const ids=Object.keys(sess).sort((a,b)=>sess[a]-sess[b]);while(ids.length>=MAX_SESSIONS)delete sess[ids.shift()];
    sess[freshHash]=now+SESSION_MS;p.token=fresh.token;p.texp=now+SESSION_MS;save();
    return json({ok:true,expires:p.texp},200);
+  }
+  // Google sign-in already checked by the Worker entry: issue a 30-day session token.
+  if(op==='grant'){
+   const ids=Object.keys(sess).sort((a,b)=>sess[a]-sess[b]);while(ids.length>=MAX_SESSIONS)delete sess[ids.shift()];
+   sess[freshHash]=now+GOOGLE_SESSION_MS;save();
+   return json({token:fresh.token,expires:now+GOOGLE_SESSION_MS},200);
   }
   if(op==='poll'){
    const code=Object.keys(pairs).find(c=>pairs[c].poll===pollHash);
@@ -229,6 +268,20 @@ export default {
   // The computer that wants to sign in has no key yet: start and poll need none (start only from the site itself).
   if(pm&&pm[1]==='start'){if(origin!==ORIGIN)return json({error:'Origin required'},403);return cors(await pairDO('start'));}
   if(pm&&pm[1]==='poll'){const t=request.headers.get('X-Pair-Poll')||'';if(!POLL_TOKEN.test(t))return cors(json({error:'Expired'},404));return cors(await pairDO('poll',{'X-Pair-Poll':t}));}
+  if(url.pathname==='/auth/google/config'){
+   if(request.method!=='GET')return cors(json({error:'Method not allowed'},405));
+   return cors(json({clientId:keyOk&&hasDO&&googleConfigured(env)?env.GOOGLE_CLIENT_ID:''},200));
+  }
+  if(url.pathname==='/auth/google'){
+   if(request.method!=='POST')return cors(json({error:'Method not allowed'},405));
+   if(origin!==ORIGIN)return json({error:'Origin required'},403);
+   if(!keyOk||!hasDO||!googleConfigured(env))return cors(json({error:'Not configured'},503));
+   const raw=await request.text();if(raw.length>8192)return cors(json({error:'Payload too large'},413));
+   let b={};try{b=JSON.parse(raw);}catch{}
+   const v=await verifyGoogleIdToken(String(b&&b.credential||''),env.GOOGLE_CLIENT_ID,env.GOOGLE_ALLOWED_EMAIL,await googleKeys());
+   if(!v.ok)return cors(json({error:'This Google account is not allowed'},401));
+   return cors(await pairDO('grant'));
+  }
   const classroomStub=()=>env.PROD_PROGRESS_DO.get(env.PROD_PROGRESS_DO.idFromName('vocabloom:production-progress:v1:classroom'));
   const classroomInner=(method,body)=>new Request('https://do/classroom',{method,headers:{'X-Progress-Subject':'classroom','Content-Type':'application/json'},body});
   if(url.pathname==='/classroom'&&request.method==='POST'){

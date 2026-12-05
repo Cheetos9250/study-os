@@ -1,0 +1,1 @@
+- "Sign in another way" is a small sheet: Approve from iPad, Use a sync key, Cancel (no repeated Google button or long text).

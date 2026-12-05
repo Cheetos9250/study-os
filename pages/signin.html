@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="../"><script src="scripts/study-folder.js"></script><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="description" content="Study OS — sign in">
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Study OS">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
+<title>Sign in — Study OS</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui)}
+.si{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));text-align:center}
+.logo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:200px}
+.logo img{width:96px;height:96px;border-radius:50%}
+.logo h1{font-size:22px;font-weight:600;margin:0}
+.acts{width:min(400px,100%);display:flex;flex-direction:column;align-items:center}
+#gBtn{display:flex;justify-content:center;min-height:44px;width:100%}
+.cap{font-size:13px;color:var(--muted);margin:8px 0 26px}
+.pill{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2,#eaeef6);color:var(--text);font:600 16px var(--ui);cursor:pointer}
+.foot{margin:34px 0 4px;font-size:13px;color:var(--muted)}
+.foot button{background:none;border:0;color:var(--link,#2f6fd6);font:600 13px var(--ui);cursor:pointer;min-height:40px;padding:0 4px}
+.pill.main{background:var(--text);color:var(--bg);border-color:transparent}
+.pill.main svg{background:#fff;border-radius:50%;padding:3px;width:24px;height:24px}
+#studyThemeBtn{display:none!important}
+</style>
+<link rel="stylesheet" href="assets/study-world.css?v=10">
+<script src="scripts/study-theme.js?v=7"></script>
+<link rel="stylesheet" href="assets/study-bento.css?v=27">
+</head>
+<body>
+<main class="si">
+<div class="logo"><img src="assets/icon-192.png" alt=""><h1>Study OS</h1></div>
+<div class="acts">
+<button type="button" class="pill main" id="gGo"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+<p class="cap" id="gMsg" role="status">Use your Google account to sync your iPad and computer</p>
+<button type="button" class="pill" id="other">Sign in another way</button>
+<p class="cap">Approve from your iPad, or use a sync key</p>
+<p class="foot">Just looking? <button type="button" id="skip">Use without sync</button></p>
+</div>
+</main>
+<script src="scripts/study-cloud.js?v=15"></script>
+<script>
+(function(){
+'use strict';
+/* First screen for a device that is not signed in (owner, 3 Dec 2026). Stores only studyos.signin.skip.v1 ("use
+   without sync", a screen setting, not study data). Signing in is done by scripts/study-cloud.js. */
+var C=window.StudyCloud,msg=document.getElementById('gMsg');
+var next=(function(){var n=new URLSearchParams(location.search).get('next')||'';return /^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^vocabloom\/(?:\?[^<>"']*)?$/.test(n)?n:'index.html';})();
+function go(){location.replace(next);}
+if(C.signedIn&&C.signedIn())return go();
+/* Google sign-in by redirect (owner: one look with the other buttons; works well on iPad): Google sends back an ID token
+   in the address #fragment (never to a server); we check the one-time nonce, then the Worker checks the token. */
+var NK='studyos.signin.nonce',here=location.origin+location.pathname;
+function rnd(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return x.toString(16).padStart(2,'0');}).join('');}
+function payload(t){try{var p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p+'==='.slice((p.length+3)%4)))));}catch(e){return {};}}
+function start(){
+ msg.textContent='Opening Google…';
+ C.googleClientId().then(function(id){
+  if(!id){msg.textContent='Google sign-in is not available right now. Use another way below.';return;}
+  var n=rnd();try{sessionStorage.setItem(NK,n);}catch(e){}
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:id,redirect_uri:here,response_type:'id_token',scope:'openid email',nonce:n,prompt:'select_account',state:next}).toString();
+ });
+}
+var h=new URLSearchParams(location.hash.slice(1));
+if(h.get('id_token')||h.get('error')){
+ var tok=h.get('id_token')||'',st=h.get('state')||'',n='';try{n=sessionStorage.getItem(NK)||'';sessionStorage.removeItem(NK);}catch(e){}
+ history.replaceState(null,'',location.pathname+'?next='+encodeURIComponent(next));
+ if(/^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^vocabloom\/(?:\?[^<>"']*)?$/.test(st))next=st;
+ if(!tok)msg.textContent='Google sign-in was cancelled.';
+ else if(!n||payload(tok).nonce!==n)msg.textContent='Sign-in expired. Try again.';
+ else{msg.textContent='Signing in…';var pl=payload(tok);C.googleSignIn(tok).then(function(r){if(r.ok){if(C.setAccount)C.setAccount({name:pl.name||pl.given_name||'',picture:pl.picture||''});msg.textContent='Signed in. Syncing…';Promise.resolve(r.sync).then(go,go);}else msg.textContent=r.error==='This Google account is not allowed'?'This Google account is not allowed.':r.error;});}
+}else if(new URLSearchParams(location.search).get('go')==='1')start();
+document.getElementById('gGo').onclick=start;
+document.getElementById('other').onclick=function(){C.open('other');var t=setInterval(function(){if(C.signedIn())(clearInterval(t),go());},1000);};
+document.getElementById('skip').onclick=function(){try{localStorage.setItem('studyos.signin.skip.v1','1');}catch(e){}go();};
+})();
+</script>
+</body>
+</html>

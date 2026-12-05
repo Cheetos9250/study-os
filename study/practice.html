@@ -104,6 +104,11 @@ h1{margin:8px 0 0}
 .weak .acts{margin:0}
 .small{font-size:12px;color:var(--muted);margin:8px 0 0}
 
+/* subject filter like the GitHub Inbox (owner, 3 Dec 2026) */
+.pf{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+.pf button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-soft,rgba(127,127,127,.3));background:var(--panel);color:var(--text);font:600 14px var(--ui);cursor:pointer}
+.pf button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:transparent}
+[data-s].pf-off{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=10">
 <style>
@@ -132,15 +137,16 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=20">
+<link rel="stylesheet" href="assets/study-bento.css?v=27">
 </head>
 <body>
 <div class="page">
 <h1>Practice</h1>
+<div class="pf" id="pf" role="group" aria-label="Filter by subject"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="acc" aria-pressed="false">Accounting</button><button type="button" data-f="eco" aria-pressed="false">Economics</button><button type="button" data-f="math" aria-pressed="false">Math</button><button type="button" data-f="eng" aria-pressed="false">English</button></div>
 <section class="lead-panel" id="lead" aria-label="Next step" hidden></section>
 <main>
 <section id="pinsPanel" aria-label="Pinned formulas"></section>
-<h2>Quizzes</h2>
+<h2 id="quizH">Quizzes</h2>
 <section class="grid" id="courses" aria-label="Quizzes by subject"></section>
 <h2 hidden>Notes</h2>
 <section class="nb" id="nb" aria-label="Practice notes" hidden>
@@ -155,10 +161,10 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <section class="box" id="weak" aria-label="Weak chapters"><p class="empty">Loading…</p></section>
 <h2>More practice</h2>
 <section class="grid" aria-label="More practice">
- <div class="pc strip"><h3><span class="jersey sm t-eng" aria-hidden="true">EN</span>English games</h3><div class="acts"><a class="main" href="vocabloom/?lang=en">Play</a></div></div>
- <div class="pc strip"><h3><span class="jersey sm t-acc" aria-hidden="true">EXAM</span>Mock exam</h3><div class="acts"><a class="main" href="study/mock.html">Start</a><a href="study/mock.html?course=acc">ACC</a><a href="study/mock.html?course=eco">ECO</a><a href="study/mock.html?course=math">MATH</a></div></div>
- <div class="pc strip"><h3><span class="jersey sm t-acc" aria-hidden="true">JE</span>JE Drill</h3><div class="acts"><a class="main" href="subjects/je-drill.html">Start</a><a href="subjects/cycle.html">Full cycle</a></div></div>
- <div class="pc strip"><h3><span class="jersey sm t-eco" aria-hidden="true">FIX</span>Mistakes</h3><div class="acts"><a class="main" href="study/mistakes.html">Open</a><a href="study/mistakes.html?course=acc">ACC</a><a href="study/mistakes.html?course=eco">ECO</a><a href="study/mistakes.html?course=math">MATH</a></div></div>
+ <div class="pc strip" data-s="eng"><h3><span class="jersey sm t-eng" aria-hidden="true">EN</span>English games</h3><div class="acts"><a class="main" href="vocabloom/?lang=en">Play</a></div></div>
+ <div class="pc strip" data-s="acc eco math" data-sub="study/mock.html"><h3><span class="jersey sm t-acc" aria-hidden="true">EXAM</span>Mock exam</h3><div class="acts"><a class="main" href="study/mock.html">Start</a><a href="study/mock.html?course=acc">ACC</a><a href="study/mock.html?course=eco">ECO</a><a href="study/mock.html?course=math">MATH</a></div></div>
+ <div class="pc strip" data-s="acc"><h3><span class="jersey sm t-acc" aria-hidden="true">JE</span>JE Drill</h3><div class="acts"><a class="main" href="subjects/je-drill.html">Start</a><a href="subjects/cycle.html">Full cycle</a></div></div>
+ <div class="pc strip" data-s="acc eco math" data-sub="study/mistakes.html"><h3><span class="jersey sm t-eco" aria-hidden="true">FIX</span>Mistakes</h3><div class="acts"><a class="main" href="study/mistakes.html">Open</a><a href="study/mistakes.html?course=acc">ACC</a><a href="study/mistakes.html?course=eco">ECO</a><a href="study/mistakes.html?course=math">MATH</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-math" aria-hidden="true">XLS</span>Excel · Basic dashboard</h3><div class="acts"><a class="main" href="subjects/excel.html">Open</a><a href="subjects/excel.html?tab=quiz">Quiz</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-eco" aria-hidden="true">PDF</span>My PDF sets</h3><div class="acts"><a class="main" href="study/pdf-sets.html">Open</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-acc" aria-hidden="true">ACC</span>Accounting textbook</h3><p class="small">403 written exercises (Quick Study, Exercises &amp; Problems, Ch 1–9) · chapter quizzes</p><div class="acts"><a class="main" href="study/pdf-sets.html?book=1">Open</a></div></div>
@@ -167,10 +173,10 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 </div>
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=7"></script>
+<script src="scripts/study-cloud.js?v=15"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
 <script src="scripts/study-pins.js?v=3"></script>
-<script src="scripts/study-nav.js?v=18"></script>
+<script src="scripts/study-nav.js?v=22"></script>
 <script>
 (function(){
 'use strict';
@@ -190,10 +196,12 @@ function render(){
  const ne0=nextExam(now),wideKey=ne0?ne0.course:'';
  const due={};for(const c of T.COURSES)due[c.key]=window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0;
  $('#courses').innerHTML=LIVE.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
-  return '<div class="pc'+(c.key===wideKey?' wide':'')+'"><h3>'+ICON[c.key]+esc(c.name)+'</h3>'+(s?'<div class="big">'+a+'<small>/ '+q+' done</small></div><p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':'No answers yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p>':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p>')
+  return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'"><h3>'+ICON[c.key]+esc(c.name)+'</h3>'+(s?'<div class="big">'+a+'<small>/ '+q+' done</small></div><p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':'No answers yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p>':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p>')
    +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':'<a class="main" href="'+link(c,'prac')+'">Start quiz</a>')+'</div></div>';}).join('')+'';
  const weak=T.weakSpots(sum,8);
- if(!Object.keys(sum).length)return;
+ /* nothing active (every course finished): no empty headings or "Loading…" (owner, 3 Dec 2026) */
+ $('#quizH').hidden=!LIVE.length;
+ if(!Object.keys(sum).length){$('#weakH').hidden=$('#weak').hidden=true;if(!LIVE.length)lead('');return;}
  const ne=nextExam(now),nc=ne&&T.COURSES.find(x=>x.key===ne.course),wk=(nc&&weak.find(w=>w.course===nc.key))||weak[0];
  const rvc=LIVE.slice().sort((a,b)=>due[b.key]-due[a.key])[0];
  if(rvc&&due[rvc.key]){lead('Review '+due[rvc.key]+' '+esc(rvc.name)+' question'+(due[rvc.key]>1?'s':''),'Missed or due again today · spaced repetition',link(rvc,'prac')+'&review=1','Start review');}
@@ -205,6 +213,16 @@ function render(){
   :'';
  $('#weakH').hidden=$('#weak').hidden=!weak.length;
 }
+/* filter: hides cards for other subjects; in Mock exam and Mistakes, Start opens that subject and the subject chips hide */
+let PF='';try{PF=localStorage.getItem('studyos.practice.filter.v1')||'';}catch(e){}
+function applyFilter(){
+ document.querySelectorAll('#pf [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===PF)));
+ document.querySelectorAll('[data-s]').forEach(el=>{el.classList.toggle('pf-off',!!PF&&!el.dataset.s.split(' ').includes(PF));
+  if(el.dataset.sub){const m=el.querySelector('a.main');m.href=el.dataset.sub+(PF?'?course='+PF:'');el.querySelectorAll('.acts a:not(.main)').forEach(a=>a.hidden=!!PF);}});
+ const q=document.querySelectorAll('#courses [data-s]:not(.pf-off)').length;$('#quizH').hidden=!q;
+}
+$('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PF=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PF);}catch(x){}applyFilter();};
+const _render=render;render=function(){_render();applyFilter();};
 render();
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{failed.push(c.key);}))).then(render);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});

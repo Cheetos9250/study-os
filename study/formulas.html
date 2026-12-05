@@ -33,12 +33,21 @@ label.sl input{width:22px;height:22px}
 .f pre{margin:4px 0 2px;font:700 16px/1.55 var(--num,var(--ui));white-space:pre-wrap;overflow-wrap:anywhere}
 .f small{font-size:12px;color:var(--muted)}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* list like the GitHub app (owner, 3 Dec 2026): names only, tap to open the formula */
+details.f{border:0!important;border-top:1px solid var(--line-soft,rgba(127,127,127,.2))!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 4px!important;margin:0!important}
+details.f:first-of-type{border-top:0!important}
+details.f>pre{font-weight:500}
+details.f>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-weight:600}
+details.f>summary::-webkit-details-marker{display:none}
+details.f>summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .15s}
+details.f[open]>summary::after{transform:rotate(90deg)}
+details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </style>
 <script src="scripts/study-theme.js?v=7"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=20">
+<link rel="stylesheet" href="assets/study-bento.css?v=27">
 </head>
 <body>
 <div class="page">
@@ -48,7 +57,7 @@ label.sl input{width:22px;height:22px}
 <div id="out"><p class="note">Loading…</p></div>
 </main>
 </div>
-<script src="scripts/study-nav.js?v=18"></script>
+<script src="scripts/study-nav.js?v=22"></script>
 <script>
 (function(){
 'use strict';
@@ -62,7 +71,7 @@ function render(){
   var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
   var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('div','f');d.appendChild(el('b',null,i.title));d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
+  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary',null,i.title);d.appendChild(sm);d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));

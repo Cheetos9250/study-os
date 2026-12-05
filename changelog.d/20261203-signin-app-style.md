@@ -1,0 +1,1 @@
+- Sign-in page in the GitHub app style: big logo in the middle, pill buttons at the bottom.

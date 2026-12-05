@@ -10,6 +10,7 @@ const BAD_HEAD = /ตัวอย่าง|สหรัฐฯ|Exhibit|เปร�
 const BAD_LABEL = /ตัวอย่าง|^\d{4}$|^ปีฐาน|Exhibit|^คำนวณ$|^อ่านผล|^Note$|Golden|Replenish|Making Payments|Types of Transactions|COGS Recording|Subsidiary|Full employment|^สาเหตุ|^รูปทรง|^ราคา|^แก้ถดถอย|^AD เพิ่ม|Growth vs|^Exhibit|CPI vs/i;
 const BAD_FORMULA = /^(ค่ารักษา|Demand-pull|Spending multiplier = 4|รายจ่ายของครัวเรือน|รายได้ของครัวเรือน)/; /* worked examples / descriptions that only contain '=' */
 const clean = s => String(s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+const TITLES = JSON.parse(fs.readFileSync(path.join(root, 'data/formula-titles.json'), 'utf8')).titles || {};
 const SLIDES = JSON.parse(fs.readFileSync(path.join(root, 'data/formulas-slides.json'), 'utf8'));
 const out = { generated: 'node scripts/build-formulas.cjs', courses: {} };
 for (const [c, name] of COURSES) {
@@ -64,6 +65,8 @@ for (const [c, name] of COURSES) {
   }
   kept.sort((a, b) => order.indexOf(a.ch) - order.indexOf(b.ch));
   list.length = 0; list.push(...kept);
+  /* short English names (owner, 3 Dec 2026): data/formula-titles.json, keyed by the formula's first line */
+  list.forEach(e => { const t = TITLES[String(e.formula).split('\n')[0]]; if (t) e.title = t; });
   out.courses[c] = { name, cats, items: list };
 }
 fs.writeFileSync(path.join(root, 'data/formulas.json'), JSON.stringify(out, null, 1) + '\n');

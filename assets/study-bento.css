@@ -263,21 +263,37 @@ html.sn-collapsed body::before{display:none!important}}
 ::view-transition-new(sn-nav-page),::view-transition-new(sn-right){animation:none}
 ::view-transition-old(root){animation:sos-out .14s ease-out both}
 ::view-transition-new(root){animation:sos-in .24s cubic-bezier(.2,.8,.2,1) both}
-/* Cloud sync dialog as a clean iPad sheet (owner, 3 Dec 2026) */
-#cloudDlg{width:min(440px,calc(100vw - 32px))!important;max-width:none!important;border:0!important;border-radius:28px!important;padding:22px 24px 24px!important;background:var(--panel,#fff)!important;box-shadow:0 30px 70px -24px rgba(0,0,0,.5)!important;font:400 15px/1.45 var(--ui)!important}
-#cloudDlg::backdrop{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-#cloudDlg h2{text-align:center;font:600 17px/1.3 var(--ui)!important;margin:4px 0 4px!important}
-#cloudDlg #cloudMsg{text-align:center;margin:0 0 20px!important;font-size:15px}
-#cloudDlg #cloudMsg+p{display:none}
-#cloudDlg>div{display:flex!important;flex-direction:column;gap:10px!important}
-#cloudDlg>div button{width:100%;min-height:50px!important;border:0!important;border-radius:14px!important;background:var(--soft,rgba(128,128,128,.12))!important;color:var(--text,#111)!important;font:600 16px var(--ui)!important}
-#cloudDlg>div button:first-child{background:var(--acc,#ec4899)!important;color:#fff!important}
-#cloudDlg>div button[data-a="close"]{position:absolute;top:16px;left:16px;overflow:hidden;color:transparent!important;text-indent:-999px;display:grid;place-items:center;width:40px!important;min-height:40px!important;height:40px;padding:0!important;border-radius:50%!important;font-size:0!important;background:var(--soft,rgba(128,128,128,.14))!important}
-#cloudDlg>div button[data-a="close"]::before{content:"✕";font-size:16px;text-indent:0;color:var(--text,#111)}
-#cloudDlg>div button[data-a="close"]:first-child{position:static;width:100%!important;border-radius:14px!important;font-size:16px!important}
-#cloudDlg>div button[data-a="close"]:first-child::before{content:none}
-#cloudDlg{position:fixed}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #cloudDlg>div button:first-child{color:#1a0b14!important}}
-:root[data-theme="dark"] #cloudDlg>div button:first-child{color:#1a0b14!important}
-#cloudDlg h2{display:block!important;width:100%;padding:8px 44px 0!important;box-sizing:border-box}
-#cloudDlg>div button[data-a="close"]::before{position:absolute;inset:0;display:grid;place-items:center;line-height:40px}
+/* a hidden lead panel stays hidden (owner, 3 Dec 2026: empty bar under the Lessons title) */
+.lead-panel[hidden]{display:none!important}
+/* course practice filters like the GitHub Inbox (owner, 3 Dec 2026): small pills in one row */
+html body #tab-prac .chip{min-height:32px!important;padding:0 12px!important;border-radius:999px!important;font:600 13px var(--ui)!important;border:1px solid var(--line)!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:none!important}
+html body #tab-prac .chip[aria-pressed="true"],html body #tab-prac .chip.on,html body #tab-prac .chip.active{background:var(--text)!important;color:var(--bg)!important;border-color:transparent!important}
+#tab-prac .chip small,#tab-prac .chip .n,#tab-prac .chip sup{font-size:11px!important;opacity:.8}
+#tab-prac #qCatsToggle{margin:0 6px 0 0}
+html body #tab-prac #qBody{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+html body #tab-prac #qBody>*{flex:1 1 100%}
+html body #tab-prac #qBody>.row{flex:0 1 auto!important;display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 6px!important;width:auto!important}
+#tab-prac #qBody>.score{margin:4px 0 10px!important}
+#tab-prac #qBody>.score b,#tab-prac #qBody>.score strong{font-size:22px!important}
+#tab-prac:has(.qcat-mirror) #qCatsToggle{display:none!important}
+html body #tab-prac #qBody>.row.qsets{flex:1 1 100%!important;align-items:center}
+html body #tab-prac #qBody>.row:empty{display:none!important}
+html body #tab-prac #qBody .row.qsets>.chip,html body #tab-prac #qBody .row.qsets>details>summary.chip{font-size:14px!important;min-height:34px!important;padding:0 12px!important}
+/* course pages: no flash of the Flashcards view before ?tab= picks the mode (owner, 3 Dec 2026); shown anyway after 10 s */
+@keyframes sbShow{to{visibility:visible}}
+html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow 0s 10s forwards}
+/* Filters sheet (owner, 3 Dec 2026), like the GitHub Inbox */
+#qFilterSheet{width:min(440px,calc(100vw - 32px));max-height:80vh;border:0;border-radius:22px;padding:0;background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#qFilterSheet::backdrop{background:rgba(0,0,0,.35)}
+#qFilterSheet .qf-h{position:relative;text-align:center;font:700 17px var(--ui);padding:16px 56px}
+#qFilterSheet .qf-x{position:absolute;right:12px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--panel-2);color:var(--text);font-size:18px;cursor:pointer}
+#qFilterSheet .qf-sec{border-top:1px solid var(--line);margin-bottom:10px}
+#qFilterSheet .qf-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 20px;border:0;border-bottom:1px solid var(--line-soft);background:none;color:var(--text);font:500 16px var(--ui);text-align:left;cursor:pointer}
+#qFilterSheet .qf-row .n{margin-left:auto;color:var(--muted);font-size:14px}
+#qFilterSheet .qf-row[aria-pressed="true"]{color:#2f81f7}
+#qFilterSheet .qf-row[aria-pressed="true"]::after{content:"✓";color:#2f81f7;font-weight:700}
+#qFilterSheet .qf-row:disabled{opacity:.45}
+html body #tab-prac .chip.qf-on{background:var(--text)!important;color:var(--bg)!important}
+#qFilterSheet #resetBtn{color:#d6453d}
+/* owner, 3 Dec 2026: no Scratchpad / Ask AI under the question (the floating pencil is the scratchpad) */
+#qscr,#qai{display:none!important}

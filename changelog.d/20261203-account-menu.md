@@ -1,0 +1,1 @@
+- Account button opens a small drop-down (name, signed in until…, Sign out) instead of a pop-up; Sign out goes straight to the sign-in page.

@@ -1,0 +1,1 @@
+- Practice: when every course is finished, no empty Quizzes heading and no stuck "Loading…" under Weak chapters.

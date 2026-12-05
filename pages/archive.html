@@ -21,7 +21,10 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 .ar{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:14px}
 .ar .c{background:var(--panel,#f5f7fb);border-radius:22px;padding:18px}
 .ar h3{margin:0 0 8px}
-.ar a{display:inline-flex;align-items:center;min-height:40px;margin-right:14px;font-weight:700;color:var(--accent,#ec4899);text-decoration:none}
+.ar a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 4px;border-top:1px solid var(--line-soft,rgba(127,127,127,.2));font-weight:600;color:var(--text);text-decoration:none}
+.ar a::after{content:"›";font-size:22px;color:var(--muted)}
+.ar a:active{background:var(--panel-2)}
+.ar .c{padding:16px 16px 4px!important}
 .why{opacity:.75;margin:4px 0 0}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=10">
@@ -29,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=20">
+<link rel="stylesheet" href="assets/study-bento.css?v=27">
 </head>
 <body>
 <div class="container"><main>
@@ -38,8 +41,8 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 <div id="ar" class="ar"><p>Loading…</p></div>
 </main></div>
 <script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=7"></script>
-<script src="scripts/study-nav.js?v=18"></script>
+<script src="scripts/study-cloud.js?v=15"></script>
+<script src="scripts/study-nav.js?v=22"></script>
 <script>
 (function(){'use strict';
 const T=window.StudyToday,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,0 +1,1 @@
+- Sign out goes straight to the sign-in page; the account button on a signed-out device opens the sign-in page too.

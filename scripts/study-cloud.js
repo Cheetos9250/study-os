@@ -211,6 +211,45 @@
     return fetch(api + path, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr || {}), body: J(body || {}), cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
   }
+  /* Sign in with Google (owner, 3 Dec 2026): the Worker says which Google app to use (GET /auth/google/config);
+     the Google button gives an ID token, the Worker checks it is the owner's address and returns a 30-day session token. */
+  var gcid = null;
+  function googleCfg() { if (gcid !== null) return Promise.resolve(gcid); return fetch(api + '/auth/google/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { gcid = /\.apps\.googleusercontent\.com$/.test(j.clientId || '') ? j.clientId : ''; return gcid; }, function () { return ''; }); }
+  function gsiLoad() { return new Promise(function (ok, no) { if (root.google && root.google.accounts && root.google.accounts.id) return ok(); var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = function () { ok(); }; s.onerror = no; document.head.appendChild(s); }); }
+  /* name and picture from the Google sign-in, for the account button only (screen info, not study data; removed on Sign out) */
+  var ACCT = 'studyos.account.v1';
+  function acct() { try { var a = JSON.parse(localStorage.getItem(ACCT) || '{}') || {}; return { name: String(a.name || '').slice(0, 60), picture: /^https:\/\/lh\d\.googleusercontent\.com\//.test(a.picture || '') ? a.picture : '' }; } catch (e) { return { name: '', picture: '' }; } }
+  function setAcct(a) { try { localStorage.setItem(ACCT, J({ name: String(a && a.name || '').slice(0, 60), picture: String(a && a.picture || '').slice(0, 400) })); } catch (e) {} }
+  function googleSignIn(credential) {
+    return cfg().then(function () { return post('/auth/google', {}, { credential: credential || '' }); }).then(function (j) {
+      if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
+        ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+        note(true, 'signed in with Google'); return { ok: true, sync: syncAll('google') };
+      }
+      note(false, j.error || 'Google sign-in failed'); return { ok: false, error: j.error || 'Google sign-in failed' };
+    }, function () { note(false, 'offline'); return { ok: false, error: 'Offline. Try again.' }; });
+  }
+  function signinUrl() { return (root.STUDY_BASE || '') + 'pages/signin.html?next=' + encodeURIComponent((location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html') + location.search); }
+  function googleClientId() { return cfg().then(function () { return api ? googleCfg() : ''; }); }
+  function googleButton(el, done, ready) {
+    ready = ready || function () {};
+    if (!el) return;
+    cfg().then(function () { return api ? googleCfg() : ''; }).then(function (id) {
+      if (!id) return ready(false);
+      return gsiLoad().then(function () {
+        root.google.accounts.id.initialize({ client_id: id, auto_select: false, cancel_on_tap_outside: true, callback: function (resp) {
+          post('/auth/google', {}, { credential: resp && resp.credential || '' }).then(function (j) {
+            if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
+              ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+              note(true, 'signed in with Google'); done(syncAll('google'));
+            } else { note(false, j.error || 'Google sign-in failed'); done(null); }
+          }, function () { note(false, 'offline'); done(null); });
+        } });
+        root.google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', width: Math.max(200, Math.min(400, el.clientWidth || 400)) });
+        ready(true);
+      });
+    }).catch(function () { ready(false); });
+  }
   var pairing = null;                                                         // {code, expires} while this computer waits
   function pairStart(onChange) {
     return post('/pair/start').then(function (j) {
@@ -244,9 +283,12 @@
   }
   function logout() {
     var t = key();
-    try { localStorage.removeItem(PROGRESS_LSK); } catch (e) {}
+    try { localStorage.removeItem(PROGRESS_LSK); localStorage.removeItem(ACCT); } catch (e) {}
     note(true, 'signed out of this computer');
-    return post('/pair/logout', { 'X-Sync-Key': t }).catch(function () {});
+    /* after Sign out, go straight to the sign-in page (owner, 3 Dec 2026) */
+    var dl = document.getElementById('cloudDlg'); if (dl && dl.open) dl.close();
+    var toLogin = function () { location.replace(signinUrl()); };
+    return post('/pair/logout', { 'X-Sync-Key': t }).then(toLogin, toLogin);
   }
   var autoOn = function () { var v = ls.get(AUTOK); if (v === null && key()) { ls.set(AUTOK, '1'); return true; } return v === '1'; };
   function last() { try { return JSON.parse(ls.get(LASTK) || 'null'); } catch (e) { return null; } }
@@ -408,27 +450,35 @@
   }
   /* small dialog opened from the nav's Cloud sync button */
   function open(start) {
+    var other = start === 'other';
     cfg().then(function () {
+      /* not signed in: never show the old box; the sign-in page is the only way in (owner, 3 Dec 2026) */
+      if (api && !key() && !other && start !== 'pair' && !/\/pages\/signin\.html$/.test(location.pathname)) { location.replace(signinUrl()); return; }
       var d = document.getElementById('cloudDlg');
       if (!d) {
         d = document.createElement('dialog'); d.id = 'cloudDlg';
         d.setAttribute('aria-labelledby', 'cloudTitle');
-        d.style.cssText = 'max-width:min(420px,calc(100vw - 32px));border:3px solid var(--ink,#111);border-radius:10px;padding:18px 18px 16px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
+        d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:0;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px 20px 18px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
         document.body.appendChild(d);
         d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       }
       var btn = 'min-height:44px;padding:0 14px;border:2.5px solid var(--ink,#111);border-radius:8px;background:var(--panel,#fff);color:var(--text,#111);font:700 14px var(--ui,system-ui);cursor:pointer';
       function paint() {
         var has = !!(api && key());
-        d.innerHTML = '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Cloud sync</h2>'
+        var pillB = btn + ';width:100%;border:0;border-radius:999px;min-height:48px;font-size:15px';
+        d.innerHTML = (other && !has) ? '<h2 id="cloudTitle" style="margin:0 0 14px;font:700 20px var(--ui,system-ui);text-align:center">Sign in another way</h2>'
+          + (pairing ? '<p style="margin:0 0 6px;font-weight:600;text-align:center">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px;text-align:center">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555);text-align:center">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>'
+            : '<div style="display:grid;gap:10px"><button type="button" data-a="pair" style="' + pillB + ';background:var(--text,#111);color:var(--bg,#fff)">Approve from iPad</button><button type="button" data-a="key" style="' + pillB + ';background:var(--panel-2,#eaeef6);color:var(--text,#111)">Use a sync key</button></div>')
+          + '<button type="button" data-a="close" style="' + btn + ';width:100%;border:0;background:none;margin-top:8px;color:var(--muted,#555)">Cancel</button>'
+          : '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Account</h2>' + (function () { var a = acct(); return has && a.name ? '<p style="margin:0 0 4px;font-weight:600">' + a.name.replace(/</g, '&lt;') + '</p>' : ''; })()
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
-          + (api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
-          + (pairing ? '<p style="margin:0 0 6px">Open Study OS on your iPad: it asks you to <b>Approve</b> this code. Or tap Cloud sync → Approve a computer and type</p><p aria-live="polite" style="margin:0 0 6px;font:700 40px/1.1 var(--num,monospace);letter-spacing:.12em">' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + '</p><p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Shortcut: on the iPad open <b>' + (location.host + location.pathname).replace(/[^\w.\/-]/g, '') + '#approve</b> (save it to the Home Screen) and the approve box opens by itself.</p>' : '')
-          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in from another device until ' + new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '. Sign out before you leave a shared computer.</p>' : '')
+          + (api && has ? '' : api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
+          + (pairing ? '<p style="margin:0 0 6px;font-weight:600">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>' : '')
+          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in until ' + (sessionEnd() - Date.now() > 86400000 ? new Date(sessionEnd()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
-          + (api ? (has ? '<button type="button" data-a="now" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sync now</button><button type="button" data-a="auto" aria-pressed="' + autoOn() + '" style="' + btn + '">Auto sync: ' + (autoOn() ? 'on' : 'off') + '</button>'
+          + (api ? (has ? ''
               + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
-            : pairing ? '' : '<button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button>') : '')
+            : pairing ? '' : '<a id="gsiGo" href="' + (root.STUDY_BASE || '') + 'pages/signin.html?go=1&next=' + encodeURIComponent((location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html') + location.search) + '" style="' + btn + ';flex-basis:100%;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;background:var(--ink,#111);color:var(--paper,#fff)">Continue with Google</a><details style="flex-basis:100%"><summary style="cursor:pointer;min-height:40px;font-size:14px;color:var(--muted,#555)">Other ways to sign in</summary><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"><button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button></div></details>') : '')
           + '<button type="button" data-a="close" style="' + btn + '">Close</button></div>';
         d.querySelectorAll('button').forEach(function (b) {
           b.onclick = function () {
@@ -450,7 +500,7 @@
   function creds() { return cfg().then(function () { return api && key() ? { api: api, key: key() } : null; }); }
   /* Classroom assignments pushed by the owner's Apps Script (read-only copy; null when not signed in or offline) */
   function classroom() { return cfg().then(function () { var k = key(); if (!api || !k) return null; return fetch(api + '/classroom', { headers: { 'X-Sync-Key': k }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); }).catch(function () { return null; }); }
-  root.StudyCloud = { classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
+  root.StudyCloud = { logout: logout, isSession: function () { return isSession(); }, sessionEnd: sessionEnd, signinUrl: signinUrl, account: acct, setAccount: setAcct, googleButton: googleButton, googleSignIn: googleSignIn, googleClientId: googleClientId, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
   /* No more digging for the Cloud sync button (owner, 30 Nov 2026):
      - iPad: opening <page>#approve (or #approve=123456) opens the dialog and the approve box at once.
      - computer (mouse/trackpad) without the key: the dialog opens with a sign-in code once per browser session. */
@@ -466,7 +516,14 @@
     var asked = false; try { asked = sessionStorage.getItem('studyos.pair.asked') === '1'; sessionStorage.setItem('studyos.pair.asked', '1'); } catch (e) {}
     /* any page; never under browser automation, so it does not cover the controls tests click */
     var bot = false; try { bot = !!navigator.webdriver; } catch (e) {}
-    if (fine && !bot && !key() && !asked) setTimeout(function () { open('pair'); }, 800);
+    /* not signed in: the first screen is the sign-in page (owner, 3 Dec 2026), unless "use without sync" was chosen */
+    var skip = false; try { skip = localStorage.getItem('studyos.signin.skip.v1') === '1'; } catch (e) {}
+    if (!bot && !key() && !skip && !/\/pages\/signin\.html$/.test(location.pathname)) {
+      var here = location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html';
+      location.replace((root.STUDY_BASE || '') + 'pages/signin.html?next=' + encodeURIComponent(here + location.search));
+      return;
+    }
+    void fine; void asked;
   });
   /* iPad popup (owner, 30 Nov 2026): a device holding the real key asks the server for computers waiting to sign in
      while the page is visible (every 6 s for 15 min after it was opened or shown) and offers one-tap Approve.
@@ -480,13 +537,13 @@
     var d = document.getElementById('pairAsk');
     if (d && d.open) return;
     if (!d) { d = document.createElement('dialog'); d.id = 'pairAsk'; d.setAttribute('aria-labelledby', 'pairAskT'); document.body.appendChild(d); }
-    d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:3px solid var(--ink,#111);border-radius:10px;padding:18px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
+    d.style.cssText = 'max-width:min(320px,calc(100vw - 32px));border:0;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
     var btn = 'min-height:44px;padding:0 16px;border:2.5px solid var(--ink,#111);border-radius:8px;font:700 15px var(--ui,system-ui);cursor:pointer;';
-    d.innerHTML = '<h2 id="pairAskT" style="margin:0 0 6px;font:700 20px var(--num,serif)">A computer wants to sign in</h2>'
-      + '<p style="margin:0 0 4px">Check that this code is on the computer\'s screen:</p>'
-      + '<p style="margin:0 0 14px;font:700 36px/1.1 var(--num,monospace);letter-spacing:.12em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-a="yes" style="' + btn + 'background:var(--ink,#111);color:var(--paper,#fff)">Approve</button>'
-      + '<button type="button" data-a="no" style="' + btn + 'background:var(--panel,#fff);color:var(--text,#111)">Not me</button></div>'
+    d.innerHTML = '<h2 id="pairAskT" style="margin:0 0 4px;font:700 19px var(--ui,system-ui)">New sign-in request</h2>'
+      + '<p style="margin:0 0 2px;color:var(--muted,#555);font-size:14px">A computer wants to sign in to Study OS · code</p>'
+      + '<p style="margin:0 0 14px;font:700 22px/1.2 var(--ui,monospace);letter-spacing:.08em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" data-a="no" style="' + btn + 'border:0;border-radius:999px;background:var(--panel-2,#eaeef6);color:#d6453d">Reject</button>'
+      + '<button type="button" data-a="yes" style="' + btn + 'border:0;border-radius:999px;background:#2f81f7;color:#fff">Approve</button></div>'
       + '<p id="pairAskMsg" role="status" style="margin:10px 0 0;font-size:13px;color:var(--muted,#555)"></p>';
     d.querySelector('[data-a="no"]').onclick = function () { d.close(); };
     d.querySelector('[data-a="yes"]').onclick = function () {

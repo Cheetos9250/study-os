@@ -1,0 +1,2 @@
+- Course practice: filter buttons are small pills in one row (like the GitHub Inbox).
+- Course practice: Chapter, Current set, All questions, Review due, Missed, Unanswered and More share one row of small pills.

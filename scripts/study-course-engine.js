@@ -260,7 +260,7 @@ function setsRow(){
     return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px">'+pr.sets.map((x,k)=>'<button class="chip" type="button" data-qset="'+k+'" aria-pressed="'+(qset!=='all'&&cur===k)+'"'+(x.open?'':' disabled title="Opens when '+Math.round(StudyQSets.UNLOCK*100)+'% of set '+k+' is answered right"')+'>Set '+(k+1)+(x.done?' ✓':x.open?'':' 🔒')+'<span class="n">'+x.right+'/'+x.n+'</span></button>').join('')
      +'<button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All</button></div>'
      +'<div class="count" style="margin:-2px 0 10px">The next set opens when '+Math.round(StudyQSets.UNLOCK*100)+'% of this set is answered right.'+(SM.hidden.size?' '+SM.hidden.size+' repeated question'+(SM.hidden.size===1?'':'s')+' hidden.':'')+'</div>';}
-  return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px"><button class="chip" type="button" data-qset="auto" aria-pressed="'+(qset!=='all')+'">Current set of each chapter</button><button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All questions</button></div>'
+  return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px"><button class="chip" type="button" data-qset="auto" aria-pressed="'+(qset!=='all')+'" title="Current set of each chapter">Current set</button><button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All questions</button></div>'
    +'';
 }
 function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):null, keepPos=qpos; /* keep: stay on the current question (background reloads and cloud sync) */ if(window.StudyReview&&StudyReview.seed(store,QS,Date.now()))save(); /* questions from data/quiz.json arrive later, so schedule earlier answers here */ dueSet=new Set(window.StudyReview?StudyReview.dueIds(store,reviewStart):[]); const wrong=q=>store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right, none=q=>store.ans[q.id]===undefined; const SM=setsOn()?StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)):null, okSet=SM?StudyQSets.allowed(SM,store,(qtopic||qguide)?'all':qset):null; deck=QS.filter(q=>typeOk(q)&&(!q.gen||qcats.has('g'))&&(!SM||q.open||q.gen||q.inbox||(!SM.hidden.has(String(q.id))&&okSet.has(String(q.id))))&&(!qtopic||topicOf(q)===qtopic)&&(!qguide||guideOf(q)===qguide)&&(!reviewOnly||dueSet.has(String(q.id)))&&(reviewOnly||(showOld?isOldQ(q):!isOldQ(q)))&&(!qcats.size||qcats.has(q.cat))&&(!(missedOnly||unansOnly)||(missedOnly&&wrong(q))||(unansOnly&&none(q))));
@@ -374,6 +374,32 @@ function renderQ(){
     const sx=$('#scrBox'); if(sx) StudyScratch.mount(sx,scrId,has=>{ const b=$('#qscr'); if(b) b.textContent='Scratchpad'+(has?' ✎':''); }); }
   const p=$('#qprev'), n=$('#qnext'); if(p) p.onclick=()=>{qpos--;renderQ()}; if(n) n.onclick=()=>{qpos++;renderQ()};
   wireQ();
+
+}
+function qFilterRow(){ const box=$('#qBody');
+  /* one filter row like the GitHub Inbox (owner, 3 Dec 2026): Chapter + sets + Review/Missed/… share the first row */
+  { const t=document.getElementById('qCatsToggle'),qs=box.querySelector('.row.qsets')||box.querySelector(':scope>.row');
+    if(qs&&t){ qs.classList.add('qsets'); const nx=qs.nextElementSibling; if(nx&&nx.classList.contains('row')&&!nx.classList.contains('qsets'))while(nx.firstChild)qs.appendChild(nx.firstChild);
+      const m=document.createElement('button');m.type='button';m.className='chip qcat-mirror';m.textContent=t.textContent;m.onclick=()=>{ /* chapters in a sheet too; several can be ticked, Done closes (owner, 3 Dec 2026) */
+        let d=document.getElementById('qFilterSheet');
+        if(!d){d=document.createElement('dialog');d.id='qFilterSheet';d.setAttribute('aria-label','Filters');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});}
+        const fill=()=>{d.innerHTML='<div class="qf-h">Chapters<button type="button" class="qf-x" aria-label="Done">✓</button></div>';const w=document.createElement('div');w.className='qf-sec';
+          [...document.querySelectorAll('#qCats>button')].forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>setTimeout(fill,0));w.appendChild(b);});
+          d.appendChild(w);d.querySelector('.qf-x').onclick=()=>d.close();};
+        fill();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');} };qs.prepend(m);
+      /* the other filters live in a sheet like the GitHub Inbox Filters (owner, 3 Dec 2026) */
+      const g1=[...qs.querySelectorAll('[data-qset]')],more=qs.querySelector('details.qmore'),g2=[...qs.querySelectorAll(':scope>.chip:not(.qcat-mirror):not([data-qset])')].concat(more?[...more.querySelectorAll('.chip:not(summary)')]:[]);
+      if(g1.length+g2.length){
+        const on=g2.find(b=>b.getAttribute('aria-pressed')==='true'&&b.id!=='shufBtn')||g1.find(b=>b.getAttribute('aria-pressed')==='true');
+        const lab=on?on.childNodes[0].textContent.trim():'All';
+        const fb=document.createElement('button');fb.type='button';fb.className='chip qf-btn'+(on&&g2.includes(on)?' qf-on':'');fb.textContent='Filter: '+lab+' ▾';
+        let d=document.getElementById('qFilterSheet');
+        if(!d){d=document.createElement('dialog');d.id='qFilterSheet';d.setAttribute('aria-label','Filters');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});}
+        const sec=list=>{const w=document.createElement('div');w.className='qf-sec';list.forEach(b=>{b.classList.remove('chip');b.classList.add('qf-row');b.addEventListener('click',()=>{if(d.open)d.close();});w.appendChild(b);});return w;};
+        fb.onclick=()=>{d.innerHTML='<div class="qf-h">Filters<button type="button" class="qf-x" aria-label="Close">✓</button></div>';d.appendChild(sec(g1));d.appendChild(sec(g2));d.querySelector('.qf-x').onclick=()=>d.close();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');}};
+        g1.concat(g2).forEach(b=>b.remove());if(more)more.remove();
+        m.after(fb);
+      } } }
 }
 function wireQ(){
   document.querySelectorAll('#qBody [data-qguide]').forEach(b=>b.onclick=()=>{ qguide=b.dataset.qguide||''; qJump=null; buildDeck(); renderQ(); });
@@ -388,6 +414,7 @@ function wireQ(){
   const gb=$('#genBtn'); if(gb) gb.onclick=()=>{genLoad();qJump=null;qpos=0;save();buildDeck();renderQ()};
   const sh=$('#shufBtn'); if(sh) sh.onclick=()=>{shuffleOn=!shuffleOn;buildDeck();renderQ()};
   const r=$('#resetBtn'); if(r) r.onclick=()=>{ if(!window.confirm('Clear all practice answers for this subject? Scores and answer history will be removed.')) return; store.ans={}; store.ats={}; store.rv={}; store.fsrs={}; store.rst=Date.now(); save(); buildDeck(); renderQ(); };
+  qFilterRow();
 }
 
 /* ---------- tabs ---------- */

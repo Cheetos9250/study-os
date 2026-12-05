@@ -213,7 +213,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=20">
+<link rel="stylesheet" href="assets/study-bento.css?v=27">
 <script src="scripts/study-theme.js?v=7"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
@@ -288,9 +288,9 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-last.js?v=1"></script>
 <script src="scripts/study-progress-backup.js?v=20261117-weekly"></script>
 <script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=7"></script>
+<script src="scripts/study-cloud.js?v=15"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=18"></script>
+<script src="scripts/study-nav.js?v=22"></script>
 <script src="scripts/study-bento-today.js?v=4" defer></script>
 <script src="scripts/study-classroom-auto.js?v=2" defer></script>
 <script>
@@ -550,7 +550,8 @@ function renderBackupNudge(){
  const last=lastBackup(),days=last?Math.floor((Date.now()-last)/864e5):null,c=cloudState();
  /* weekly when cloud sync already protects the courses and planner; sooner when everything lives only here */
  const every=c.on?7:3;
- if(!has||snooze===today||(days!==null&&days<every)){el.hidden=true;return;}
+ /* signed in to cloud sync: no reminder at all (owner, 3 Dec 2026); the Backup page still opens from Search */
+ if(c.on||!has||snooze===today||(days!==null&&days<every)){el.hidden=true;return;}
  const app=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  const miss=notInCloud(c);
  el.hidden=false;

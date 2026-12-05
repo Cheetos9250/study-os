@@ -26,6 +26,7 @@
  var active=course||{'':'today','index.html':'today','flashcards.html':'cards','practice.html':'practice','accounting-textbook.html':'practice','pdf-sets.html':'practice','mock.html':'practice','hub.html':'lessons','calendar.html':'calendar','today.html':'calendar','grades.html':'','classroom.html':'today'}[file]||'';
  /* Line icons, 24px grid, 1.8 stroke. */
  var ICONS={
+  user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
   formula:'<path d="M17 4.5H8l5 7.5-5 7.5h9"/>',
   archive:'<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/>',
   today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
@@ -249,6 +250,44 @@
   more.onclick=function(e){e.stopPropagation();var o=nav.classList.toggle('sn-open');more.setAttribute('aria-expanded',o?'true':'false');};
   document.addEventListener('click',function(e){if(!nav.contains(e.target)){nav.classList.remove('sn-open');more.setAttribute('aria-expanded','false');}});
   [].forEach.call(nav.querySelectorAll('.sn-find,.sn-find-m'),function(b){b.onclick=function(){nav.classList.remove('sn-open');openSearch();};});
+  /* Account button top left, like GitHub (owner, 3 Dec 2026): Google picture or first letter; opens the account sheet
+     (sign out, approve a computer). The old Cloud sync menu item is hidden. */
+  (function(){
+   if(!window.StudyCloud&&!course)return;
+   var cs=document.createElement('style');cs.textContent='#studyNav .sn-sync{display:none!important}'
+    +'#studyAcct{position:fixed;z-index:91;top:calc(env(safe-area-inset-top) + 12px);left:16px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:var(--panel,#f5f7fb);color:var(--text,#1c1f2b);display:grid;place-items:center;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}'
+    +'#studyAcct img{width:100%;height:100%;object-fit:cover}#studyAcct b{font:700 17px var(--ui,system-ui)}#studyAcct svg{width:22px;height:22px}'
+    +'#studyAcctMenu{position:fixed;z-index:95;min-width:220px;padding:8px;border-radius:16px;background:var(--panel,#fff);color:var(--text,#111);border:1px solid rgba(128,128,128,.2);box-shadow:0 10px 30px rgba(0,0,0,.18);font:15px var(--ui,system-ui)}'
+    +'#studyAcctMenu p{margin:0;padding:4px 10px}#studyAcctMenu .am-n{font-weight:700}#studyAcctMenu .am-s{font-size:13px;color:var(--muted,#666);padding-bottom:8px}'
+    +'#studyAcctMenu button{display:block;width:100%;text-align:left;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:inherit;font:600 15px var(--ui,system-ui);cursor:pointer}#studyAcctMenu button:hover{background:var(--panel-2,#eaeef6)}#studyAcctMenu .am-out{color:#d6453d}'
+    +'@media(max-width:899px){#studyAcct{left:auto;right:16px}}@media(min-width:900px){html:not(.sn-collapsed) #studyAcct{left:240px}html:not(.sn-collapsed) #studyNav .sn-tabs{margin-top:28px}}';
+   document.head.appendChild(cs);
+   var ab=document.createElement('button');ab.type='button';ab.id='studyAcct';ab.setAttribute('aria-label','Account');
+   function face(){var a=window.StudyCloud&&StudyCloud.account?StudyCloud.account():{};var on=!!(window.StudyCloud&&StudyCloud.signedIn&&StudyCloud.signedIn());
+    ab.classList.toggle('off',!on);
+    ab.innerHTML=a.picture?'<img alt="" referrerpolicy="no-referrer" src="'+esc(a.picture)+'">':a.name?'<b>'+esc(a.name.charAt(0).toUpperCase())+'</b>':svg('user');}
+   /* small drop-down under the button (owner: no pop-up in the middle of the screen) */
+   var mn=null;
+   function closeMenu(){if(mn){mn.remove();mn=null;}}
+   ab.onclick=function(e){var C=window.StudyCloud;if(!C)return;e.stopPropagation();
+    if(C.signedIn&&!C.signedIn()&&C.signinUrl){location.href=C.signinUrl();return;}
+    if(mn)return closeMenu();
+    var a=C.account?C.account():{},ses=C.isSession&&C.isSession(),end=C.sessionEnd?C.sessionEnd():0,r=ab.getBoundingClientRect();
+    mn=document.createElement('div');mn.id='studyAcctMenu';mn.setAttribute('role','menu');
+    mn.style.top=(r.bottom+8)+'px';if(r.left>innerWidth/2)mn.style.right=(innerWidth-r.right)+'px';else mn.style.left=r.left+'px';
+    mn.innerHTML=(a.name?'<p class="am-n">'+esc(a.name)+'</p>':'')
+     +'<p class="am-s">'+(ses&&end?'Signed in until '+new Date(end).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Synced on this device')+'</p>'
+     +(ses?'':'<button type="button" role="menuitem" data-m="approve">Approve a computer</button>')
+     +'<button type="button" role="menuitem" data-m="out" class="am-out">Sign out</button>';
+    mn.onclick=function(ev){var b=ev.target.closest('[data-m]');if(!b)return;var m=b.getAttribute('data-m');closeMenu();
+     if(m==='approve')C.open({approve:''});
+     else if(m==='out'&&C.logout)C.logout();};
+    document.body.appendChild(mn);};
+   document.addEventListener('click',function(e){if(mn&&!mn.contains(e.target))closeMenu();});
+   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+   document.body.appendChild(ab);face();setTimeout(face,1500);
+   if(window.StudyCloud&&StudyCloud.onStatus)StudyCloud.onStatus(face);
+  })();
   var sy=nav.querySelector('.sn-sync');
   if(sy)sy.onclick=function(){if(!course&&window.StudyCloud){nav.classList.remove('sn-open');window.StudyCloud.open();return;}var on=document.documentElement.classList.toggle('show-sync');nav.classList.remove('sn-open');var bar=document.querySelector('.cloud-sync-bar');if(on&&bar&&bar.scrollIntoView)bar.scrollIntoView({block:'center'});};
   var fo=nav.querySelector('.sn-focus');if(fo)fo.onclick=function(){window.StudyTheme.setFocus(!window.StudyTheme.focus());location.reload();};
@@ -292,7 +331,7 @@
  if(!window.StudyUsage){var us=document.createElement('script');us.src=navSrc?new URL('study-usage.js?v=3',navSrc).href:'scripts/study-usage.js?v=1';document.head.appendChild(us);}
  /* Storage-full warning (scripts/study-storage.js): measures saved-data size only, reads no study data. */
  /* sign-in popups on every page (owner, 30 Nov 2026): pages without sync load study-cloud.js for its popups only */
- if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=7',navSrc).href:'scripts/study-cloud.js?v=7';document.head.appendChild(cl);}
+ if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=15',navSrc).href:'scripts/study-cloud.js?v=15';document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  window.StudyNav={TABS:TABS,active:active,timesUp:timesUp,search:openSearch};
  if(document.body)pomo();else document.addEventListener('DOMContentLoaded',pomo);
