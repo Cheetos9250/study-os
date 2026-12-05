@@ -41,8 +41,10 @@ jobs:
           printf '%s' "$GEMINI_MCP_TOKEN" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo "GEMINI_MCP_TOKEN may use only letters, digits, - and _"; exit 1; }
       - name: Build the question bank (bundled into the Worker, not committed)
         run: node scripts/build-question-bank.cjs workers/gemini-mcp/bank.json
+      - name: Build the code bundle (repo files for Gemini; secrets left out; not committed)
+        run: node scripts/build-code-bundle.cjs workers/gemini-mcp/code.json
       - name: Offline tests
-        run: node --test --test-concurrency=1 tests/gemini-mcp-worker.test.cjs tests/gemini-export.test.cjs tests/gemini-share.test.cjs
+        run: node --test --test-concurrency=1 tests/gemini-mcp-worker.test.cjs tests/gemini-export.test.cjs tests/gemini-share.test.cjs tests/gemini-mcp-code.test.cjs
       - name: Deploy Worker
         working-directory: workers/gemini-mcp
         run: npx --yes wrangler@4 deploy
@@ -64,5 +66,8 @@ jobs:
           echo "Export HTTP $code"; test "$code" = 200; grep -q '"Questions"' /tmp/export || { echo "No Questions table"; exit 1; }
           code=$(curl -s -o /tmp/plan -w '%{http_code}' -H "Authorization: Bearer $GEMINI_MCP_TOKEN" "https://study-os-gemini-mcp.kasidit09022550.workers.dev/plan")
           echo "Plan HTTP $code"; test "$code" = 200; grep -q '"v":1' /tmp/plan || { echo "No ecosystem/v1 plan"; exit 1; }
+          body2='{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"read_file","arguments":{"path":"AGENTS.md","max_lines":5}}}'
+          code=$(curl -s -o /tmp/code -w '%{http_code}' -H 'Content-Type: application/json' -H "Authorization: Bearer $GEMINI_MCP_TOKEN" -d "$body2" "$base")
+          echo "Code HTTP $code"; test "$code" = 200; grep -q 'AGENTS.md' /tmp/code || { echo "Cannot read code"; exit 1; }
           noauth=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "$body" "$base")
           echo "Without token: HTTP $noauth"; test "$noauth" = 401

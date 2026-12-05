@@ -11,6 +11,9 @@ import {digestFeed} from './study-digest.mjs';
 import {planFeed} from './ecosystem-v1.mjs';
 // Built at deploy by scripts/build-question-bank.cjs (not committed): every acc/eco/math practice question with the engine's ids.
 import BANK from './bank.json' with {type:'json'};
+// Built at deploy by scripts/build-code-bundle.cjs (not committed): the repo's tracked code/docs/data files, secrets left out.
+import CODE from './code.json' with {type:'json'};
+import {CODE_TOOLS,CODE_TOOL_NAMES,callCodeTool} from './code-tools.mjs';
 
 export const PROGRESS_URL='https://vocabloom-progress-cas-prod.kasidit09022550.workers.dev';
 export const SITE='https://cheetos9250.github.io/study-os/';
@@ -63,12 +66,37 @@ const TOOLS=[
   inputSchema:{type:'object',properties:{wrong_per_course:{type:'integer',minimum:0,maximum:20,description:'Also list this many newest wrong questions per subject (default 0).'}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
  {name:'get_wrong_questions',title:'Wrong questions',description:'Questions the student currently has wrong in one subject, newest first, with their answer, the correct answer and the explanation. Optional chapter filter (chapter id like c5, or part of the chapter name).',
   inputSchema:{type:'object',properties:{course:{type:'string',enum:COURSE_KEYS},chapter:{type:'string'},limit:{type:'integer',minimum:1,maximum:50}},required:['course'],additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
+ {name:'list_chapters',title:'Chapters',description:'Chapter list of every subject (or one) from the question bank: chapter id, name, number of questions, how many the student answered and % right. Use the ids with get_questions.',
+  inputSchema:{type:'object',properties:{course:{type:'string',enum:COURSE_KEYS}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
+ {name:'search_questions',title:'Search questions',description:'Find practice questions by a word or phrase in the question, case, options or explanation, across all subjects (or one). Shows the correct answer, explanation and the student\'s result.',
+  inputSchema:{type:'object',properties:{query:{type:'string',minLength:2},course:{type:'string',enum:COURSE_KEYS},limit:{type:'integer',minimum:1,maximum:50}},required:['query'],additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
  {name:'get_schedule',title:'Exams and classes',description:'Upcoming exams with their chapters, and the student\'s classes for a given date (default today, Bangkok time).',
-  inputSchema:{type:'object',properties:{date:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}}
+  inputSchema:{type:'object',properties:{date:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
+ ...CODE_TOOLS
 ];
+// Footer of the Google Doc: tells the Gemini app where the rest of Study OS is (same Drive folder).
+const MORE='\n## More Study OS files in the same Drive folder ("Study OS for Gemini")\n\n- Sheet "Study OS data": tab Questions = every practice question ('+Object.values(BANK.courses).reduce((n,c)=>n+c.questions.length,0)+') with options, correct answer, explanation and my answer; also Notes, Tasks, Grades, Exams, Classes.\n- Doc "Study OS code – index": lists the Docs that hold the whole source code (pages, scripts, Cloudflare Workers, workflows, docs). Open the index first, then the Doc it names.\n- If the code Docs are missing, the owner runs setupCode once in the Apps Script (study-os-doc.gs).\n';
+const qText=r=>'['+r.id+'] ['+r.label+'] '+(r.case?'Case: '+r.case+'\n':'')+r.q+'\n'+r.opts.map((t,k)=>'   '+L[k]+') '+t).join('\n')+'\n   Correct: '+L[r.right]+(r.mine!==''?' · Student: '+r.mine+' ('+r.result+')':' · Not answered')+(r.exp?'\n   Explanation: '+r.exp:'');
 
 async function callTool(env,name,args,now){
  args=args&&typeof args==='object'?args:{};
+ if(CODE_TOOL_NAMES.includes(name))return callCodeTool(CODE,name,args,{fetcher:env.RAW_FETCH||fetch,badArg:m=>new RpcError(-32602,m)});
+ if(name==='list_chapters'){
+  if(args.course!==undefined&&!COURSE_KEYS.includes(args.course))throw new RpcError(-32602,'course must be one of '+COURSE_KEYS.join(', '));
+  const keys=args.course?[args.course]:COURSE_KEYS,docs=await Promise.all(keys.map(k=>progress(env,k).catch(()=>null)));
+  return keys.map((k,i)=>{const B=BANK.courses[k];if(!B)return '';const rows=bankRows(k,docs[i]||{});
+   return '# '+B.name+' ('+k+'): '+rows.length+' questions\n\n'+B.cats.map(([id,label])=>{const r=rows.filter(x=>x.cat===id),a=r.filter(x=>x.result),ok=a.filter(x=>x.result==='Right').length;
+    return '- '+id+' · '+label+': '+r.length+' questions, '+a.length+' answered'+(a.length?', '+Math.round(ok*100/a.length)+'% right':'');}).join('\n');}).filter(Boolean).join('\n\n')+'\n';
+ }
+ if(name==='search_questions'){
+  const q=String(args.query||'').toLowerCase().trim();if(q.length<2)throw new RpcError(-32602,'query needs at least 2 characters');
+  if(args.course!==undefined&&!COURSE_KEYS.includes(args.course))throw new RpcError(-32602,'course must be one of '+COURSE_KEYS.join(', '));
+  const keys=args.course?[args.course]:COURSE_KEYS,docs=await Promise.all(keys.map(k=>progress(env,k).catch(()=>null)));
+  const lim=Math.max(1,Math.min(50,Number(args.limit)||15)),hits=[];
+  keys.forEach((k,i)=>bankRows(k,docs[i]||{}).forEach(r=>{if([r.q,r.case,r.exp,...r.opts].join('\n').toLowerCase().includes(q))hits.push({k,r});}));
+  if(!hits.length)return 'No questions mention "'+args.query+'".';
+  return '# "'+args.query+'": '+Math.min(lim,hits.length)+' of '+hits.length+' questions\n\n'+hits.slice(0,lim).map(({k,r})=>BANK.courses[k].name+' '+qText(r)).join('\n\n')+'\n';
+ }
  if(name==='get_overview'){
   const n=Math.max(0,Math.min(20,Number(args.wrong_per_course)||0));
   const {settings,courses}=await load(env,COURSE_KEYS);
@@ -95,7 +123,7 @@ async function callTool(env,name,args,now){
   const off=Math.max(0,Number(args.offset)||0),lim=Math.max(1,Math.min(100,Number(args.limit)||25)),page=list.slice(off,off+lim);
   const name=(BANK.courses[args.course]||{}).name||args.course;
   if(!page.length)return name+': no questions match (total '+list.length+').';
-  return '# '+name+' questions '+(off+1)+'–'+(off+page.length)+' of '+list.length+(st!=='all'?' ('+st+')':'')+'\n\n'+page.map(r=>'['+r.id+'] ['+r.label+'] '+(r.case?'Case: '+r.case+'\n':'')+r.q+'\n'+r.opts.map((t,k)=>'   '+L[k]+') '+t).join('\n')+'\n   Correct: '+L[r.right]+(r.mine!==''?' · Student: '+r.mine+' ('+r.result+')':' · Not answered')+(r.exp?'\n   Explanation: '+r.exp:'')).join('\n\n')+(off+lim<list.length?'\n\nMore: call again with offset '+(off+lim)+'.':'')+'\n';
+  return '# '+name+' questions '+(off+1)+'–'+(off+page.length)+' of '+list.length+(st!=='all'?' ('+st+')':'')+'\n\n'+page.map(qText).join('\n\n')+(off+lim<list.length?'\n\nMore: call again with offset '+(off+lim)+'.':'')+'\n';
  }
  if(name==='get_schedule'){
   const {settings,courses}=await load(env,COURSE_KEYS);
@@ -117,7 +145,7 @@ async function rpc(env,msg,now){
   let result;
   switch(msg.method){
    case 'initialize':result={protocolVersion:(msg.params&&typeof msg.params.protocolVersion==='string')?msg.params.protocolVersion:PROTOCOL,capabilities:{tools:{listChanged:false}},
-    serverInfo:{name:'study-os',title:'Study OS',version:'1.0.0'},instructions:'Read-only access to one student\'s Study OS progress (exams, chapter accuracy, wrong questions, timetable). Use get_overview first. Data is as fresh as the student\'s last cloud sync.'};break;
+    serverInfo:{name:'study-os',title:'Study OS',version:'1.1.0'},instructions:'Read-only access to one student\'s whole Study OS. Progress: get_overview first (exams, chapter accuracy, weak chapters), get_wrong_questions, get_schedule. Question bank: list_chapters, get_questions, search_questions (question text, options, correct answer, explanation, student result). System: get_system_map, then list_files / read_file / search_code for the code, docs, Cloudflare Workers, workflows and data files (written exercises are in data/math-written/ and data/textbook-sos/). Progress is as fresh as the student\'s last cloud sync; code is the copy from the last deploy. Nothing can be changed.'};break;
    case 'ping':result={};break;
    case 'tools/list':result={tools:TOOLS};break;
    case 'tools/call':{const p=msg.params||{};
@@ -162,7 +190,7 @@ export default {
   if(isSummary){
    if(request.method!=='GET')return json({error:'Method not allowed'},405,{Allow:'GET'});
    const now=Date.now(),n=Math.max(0,Math.min(20,Number(url.searchParams.get('wrong'))||10));
-   try{const md=await callTool(env,'get_overview',{wrong_per_course:n},now)+'\n'+(await callTool(env,'get_schedule',{},now)).replace(/^# Schedule\n\n## Upcoming exams[\s\S]*?(?=## Classes)/,'');
+   try{const md=await callTool(env,'get_overview',{wrong_per_course:n},now)+'\n'+(await callTool(env,'get_schedule',{},now)).replace(/^# Schedule\n\n## Upcoming exams[\s\S]*?(?=## Classes)/,'')+MORE;
     return new Response(md,{status:200,headers:{'Content-Type':'text/markdown; charset=utf-8','Cache-Control':'no-store'}});}
    catch(e){return json({error:'Could not read Study OS: '+e.message},502);}
   }
