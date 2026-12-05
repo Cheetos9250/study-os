@@ -106,10 +106,5 @@
  /* weakest templates with at least 2 tries */
  function weak(st,n){return Object.entries(normalize(st).tpl).filter(([id,v])=>v[0]>=2&&T.some(t=>t.id===id)).map(([id,v])=>({id,title:(T.find(t=>t.id===id)||{}).title||id,tries:v[0],right:v[1],pct:Math.round(v[1]/v[0]*100)}))
   .filter(x=>x.pct<100).sort((a,b)=>a.pct-b.pct||b.tries-a.tries).slice(0,n||3);}
- /* a prompt for the AI tutor about one drill and the learner's lines */
- function askPrompt(d,rows){
-  const mine=(rows||[]).filter(r=>r&&r.some(x=>String(x).trim())).map(r=>'- '+(r[1]||'?')+(r[2]?' Dr '+r[2]:'')+(r[3]?' Cr '+r[3]:'')).join('\n');
-  return 'Journal entry question: '+d.text+'\n\nMy entry:\n'+(mine||'(nothing yet)')+'\n\nCorrect entry:\n'+d.je.map(l=>'- '+l.acct+(l.dr?' Dr '+l.dr:'')+(l.cr?' Cr '+l.cr:'')).join('\n')+'\n\nExplain step by step why the correct entry is right and what I got wrong. Show the entry as a table.';
- }
- return {KEY,TEMPLATES:T,CHAPTERS,rng,make,normalize,record,weight,choose,weak,askPrompt,money};
+ return {KEY,TEMPLATES:T,CHAPTERS,rng,make,normalize,record,weight,choose,weak,money};
 });

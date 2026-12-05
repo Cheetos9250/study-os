@@ -44,7 +44,7 @@ test('every static link, script, style and picture on every page points at a fil
 test('shared scripts link to the new folders, not the old root names',()=>{
  const names=Object.keys(P.MAP).map(n=>n.replace('.html','').replace('-','\\-')).join('|');
  const bad=new RegExp(`(?:href=|href:|\\.href=|page:|location\\.href=)['"](?:\\.\\./)?(?:${names})\\.html`);
- for(const f of fs.readdirSync(path.join(ROOT,'scripts')).filter(x=>x.endsWith('.js')).map(x=>'scripts/'+x).concat(['index.html','vocabloom/wordnest.js','vocabloom/wordnest-ai.js','vocabloom/wordnest-plus.js'],MOVED))
+ for(const f of fs.readdirSync(path.join(ROOT,'scripts')).filter(x=>x.endsWith('.js')).map(x=>'scripts/'+x).concat(['index.html','vocabloom/wordnest.js','vocabloom/wordnest-plus.js'],MOVED))
   assert.doesNotMatch(R(f).replace(/StudyLast\.mark\(\{href:'/g,''),bad,f); // StudyLast stores plain names
 });
 
@@ -64,7 +64,7 @@ test('404.html sends an old address to the new folder with the same ?query and #
 
 test('service worker: v2 cache, precaches the new paths, redirects old root addresses, reads <base> when precaching',()=>{
  const s=R('sw.js');
- assert.match(s,/const VERSION = 'studyos-v5'/);
+ assert.match(s,/const VERSION = 'studyos-v6'/);
  assert.match(s,/importScripts\('scripts\/study-pages\.js'\)/);
  const core=JSON.parse(/const CORE = (\[[\s\S]*?\]);/.exec(s)[1].replace(/'/g,'"'));
  for(const c of core)if(c!=='./'&&!c.endsWith('/'))assert.ok(fs.existsSync(path.join(ROOT,c)),c);

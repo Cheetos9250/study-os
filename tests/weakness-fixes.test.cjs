@@ -24,7 +24,7 @@ test('every user page has the script-src CSP and loads scripts only from allowed
     for(const m of s.matchAll(/<script[^>]*\ssrc="(https?:[^"]+)"/g)) assert.match(m[1],ok,p+' '+m[1]);}
 });
 test('answered questions link to Feedback with the question filled in; feedback reads ?msg=',()=>{
-  const e=rd('scripts/study-course-engine.js');assert.match(e,/function reportLink\(q\)/);assert.match(e,/askAI\(q,ch\)\)\+reportLink\(q\)/);
+  const e=rd('scripts/study-course-engine.js');assert.match(e,/function reportLink\(q\)/);assert.match(e,/jpics\(q,'after'\)\+reportLink\(q\)/);
   assert.match(rd('pages/feedback.html'),/get\('msg'\)/);
 });
 test('Notion save box is never shown',()=>{assert.match(rd('scripts/study-course-engine.js'),/Notion is retired[^\n]*\n\s*box\.hidden=true; return;/);});

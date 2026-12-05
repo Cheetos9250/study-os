@@ -1,5 +1,7 @@
 # VocaBLoom isolated staging gate
 
+> **Historical (5 Dec 2026):** the staging and migration pages (`vocabloom/staging-*.html`, `migration-audit.html`, `private-kv-capture.html`) and `experiments/study-sync-cas/` were removed after the 16 Nov 2026 cutover to `experiments/prod-progress-cas/`. They are still in git history.
+
 Status: PREPARATION ONLY — no Cloudflare resources created or deployed.
 
 ## Isolation requirements

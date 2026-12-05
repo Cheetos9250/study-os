@@ -4,7 +4,7 @@
 (function(root){
  'use strict';
  var FOLDERS={
-  pages:['archive','calendar','classroom','desk','feedback','gemini','grades','hub','progress-backup','progress-restore','signin','stats','tutor'],
+  pages:['archive','calendar','classroom','desk','feedback','gemini','grades','hub','progress-backup','progress-restore','signin','stats'],
   study:['flashcards','formulas','mistakes','mock','pdf-sets','practice'],
   subjects:['acc','accounting-textbook','cycle','eco','eng','excel','je-drill','math','zh']
  };

@@ -27,9 +27,7 @@ function signatures(source){
 }
 const authorized={
  ...Object.fromEntries(SUBJECTS.map(s=>['subjects/'+s+'.html',{direct:2,conditional:0}])),
- 'vocabloom/unified-progress.js':{direct:1,conditional:0},
- 'vocabloom/staging-check.html':{direct:0,conditional:2},
- 'vocabloom/staging-accounting-import.html':{direct:0,conditional:4}
+ 'vocabloom/unified-progress.js':{direct:1,conditional:0}
 };
 test('All published HTML/JS write-capable surfaces must be in explicit allowlist',()=>{
  const found=[];
@@ -75,27 +73,9 @@ test('Notion Review Step is separate explicitly scoped write in exactly five pag
  }
  assert.equal(matches(read('vocabloom/unified-progress.js'),/method:'POST'/g),0);
 });
-test('Staging mutation surfaces cannot write other subjects or production workers',()=>{
- const check=read('vocabloom/staging-check.html');
- assert.match(check,/path='\/__staging\/probe\/'\+id/);
- assert.match(check,/request\(path,key,'PUT'/);
- assert.match(check,/connect-src https:\/\/study-api-cas-staging-only\.kasidit09022550\.workers\.dev/);
- const importer=read('vocabloom/staging-accounting-import.html');
- assert.match(importer,/method==='PUT'&&path==='\/progress\/acc'/);
- assert.match(importer,/request\('\/progress\/acc',secret,'PUT',preview\.subjects\.acc,fresh\.acc\.revision\)/);
- assert.match(importer,/revision==='"0"'/);
- assert.match(importer,/exactSameSnapshot\(fresh,active\.staging\)/);
- assert.match(importer,/connect-src https:\/\/study-api-cas-staging-only\.kasidit09022550\.workers\.dev/);
- assert.doesNotMatch(check,/\bstudy-api\.kasidit09022550\.workers\.dev\b/);
- assert.doesNotMatch(importer,/\bstudy-api\.kasidit09022550\.workers\.dev\b/);
-});
 test('Read-only tools and published landing pages retain zero mutating fetch signatures',()=>{
  for(const path of [
   'index.html','vocabloom/index.html',
-  'vocabloom/migration-audit.html',
-  'vocabloom/private-kv-capture.html',
-  'vocabloom/staging-import-preflight.html',
-  'vocabloom/staging-exit-check.html',
   'vocabloom/study-integration.js'
  ]){
   assert.deepEqual(signatures(read(path)),{direct:0,conditional:0},path);

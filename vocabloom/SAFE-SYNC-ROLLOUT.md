@@ -1,5 +1,7 @@
 # VocaBloom Safe Sync protocol — release and migration guide
 
+> **Historical (5 Dec 2026):** the staging and migration pages (`vocabloom/staging-*.html`, `migration-audit.html`, `private-kv-capture.html`) and `experiments/study-sync-cas/` were removed after the 16 Nov 2026 cutover to `experiments/prod-progress-cas/`. They are still in git history.
+
 Updated: 2026-11-12. **No production Worker deployment or data migration has occurred.** A guarded Accounting import has completed on the **isolated Staging Worker only**, according to the owner's UI result; independent later persistence verification is a separate gate.
 
 ## What the frontend now does
