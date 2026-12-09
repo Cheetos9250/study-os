@@ -221,7 +221,7 @@
    }
    if(ui.page==='learn'){const b=root.querySelector('[data-action="speak-example"][data-word]');if(b&&!root.querySelector('.wn-conf')){const w=getWord(b.dataset.word);const html=w&&window.WordNestConfuse.enLine(w);if(html)(b.closest('.lesson-actions')||b.parentElement).insertAdjacentHTML('afterend',html);}}
    if(ui.page==='home'&&!root.querySelector('.wn-garden')){
-    const anchor=[...root.querySelectorAll('.section-header')].find(x=>/learning path/i.test(x.textContent));
+    const anchor=[...root.querySelectorAll('.section-header')].find(x=>/^topics/i.test(x.textContent.trim()));
     const html=gardenHTML()+heatHTML();if(anchor)anchor.insertAdjacentHTML('beforebegin',html);else root.insertAdjacentHTML('beforeend',html);}
    if(ui.page==='settings'&&!root.querySelector('#wnCsvIn'))root.insertAdjacentHTML('beforeend',csvPanel());
   }

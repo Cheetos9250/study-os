@@ -1,0 +1,1 @@
+- Language OS looks like Study OS now: the same grey sidebar and line icons, a bento home page, a bottom tab bar on phones, and a readable dark mode.

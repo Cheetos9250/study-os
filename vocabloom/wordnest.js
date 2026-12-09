@@ -16,7 +16,7 @@
  const brand=document.querySelector('.sidebar .brand');
  if(brand)brand.innerHTML='<span class="brand-symbol">'+(LANG==='zh'?'🀄':'🌐')+'</span><span>Language<span class="brand-green"> OS</span><small>'+(LANG==='zh'?'CHINESE':'ENGLISH')+'</small></span>';
  const mobileLogo=document.querySelector('.mobile-logo');
- if(mobileLogo)mobileLogo.innerHTML=(LANG==='zh'?'🀄':'🌐')+' Language<span> OS</span>';
+ if(mobileLogo)mobileLogo.innerHTML='Language<span> OS</span>';
  const footer=document.querySelector('.main-footer');
  if(footer)footer.innerHTML='Language OS · Learn a little, every day.';
  const css=document.createElement('style');
