@@ -10,7 +10,7 @@ colors:
   line: "#e3e8f1"
   line-soft: "#eceff5"
   line-strong: "#d5dbe7"
-  accent-pink: "#ec4899"
+  accent-pink: "#d6246e"
   accent-pink-text: "#c0267a"
   accent-pink-soft: "#fde4f0"
   blue: "#3b82f6"
