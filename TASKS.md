@@ -145,7 +145,7 @@ Fix one topic per PR. Never change storage formats.
 
 ### 13. Close stale PRs (Thai: เก็บกวาด PR)
 
-Status: needs owner (#102 closed 17 Nov 2026 at the owner's request; #68 still waits for the owner)
+Status: done (#102 closed 17 Nov 2026, #68 closed 10 Dec 2026, both at the owner's request)
 
 - PR #102 (progress Worker deploy workflow) is already on `main`. Close it after confirming with the owner.
 - PR #68 (79 worked textbook answers) is waiting for the owner to decide whether to release or close it.
@@ -380,6 +380,6 @@ Status: todo
 
 ### 49. Decide old open PRs (Thai: ตัดสินใจ PR เก่าที่ค้าง)
 
-Extends task 13. Still open from before the Bento look: #68, #218, #232, #257–#266. Each needs a check against the current design, then merge or close.
+Extends task 13. Still open from before the Bento look: #218, #232, #257–#266 (#68 closed 10 Dec 2026). Each needs a check against the current design, then merge or close.
 
 Status: needs owner
