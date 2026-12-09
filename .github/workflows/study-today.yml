@@ -21,4 +21,4 @@ jobs:
         with:
           node-version: 22
       - name: Today logic and full Node regression
-        run: node --test tests/*.test.cjs vocabloom/tests/*.test.cjs
+        run: node --test tests/*.test.cjs language-os/tests/*.test.cjs

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const dir=path.join(__dirname,'..','vocabloom'),read=p=>fs.readFileSync(path.join(dir,p));
+const dir=path.join(__dirname,'..','language-os'),read=p=>fs.readFileSync(path.join(dir,p));
 
 test('Language OS installs as its own Home Screen app, able to reach sign-in',()=>{
  const html=String(read('index.html'));

@@ -16,7 +16,7 @@ test('nav loads the storage warning; backup page shows the meter and stays read-
   assert.doesNotMatch(b,/localStorage\.(?:setItem|removeItem)/);assert.match(b,/Not in this file/);
 });
 test('every user page has the script-src CSP and loads scripts only from allowed hosts',()=>{
-  const pages=fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html')).concat(['vocabloom/index.html']);
+  const pages=fs.readdirSync(path.join(__dirname,'..')).filter(f=>f.endsWith('.html')).concat(['language-os/index.html']);
   const ok=/^https:\/\/(cdnjs\.cloudflare\.com|accounts\.google\.com|apis\.google\.com)\//;
   for(const p of pages){const s=rd(p);
     assert.match(s,/http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'/,p);

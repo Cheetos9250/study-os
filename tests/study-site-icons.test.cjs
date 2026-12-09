@@ -18,5 +18,5 @@ test('icons contain valid local SVG, ICO and 180px PNG assets',()=>{
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),180);assert.equal(png.readUInt32BE(20),180);
 });
 test('VocaBloom retains its separate existing icon',()=>{
-  assert.match(fs.readFileSync(path.join(root,'vocabloom/index.html'),'utf8'),/href="\.\/favicon.svg"/);
+  assert.match(fs.readFileSync(path.join(root,'language-os/index.html'),'utf8'),/href="\.\/favicon.svg"/);
 });

@@ -3,7 +3,7 @@
    Progress goes into the Chinese flashcard schedule (zh-vocab-v1-srs, already backed up and synced):
    - a wrong answer counts as "Again" (the word comes back soon);
    - a right answer on a word that is due or new counts as "Good"; a right answer on a word that is not due yet changes nothing.
-   No new storage keys. Deep link: vocabloom/?lang=zh&game=match|listen|pinyin|meaning|tones|type|speak[&miss=1] */
+   No new storage keys. Deep link: language-os/?lang=zh&game=match|listen|pinyin|meaning|tones|type|speak[&miss=1] */
 'use strict';
 (function(){
  /* ---------- pinyin helpers (also used by tests) ---------- */

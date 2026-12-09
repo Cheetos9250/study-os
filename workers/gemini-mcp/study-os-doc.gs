@@ -118,7 +118,7 @@ var CODE_GROUPS = [
   ['pages', /^[^\/]+\.html$/],
   ['scripts', /^scripts\/study-[^\/]+\.(js|cjs)$/],
   ['scripts (other)', /^scripts\/[^\/]+\.(js|cjs)$/],
-  ['wordnest', /^vocabloom\/[^\/]+\.(html|js|css)$/],
+  ['wordnest', /^(?:language-os|vocabloom)\/[^\/]+\.(html|js|css)$/],
   ['styles, workers and CI', /^(assets\/[^\/]+\.css|workers\/[^\/]+\/[^\/]+\.(mjs|gs|jsonc)|\.github\/workflows\/[^\/]+\.yml)$/],
   ['docs and service worker', /^[^\/]+\.(md|js|webmanifest)$/]
 ];

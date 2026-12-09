@@ -18,11 +18,11 @@ srv.listen(0,async()=>{
  const keys=await p.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);return (await c.keys()).map(r=>new URL(r.url).pathname);});
  ok(keys.some(k=>k.endsWith('/subjects/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
  ok(!keys.some(k=>k.endsWith('/data/config.json')),'config.json never cached');
- await p.goto(base+'/vocabloom/?lang=zh');await p.waitForTimeout(1500);                 // cache the decks (runtime, with ?t=)
+ await p.goto(base+'/language-os/?lang=zh');await p.waitForTimeout(1500);                 // cache the decks (runtime, with ?t=)
  await ctx.setOffline(true);
  for(const [u,check,label] of [
-  ['/vocabloom/?lang=en',()=>!!document.querySelector('.sidebar .brand')&&/english/i.test(document.title),'WordNest English'],
-  ['/vocabloom/?lang=zh&game=match',()=>document.querySelectorAll('[data-action=zg-left]').length>=2,'WordNest Chinese match game with words'],
+  ['/language-os/?lang=en',()=>!!document.querySelector('.sidebar .brand')&&/english/i.test(document.title),'WordNest English'],
+  ['/language-os/?lang=zh&game=match',()=>document.querySelectorAll('[data-action=zg-left]').length>=2,'WordNest Chinese match game with words'],
   ['/study/mock.html?course=eco',()=>!!document.querySelector('#go'),'mock exam setup with Economics loaded']]){
   let loaded=false;try{const r=await p.goto(base+u,{timeout:15000});loaded=!!r&&r.ok();}catch(e){}
   let ready=false;if(loaded){try{await p.waitForFunction(check,null,{timeout:8000});ready=true;}catch(e){}}

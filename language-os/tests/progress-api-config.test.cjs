@@ -14,7 +14,7 @@ const futureApi='https://example-progress-worker.invalid';
 const config=JSON.parse(text('data/config.json'));
 function response(value){return {ok:true,json:async()=>value};}
 function vocabloomResolver(obj){
- const src=text('vocabloom/unified-progress.js');
+ const src=text('language-os/unified-progress.js');
  const first=src.indexOf('async function cApiUrl(){');
  const last=src.indexOf('function cCloudKey()',first);
  assert.ok(first>=0&&last>first);
@@ -65,5 +65,5 @@ test('Quiz/card loaders read only the saved data/ snapshot (Notion retired), nev
 test('No Production/Notion endpoints, secrets or Cloudflare bindings are switched in config',()=>{
  assert.doesNotMatch(text('data/config.json'),/staging|SYNC_KEY|token|key/i);
  assert.equal(text('data/config.json'),JSON.stringify(config)+'\n');
- assert.match(text('vocabloom/unified-progress.js'),/const url=String\(j\.progress_api\|\|original\)/);
+ assert.match(text('language-os/unified-progress.js'),/const url=String\(j\.progress_api\|\|original\)/);
 });

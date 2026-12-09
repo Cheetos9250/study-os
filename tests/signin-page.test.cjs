@@ -13,6 +13,6 @@ test('sign-in page: first screen for a device that is not signed in; Google firs
 test('next= only goes back to a page of this site',()=>{
  const h=rd('pages/signin.html'),m=h.match(/return (\/\^.*?\$\/)\.test\(n\)/);assert.ok(m);
  const re=eval(m[1]);
- for(const ok of ['index.html','pages/grades.html','subjects/acc.html?tab=prac','vocabloom/?lang=en'])assert.ok(re.test(ok),ok);
+ for(const ok of ['index.html','pages/grades.html','subjects/acc.html?tab=prac','language-os/?lang=en'])assert.ok(re.test(ok),ok);
  for(const bad of ['https://evil.example/x.html','//evil.example/a.html','javascript:alert(1)','../x.html'])assert.ok(!re.test(bad),bad);
 });

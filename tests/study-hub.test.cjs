@@ -5,7 +5,7 @@ test('hub page is read-only and links courses, chapters and VocaBloom',()=>{
   assert.ok(!/removeItem|\.clear\(/.test(s));
   assert.match(s,/NOTES_KEY='studyos\.notes\.v1'/);
   assert.match(s,/scripts\/study-today\.js/);
-  assert.match(s,/vocabloom\/index\.html/);
+  assert.match(s,/language-os\/index\.html/);
   assert.match(s,/pdf-sets\.html\?book=1&amp;ch=/);
   assert.match(s,/link\(c,'prac'/);
 });

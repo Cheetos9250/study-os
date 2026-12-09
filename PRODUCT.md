@@ -28,7 +28,7 @@ Built around one student's real semester: their exam dates and syllabus scope dr
 - Daily ritual: open Today, check classes and countdowns, tick plan items, start a Pomodoro, jump into cards or a quiz.
 - Short review bursts on an iPad held in hand or on a desk; touch is the main input.
 - Static site on GitHub Pages; all personal data stays in the browser (localStorage). Backup/restore moves data between devices.
-- Course pages (`acc/eco/math/eng/zh.html`) and Language OS (`vocabloom/`, formerly WordNest) are separate surfaces with their own engines.
+- Course pages (`acc/eco/math/eng/zh.html`) and Language OS (`language-os/`, formerly WordNest) are separate surfaces with their own engines.
 
 ## Capabilities and Constraints
 

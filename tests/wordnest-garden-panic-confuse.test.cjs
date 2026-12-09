@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const T=require('../vocabloom/wordnest-tools.js'),P=require('../vocabloom/wordnest-zh-games.js');
+const T=require('../language-os/wordnest-tools.js'),P=require('../language-os/wordnest-zh-games.js');
 
 test('typo diff marks missing and extra letters, and the right ones stay plain',()=>{
  const d=T.diff('recieve','receive');
@@ -56,14 +56,14 @@ test('Panic Review / weakest picks: most-missed first, then newest',()=>{
 });
 
 test('WordNest pages load the tools and the extras; storage stays in existing keys',()=>{
- const h=read('vocabloom/index.html'),p=read('vocabloom/wordnest-plus.js');
+ const h=read('language-os/index.html'),p=read('language-os/wordnest-plus.js');
  assert.match(h,/<script src="\.\/wordnest-tools\.js\?v=\d+"><\/script>\s*<script src="\.\/wordnest-plus\.js\?v=\d+"><\/script>/);
  assert.doesNotMatch(p,/localStorage\.setItem|sessionStorage|fetch\(/,'saves only through WordNest store()');
  assert.match(p,/data\.settings\.links=l;data\.settings\.linksTs=Date\.now\(\)/);
  assert.match(p,/data\.settings\.hidePinyin=!data\.settings\.hidePinyin;store\(\)/);
- const s=read('vocabloom/wordnest-sync.js');
+ const s=read('language-os/wordnest-sync.js');
  assert.match(s,/lk='vb\/v1\/links'/);assert.match(s,/\+e\.ts>\(\+data\.settings\.linksTs\|\|0\)/);
- assert.match(read('vocabloom/wordnest-zh-games.js'),/\['dictate','👂','Dictation'/);
+ assert.match(read('language-os/wordnest-zh-games.js'),/\['dictate','👂','Dictation'/);
 });
 
 test('Today: WordNest plan task ticks itself at the goal; + New word appends to My words only',()=>{

@@ -460,7 +460,7 @@ function renderPlan(){
  if(!Object.keys(summaries).length){$('#planBox').innerHTML='<p class="empty">'+(loadFailed?'Could not load subjects. Refresh to retry.':'Loading…')+'</p>';return;}
  $('#planBox').innerHTML=plan.tasks.length?'<ul class="plan">'+plan.tasks.map((t,i)=>{
   const c=t.course?course(t.course):null,done=t.kind==='chapter'?t.done:!!(doneToday[t.id]||t.auto);let acts='';
-  if(t.kind==='words')acts='<a class="main" href="vocabloom/?lang='+t.lang+'">Open Language OS</a>';
+  if(t.kind==='words')acts='<a class="main" href="language-os/?lang='+t.lang+'">Open Language OS</a>';
   if(t.kind==='quiz')acts='<a class="main" href="'+link(t.top,'prac')+'&review=1">Start review</a>';
   else if(t.kind==='review'){const best=LIVE().map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
   else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="study/pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');
@@ -615,7 +615,7 @@ function renderWordGoal(){
  if(!g||!g.started){el.hidden=true;return;}
  const pct=Math.min(100,Math.round(g.done/g.goal*100)),left=Math.max(0,g.goal-g.done);
  el.hidden=false;el.classList.toggle('met',g.met);
- el.href=g.dueZh>g.dueEn?'vocabloom/?lang=zh':'vocabloom/?lang=en';
+ el.href=g.dueZh>g.dueEn?'language-os/?lang=zh':'language-os/?lang=en';
  const parts=[];if(g.dueEn)parts.push(g.dueEn+' English');if(g.dueZh)parts.push(g.dueZh+' Chinese');
  el.setAttribute('aria-label','Language OS: '+g.done+' of '+g.goal+' words reviewed today'+(g.met?', goal met':'')+(g.streak?', '+g.streak+'-day streak':'')+'. '+g.due+' words due.');
  el.innerHTML='<span class="wt"><span class="k">Language OS'+(g.met?' · goal met':' · daily goal')+(g.streak?' · '+g.streak+'-day streak':'')+'</span><b>'+g.done+' / '+g.goal+' words today</b>'

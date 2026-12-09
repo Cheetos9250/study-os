@@ -25,7 +25,7 @@ test('Today shows the WordNest goal card and loads the read-only helper',()=>{
 });
 
 test('WordNest uses the main Cloud sync (no separate writer)',()=>{
- const h=read('vocabloom/index.html'),s=read('vocabloom/wordnest-sync.js'),c=read('scripts/study-cloud.js');
+ const h=read('language-os/index.html'),s=read('language-os/wordnest-sync.js'),c=read('scripts/study-cloud.js');
  assert.match(h,/window\.STUDY_BASE='\.\.\/';<\/script>\s*<script src="\.\.\/scripts\/study-today\.js\?v=\d+"><\/script>\s*<script src="\.\.\/scripts\/study-cloud\.js\?v=\d+"><\/script>\s*<script src="\.\/wordnest-sync\.js/);
  assert.match(c,/fetch\(\(root\.STUDY_BASE \|\| ''\) \+ 'data\/config\.json'/);
  assert.match(s,/CLOUD\.enabled=false/,'old WordNest auto sync never runs');
@@ -38,18 +38,18 @@ test('WordNest uses the main Cloud sync (no separate writer)',()=>{
 });
 
 test('Chinese games write only the Chinese flashcard schedule',()=>{
- const g=read('vocabloom/wordnest-zh-games.js'),h=read('vocabloom/index.html');
+ const g=read('language-os/wordnest-zh-games.js'),h=read('language-os/index.html');
  assert.match(h,/<script src="\.\/wordnest-zh-games\.js\?v=\d+"><\/script>/);
  const writes=[...g.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(m=>m[1]);
  assert.deepEqual(writes,["d.markKey+'-srs'"]);
  assert.match(g,/if\(!window\.WORDNEST\|\|WORDNEST\.lang!=='zh'\)return;/);
  for(const m of ['match','listen','pinyin','meaning'])assert.match(g,new RegExp("\\['"+m+"'"));
- assert.match(read('vocabloom/wordnest.js'),/:not\(\[data-page=zhgames\]\)/,'Games tab stays visible in Chinese mode');
+ assert.match(read('language-os/wordnest.js'),/:not\(\[data-page=zhgames\]\)/,'Games tab stays visible in Chinese mode');
 });
 
 test('Chinese games build 4 distinct options with the right answer',()=>{
- const src=read('vocabloom/wordnest-zh-games.js');
- const decks=JSON.parse(read('vocabloom/study-decks.json')).decks,zh=decks.find(d=>d.key==='zh');
+ const src=read('language-os/wordnest-zh-games.js');
+ const decks=JSON.parse(read('language-os/study-decks.json')).decks,zh=decks.find(d=>d.key==='zh');
  const ctx={window:{WORDNEST:{lang:'zh'}},document:{querySelector:()=>null,head:{appendChild(){}},createElement:()=>({}),getElementById:()=>null,querySelectorAll:()=>[]},
   location:{search:''},URLSearchParams,setInterval:()=>0,clearInterval(){},setTimeout(){},Math,JSON,Set,Map,String,Number,Object,Array,
   uDeck:()=>zh,uReadSrs:()=>({s:{},m:{day:0,newDone:0}}),render(){},handleAction(){},toast(){},ui:{page:'studymerge'}};

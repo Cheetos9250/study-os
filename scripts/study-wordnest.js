@@ -1,4 +1,4 @@
-/* Language OS daily goal and streak, shared by Today (index.html), Stats and Language OS (vocabloom/).
+/* Language OS daily goal and streak, shared by Today (index.html), Stats and Language OS (language-os/).
    Read-only: it only reads keys that already exist and are backed up:
    - vocabloom_mvp_v1: settings.goal (Language OS daily goal, default 10) and days[YYYY-MM-DD].answered (every Language OS
      answer: English games and cards, Chinese games and cards; all devices after a sync);

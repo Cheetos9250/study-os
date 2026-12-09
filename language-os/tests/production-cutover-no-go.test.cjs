@@ -32,7 +32,7 @@ test('Quiz/cards load from the saved snapshot only (Notion retired), separate fr
   const block=src.slice(src.indexOf('async function cfg(){'),src.indexOf('  const say=',src.indexOf('async function cfg(){')));
   assert.match(block,/j\.progress_api\|\|original/);
  }
- const unified=read('vocabloom/unified-progress.js');
+ const unified=read('language-os/unified-progress.js');
  assert.match(unified,/j\.progress_api\|\|original/);
 });
 test('Public config may not contain a real user token',()=>{

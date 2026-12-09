@@ -23,7 +23,7 @@ test('copies app code into Docs under the Google Docs size limit, with an index 
   const list=Object.values(docs),index=list.find(d=>d.name==='Study OS code – index');
   assert.ok(index,'index Doc');assert.ok(list.length>=6);
   for(const d of list)assert.ok(d.text.length<=101000,d.name+' is '+d.text.length+' chars');
-  for(const f of ['scripts/study-course-engine.js','index.html','AGENTS.md','vocabloom/wordnest.js','assets/study-eink.css','workers/gemini-mcp/worker.mjs'])
+  for(const f of ['scripts/study-course-engine.js','index.html','AGENTS.md','language-os/wordnest.js','assets/study-eink.css','workers/gemini-mcp/worker.mjs'])
     assert.ok(index.text.includes('  '+f),f+' in index');
   assert.ok(list.some(d=>d.text.includes('===== FILE: scripts/study-review.js =====')));
   for(const f of files.filter(p=>/^(data|tests)\/|^\.claude\/|CHANGELOG\.md$/.test(p)))assert.ok(!index.text.includes('  '+f+'\n'),f+' left out');

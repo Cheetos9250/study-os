@@ -12,8 +12,8 @@ function published(){
  return [
   ...readdirSync(ROOT).filter(x=>x.endsWith('.html')),
   ...['pages','study','subjects'].flatMap(d=>readdirSync(join(ROOT,d)).filter(x=>x.endsWith('.html')).map(x=>d+'/'+x)),
-  ...readdirSync(join(ROOT,'vocabloom')).filter(x=>/\.html$|\.js$/.test(x))
-   .map(x=>'vocabloom/'+x)
+  ...readdirSync(join(ROOT,'language-os')).filter(x=>/\.html$|\.js$/.test(x))
+   .map(x=>'language-os/'+x)
  ].sort();
 }
 function matches(source,pattern){return (source.match(pattern)||[]).length;}
@@ -27,7 +27,7 @@ function signatures(source){
 }
 const authorized={
  ...Object.fromEntries(SUBJECTS.map(s=>['subjects/'+s+'.html',{direct:2,conditional:0}])),
- 'vocabloom/unified-progress.js':{direct:1,conditional:0}
+ 'language-os/unified-progress.js':{direct:1,conditional:0}
 };
 test('All published HTML/JS write-capable surfaces must be in explicit allowlist',()=>{
  const found=[];
@@ -43,7 +43,7 @@ test('All published HTML/JS write-capable surfaces must be in explicit allowlist
  assert.deepEqual(found.sort(),Object.keys(authorized).sort());
 });
 test('Six actual learner progress writers stay scoped and legacy pages do not auto-sync',()=>{
- const unified=read('vocabloom/unified-progress.js');
+ const unified=read('language-os/unified-progress.js');
  assert.match(unified,/api\+'\/progress\/'\+encodeURIComponent\(d\.key\)/);
  assert.match(unified,/const saved=await fetch\(url,\{method:'PUT',headers,body\}\)/);
  assert.match(unified,/if\(!manual&&!CLOUD\.enabled\)throw Error\(/);
@@ -71,12 +71,12 @@ test('Notion Review Step is separate explicitly scoped write in exactly five pag
   assert.doesNotMatch(src,/X\.api\(\)\+'\/review'/);
   assert.doesNotMatch(src,/X\.hdr\(\),body:JSON\.stringify\(\{page,pass\}\)/);
  }
- assert.equal(matches(read('vocabloom/unified-progress.js'),/method:'POST'/g),0);
+ assert.equal(matches(read('language-os/unified-progress.js'),/method:'POST'/g),0);
 });
 test('Read-only tools and published landing pages retain zero mutating fetch signatures',()=>{
  for(const path of [
-  'index.html','vocabloom/index.html',
-  'vocabloom/study-integration.js'
+  'index.html','language-os/index.html',
+  'language-os/study-integration.js'
  ]){
   assert.deepEqual(signatures(read(path)),{direct:0,conditional:0},path);
  }

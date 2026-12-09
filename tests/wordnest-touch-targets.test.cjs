@@ -2,7 +2,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("fs"),path=require("path");
 const R=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 test("WordNest controls are at least 44px for iPad touch",()=>{
-  const css=R("vocabloom/wordnest-ink.css"),js=R("vocabloom/wordnest.js");
+  const css=R("language-os/wordnest-ink.css"),js=R("language-os/wordnest.js");
   const m=css.match(/iPad touch targets[\s\S]*$/);
   assert.ok(m,"touch-target block present");
   for(const sel of [".mobile-nav button",".icon-btn",".text-link",".btn",".pill","main button"])assert.ok(m[0].includes(sel),sel);
