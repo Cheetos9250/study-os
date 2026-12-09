@@ -1,0 +1,1 @@
+- Language OS (English): tap a word to see its meaning, an example and hear it, from the free Dictionary API.
