@@ -4,8 +4,8 @@
 html:root:root:root{
  --bezel:#ffffff;--bezel-ink:#1c1f2b;--bezel-mute:#6b7084;--bg:#ffffff;--paper:#ffffff;--panel:#f5f7fb;--panel-2:#eaeef6;
  --text:#1c1f2b;--muted:#6b7084;--ink:#1c1f2b;--line:#e3e8f1;--line-soft:#eceff5;--line-strong:#d5dbe7;
- --a10:#ec4899;--a10-ink:#ffffff;--a10-soft:#fde4f0;--blue:#3b82f6;--blue-soft:#e0efff;
- --acc:#ec4899;--acc-ink:#ffffff;--acc-t:#c0267a;--acc-soft:#fde4f0;--link:#2f6fd6;--focus:#3b82f6;
+ --a10:#d6246e;--a10-ink:#ffffff;--a10-soft:#fde4f0;--blue:#3b82f6;--blue-soft:#e0efff;
+ --acc:#d6246e;--acc-ink:#ffffff;--acc-t:#c0267a;--acc-soft:#fde4f0;--link:#2f6fd6;--focus:#3b82f6;
  --accent:#1c1f2b;--accent-ink:#ffffff;
  --hero-g:linear-gradient(140deg,#e0efff,#fde4f0);
  --hatch:none;--hatch-ink:none;--dots:none;--halftone:transparent;
@@ -101,6 +101,7 @@ th,td{border-color:var(--line)!important}
 details{border-radius:var(--r)!important;border-style:dashed}
 .card[role=button]{border-width:1px!important;box-shadow:var(--sh)!important;outline:0!important;background:var(--paper)!important}
 .card[role=button]::before,.card[role=button]::after{display:none!important}
+.card[role=button]:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
 #studyNav button[aria-pressed=true]{background:transparent!important}
 /* ---- clean (owner: "remove whatever is cluttered, as clean as possible") ----
    Hides decoration and hints only; every feature still works (keys F/W/? still open the tools). */
