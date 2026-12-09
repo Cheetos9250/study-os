@@ -55,7 +55,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=27">
+<link rel="stylesheet" href="assets/study-bento.css?v=29">
 </head>
 <body>
 <div class="page">
@@ -66,7 +66,7 @@ h2{font-size:20px;margin:0 0 8px}
 <section class="panel" id="score"></section>
 </div>
 <script src="scripts/je-grid.js?v=6"></script>
-<script src="scripts/study-je-drill.js?v=1"></script>
+<script src="scripts/study-je-drill.js?v=2"></script>
 <script src="scripts/study-today.js?v=3"></script>
 <script src="scripts/study-cloud.js?v=15"></script>
 <script src="scripts/study-nav.js?v=22"></script>
@@ -97,15 +97,13 @@ function paint(){
  const ch=J.CHAPTERS.find(c=>c[0]===cur.ch);
  $('#app').innerHTML='<section class="panel"><div class="jd-meta"><span class="jd-tag">'+esc(ch?ch[1]:'Ch'+cur.ch)+'</span>'+(shown||scored?'<span>'+esc(cur.title)+'</span>':'')+(only?'<span>· practising one type</span>':'')+'</div>'
   +'<p class="jd-q">'+esc(cur.text)+'</p><div id="jeBox" class="je" role="group" aria-label="Journal entry"></div><div id="jdOut" aria-live="polite"></div>'
-  +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b main" id="jdNext">Next drill</button>'
-  +'<a class="b" id="jdAsk" href="#">Ask AI</a></div></section>';
+  +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b main" id="jdNext">Next drill</button></div></section>';
  ctl=E.mount($('#jeBox'),{answer:cur.je,rows:[],minRows:5,btnClass:'b',onAllCorrect:next});
  $('#jeBox').addEventListener('click',e=>{if(!e.target.closest('[data-check]'))return;const r=E.check(ctl.rows(),cur.je);if(!r.entered)return;
   if(!scored&&!shown)score(r.all);out(r.all?'<p class="jd-res ok">✓ Correct. Tap Next drill for a new one.</p>':'<p class="jd-res">Not yet. Fix the marked lines and check again, or tap Show answer.</p>');});
  $('#jdHint').onclick=()=>out('<div class="jd-hint"><b>Hint:</b> '+esc(cur.hint)+'</div>');
  $('#jdShow').onclick=()=>{if(!scored)score(false);shown=true;out('<div class="jd-ans"><b>Answer</b>'+ansTable()+'<p class="muted" style="margin:8px 0 0">'+esc(cur.hint)+'</p></div>');};
  $('#jdNext').onclick=()=>{if(!scored&&ctl.rows().some(r=>r.some(x=>String(x).trim())))score(E.check(ctl.rows(),cur.je).all);next();window.scrollTo({top:0});};
- $('#jdAsk').onclick=e=>{e.preventDefault();location.href='pages/tutor.html?course=acc&cat=c'+cur.ch+'&q='+encodeURIComponent(J.askPrompt(cur,ctl.rows()));};
 }
 function out(h){$('#jdOut').innerHTML=h;}
 function paintScore(){

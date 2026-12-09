@@ -78,7 +78,7 @@
   if(done){clearInterval(P.timer);const answered=Math.min(P.i,P.items.length);
    return head+'<div class="panel"><h2>'+P.score+' / '+answered+' correct'+(answered<P.items.length?' · time up':'')+'</h2>'
     +(P.missed.length?'<h3 class="mt20">Missed</h3><div class="zg-miss">'+P.missed.map(w=>'<div class="word-row"><div class="word-meta"><h3'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(w))+(LANG==='zh'?' <small>'+esc(w.py)+'</small>':'')+'</h3><p>'+esc(meanOf(w))+'</p></div></div>').join('')+'</div>':'<p>All correct. Nice!</p>')
-    +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">Again</button>'+(P.missed.length?'<button class="btn btn-outline" data-action="ai-quiz" data-lang="'+LANG+'">✦ AI quiz on my mistakes</button>':'')+'<button class="btn btn-outline" data-action="wn-panic-exit">Done</button></div></div>';}
+    +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">Again</button>'+'<button class="btn btn-outline" data-action="wn-panic-exit">Done</button></div></div>';}
   const it=P.items[P.i];
   return head+'<div class="panel"><div class="panel-header"><span class="badge">'+(P.i+1)+' / '+P.items.length+'</span><span class="wn-clock" id="pnClock" role="timer">'+Math.floor(l/60000)+':'+String(Math.ceil(l/1000)%60).padStart(2,'0')+'</span></div>'
    +'<div class="zg-q"><div class="zg-big wn-term"'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(it.w))+'</div></div>'
@@ -126,9 +126,8 @@
  function compare(lang,a,b){
   const ai=document.getElementById('wnAiDlg');if(ai&&ai.open)ai.close();
   const A=find(lang,a),B=find(lang,b);if(!A||!B)return;const on=(links()[linkKey(lang,a)]||[]).includes(linkKey(lang,b)),d=dlg();
-  const q=lang==='zh'?'อธิบายความต่างของ '+A.hz+' ('+A.py+') กับ '+B.hz+' ('+B.py+') พร้อมประโยคตัวอย่างคู่กัน มีพินอินและคำแปลไทย':'Explain the difference between "'+A.en+'" and "'+B.en+'" with a pair of example sentences each and Thai translations, and a tip to remember which is which.';
   d.innerHTML='<h2 id="wnDlgT">Don\'t mix them up</h2><div class="wn-compare">'+side(lang,A)+side(lang,B)+'</div>'
-   +'<div class="pill-row mt20"><button type="button" class="btn '+(on?'btn-outline':'btn-primary')+'" data-action="wn-link" data-lang="'+lang+'" data-a="'+esc(a)+'" data-b="'+esc(b)+'" aria-pressed="'+on+'">'+(on?'Linked ✓ (tap to unlink)':'Link these two')+'</button><a class="btn btn-outline" href="../pages/tutor.html?course='+(lang==='zh'?'zh':'eng')+'&q='+encodeURIComponent(q)+'">✦ Ask AI</a><button type="button" class="btn btn-outline" data-dlg-close>Close</button></div>';
+   +'<div class="pill-row mt20"><button type="button" class="btn '+(on?'btn-outline':'btn-primary')+'" data-action="wn-link" data-lang="'+lang+'" data-a="'+esc(a)+'" data-b="'+esc(b)+'" aria-pressed="'+on+'">'+(on?'Linked ✓ (tap to unlink)':'Link these two')+'</button><button type="button" class="btn btn-outline" data-dlg-close>Close</button></div>';
   show(d);
  }
  /* link any word: search box inside a dialog */
@@ -144,7 +143,7 @@
  window.WordNestConfuse={
   zhLine:w=>lineHTML('zh',w,zhConf(w)),
   enLine:w=>lineHTML('en',w,enConf(w)),
-  /* part of the Ask AI dialog: confusable words + link button */
+  /* confusable words + link button (shown in the word dialog) */
   dialogPart:(lang,term)=>{const w=lang==='zh'?(ZG()?ZG().words().find(x=>x.hz===term):null):enWords().find(x=>x.en===String(term).toLowerCase());if(!w)return '';
    const list=lang==='zh'?zhConf(w):enConf(w),id=lang==='zh'?w.mid:w.id;
    return '<div class="wn-ai-conf">'+(list.length?lineHTML(lang,w,list):'<p class="footnote">No look-alike words found.</p>')+'<button type="button" class="btn btn-outline" data-action="wn-linkpick" data-lang="'+lang+'" data-id="'+esc(id)+'">≈ Link a word I mix up</button></div>';}

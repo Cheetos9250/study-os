@@ -1,0 +1,1 @@
+- Removed Ask AI and the AI tutor (owner does not use them): `pages/tutor.html`, the Ask AI buttons on course pages, Mock, Mistakes, JE Drill and Language OS, and their scripts and tests. Stored data is untouched; the old `studyos.tutor.*` keys simply stay unused on the device.

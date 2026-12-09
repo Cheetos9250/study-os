@@ -1,4 +1,6 @@
 const test=require('node:test'),assert=require('node:assert');const fs=require('fs');
-test('Ask AI entry points are hidden (owner does not use the tutor)',()=>{
- assert.match(fs.readFileSync('assets/study-bento.css','utf8'),/a\[href\*="tutor\.html"\],#jdAsk,\.aib\{display:none!important\}/);
- assert.match(fs.readFileSync('vocabloom/index.html','utf8'),/\[data-action="ai-word"\],\[data-action="ai-quiz"\],\.wn-ai-opt\{display:none!important\}/);});
+/* Owner, 5 Dec 2026: Ask AI and the AI tutor are removed (owner does not use them). */
+test('no Ask AI or AI tutor left in the site',()=>{
+ for(const f of ['pages/tutor.html','scripts/study-tutor.js','scripts/study-ask-inline.js','vocabloom/wordnest-ai.js'])assert.ok(!fs.existsSync(f),f);
+ for(const f of ['scripts/study-course-engine.js','study/mock.html','study/mistakes.html','subjects/je-drill.html','vocabloom/index.html','vocabloom/wordnest-zh-games.js','vocabloom/wordnest-plus.js','sw.js','404.html','scripts/study-pages.js'])
+  assert.doesNotMatch(fs.readFileSync(f,'utf8'),/tutor\.html|Ask AI|wordnest-ai\.js|study-ask-inline|data-action="ai-(word|quiz)"/,f);});

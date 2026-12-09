@@ -26,7 +26,7 @@ The GitHub Actions workflow `.github/workflows/prod-progress-cas-tests.yml` **on
 
 ## Remaining blockers before even considering a deployment
 
-1. Independently verify Staging **post-import persistence** through `vocabloom/staging-exit-check.html`; save the owner-generated read-only report.
+1. Independently verify Staging **post-import persistence** (done before the 16 Nov 2026 cutover; the staging check page was removed on 5 Dec 2026).
 2. Prepare a new trusted **administrative KV snapshot** of all five Production subjects, and an up-to-date local-device unsynced backup. Historical screenshots do not establish current KV state.
 3. Inventory/disable old clients and establish a credible write freeze, with safe rollback that reconciles any new writes; a config switch alone does not stop cached clients.
 4. Review the exact new Cloudflare worker name, domain, namespace, secret strategy, permissions, and separate SQLite class; protect the existing Notion Worker.

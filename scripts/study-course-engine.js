@@ -268,11 +268,6 @@ function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):nu
   if(shuffleOn){ for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; } }
   qpos=0; if(qJump){ const ji=deck.findIndex(x=>String(x.id)===qJump); if(ji>=0) qpos=ji; }
   else if(keepId!==null){ const ki=deck.findIndex(x=>String(x.id)===keepId); qpos=ki>=0?ki:Math.min(keepPos,Math.max(0,deck.length-1)); } }
-/* "Ask AI why" (owner idea, 18 Nov 2026): a link to pages/tutor.html with the question, the options, my answer and the right one.
-   Nothing is sent until Send is tapped there (the tutor uses the owner's own key). */
-function askPrompt(q,mine){ const L='ABCDEFGH',o=q.opts.map((t,i)=>L[i]+') '+String(t).replace(/\*\*/g,'')).join('\n'),x=t=>String(t==null?'':t).replace(/\*\*/g,'');
-  return 'Practice question: '+x(q.q)+'\n'+o+'\n\n'+(q.opts[mine]!==undefined?'My answer: '+L[mine]+') '+x(q.opts[mine])+'\n':'')+'Correct answer: '+L[q.right]+') '+x(q.opts[q.right])+'\n\nExplain why the correct answer is right, step by step. Do not explain why the other options (or my answer) are wrong. Then give me one similar question to try.'; }
-function askAI(q,mine){ return '<div style="margin-top:8px"><a class="btn" style="min-height:44px;display:inline-flex;align-items:center" href="pages/tutor.html?course='+encodeURIComponent(D.key)+'&cat='+encodeURIComponent(q.cat)+'&q='+encodeURIComponent(askPrompt(q,mine).slice(0,6000))+'">Ask AI why</a></div>'; }
 /* Cram Mode (?tab=prac&cram=1): one read-only page of the questions to fix before the exam — answered wrong now,
    or back in review box 0 — each with its right answer and explanation. Never changes answers. */
 const CRAM=/[?&]cram=1\b/.test(location.search);
@@ -291,7 +286,7 @@ function renderCram(box){
   h+='<ol class="cram-list">'+list.map(({q,wrong})=>{ const right=q.opts[q.right],mine=store.ans[q.id];
     return '<li class="qcard"><div class="qmeta"><span>'+esc(catLabel(q.cat))+'</span>'+(wrong?'<b class="cram-tag">Wrong</b>':'<b class="cram-tag soft">Review</b>')+'</div>'
      +(q.case?'<div class="qcase" style="border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px">'+(q.md&&window.StudySosMd?StudySosMd(q.case):rich(q.case))+'</div>':'')
-     +'<p class="qtext">'+rich(q.q)+'</p><div class="explain good"><b class="v">Answer: '+rich(right)+'</b>'+(wrong&&q.opts[mine]!==undefined?'<div class="cram-mine">You chose: '+rich(q.opts[mine])+'</div>':'')+(q.exp?rich(q.exp):'')+askAI(q,wrong?mine:undefined)+'</div></li>'; }).join('')+'</ol>';
+     +'<p class="qtext">'+rich(q.q)+'</p><div class="explain good"><b class="v">Answer: '+rich(right)+'</b>'+(wrong&&q.opts[mine]!==undefined?'<div class="cram-mine">You chose: '+rich(q.opts[mine])+'</div>':'')+(q.exp?rich(q.exp):'')+'</div></li>'; }).join('')+'</ol>';
   box.innerHTML=h;
 }
 const jpics=(q,when)=>(window.AccJournalPics?AccJournalPics.html(q.id,when):'')+(window.EcoAdasPics?EcoAdasPics.html(q.id,when):'');
@@ -344,13 +339,11 @@ function renderQ(){
   q.order.forEach((oi,k)=>{ let cls='opt'; if(done){ cls+= oi===q.right?' right':(oi===ch?' wrong':' dim'); }
     h+='<button type="button" class="'+cls+'" data-oi="'+oi+'" '+(done?'disabled':'')+'><span class="k">'+'ABCD'[k]+'</span><span>'+rich(q.opts[oi])+'</span></button>'; });
   h+='</div>';
-  if(done){ const ok=ch===q.right; h+='<div class="explain '+(ok?'good':'bad')+'"><b class="v">'+(ok?'Correct':'Not quite · answer '+'ABCD'[q.order.indexOf(q.right)])+'</b>'+rich(q.exp)+jpics(q,'after')+(ok?'':askAI(q,ch))+reportLink(q)+'</div>'; }
+  if(done){ const ok=ch===q.right; h+='<div class="explain '+(ok?'good':'bad')+'"><b class="v">'+(ok?'Correct':'Not quite · answer '+'ABCD'[q.order.indexOf(q.right)])+'</b>'+rich(q.exp)+jpics(q,'after')+reportLink(q)+'</div>'; }
   }
   const scrOn=!!window.StudyScratch&&!q.gen, scrId=D.key+':'+q.id;
-  const aiOn=!!window.StudyAskInline&&!!window.StudyTutor&&!q.open&&Array.isArray(q.order);
-  if(aiOn&&StudyAskInline.isOpen()) h+='<div id="aiBox"></div>';
   if(scrOn&&StudyScratch.isOpen()) h+='<div id="scrBox"></div>';
-  h+='<div class="qnav"><button class="btn" id="qprev" type="button" '+(qpos===0?'disabled':'')+'>Previous</button>'+(scrOn?'<button class="btn" id="qscr" type="button" aria-pressed="'+StudyScratch.isOpen()+'">Scratchpad'+(StudyScratch.has(scrId)?' ✎':'')+'</button>':'')+(aiOn?'<button class="btn" id="qai" type="button" aria-pressed="'+StudyAskInline.isOpen()+'">Ask AI'+(StudyAskInline.has(q.id)?' ✓':'')+'</button>':'')+'<button class="btn primary" id="qnext" type="button" '+(qpos===deck.length-1?'disabled':'')+'>Next</button></div></div>';
+  h+='<div class="qnav"><button class="btn" id="qprev" type="button" '+(qpos===0?'disabled':'')+'>Previous</button>'+(scrOn?'<button class="btn" id="qscr" type="button" aria-pressed="'+StudyScratch.isOpen()+'">Scratchpad'+(StudyScratch.has(scrId)?' ✎':'')+'</button>':'')+'<button class="btn primary" id="qnext" type="button" '+(qpos===deck.length-1?'disabled':'')+'>Next</button></div></div>';
   h+='<div class="cells">'+deck.map((x,i)=>{const a=store.ans[x.id]; return '<button type="button" class="cell'+(a===undefined||reviewFresh(x)?'':(a===x.right?' ok':' no'))+(i===qpos?' cur':'')+'" data-i="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>'}).join('')+'</div>';
   box.innerHTML=h;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; renderQ();
@@ -366,11 +359,6 @@ function renderQ(){
     const gq=$('#tbGotQuick'); if(gq) gq.onclick=()=>mark(0);
     const g=$('#tbGot'); if(g) g.onclick=()=>mark(0); const m=$('#tbMiss'); if(m) m.onclick=()=>mark(1); }
   box.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{ qpos=+b.dataset.i; renderQ(); });
-  { const ab=$('#qai'); if(ab) ab.onclick=()=>{ StudyAskInline.setOpen(!StudyAskInline.isOpen()); renderQ(); };
-    const ax=$('#aiBox'); if(ax){ const cat=((D.cats||[]).find(c=>c[0]===q.cat)||[q.cat,q.cat]);
-      StudyAskInline.mount(ax,{id:q.id,course:D.key,courseName:D.title||D.key,chapterId:q.cat,chapter:cat[1],
-        q:{q:q.q,prompt:q.prompt||'',opts:q.order.map(oi=>q.opts[oi]),right:q.order.indexOf(q.right),exp:q.exp||''},
-        mine:done?q.order.indexOf(ch):undefined}); } }
   { const sb=$('#qscr'); if(sb) sb.onclick=()=>{ StudyScratch.setOpen(!StudyScratch.isOpen()); renderQ(); };
     const sx=$('#scrBox'); if(sx) StudyScratch.mount(sx,scrId,has=>{ const b=$('#qscr'); if(b) b.textContent='Scratchpad'+(has?' ✎':''); }); }
   const p=$('#qprev'), n=$('#qnext'); if(p) p.onclick=()=>{qpos--;renderQ()}; if(n) n.onclick=()=>{qpos++;renderQ()};

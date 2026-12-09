@@ -4,8 +4,8 @@
 html:root:root:root{
  --bezel:#ffffff;--bezel-ink:#1c1f2b;--bezel-mute:#6b7084;--bg:#ffffff;--paper:#ffffff;--panel:#f5f7fb;--panel-2:#eaeef6;
  --text:#1c1f2b;--muted:#6b7084;--ink:#1c1f2b;--line:#e3e8f1;--line-soft:#eceff5;--line-strong:#d5dbe7;
- --a10:#ec4899;--a10-ink:#ffffff;--a10-soft:#fde4f0;--blue:#3b82f6;--blue-soft:#e0efff;
- --acc:#ec4899;--acc-ink:#ffffff;--acc-t:#c0267a;--acc-soft:#fde4f0;--link:#2f6fd6;--focus:#3b82f6;
+ --a10:#d6246e;--a10-ink:#ffffff;--a10-soft:#fde4f0;--blue:#3b82f6;--blue-soft:#e0efff;
+ --acc:#d6246e;--acc-ink:#ffffff;--acc-t:#c0267a;--acc-soft:#fde4f0;--link:#2f6fd6;--focus:#3b82f6;
  --accent:#1c1f2b;--accent-ink:#ffffff;
  --hero-g:linear-gradient(140deg,#e0efff,#fde4f0);
  --hatch:none;--hatch-ink:none;--dots:none;--halftone:transparent;
@@ -93,6 +93,7 @@ button:hover,.acts a:hover{filter:brightness(.97)}
 :is(.fc,.flash,.flip,.qcard,.question,.q-card,#card){border-width:1px!important;border-radius:var(--r)!important;box-shadow:var(--sh)!important;outline:0!important}
 /* checkboxes, charts, tables */
 input[type=checkbox]{accent-color:var(--a10)}
+.row input[type=checkbox],#fDone{width:24px!important;height:24px!important}
 .plan input[type=checkbox]:checked,.row input[type=checkbox]:checked{background:var(--a10)!important}
 svg line[stroke="currentColor"],svg .axis line,svg .axis path{stroke:var(--line-strong)}
 table{border-collapse:separate;border-spacing:0}
@@ -101,6 +102,7 @@ th,td{border-color:var(--line)!important}
 details{border-radius:var(--r)!important;border-style:dashed}
 .card[role=button]{border-width:1px!important;box-shadow:var(--sh)!important;outline:0!important;background:var(--paper)!important}
 .card[role=button]::before,.card[role=button]::after{display:none!important}
+.card[role=button]:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
 #studyNav button[aria-pressed=true]{background:transparent!important}
 /* ---- clean (owner: "remove whatever is cluttered, as clean as possible") ----
    Hides decoration and hints only; every feature still works (keys F/W/? still open the tools). */
@@ -140,7 +142,7 @@ button:active,.acts a:active,a.sb:active,.subj:active{transform:scale(.97)}
 @media(max-width:700px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(104px,auto);gap:10px}.bt-hero{grid-row:auto;min-height:190px}}
 #qGoal{display:none!important}
 .bt-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.bt-set{min-height:36px;padding:0 12px;border:0!important;border-radius:99px!important;background:var(--panel-2)!important;color:var(--muted)!important;font:600 13px var(--ui);cursor:pointer}
+.bt-set{min-height:36px;padding:0 12px;border:0!important;border-radius:99px!important;background:var(--panel-2)!important;color:var(--text)!important;font:600 13px var(--ui);cursor:pointer}
 /* ---- cleanest (owner, 1 Dec): no subject covers, no "add cover" buttons, one font ---- */
 .subj .cv,.subj .pic,[data-img],#coverPick{display:none!important}
 body,body *:not(code,pre,kbd,samp,svg,svg *){font-family:var(--ui)!important}
@@ -167,8 +169,6 @@ html:root:root:root.warm{
 .cr-go{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-weight:700;text-decoration:none}
 .cr-x{flex:none;width:40px;min-height:40px;border:0!important;border-radius:12px!important;background:transparent!important;color:var(--muted)!important;font-size:20px;cursor:pointer}
 .wng-tools{display:none!important} /* owner: no + New word on Today */
-/* owner, 1 Dec 2026: no AI tutor anywhere ("Ask AI" links and the inline ask box); pages/tutor.html itself stays */
-a[href*="tutor.html"],#jdAsk,.aib{display:none!important}
 /* Pinned formulas hidden (owner, 1 Dec 2026): Formulas page has them all; pins stay saved */
 #pinsPanel,.sp-pins{display:none!important}
 /* Smooth page change (owner, 2 Dec 2026): cross-page fade/slide where the browser supports it, gentle fade-in otherwise */
@@ -186,7 +186,7 @@ body{font-size:17px;-webkit-text-size-adjust:100%}
 html:not(.sn-collapsed) #studyNav{--gh-side:#e7ecf3;background:var(--gh-side)!important;border-right:0!important}
 html:not(.sn-collapsed) #studyNav::before,html:not(.sn-collapsed) #studyNav::after{background:var(--gh-side)!important;border-right:0!important}
 html:not(.sn-collapsed) #studyNav .sn-brand{visibility:hidden}
-html:not(.sn-collapsed) #studyNav .sn-tab,html:not(.sn-collapsed) #studyNav .sn-foot a,html:not(.sn-collapsed) #studyNav .sn-foot button,html:not(.sn-collapsed) #studyNav .sn-find{font-size:17px!important;font-weight:400!important;color:var(--ink,#111)!important;border-radius:999px!important;padding:0 14px!important;border:0!important}
+html:not(.sn-collapsed) #studyNav .sn-tab,html:not(.sn-collapsed) #studyNav .sn-foot a,html:not(.sn-collapsed) #studyNav .sn-foot button,html:not(.sn-collapsed) #studyNav .sn-find{font-size:17px!important;font-weight:400!important;color:var(--ink,#111)!important;border-radius:999px!important;padding:0 14px!important;border:0!important;min-height:44px!important}
 html:not(.sn-collapsed) #studyNav .sn-tab .sn-ic,html:not(.sn-collapsed) #studyNav .sn-foot .sn-ic,html:not(.sn-collapsed) #studyNav .sn-find .sn-ic{color:#0a7cff!important;stroke:#0a7cff}
 html:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"]{background:rgba(60,70,90,.12)!important;color:var(--ink,#111)!important;border-color:transparent!important}
 html:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"] svg{color:#0a7cff!important}
@@ -295,5 +295,5 @@ html:not(.mode-locked) .wrap:has(>nav.tabs)>*{visibility:hidden;animation:sbShow
 #qFilterSheet .qf-row:disabled{opacity:.45}
 html body #tab-prac .chip.qf-on{background:var(--text)!important;color:var(--bg)!important}
 #qFilterSheet #resetBtn{color:#d6453d}
-/* owner, 3 Dec 2026: no Scratchpad / Ask AI under the question (the floating pencil is the scratchpad) */
-#qscr,#qai{display:none!important}
+/* owner, 3 Dec 2026: no Scratchpad under the question (the floating pencil is the scratchpad) */
+#qscr{display:none!important}

@@ -64,7 +64,6 @@ test('WordNest pages load the tools and the extras; storage stays in existing ke
  const s=read('vocabloom/wordnest-sync.js');
  assert.match(s,/lk='vb\/v1\/links'/);assert.match(s,/\+e\.ts>\(\+data\.settings\.linksTs\|\|0\)/);
  assert.match(read('vocabloom/wordnest-zh-games.js'),/\['dictate','👂','Dictation'/);
- assert.match(read('vocabloom/wordnest-ai.js'),/WordNestConfuse\.dialogPart\(lang,term\)/);
 });
 
 test('Today: WordNest plan task ticks itself at the goal; + New word appends to My words only',()=>{

@@ -1,5 +1,5 @@
 'use strict';
-/* JE Drill, Ask AI why and the Mistakes page (owner ideas, 18 Nov 2026). */
+/* JE Drill and the Mistakes page (owner ideas, 18 Nov 2026). */
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
 const ROOT=path.join(__dirname,'..'),rd=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 const J=require('../scripts/study-je-drill.js'),E=require('../scripts/je-grid.js');
@@ -38,7 +38,6 @@ test('score record: normalize drops bad data, record counts, weak types come bac
  assert.deepEqual(J.weak(st,3).map(w=>w.id),['fifo']);
  const r=J.rng(1);for(let k=0;k<50;k++)assert.equal(J.choose(st,[6],r).ch,6);
  assert.notEqual(J.choose(st,[],J.rng(5),'fifo').id,'fifo');
- const p=J.askPrompt(J.make('pcset',1),[['','Cash','200','']]);assert.match(p,/My entry:\n- Cash Dr 200/);assert.match(p,/Correct entry:\n- Petty Cash Dr/);
 });
 
 test('jedrill key is backed up, labelled and validated on restore',()=>{
@@ -56,7 +55,7 @@ test('jedrill key is backed up, labelled and validated on restore',()=>{
 
 test('JE Drill page writes only its own key; Mistakes page writes nothing',()=>{
  const jd=rd('subjects/je-drill.html'),mn=rd('study/mistakes.html');
- assert.match(jd,/scripts\/je-grid\.js\?v=\d+/);assert.match(jd,/scripts\/study-je-drill\.js\?v=1/);
+ assert.match(jd,/scripts\/je-grid\.js\?v=\d+/);assert.match(jd,/scripts\/study-je-drill\.js\?v=\d+/);
  assert.deepEqual([...jd.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(m=>m[1]),['J.KEY']);
  assert.doesNotMatch(mn,/setItem|removeItem/);
  assert.match(mn,/\?tab=prac&q='\+m\.i/);assert.match(mn,/&missed=1/);/* Cram Mode link removed (owner, 1 Dec 2026) */
@@ -64,16 +63,3 @@ test('JE Drill page writes only its own key; Mistakes page writes nothing',()=>{
  const sw=rd('sw.js');assert.match(sw,/'subjects\/je-drill\.html'/);assert.match(sw,/'study\/mistakes\.html'/);
 });
 
-test('Ask AI why links on wrong answers: course engine, Cram Mode, mock exam, Mistakes',()=>{
- const en=rd('scripts/study-course-engine.js');
- assert.match(en,/\(ok\?'':askAI\(q,ch\)\)/);assert.match(en,/askAI\(q,wrong\?mine:undefined\)/);
- assert.match(en,/href="pages\/tutor\.html\?course='\+encodeURIComponent\(D\.key\)/);
- for(const f of ['acc','eco','math','eng','zh'])assert.match(rd('subjects/'+f+'.html'),/study-course-engine\.js\?v=\d+/);
- assert.match(rd('study/mock.html'),/Ask AI why<\/a>/);assert.match(rd('study/mistakes.html'),/Ask AI why<\/a>/);
- /* the prompt is built from the question data, never sends anything by itself */
- const fn=en.match(/function askPrompt\(q,mine\)\{[\s\S]*?; \}\n/)[0]+'return askPrompt;';
- const askPrompt=new Function(fn)();
- const q={q:'What is **2+2**?',opts:['3','4','5'],right:1};
- const t=askPrompt(q,2);assert.match(t,/What is 2\+2\?/);assert.match(t,/My answer: C\) 5/);assert.match(t,/Correct answer: B\) 4/);assert.doesNotMatch(t,/why mine is wrong/);assert.match(t,/Do not explain why the other options/);
- assert.doesNotMatch(askPrompt(q,undefined),/My answer/);
-});

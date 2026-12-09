@@ -136,13 +136,12 @@
  const cleanZh=s=>String(s||'').replace(/[\s。，！？、.,!?]/g,'');
  window.WordNestHear=hear;
  /* ---------- screens ---------- */
- function aiBtn(w){return '<button class="btn btn-outline" data-action="ai-word" data-lang="zh" data-term="'+esc(w.hz)+'" data-mean="'+esc(w.py+' · '+meaning(w))+'">✦ Ask AI</button>';}
  function menuHTML(){
   const d=deck(),all=words(),s=srs().s,now=Date.now(),due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).length,miss=all.filter(w=>isMiss(s[w.mid])).length;
   return '<div class="u-cats" role="group" aria-label="Chapter"><button class="'+(G.cat==='all'?'on':'')+'" data-action="zg-cat" data-cat="all">All ('+all.length+')</button>'
    +(d?d.cats.map(c=>'<button class="'+(G.cat===c[0]?'on':'')+'" data-action="zg-cat" data-cat="'+esc(c[0])+'">'+esc(c[1])+'</button>').join(''):'')+'</div>'
    +'<div class="u-cats" role="group" aria-label="Words"><button class="'+(G.miss?'':'on')+'" data-action="zg-miss" data-v="0" aria-pressed="'+!G.miss+'">All words</button><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="1" aria-pressed="'+G.miss+'">Only my mistakes ('+miss+')</button>'
-   +(miss?'<button data-action="ai-quiz" data-lang="zh">✦ AI quiz on my mistakes</button>':'')+'</div>'
+   +'</div>'
    +'<p class="subheading">'+due+(due===1?' word':' words')+' due · due words come first, then new ones. A wrong answer brings the word back soon.</p>'
    +(window.WordNestZhMenuExtra?WordNestZhMenuExtra():'')
    +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+'</div>';
@@ -158,7 +157,7 @@
  }
  function feedback(w,ok,extra){
   return '<div class="notice mt20" role="status"><b>'+(ok?'✓ Correct':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
-   +(window.WordNestConfuse?WordNestConfuse.zhLine(w):'')+'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+aiBtn(w)+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Next →':'See result →')+'</button></div></div>';
+   +(window.WordNestConfuse?WordNestConfuse.zhLine(w):'')+'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Next →':'See result →')+'</button></div></div>';
  }
  function questionHTML(){
   const it=G.items[G.i],w=it.w,found=G.answer!==null,head='<div class="panel"><div class="panel-header"><span class="badge">'+(G.i+1)+' / '+G.items.length+'</span><span class="question-number">'+G.score+' correct</span></div>';
@@ -193,7 +192,6 @@
   const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
   return '<div class="panel"><h2>'+G.score+' / '+total+' correct</h2>'+list
    +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>'
-   +(miss.length?'<button class="btn btn-outline" data-action="ai-quiz" data-lang="zh">✦ AI quiz on my mistakes</button>':'')
    +'<button class="btn btn-outline" data-action="zg-menu">All games</button></div></div>';
  }
  function html(){

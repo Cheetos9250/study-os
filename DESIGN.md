@@ -10,7 +10,7 @@ colors:
   line: "#e3e8f1"
   line-soft: "#eceff5"
   line-strong: "#d5dbe7"
-  accent-pink: "#ec4899"
+  accent-pink: "#d6246e"
   accent-pink-text: "#c0267a"
   accent-pink-soft: "#fde4f0"
   blue: "#3b82f6"
@@ -150,7 +150,7 @@ Rules:
 
 These are hidden with CSS or removed from the menu; the data and pages stay:
 - Cover image and subject cover images; mascot; keyboard hints.
-- Every "Ask AI" entry point and the AI tutor menu item (`pages/tutor.html` still opens by link).
+- Ask AI and the AI tutor (removed 5 Dec 2026).
 - Pinned formulas panel (the Formulas page has them all; pins stay saved).
 - Today: + New word, the quick tools row, the separate Quiz review tile, the Archive row, the separate Exams list (#327).
 - Pomodoro background sound and subject pickers.

@@ -1,0 +1,2 @@
+- Light mode: darker pink so button text and pink links are easier to read.
+- Course flashcards now show a focus ring when reached with the keyboard.

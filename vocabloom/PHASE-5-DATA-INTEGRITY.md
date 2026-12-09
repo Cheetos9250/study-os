@@ -1,5 +1,7 @@
 # VocaBLoom Phase 5 — Data integrity and production audit gate
 
+> **Historical (5 Dec 2026):** the staging and migration pages (`vocabloom/staging-*.html`, `migration-audit.html`, `private-kv-capture.html`) and `experiments/study-sync-cas/` were removed after the 16 Nov 2026 cutover to `experiments/prod-progress-cas/`. They are still in git history.
+
 Updated: 2026-11-12. **Production cutover is BLOCKED. Do not change the live Worker.**
 
 ## Verified already

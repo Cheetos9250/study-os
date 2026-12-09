@@ -1,5 +1,7 @@
 # Production Worker code audit — 12 Nov 2026
 
+> **Historical (5 Dec 2026):** the staging and migration pages (`vocabloom/staging-*.html`, `migration-audit.html`, `private-kv-capture.html`) and `experiments/study-sync-cas/` were removed after the 16 Nov 2026 cutover to `experiments/prod-progress-cas/`. They are still in git history.
+
 **Source:** Worker JavaScript provided by the owner from the Cloudflare dashboard in a private conversation. This is a code-level review, not an independently verified production deployment/bindings inventory. The code is **not** being copied into the public repository. No production edits have been made.
 
 ## What must be retained
