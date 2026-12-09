@@ -26,6 +26,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
    Never put tokens or keys in the repo or in chat.
 6. **Verify before claiming success.** Run the tests. For UI work, check screenshots at 1180×820 (iPad landscape), 820×1180 and 390×844, in both dark and light mode. Check that there is no horizontal overflow and no page errors.
 7. Commit trailer used so far: `Co-Authored-By: <model> <noreply@anthropic.com>`. PR bodies end with a generated-by line.
+8. **Update docs when you finish.** After every task, update the docs your change made out of date (`docs/agents-reference.md`, `DESIGN.md`, `data/README.md`, this file), then tell the owner which files you changed.
 
 ## Design principle (owner, 1 Dec 2026, every app)
 
