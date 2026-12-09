@@ -1,0 +1,2 @@
+- Bigger sidebar links and task checkboxes, clearer goal button.
+- Screen reader fixes on Today and the course pages.

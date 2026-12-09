@@ -213,7 +213,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=28">
+<link rel="stylesheet" href="assets/study-bento.css?v=29">
 <script src="scripts/study-theme.js?v=7"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
@@ -232,7 +232,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
  <button type="button" class="avatar" id="avatar" data-img="avatar" aria-label="Change icon"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 24 32 12l28 12-28 12z" fill="var(--panel)" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 30v12c0 4 7 9 16 9s16-5 16-9V30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M54 27v15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M50 46l4-5 4 5-4 5z" fill="currentColor"/><path d="M20 40l4 4M26 43l4 3M34 43l4-2M40 41l4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div>
 </section>
-<div class="chips scoreboard" id="chips" aria-label="Scoreboard"></div>
+<div class="chips scoreboard" id="chips" role="group" aria-label="Scoreboard"></div>
 <main>
 <a class="cont" id="continue" hidden></a>
 <div class="wng qg" id="qGoal" hidden></div>
@@ -482,7 +482,7 @@ function renderTasks(){
  const list=st.tasks.filter(t=>showDone||!t.done).sort((a,b)=>a.date.localeCompare(b.date)||PRI[a.pri]-PRI[b.pri]);
  const shown=list.slice(0,limit);$('#moreBtn').hidden=list.length<=limit;
  $('#tasks').innerHTML=shown.length?shown.map(t=>{const l=leftLabel(t.date);
-  return '<div class="row'+(t.done?' done':'')+'" role="listitem"><input type="checkbox" data-id="'+esc(t.id)+'" aria-label="Done: '+esc(t.title)+'"'+(t.done?' checked':'')+'><span class="t" title="'+esc(t.title)+'">'+(/^https:\/\/classroom\.google\.com\//.test(t.link||'')?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(t.title)+'</a>':esc(t.title))+(t.rep?' <span title="Repeats '+(t.rep==='d'?'daily':'weekly')+'" aria-label="repeats '+(t.rep==='d'?'daily':'weekly')+'">↻</span>':'')+'</span><span class="meta"><span class="left '+(t.done?'':l.c)+'">'+(t.done?'Done':esc(l.t))+' · '+esc(shortDay(t.date))+'</span><span class="pri '+t.pri+'">'+t.pri+'</span></span><button type="button" class="xdel" data-del="'+esc(t.id)+'" aria-label="Delete '+esc(t.title)+'" style="border:0;background:none;color:var(--muted);min-height:44px;min-width:40px;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}).join(''):'<p class="empty">No tasks.</p>';
+  return '<div class="row'+(t.done?' done':'')+'" role="listitem"><input type="checkbox" data-id="'+esc(t.id)+'" aria-label="Done: '+esc(t.title)+'"'+(t.done?' checked':'')+'><span class="t" title="'+esc(t.title)+'">'+(/^https:\/\/classroom\.google\.com\//.test(t.link||'')?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(t.title)+'</a>':esc(t.title))+(t.rep?' <span title="Repeats '+(t.rep==='d'?'daily':'weekly')+'" aria-label="repeats '+(t.rep==='d'?'daily':'weekly')+'">↻</span>':'')+'</span><span class="meta"><span class="left '+(t.done?'':l.c)+'">'+(t.done?'Done':esc(l.t))+' · '+esc(shortDay(t.date))+'</span><span class="pri '+t.pri+'">'+t.pri+'</span></span><button type="button" class="xdel" data-del="'+esc(t.id)+'" aria-label="Delete '+esc(t.title)+'" style="border:0;background:none;color:var(--muted);min-height:44px;min-width:40px;cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';}).join(''):'<p class="empty" role="listitem">No tasks.</p>';
 }
 $('#tasks').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;const t=st.tasks.find(x=>x.id===id);if(t){t.done=e.target.checked;
  /* repeating task: ticking it adds the next one (daily or weekly), once */
