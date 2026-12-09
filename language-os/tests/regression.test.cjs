@@ -1,5 +1,5 @@
 'use strict';
-/* No network or credentials; run node --test vocabloom/tests/regression.test.cjs */
+/* No network or credentials; run node --test language-os/tests/regression.test.cjs */
 const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
@@ -7,10 +7,10 @@ const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const html=read('vocabloom/index.html');
-const ui=read('vocabloom/study-integration.js');
-const cloud=read('vocabloom/unified-progress.js');
-const decks=JSON.parse(read('vocabloom/study-decks.json'));
+const html=read('language-os/index.html');
+const ui=read('language-os/study-integration.js');
+const cloud=read('language-os/unified-progress.js');
+const decks=JSON.parse(read('language-os/study-decks.json'));
 const cards=JSON.parse(read('data/cards.json'));
 const quizzes=JSON.parse(read('data/quiz.json'));
 function extract(code,first,second){
@@ -27,7 +27,7 @@ test('Scripts parse without JavaScript syntax errors',()=>{
 });
 test('UI fixes and all required resources are present',()=>{
  assert.ok(html.includes('href="./favicon.svg"'));
- assert.ok(read('vocabloom/favicon.svg').includes('<svg'));
+ assert.ok(read('language-os/favicon.svg').includes('<svg'));
  assert.ok(!html.includes('WEDNESDAY OR ANY DAY'));
  assert.ok(html.includes('src="./study-integration.js"'));
  assert.ok(html.includes('src="./unified-progress.js"'));

@@ -3,9 +3,9 @@ name: Study OS offline (service worker)
 on:
   push:
     branches: [main]
-    paths: ["sw.js", "scripts/study-theme.js", "tests/offline-sw*.cjs", "tests/wordnest-offline-browser.cjs", "vocabloom/**", "study/mock.html", ".github/workflows/offline-sw.yml"]
+    paths: ["sw.js", "scripts/study-theme.js", "tests/offline-sw*.cjs", "tests/wordnest-offline-browser.cjs", "language-os/**", "study/mock.html", ".github/workflows/offline-sw.yml"]
   pull_request:
-    paths: ["sw.js", "scripts/study-theme.js", "tests/offline-sw*.cjs", "tests/wordnest-offline-browser.cjs", "vocabloom/**", "study/mock.html", ".github/workflows/offline-sw.yml"]
+    paths: ["sw.js", "scripts/study-theme.js", "tests/offline-sw*.cjs", "tests/wordnest-offline-browser.cjs", "language-os/**", "study/mock.html", ".github/workflows/offline-sw.yml"]
   workflow_dispatch:
 
 concurrency:

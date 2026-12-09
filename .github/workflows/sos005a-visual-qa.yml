@@ -81,7 +81,7 @@ jobs:
                 evidence.push({width,colorScheme,language:'en',svgIcons:3,fonts,minimumTextContrast:Math.min(...contrasts.map(item=>item.ratio))});await context.close();
               }
               const destinations=[];
-              for(const target of ['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html','vocabloom/']){
+              for(const target of ['subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html','language-os/']){
                 const response=await browser.newPage();
                 const request=await response.request.get(base+'/'+target);assert.equal(request.status(),200);
                 destinations.push({target,status:request.status()});await response.close();

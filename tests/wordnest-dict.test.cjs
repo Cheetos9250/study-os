@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const {parseEntry}=require('../vocabloom/wordnest-dict.js');
+const {parseEntry}=require('../language-os/wordnest-dict.js');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 
 /* shortened real answer for "revenue" */
@@ -24,8 +24,8 @@ test('dictionary answer: not found or empty gives null, non-https audio is ignor
 });
 
 test('Language OS loads the dictionary, makes words tappable and stores nothing',()=>{
- const html=read('vocabloom/index.html');
+ const html=read('language-os/index.html');
  assert.match(html,/<script src="\.\/wordnest-dict\.js\?v=\d+"><\/script>/);
  assert.equal(html.split('${dictName(w)}').length,3);
- assert.doesNotMatch(read('vocabloom/wordnest-dict.js'),/localStorage|sessionStorage|indexedDB/);
+ assert.doesNotMatch(read('language-os/wordnest-dict.js'),/localStorage|sessionStorage|indexedDB/);
 });

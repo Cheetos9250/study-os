@@ -22,7 +22,7 @@ function fakeStorage(initial){
   removeItem:k=>data.delete(k)};
 }
 function unified(obj,storage){
- const full=read('vocabloom/unified-progress.js');
+ const full=read('language-os/unified-progress.js');
  const first=full.indexOf('async function cApiUrl(){');
  const last=full.indexOf('/* ETag/If-Match protects concurrent',first);
  assert.ok(first>=0&&last>first);
@@ -104,7 +104,7 @@ test('Same URL in optional progress_api uses original key and does not disable a
  }
 });
 test('User-driven key changes/deletion route only to selected endpoint scope',()=>{
- const all=read('vocabloom/unified-progress.js');
+ const all=read('language-os/unified-progress.js');
  assert.match(all,/cSafeSet\(cCloudStorageKey\(\),stored\)/);
  assert.match(all,/JSON\.stringify\(\{endpoint:CLOUD\.api,key:k\.trim\(\)\}\)/);
  assert.match(all,/localStorage\.removeItem\(cCloudStorageKey\(\)\)/);

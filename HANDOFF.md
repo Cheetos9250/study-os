@@ -13,7 +13,7 @@
 > **สถานะรวมทุกระบบอยู่ที่ไฟล์เดียว: `STATUS.md` ใน repo private `second-brain` ของเจ้าของ** — อ่านก่อนเริ่ม และอัปเดตที่นั่นเมื่อจบงาน. ที่นี่เก็บแค่รายละเอียดของ Study OS
 
 **1 ธ.ค. 2026: หน้าตาใหม่ทั้งเว็บ = Bento พาสเทลขาว** (`assets/study-bento.css`, อ่าน `DESIGN.md`) แล้วเจ้าของขอให้ "สะอาดที่สุด": ซ่อนของรก (ปก, Ask AI/AI tutor, Stats/Back up ในเมนู, Pinned formulas, เสียง Pomodoro, + New word ฯลฯ — ข้อมูลไม่หาย). รายการเต็ม: หัวข้อแรกของ `docs/agents-reference.md`
-- WordNest เปลี่ยนชื่อเป็น **Language OS** (#324; โฟลเดอร์ `vocabloom/` และ key เดิม)
+- WordNest เปลี่ยนชื่อเป็น **Language OS** (#324; โฟลเดอร์ย้ายเป็น `language-os/` เมื่อ 10 ธ.ค. 2026 แต่ key ในเบราว์เซอร์ยังชื่อ vocabloom เหมือนเดิม)
 - วิชาที่สอบจบแล้วย้ายไป **Archive** (`archive.html`, #282/#318); `/digest` ส่ง `finished: true` (#281, Gemini MCP Worker deploy แล้ว 30 พ.ย.)
 - งาน Google Classroom ขึ้น Today/Calendar เอง (#299/#300): Apps Script → progress Worker `POST /classroom` (deploy แล้ว 1 ธ.ค.)
 - หน้าใหม่: Formulas (`formulas.html`), Cycle problem (`cycle.html`)
@@ -26,7 +26,7 @@
 
 ## การตัดสินใจ 29 พ.ย. 2026 (ระบบรวมของผู้ใช้)
 ยังไม่ได้แก้โค้ดตามนี้ — ถามผู้ใช้ก่อนเริ่มแต่ละข้อ
-- **VocaBLoom (ตอนนี้ชื่อ Language OS) แยกเป็น repo ของตัวเอง** (ยังไม่ได้ทำ) (ย้ายออกจาก `vocabloom/`). ต้องใช้ progress Worker ตัวเดิมต่อ ห้ามทำให้ข้อมูลที่ sync ไว้หาย: copy ไป repo ใหม่ให้ใช้งานได้ก่อน แล้วค่อยถอดออกจาก repo นี้
+- **VocaBLoom (ตอนนี้ชื่อ Language OS) แยกเป็น repo ของตัวเอง** (ยังไม่ได้ทำ) (ย้ายออกจาก `language-os/`). ต้องใช้ progress Worker ตัวเดิมต่อ ห้ามทำให้ข้อมูลที่ sync ไว้หาย: copy ไป repo ใหม่ให้ใช้งานได้ก่อน แล้วค่อยถอดออกจาก repo นี้
 - **ไม่ใช้ Anki และไม่ใช้ Notion** (ยืนยัน Notion retired ตามเดิม)
 - Life OS จะเล็กลง (แยก Money OS / คลังคลิป ออก; เริ่มแล้ว 1 ธ.ค. ใน repo ของมันเอง) — สัญญา ecosystem/v1 (`/plan`, `/digest`) ยังใช้เหมือนเดิม
 - Google Drive จัดเป็น PARA แล้ว (`01_Projects/<ปี>-<เทอม> Semester/<วิชา>` ฯลฯ). โฟลเดอร์ **`Study OS Questions` และ `Study OS for Gemini` ยังอยู่ที่ root — ห้ามเปลี่ยนชื่อ** (`workers/inbox/study-os-inbox.gs` หาโฟลเดอร์ Questions ด้วยชื่อ)

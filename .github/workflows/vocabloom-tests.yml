@@ -3,7 +3,7 @@ name: VocaBloom regression checks
 on:
   push:
     paths:
-      - "vocabloom/**"
+      - "language-os/**"
       - "index.html"
       - "subjects/acc.html"
       - "scripts/study-course-engine.js"
@@ -19,7 +19,7 @@ on:
   pull_request:
     paths:
       - "index.html"
-      - "vocabloom/**"
+      - "language-os/**"
       - "data/cards.json"
       - "data/quiz.json"
       - "scripts/sync_notion.py"
@@ -38,6 +38,6 @@ jobs:
         with:
           node-version: '22'
       - name: Validate VocaBloom and Study OS
-        run: node --test vocabloom/tests/*.test.cjs
+        run: node --test language-os/tests/*.test.cjs
       - name: Validate Notion exporter data contract
-        run: python3 -m unittest discover -s vocabloom/tests -p 'test_*.py'
+        run: python3 -m unittest discover -s language-os/tests -p 'test_*.py'

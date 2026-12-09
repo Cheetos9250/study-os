@@ -10,8 +10,8 @@
  const SETTINGS_KEY='studyos.today.v1';
  // Vocabulary decks (no exams or chapters plan); used for due counts only.
  const LANGS=Object.freeze([
-  {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',app:'vocabloom/?lang=en',mark:'eng-vocab-v1',name:'English'},
-  {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',app:'vocabloom/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
+  {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',app:'language-os/?lang=en',mark:'eng-vocab-v1',name:'English'},
+  {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',app:'language-os/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
  ]);
  const COURSES=Object.freeze([
   {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Accounting',full:'ACC'},

@@ -17,6 +17,6 @@ test('saved snapshots are still present so no cards or questions are lost',()=>{
   for(const n of ['quiz','cards']){ const j=JSON.parse(R('data/'+n+'.json')); assert.ok(Array.isArray(j.rows)&&j.rows.length>0,n); }
 });
 test('WordNest UI no longer mentions Notion',()=>{
-  const s=visible(R('vocabloom/index.html'))+visible(R('vocabloom/study-integration.js'))+visible(R('vocabloom/unified-progress.js'));
+  const s=visible(R('language-os/index.html'))+visible(R('language-os/study-integration.js'))+visible(R('language-os/unified-progress.js'));
   assert.doesNotMatch(s,/Notion Verified|synced with Notion|Notion tokens|Changes in Notion|Notion is never modified|sent to Notion/);
 });

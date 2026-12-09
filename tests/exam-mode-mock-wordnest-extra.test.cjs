@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const T=require('../scripts/study-today.js'),P=require('../vocabloom/wordnest-zh-games.js'),SP=require('../vocabloom/wordnest-speak.js');
+const T=require('../scripts/study-today.js'),P=require('../language-os/wordnest-zh-games.js'),SP=require('../language-os/wordnest-speak.js');
 
 test('Economics has Money & Banking, Fiscal Policy and Monetary Policy, appended without moving old ids',()=>{
  const D=T.parseCourseData(read('data/courses/eco.js'));
@@ -61,7 +61,7 @@ test('pinyin: numbers become tone marks, tones go on the right vowel, letters-on
  assert.equal(P.toneOf('zhōng'),1);assert.equal(P.toneOf('de'),5);
  assert.equal(P.toneless('shēng rì kuài lè'),'sheng ri kuai le');
  assert.ok(P.sameLetters('ni2 hao2','nǐ hǎo'));assert.ok(!P.sameLetters('ni hai','nǐ hǎo'));
- const decks=JSON.parse(read('vocabloom/study-decks.json')).decks,zh=decks.find(d=>d.key==='zh');
+ const decks=JSON.parse(read('language-os/study-decks.json')).decks,zh=decks.find(d=>d.key==='zh');
  let n=0;for(const x of zh.cards){const py=x[7][1];if(!/^[a-zü'\s̀́̄̌̈]+$/i.test(py.normalize('NFD')))continue;n++;
   const num=py.normalize('NFD').split(/\s+/).map(s=>P.toneless(s)+P.toneOf(s)).join(' ');
   assert.equal(P.normPy(num),P.normPy(py),py);
@@ -70,15 +70,15 @@ test('pinyin: numbers become tone marks, tones go on the right vowel, letters-on
 });
 
 test('Chinese games: 7 modes, mistakes filter, answers count toward the daily goal; English speaking check',()=>{
- const g=read('vocabloom/wordnest-zh-games.js'),s=read('vocabloom/wordnest-sync.js');
+ const g=read('language-os/wordnest-zh-games.js'),s=read('language-os/wordnest-sync.js');
  for(const m of ['match','listen','pinyin','meaning','tones','type','speak'])assert.match(g,new RegExp("\\['"+m+"'"));
  assert.match(g,/if\(G\.miss\)all=all\.filter\(w=>isMiss\(s\[w\.mid\]\)\)/);
  assert.match(g,/WordNestSync\.count\(correct,'zh:'\+w\.mid\)/);
  assert.match(s,/data\.days\[today\(\)\]=d;/);assert.match(s,/cLocalRecord\(id\|\|null,correct\)/);
  assert.ok(SP.heardWord(['I said Apple!'],'apple'));assert.ok(SP.heardWord(['take a deep breath'],'deep breath'));
  assert.ok(!SP.heardWord(['pineapple'],'apple'));
- assert.doesNotMatch(read('vocabloom/wordnest-speak.js'),/localStorage|fetch\(/);
- assert.match(read('vocabloom/index.html'),/<script src="\.\/wordnest-speak\.js\?v=\d+"><\/script>/);
+ assert.doesNotMatch(read('language-os/wordnest-speak.js'),/localStorage|fetch\(/);
+ assert.match(read('language-os/index.html'),/<script src="\.\/wordnest-speak\.js\?v=\d+"><\/script>/);
 });
 
 test('Stats shows WordNest words per day and counts them in the streak; Today shows the goal streak',()=>{
@@ -90,6 +90,6 @@ test('Stats shows WordNest words per day and counts them in the streak; Today sh
 
 test('offline: WordNest folder links open WordNest, not Today; decks precached',()=>{
  const w=read('sw.js');
- assert.match(w,/'vocabloom\/', 'vocabloom\/index\.html', 'vocabloom\/study-decks\.json'/);
+ assert.match(w,/'language-os\/', 'language-os\/index\.html', 'language-os\/study-decks\.json'/);
  assert.match(w,/cache\.match\(path \+ 'index\.html', \{ ignoreSearch: true \}\)/);
 });

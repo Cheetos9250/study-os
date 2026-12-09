@@ -54,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui)}
 /* First screen for a device that is not signed in (owner, 3 Dec 2026). Stores only studyos.signin.skip.v1 ("use
    without sync", a screen setting, not study data). Signing in is done by scripts/study-cloud.js. */
 var C=window.StudyCloud,msg=document.getElementById('gMsg');
-var next=(function(){var n=new URLSearchParams(location.search).get('next')||'';return /^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^vocabloom\/(?:\?[^<>"']*)?$/.test(n)?n:'index.html';})();
+var next=(function(){var n=new URLSearchParams(location.search).get('next')||'';return /^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^(?:language-os|vocabloom)\/(?:\?[^<>"']*)?$/.test(n)?n:'index.html';})();
 function go(){location.replace(next);}
 if(C.signedIn&&C.signedIn())return go();
 /* Google sign-in by redirect (owner: one look with the other buttons; works well on iPad): Google sends back an ID token
@@ -74,7 +74,7 @@ var h=new URLSearchParams(location.hash.slice(1));
 if(h.get('id_token')||h.get('error')){
  var tok=h.get('id_token')||'',st=h.get('state')||'',n='';try{n=sessionStorage.getItem(NK)||'';sessionStorage.removeItem(NK);}catch(e){}
  history.replaceState(null,'',location.pathname+'?next='+encodeURIComponent(next));
- if(/^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^vocabloom\/(?:\?[^<>"']*)?$/.test(st))next=st;
+ if(/^(?:[a-z-]+\/)?[a-z0-9-]+\.html(?:[?#][^<>"']*)?$|^(?:language-os|vocabloom)\/(?:\?[^<>"']*)?$/.test(st))next=st;
  if(!tok)msg.textContent='Google sign-in was cancelled.';
  else if(!n||payload(tok).nonce!==n)msg.textContent='Sign-in expired. Try again.';
  else{msg.textContent='Signing in…';var pl=payload(tok);C.googleSignIn(tok).then(function(r){if(r.ok){if(C.setAccount)C.setAccount({name:pl.name||pl.given_name||'',picture:pl.picture||''});msg.textContent='Signed in. Syncing…';Promise.resolve(r.sync).then(go,go);}else msg.textContent=r.error==='This Google account is not allowed'?'This Google account is not allowed.':r.error;});}

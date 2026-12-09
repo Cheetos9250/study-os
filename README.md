@@ -15,7 +15,7 @@ Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from 
 | `assets/` | Styles (`study-bento.css` is the current look), icons, images. |
 | `scripts/` | Page scripts and shared helpers (nav, theme, sync, course engine), plus build scripts. |
 | `data/` | Course content and question banks. See `data/README.md`. |
-| `vocabloom/` | Language OS (vocabulary app; the folder keeps its old name). |
+| `language-os/` | Language OS (vocabulary app). `vocabloom/` is its old address and only redirects here; storage keys still say `vocabloom` on purpose. |
 | `workers/`, `experiments/` | Cloudflare Workers (live services; deploy only through their workflows). |
 | `tests/` | Node and Playwright tests. |
 | `changelog.d/` | One small file per change; folded into `CHANGELOG.md` later. |
@@ -41,7 +41,7 @@ Pages in the three folders use `<base href="../">`, so their links and files are
 ## Tests
 
 ```
-node --test tests/*.test.cjs vocabloom/tests/*.test.cjs
+node --test tests/*.test.cjs language-os/tests/*.test.cjs
 ```
 
 Personal data (timetable, grades, progress) never goes in this repo; it lives only in the browser.

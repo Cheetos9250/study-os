@@ -1,0 +1,1 @@
+- Language OS moved to /language-os/. Old links and icons still open it, and progress is unchanged.

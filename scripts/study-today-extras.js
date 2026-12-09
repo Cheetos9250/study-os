@@ -78,7 +78,7 @@
  async function showWords(){const el=$('#quickWords');if(!el)return;el.hidden=false;el.innerHTML='<h3>Quick words</h3><p class="sub">Loading…</p>';
   if(!rows){try{const r=await fetch('data/cards.json',{cache:'no-cache'});rows=r.ok?(await r.json()).rows||[]:[];}catch(e){rows=[];}}
   const w=pickWords(rows,5,Date.now()%2147483646+1);
-  el.innerHTML='<h3>Quick words</h3><p class="sub">Five English words for your break · tap to see the meaning · <a href="vocabloom/?lang=en">Language OS →</a></p>'+(w.length?'<div class="tx-words">'+w.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(x.w)+'</button>').join('')+'</div><div class="tx-row"><button type="button" id="txMore">5 more</button><button type="button" id="txHide">Hide</button></div>':'<p class="sub">Could not load the words (offline?).</p>');
+  el.innerHTML='<h3>Quick words</h3><p class="sub">Five English words for your break · tap to see the meaning · <a href="language-os/?lang=en">Language OS →</a></p>'+(w.length?'<div class="tx-words">'+w.map((x,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(x.w)+'</button>').join('')+'</div><div class="tx-row"><button type="button" id="txMore">5 more</button><button type="button" id="txHide">Hide</button></div>':'<p class="sub">Could not load the words (offline?).</p>');
   el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=w[+b.dataset.i],on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?x.m:x.w;});
   const m=$('#txMore');if(m)m.onclick=showWords;const h=$('#txHide');if(h)h.onclick=()=>{el.hidden=true;};}
  function breakStarted(){showWords();}
