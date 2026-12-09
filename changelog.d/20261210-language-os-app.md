@@ -1,0 +1,1 @@
+- Language OS can be added to the Home Screen as its own app (own name and icon). Progress is shared through Cloud sync.
