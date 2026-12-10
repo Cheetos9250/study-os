@@ -1,0 +1,1 @@
+- On a computer, Calendar, Grades, Stats, Mock exam and Mistakes now use two columns, and course summaries are wider. Phone and iPad look the same as before.
