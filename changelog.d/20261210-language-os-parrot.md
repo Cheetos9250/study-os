@@ -1,0 +1,1 @@
+- Language OS has a parrot icon, drawn like the Study OS owl.
