@@ -76,6 +76,12 @@
   const parts=(data?data.strokes:[]).map(d=>shape('path',{d}));
   const way=data&&data.medians[at];                              // arrow along the next stroke: dot = start
   if(way)parts.push(shape('polyline',{class:'zb-way',points:way.join(' ')}),shape('circle',{class:'zb-dot',cx:way[0][0],cy:way[0][1],r:34}),shape('polygon',{class:'zb-dot',points:head(way).join(' ')}));
+  (data?data.medians:[]).forEach((m,i)=>{                        // stroke order: a number where each stroke starts
+   if(i<at)return;                                              // already written
+   const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+   t.setAttribute('class',i===at?'zb-num zb-now':'zb-num');t.setAttribute('x',m[0][0]);t.setAttribute('y',900-m[0][1]);t.textContent=i+1;
+   parts.push(t);
+  });
   svg.replaceChildren(...parts);
  }
  function openPad(){
@@ -141,6 +147,7 @@
   +'background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}'
   +'.zb-sq svg,.zb-sq canvas{position:absolute;inset:0;width:100%;height:100%}.zb-sq svg{fill:rgba(128,128,145,.3);pointer-events:none}.zb-sq canvas{color:var(--text);touch-action:none}'
   +'.zb-sq .zb-way{fill:none;stroke:#1c7cff;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}.zb-sq .zb-dot{fill:#1c7cff}'
+  +'.zb-sq .zb-num{font:700 52px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--text);stroke:var(--bg);stroke-width:12;paint-order:stroke}.zb-sq .zb-num.zb-now{fill:#fff;stroke:#1c7cff}'
   +'.zb-pad .pill-row{justify-content:center;flex-wrap:wrap}';
  document.head.appendChild(css);
  document.addEventListener('click',e=>{
