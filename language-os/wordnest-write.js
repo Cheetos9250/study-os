@@ -31,7 +31,9 @@
   Object.assign(W,{items:pick(list,ZG.srs().s,Date.now(),ROUND),i:0,c:0,mistakes:0,done:false});
  }
  function quiz(){
+  W.s=0;                                                            // the stroke to write next
   writer.quiz({showHintAfterMisses:2,
+   onCorrectStroke:d=>{W.s=d.strokeNum+1;},
    onMistake:()=>{W.mistakes++;},
    onComplete:()=>{
     const w=W.items[W.i],chars=hanOnly(w.hz),mine=writer;
@@ -108,7 +110,7 @@
   stroke:remoteStroke,
   next:()=>{if(W.done)handleAction({dataset:{action:'zw-next'}});},
   open:()=>ui.page==='zhwrite',
-  guide:()=>guide&&!W.done&&W.items[W.i]?hanOnly(W.items[W.i].hz)[W.c]:'',
+  guide:()=>guide&&!W.done&&W.items[W.i]?{guide:hanOnly(W.items[W.i].hz)[W.c],at:W.s||0}:{guide:'',at:0},
   repaint:()=>{if(ui.page==='zhwrite')paint();}});
  const baseRender=render;
  render=function(){if(ui.page==='zhwrite')return paint();return baseRender();};
