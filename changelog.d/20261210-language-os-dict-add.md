@@ -1,0 +1,1 @@
+- Language OS: add words from the dictionary. Search a word you do not have and tap + Add; the meaning and example sentence are filled in, you type the Thai meaning.
