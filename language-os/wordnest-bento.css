@@ -130,6 +130,6 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 /* dialogs sit above the phone tab bar and scroll when taller than the screen */
 .modal-layer:not([hidden]){z-index:1100}
 .modal-box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
-/* Chinese settings: Thai-meaning switch and the English word list do nothing there */
-body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion])){display:none!important}
+/* Chinese settings: hide what only touches English data (Thai switch, English word list, and backup/reset, which would clear English progress, not the Chinese cards) */
+body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion]),.panel:has([data-action=reset-data])){display:none!important}
 body.wn-zh .spaced-line:has(+.setting-line [data-action=toggle-thai]){display:none}
