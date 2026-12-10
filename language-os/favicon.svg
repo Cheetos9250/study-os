@@ -2,16 +2,16 @@
 <defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="256" cy="282" r="360"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#2536a8"/></radialGradient></defs>
 <rect width="512" height="512" fill="url(#g)"/>
 <circle cx="256" cy="256" r="232" fill="#111"/>
-<!-- head and chest -->
-<path fill="url(#g)" d="M118 447 C112 392 108 330 112 270 C120 168 190 112 272 116 C352 120 404 178 408 252 L404 300 C396 352 384 420 388 450 C350 474 305 488 256 488 C205 488 158 473 118 447 Z"/>
-<!-- crest -->
-<path fill="url(#g)" d="M214 134 C190 100 150 84 112 92 C142 108 156 126 164 156 Z"/>
-<path fill="url(#g)" d="M254 122 C246 82 214 54 174 46 C196 72 204 96 204 134 Z"/>
-<path fill="url(#g)" d="M300 124 C306 90 292 62 264 42 C270 70 264 96 250 124 Z"/>
+<!-- head, neck and body -->
+<path fill="url(#g)" d="M88 428 C128 372 134 318 143 250 C156 142 224 86 304 86 C368 86 412 116 426 164 L360 330 C352 380 372 420 366 466 C334 481 297 488 256 488 C188 488 128 465 88 428 Z"/>
+<!-- wing -->
+<path fill="none" stroke="#111" stroke-width="11" stroke-linecap="round" d="M146 404 C196 342 288 340 318 398 C332 427 332 452 326 478"/>
+<!-- yellow cheek -->
+<path fill="#ffd21f" d="M330 214 C276 232 250 296 270 345 C278 365 296 376 318 374 L330 350 C300 330 296 270 336 236 Z"/>
+<!-- lower beak -->
+<path fill="#111" d="M334 228 C298 250 286 298 303 333 C312 351 328 358 345 354 C368 348 388 330 392 304 Z"/>
+<!-- upper beak -->
+<path fill="#111" stroke="url(#g)" stroke-width="11" stroke-linejoin="round" d="M342 162 C396 137 459 190 460 266 C461 328 429 377 370 413 C393 372 396 339 381 313 C346 292 322 235 342 162 Z"/>
 <!-- eye -->
-<circle cx="242" cy="234" r="45" fill="#111"/><circle cx="247" cy="236" r="21" fill="url(#g)"/>
-<!-- hooked beak -->
-<path fill="#111" d="M316 200 C378 188 436 228 438 292 C440 332 424 362 396 382 C400 350 388 328 362 320 C336 318 314 304 306 280 C298 252 302 222 316 200 Z"/>
-<path fill="#111" d="M318 322 C338 336 360 338 376 336 C374 366 354 384 328 386 C314 368 312 344 318 322 Z"/>
-<path fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" d="M318 262 C350 262 386 278 400 308"/>
+<circle cx="277" cy="177" r="46" fill="#ffd21f"/><circle cx="279" cy="177" r="27" fill="#111"/><circle cx="290" cy="167" r="8" fill="#fff"/>
 </svg>
