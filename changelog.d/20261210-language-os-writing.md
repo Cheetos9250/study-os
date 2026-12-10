@@ -1,0 +1,1 @@
+- Language OS Chinese: new Write practice on the Learn page. Draw each character stroke by stroke with a finger or Apple Pencil.
