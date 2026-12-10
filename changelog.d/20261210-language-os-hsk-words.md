@@ -1,0 +1,1 @@
+- Language OS Chinese: HSK 1–3 words added as chapters HSK 1, HSK 2 and HSK 3 (783 new words with Thai meanings).

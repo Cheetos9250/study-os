@@ -1,0 +1,29 @@
+/* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai, English])
+   added to the Chinese deck as chapters "HSK 1"–"HSK 3", so flashcards, games and the dictionary use them.
+   Only words the lesson chapters do not already have. Card ids are "hsk-<characters>": never change them,
+   review progress (zh-vocab-v1-srs) hangs on them. */
+'use strict';
+(function(){
+ function merge(deck,rows){
+  if(deck.cards.some(c=>String(c[4]).startsWith('hsk-')))return deck;
+  const have=new Set(deck.cards.map(c=>c[1]));
+  for(const n of [1,2,3])deck.cats.push(['h'+n,'HSK '+n]);
+  for(const [n,hz,py,th,en] of rows){
+   if(have.has(hz))continue;
+   const short=th+'\n'+en;
+   deck.cards.push(['h'+n,hz,'**'+py+'**\n'+short,'HSK '+n,'hsk-'+hz,short,'**'+hz+' · '+py+'**\n'+short,[hz,py,py]]);
+  }
+  return deck;
+ }
+ if(typeof module==='object'&&module.exports){module.exports={merge};return;}
+ if(!window.WORDNEST||WORDNEST.lang!=='zh')return;
+ let rows=null;
+ const baseDeck=uDeck;
+ uDeck=function(key){
+  const d=baseDeck(key);
+  return d&&d.key==='zh'&&rows?merge(d,rows):d;
+ };
+ fetch('./hsk-cards.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+  .then(j=>{rows=j;render();})
+  .catch(()=>toast('Could not load the HSK words'));
+})();
