@@ -1,0 +1,1 @@
+- Computer screens (1280px and up) now have their own layout: wider pages, Formulas in two columns, and course practice shows the question numbers beside the question. Phone and iPad look the same as before.

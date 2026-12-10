@@ -297,3 +297,19 @@ html body #tab-prac .chip.qf-on{background:var(--text)!important;color:var(--bg)
 #qFilterSheet #resetBtn{color:#d6453d}
 /* owner, 3 Dec 2026: no Scratchpad under the question (the floating pencil is the scratchpad) */
 #qscr{display:none!important}
+/* Computer layout (owner, 10 Dec 2026). Three sizes by screen width: phone under 700px, iPad 700-1279px, computer 1280px up.
+   Wider screens get more columns, not longer lines. An iPad Pro 13" held sideways (1366px) gets this too. */
+@media screen and (min-width:1280px){
+html body :is(.page,.container){max-width:1240px}
+/* lessons: four cards across */
+html body .grid3>.strip{grid-column:span 1}
+/* formulas: two columns of chapters */
+#out:has(>section.panel){columns:2;column-gap:12px}
+#out>section.panel{break-inside:avoid;margin:0 0 12px}
+/* course practice: question on the left, question numbers stay on the right */
+html body .wrap:has(>#tab-prac:not([hidden])){max-width:1180px}
+html body #tab-prac #qBody:has(>.qcard+.cells){display:grid!important;grid-template-columns:minmax(0,1fr) 320px;column-gap:20px;align-items:start}
+#tab-prac #qBody:has(>.qcard+.cells)>*{grid-column:1/-1;min-width:0}
+#tab-prac #qBody>.qcard:has(+.cells){grid-column:1}
+#tab-prac #qBody>.qcard+.cells{grid-column:2;position:sticky;top:80px;max-height:calc(100vh - 160px);align-content:flex-start;margin-top:0}
+}
