@@ -143,8 +143,8 @@
    +'<div class="u-cats" role="group" aria-label="Words"><button class="'+(G.miss?'':'on')+'" data-action="zg-miss" data-v="0" aria-pressed="'+!G.miss+'">All words</button><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="1" aria-pressed="'+G.miss+'">Only my mistakes ('+miss+')</button>'
    +'</div>'
    +'<p class="subheading">'+due+(due===1?' word':' words')+' due · due words come first, then new ones. A wrong answer brings the word back soon.</p>'
-   +(window.WordNestZhMenuExtra?WordNestZhMenuExtra():'')
-   +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+'</div>';
+   +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+'</div>'
+   +(window.WordNestZhMenuExtra?WordNestZhMenuExtra():'');
  }
  function matchHTML(){
   const b=G.board,left=b.left.map(w=>{const on=b.sel===w.mid,done=b.done[w.mid],bad=b.flash&&b.flash[0]===w.mid;

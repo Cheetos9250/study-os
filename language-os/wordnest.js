@@ -36,10 +36,7 @@
  if(typeof USTATE==='object'){USTATE.subject=DECK;}
  const navBtn=document.querySelector('#sideNav [data-page=studymerge]');
  if(navBtn)navBtn.innerHTML='<span class="nav-icon">🃏</span> Flashcards';
- if(typeof uHome==='function'){
-  uHome=function(){if(!USTATE.ready)return '';const d=uDeck(DECK);if(!d)return '';const t=uStats(d);
-   return '<div class="section-header"><div><h2>Flashcards</h2><p class="subheading">'+t.total+' cards · '+t.due+' due</p></div><button class="text-link" data-page="studymerge">Open cards →</button></div>';};
- }
+ if(typeof uHome==='function')uHome=function(){return '';}; // Flashcards is already in the menu
  if(typeof uReview==='function'){
   uReview=function(){if(!USTATE.ready)return '';const d=uDeck(DECK);if(!d)return '';const t=uStats(d);
    return '<div class="panel u-highlight"><div class="panel-header"><h3>Flashcards</h3><span class="badge">'+t.due+' DUE</span></div><button class="btn btn-primary" data-page="studymerge">Review cards →</button></div>';};
