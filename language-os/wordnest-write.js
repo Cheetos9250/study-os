@@ -27,7 +27,7 @@
   return library;
  }
  function start(){
-  const cat=ZG.state.cat,list=ZG.words().filter(w=>cat==='all'||w.cat===cat);
+  const cat=ZG.state.cat,list=ZG.words().filter(w=>ZG.inCat(w,cat));
   Object.assign(W,{items:pick(list,ZG.srs().s,Date.now(),ROUND),i:0,c:0,mistakes:0,done:false});
  }
  function quiz(){
