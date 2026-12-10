@@ -130,7 +130,7 @@ Rules:
 ## Layout
 
 - **Today bento grid** (`.bento`): 4 columns on iPad/desktop, 2 columns under 700px; 12px gap (10px on phones); tiles at least 118px tall (104px on phones). The hero tile (`.bt-hero`, next exam) spans 2×2. A "Review due" tile is dark (`.bt-due`); a progress ring (`.bt-ring`) shows today's goal.
-- **Three sizes by screen width**, switched automatically: phone (under 700px), iPad (700–1279px), computer (1280px and up). The computer block is at the end of `study-bento.css`: 1240px page width, Lessons cards four across, Formulas in two columns, and course practice with the question numbers in a sticky column on the right. An iPad Pro 13" held sideways counts as computer.
+- **Three sizes by screen width**, switched automatically: phone (under 700px), iPad (700–1279px), computer (1280px and up). The computer block is at the end of `study-bento.css`: 1240px page width, Lessons cards four across, Formulas in two columns, and course practice with the question numbers in a sticky column on the right.  Home puts the top tiles in one row and the Pomodoro timer beside the lists. An iPad Pro 13" held sideways counts as computer.
 - Other pages keep their own structure; Bento only changes colour, corners, lines and font.
 - Section headings sit 36px below the previous block.
 - Must work at 1440×900, 1180×820, 820×1180 and 390×844, light and dark, with no horizontal overflow.
