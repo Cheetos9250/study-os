@@ -146,7 +146,8 @@ export class ProductionProgressDO {
   // No await below this line: synchronous kv get + put is atomic in a SQLite-backed Durable Object.
   const pairs=this.ctx.storage.kv.get('pairs')||{},sess=this.ctx.storage.kv.get('sessions')||{};
   for(const c of Object.keys(pairs))if(pairs[c].exp<now)delete pairs[c];
-  for(const h of Object.keys(sess))if(sess[h]<now)delete sess[h];
+  let expired=false;
+  for(const h of Object.keys(sess))if(sess[h]<now){delete sess[h];expired=true;}
   const save=()=>{this.ctx.storage.kv.put('pairs',pairs);this.ctx.storage.kv.put('sessions',sess);};
   if(op==='start'){
    if(Object.keys(pairs).length>=MAX_PAIRS){save();return json({error:'Too many sign-in requests, try again in a few minutes'},429);}
@@ -177,7 +178,8 @@ export class ProductionProgressDO {
   }
   // iPad popup (owner, 30 Nov 2026): a key holder sees codes still waiting, so it can approve with one tap.
   if(op==='pending'){save();return json({pending:Object.keys(pairs).filter(c=>!pairs[c].token).map(c=>({code:c,expires:pairs[c].exp}))},200);}
-  if(op==='check'){save();return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
+  if(op==='check'){if(expired)save();               // runs on every request (the drawing board polls), so write only when needed
+   return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
   if(op==='logout'){delete sess[tokenHash];save();return json({ok:true},200);}
   if(op==='revoke'){const n=Object.keys(sess).length;for(const h of Object.keys(sess))delete sess[h];save();return json({ok:true,revoked:n},200);}
   return json({error:'Unknown endpoint'},404);
@@ -192,8 +194,27 @@ export class ProductionProgressDO {
   this.ctx.storage.kv.put('classroom',{at:Date.now(),tasks});
   return json({ok:true,count:tasks.length,open:tasks.filter(t=>!t.done).length},200);
  }
+ // iPad drawing board (owner, 10 Dec 2026): the iPad posts pen strokes, the computer reads them.
+ // Kept in memory only, never in storage, so it cannot touch study progress. A restart just empties it
+ // (the new epoch tells the reader to start over).
+ async board(request){
+  const b=this.strokes||(this.strokes={epoch:crypto.randomUUID(),seq:0,list:[]});
+  if(request.method==='GET'){
+   const after=Number(new URL(request.url).searchParams.get('after'));
+   return json({epoch:b.epoch,seq:b.seq,events:b.list.filter(e=>e.n>after)},200);
+  }
+  const raw=await request.text();
+  if(raw.length>MAX_BOARD_BYTES)return json({error:'Payload too large'},413);
+  let body;try{body=JSON.parse(raw)}catch{return json({error:'Invalid JSON'},400)}
+  const event=cleanBoardEvent(body);
+  if(!event)return json({error:'Bad stroke'},400);
+  b.list.push({n:++b.seq,...event});
+  if(b.list.length>40)b.list.shift();
+  return json({ok:true,seq:b.seq},200);
+ }
  async fetch(request){
   const kind=request.headers.get('X-Progress-Subject');
+  if(kind==='board')return this.board(request);
   if(kind==='classroom')return this.classroom(request);
   if(kind==='image')return this.image(request);
   if(kind==='pair')return this.pair(request);
@@ -229,6 +250,15 @@ export class ProductionProgressDO {
   this.ctx.storage.kv.put('record',next);
   return json({ok:true,revision:next.revision},200,next.revision);
  }
+}
+const MAX_BOARD_BYTES=8192;
+/* {next:true} or {p:[[x,y],…]} with 2–300 points inside the unit square */
+function cleanBoardEvent(v){
+ if(v&&v.next===true)return {next:true};
+ const p=v&&v.p;
+ const unit=n=>typeof n==='number'&&n>=0&&n<=1;
+ if(!Array.isArray(p)||p.length<2||p.length>300||!p.every(q=>Array.isArray(q)&&q.length===2&&unit(q[0])&&unit(q[1])))return null;
+ return {p};
 }
 function applyCors(response,origin){
  const r=new Response(response.body,{status:response.status,headers:response.headers});
@@ -324,6 +354,13 @@ export default {
     return cors(json({error:'Dedicated production Durable Object binding missing'},503));
    const stub=env.PROD_PROGRESS_DO.get(env.PROD_PROGRESS_DO.idFromName('vocabloom:production-progress:v1:images'));
    const inner=new Request(request);inner.headers.set('X-Progress-Subject','image');inner.headers.set('X-Image-Id',im[1]);
+   return cors(await stub.fetch(inner));
+  }
+  if(url.pathname==='/board'){
+   if(request.method!=='GET'&&request.method!=='POST')return cors(json({error:'Method not allowed'},405));
+   if(!hasDO)return cors(json({error:'Not configured'},503));
+   const stub=env.PROD_PROGRESS_DO.get(env.PROD_PROGRESS_DO.idFromName('vocabloom:production-progress:v1:board'));
+   const inner=new Request(request);inner.headers.set('X-Progress-Subject','board');
    return cors(await stub.fetch(inner));
   }
   const m=url.pathname.match(/^\/progress\/([a-z]+)$/);

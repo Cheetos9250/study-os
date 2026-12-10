@@ -1,0 +1,1 @@
+- Language OS (Chinese): write on the iPad and see it on the computer. Write → "Use as drawing board" on the iPad, "Write on iPad" on the computer. Needs the sync server update.

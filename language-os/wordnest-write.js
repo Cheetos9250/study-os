@@ -58,7 +58,18 @@
    onLoadCharDataError:()=>{box.textContent='No stroke data for this character. Tap Skip.';}});
   quiz();
  }
+ /* Strokes drawn on the iPad (wordnest-board.js) are replayed as mouse input on the writer */
+ function remoteStroke(points){
+  const svg=!W.done&&document.querySelector('#zwBox svg');
+  if(!svg)return;
+  const r=svg.getBoundingClientRect();
+  const fire=(target,type,p)=>target.dispatchEvent(new MouseEvent(type,{bubbles:true,cancelable:true,clientX:r.left+p[0]*r.width,clientY:r.top+p[1]*r.height}));
+  fire(svg,'mousedown',points[0]);
+  points.slice(1).forEach(p=>fire(svg,'mousemove',p));
+  fire(document,'mouseup',points[points.length-1]);
+ }
  function html(){
+  const board=window.WordNestBoard?WordNestBoard.html():'';
   const back='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
   const w=W.items[W.i];
   if(!w)return heading('Write','',back)+'<div class="panel"><h3>'+(W.items.length?'Round finished':'No words here yet')+'</h3><button class="btn btn-primary mt20" data-action="zw-start">New round</button></div>';
@@ -67,7 +78,7 @@
    +'<p class="zw-chars" lang="zh">'+chars.map((c,i)=>'<span>'+(W.done||i<W.c?esc(c):'＿')+'</span>').join('')+'</p>'
    +(W.done?'<div class="zw-big" lang="zh">'+esc(w.hz)+'</div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ Listen</button><button class="btn btn-primary" data-action="zw-next">Next →</button></div>'
     :'<div id="zwBox" class="zw-box" role="img" aria-label="Writing area"></div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ Listen</button><button class="btn btn-outline" data-action="zw-show">Show me</button><button class="btn btn-outline" data-action="zw-next">Skip</button></div>')
-   +'</div>';
+   +board+'</div>';
  }
  function paint(){
   updateChrome();
@@ -84,6 +95,11 @@
   +'.zw-big{font:700 clamp(60px,16vw,110px)/1.4 "Noto Sans SC","PingFang SC",system-ui,sans-serif}.zw-row{justify-content:center;flex-wrap:wrap}';
  document.head.appendChild(css);
  (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zw-start"><span class="zg-ic" aria-hidden="true">✍️</span><b>Write</b><small>Draw each character stroke by stroke</small></button>');
+ if(window.WordNestBoard)WordNestBoard.connect({
+  stroke:remoteStroke,
+  next:()=>{if(W.done)handleAction({dataset:{action:'zw-next'}});},
+  open:()=>ui.page==='zhwrite',
+  repaint:()=>{if(ui.page==='zhwrite')paint();}});
  const baseRender=render;
  render=function(){if(ui.page==='zhwrite')return paint();return baseRender();};
  const baseHandle=handleAction;
