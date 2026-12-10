@@ -1,0 +1,1 @@
+- Language OS has a new app icon: a blue hyacinth macaw.
