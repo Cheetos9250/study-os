@@ -1,0 +1,1 @@
+- Language OS has a simpler layout: Today (one button for what to do next), Learn, Words and Settings.
