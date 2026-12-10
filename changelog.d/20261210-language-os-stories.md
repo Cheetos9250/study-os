@@ -1,0 +1,1 @@
+- Language OS Chinese: new Read page with six short HSK 1–3 stories. Tap a word to see its meaning.
