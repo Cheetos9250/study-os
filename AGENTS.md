@@ -24,7 +24,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 5. **Deploying** (owner, 30 Nov 2026): the agent may deploy on its own, through the repo's deploy workflow only, when ALL tests pass, the change only adds behaviour (no change to stored data formats) and it tells the owner afterwards what it deployed. **Ask the owner first** for: changing data formats, moving or deleting real data, D1 migrations on production, secrets or keys, config that points at live services, or anything that cannot be undone.
    Here that covers the Workers in `workers/` and `experiments/prod-progress-cas/` and `data/config.json` (`api` / `progress_api`) is config that needs asking.
    Never put tokens or keys in the repo or in chat.
-6. **Verify before claiming success.** Run the tests. For UI work, check screenshots at 1180×820 (iPad landscape), 820×1180 and 390×844, in both dark and light mode. Check that there is no horizontal overflow and no page errors.
+6. **Verify before claiming success.** Run the tests. For UI work, check screenshots at 1440×900 (computer), 1180×820 (iPad landscape), 820×1180 and 390×844, in both dark and light mode. Check that there is no horizontal overflow and no page errors.
 7. Commit trailer used so far: `Co-Authored-By: <model> <noreply@anthropic.com>`. PR bodies end with a generated-by line.
 8. **Update docs when you finish.** After every task, update the docs your change made out of date (`docs/agents-reference.md`, `DESIGN.md`, `data/README.md`, this file), then tell the owner which files you changed.
 
