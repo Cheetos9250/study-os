@@ -1,0 +1,1 @@
+- Language OS: the Chinese side has the same layout as English: Today, Learn, Words and Settings.

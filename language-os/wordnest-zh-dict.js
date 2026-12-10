@@ -56,7 +56,7 @@
  async function search(){
   const box=document.getElementById('zdOut'),turn=++run;
   if(!box)return;
-  const q=query.trim(),cards=mine(deckMatches(q,ZG.words()));
+  const q=query.trim(),cards=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50));
   const chars=[...q].filter(c=>HAN.test(c));
   if(!chars.length){box.innerHTML=cards||(q?'<p>Not in your cards. Type Chinese characters to search the whole dictionary.</p>':'');return;}
   box.innerHTML='<p>Looking up…</p>';
@@ -77,8 +77,8 @@
  function paint(){
   updateChrome();
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhdict'));
-  const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Dictionary';
-  document.getElementById('mainContent').innerHTML=heading('Dictionary','')
+  const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Words';
+  document.getElementById('mainContent').innerHTML=heading('Words','')
    +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="学习, xuexi or study" aria-label="Search the Chinese dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
    +'<div id="zdOut" aria-live="polite"></div>';
   search();
@@ -91,9 +91,9 @@
   +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-open{margin:10px 0}';
  document.head.appendChild(css);
  const navGames=document.querySelector('#sideNav [data-page=zhgames]');
- if(navGames){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhdict';b.innerHTML='<span class="nav-icon">📖</span> Dictionary';navGames.after(b);}
+ if(navGames){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhdict';b.innerHTML='<span class="nav-icon">📖</span> Words';navGames.after(b);}
  const mobGames=document.querySelector('.mobile-nav [data-page=zhgames]');
- if(mobGames){const b=document.createElement('button');b.dataset.page='zhdict';b.textContent='Dictionary';mobGames.after(b);}
+ if(mobGames){const b=document.createElement('button');b.dataset.page='zhdict';b.textContent='Words';mobGames.after(b);}
  const baseRender=render;
  render=function(){
   if(ui.page==='zhdict')return paint();

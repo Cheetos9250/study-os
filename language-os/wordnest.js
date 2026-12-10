@@ -1,6 +1,6 @@
 /* Language OS: language layer over the former VocaBloom app.
    ?lang=en (default) keeps the English games and English flashcards.
-   ?lang=zh shows the Chinese flashcards (same progress key as before: zh-vocab-v1-srs).
+   ?lang=zh shows the Chinese side: Today, Learn (games, flashcards), Words (dictionary) (same progress key as before: zh-vocab-v1-srs).
    Reads/writes no new storage keys. */
 'use strict';
 (function(){
@@ -26,7 +26,7 @@
  +'.wn-switch a[aria-current=page]{background:var(--purple,#5b53d7);border-color:var(--purple,#5b53d7);color:#fff}'
  +'.wn-back{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:700;text-decoration:none;color:inherit;opacity:.75;margin:0 0 10px}'
  +'.u-subjects{display:none!important}'
- +'.wn-zh .main-nav [data-page]:not([data-page=studymerge]):not([data-page=zhgames]):not([data-page=zhdict]),.wn-zh .mobile-nav [data-page]:not([data-page=studymerge]):not([data-page=zhgames]):not([data-page=zhdict]),.wn-zh .sidebar-settings,.wn-zh .sidebar-target{display:none!important}';
+ +'.wn-zh .main-nav [data-page]:not([data-page=home]):not([data-page=zhgames]):not([data-page=zhdict]),.wn-zh .mobile-nav [data-page]:not([data-page=home]):not([data-page=zhgames]):not([data-page=zhdict]):not([data-page=settings]),.wn-zh .sidebar-target{display:none!important}';
  document.head.appendChild(css);
  const sw=document.createElement('div');
  sw.innerHTML='<a class="wn-back" href="../index.html">← Study OS</a><div class="wn-switch" role="group" aria-label="Language"><a href="./?lang=en"'+(LANG==='en'?' aria-current="page"':'')+'>English</a><a href="./?lang=zh"'+(LANG==='zh'?' aria-current="page"':'')+'>中文</a></div>';
@@ -55,8 +55,9 @@
  }
  if(typeof render==='function'){
   const baseRender=render;
-  render=function(){if(LANG==='zh'&&ui.page!=='studymerge')ui.page='studymerge';USTATE.subject=DECK;const r=baseRender();
-   if(ui.page==='studymerge'){const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Flashcards';}return r;};
-  if(LANG==='zh')ui.page='studymerge';render();
+  render=function(){if(LANG==='zh'&&!['home','studymerge','settings','progress'].includes(ui.page))ui.page='home';USTATE.subject=DECK;const r=baseRender();
+   if(ui.page==='studymerge'){const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Flashcards';
+    const tab=LANG==='zh'?'zhgames':'practice';document.querySelectorAll('[data-page]').forEach(x=>{if(x.closest('nav,aside'))x.classList.toggle('active',x.dataset.page===tab);});}return r;};
+  render();
  }
 })();
