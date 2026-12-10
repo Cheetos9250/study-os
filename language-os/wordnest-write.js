@@ -108,6 +108,7 @@
   stroke:remoteStroke,
   next:()=>{if(W.done)handleAction({dataset:{action:'zw-next'}});},
   open:()=>ui.page==='zhwrite',
+  guide:()=>guide&&!W.done&&W.items[W.i]?hanOnly(W.items[W.i].hz)[W.c]:'',
   repaint:()=>{if(ui.page==='zhwrite')paint();}});
  const baseRender=render;
  render=function(){if(ui.page==='zhwrite')return paint();return baseRender();};

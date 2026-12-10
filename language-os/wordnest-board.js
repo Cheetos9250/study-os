@@ -49,6 +49,8 @@
      epoch=d.epoch;seq=d.seq;
      say('Ready. On the iPad open Write → Use as drawing board.');
      for(const e of events){last=Date.now();if(e.next)page.next();else if(e.p)page.stroke(e.p);}
+     const want=page.guide();                                   // tell the iPad which character to show
+     if(typeof d.guide==='string'&&d.guide!==want)await call('/board',{guide:want});
     }catch(e){say(e.message);if(!/connection|answer/.test(e.message))break;}
     if(Date.now()-last>IDLE){say('Stopped after 10 quiet minutes.');break;}
    }
@@ -57,10 +59,16 @@
   if(listening===run){listening=false;if(!page.open())note='';page.repaint();}
  }
  /* iPad side */
+ /* same placement as the writer on the computer: 12px padding in its 320px box */
+ function showGuide(svg,strokes){
+  const pad=1024*12/(320-24);
+  svg.setAttribute('viewBox',[-pad,-pad,1024+2*pad,1024+2*pad].join(' '));
+  svg.replaceChildren(...strokes.map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('transform','translate(0 900) scale(1 -1)');return p;}));
+ }
  function openPad(){
   const el=document.createElement('div');
   el.className='zb-pad';
-  el.innerHTML='<p role="status">Draw one stroke at a time. It appears on the computer.</p><canvas aria-label="Drawing board"></canvas>'
+  el.innerHTML='<p role="status">Draw one stroke at a time. It appears on the computer.</p><div class="zb-sq"><svg aria-hidden="true"></svg><canvas aria-label="Drawing board"></canvas></div>'
    +'<div class="pill-row"><button class="btn btn-outline" data-zb="clear">Clear</button><button class="btn btn-primary" data-zb="next">Next word →</button><button class="btn btn-outline" data-zb="close">Close</button></div>';
   document.body.append(el);
   const cv=el.querySelector('canvas'),status=el.querySelector('p'),ctx=cv.getContext('2d');
@@ -68,7 +76,8 @@
   cv.width=cv.height=size*dpr;ctx.scale(dpr,dpr);
   ctx.lineWidth=Math.max(8,size/40);ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(cv).color;
   let points=null,pen=false,queue=Promise.resolve();
-  const send=body=>{queue=queue.then(()=>call('/board',body)).then(()=>{status.textContent='Sent ✓';},e=>{status.textContent=e.message;});};
+  let active=Date.now();
+  const send=body=>{active=Date.now();queue=queue.then(()=>call('/board',body)).then(()=>{status.textContent='Sent ✓';},e=>{status.textContent=e.message;});};
   const clear=()=>ctx.clearRect(0,0,size,size);
   const at=e=>unit(e.clientX,e.clientY,cv.getBoundingClientRect());
   cv.onpointerdown=e=>{
@@ -85,6 +94,22 @@
    if(points.length>1&&e.type==='pointerup')send({p:thin(points)});
    points=null;
   };
+  /* the computer's current character, drawn faintly under the pen; a new one clears the ink */
+  (async()=>{
+   let shown='';
+   while(el.isConnected){
+    if(!document.hidden&&Date.now()-active<IDLE){
+     try{
+      const want=(await call('/board?after='+Number.MAX_SAFE_INTEGER)).guide||'';
+      if(want!==shown){
+       const strokes=want?(await (await fetch('../data/hanzi/'+want.codePointAt(0).toString(16)+'.json')).json()).strokes:[];
+       shown=want;active=Date.now();clear();showGuide(el.querySelector('.zb-sq svg'),strokes);
+      }
+     }catch{}                                                  // the next round tries again
+    }
+    await new Promise(ok=>setTimeout(ok,1000));
+   }
+  })();
   el.onclick=e=>{
    const a=e.target.dataset.zb;
    if(a==='clear')clear();
@@ -96,8 +121,9 @@
  css.textContent='.zb{margin-top:14px}.zb p{color:var(--muted);font-size:13px;margin-top:6px}'
   +'.zb-pad{position:fixed;inset:0;z-index:1200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;'
   +'touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain}'
-  +'.zb-pad p{color:var(--muted);margin:0}.zb-pad canvas{width:min(92vw,calc(100dvh - 190px));aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r,22px);color:var(--text);touch-action:none;'
+  +'.zb-pad p{color:var(--muted);margin:0}.zb-sq{position:relative;width:min(92vw,calc(100dvh - 190px));aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r,22px);'
   +'background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}'
+  +'.zb-sq svg,.zb-sq canvas{position:absolute;inset:0;width:100%;height:100%}.zb-sq svg{fill:rgba(128,128,145,.3);pointer-events:none}.zb-sq canvas{color:var(--text);touch-action:none}'
   +'.zb-pad .pill-row{justify-content:center;flex-wrap:wrap}';
  document.head.appendChild(css);
  document.addEventListener('click',e=>{
