@@ -14,6 +14,7 @@ Nothing here is personal data (rule 1 in `AGENTS.md`). The site reads these file
 | `formulas.json`, `formulas-slides.json` | Formula sheet page. | |
 | `accounting-textbook-index.json`, `accounting-textbook-geometry.json` | Textbook chapter index and page layout for My PDF sets. | |
 | `cedict/N.json` | **Generated** Chinese–English dictionary (CC-CEDICT, CC BY-SA 4.0, see `cedict/LICENSE.md`) for the Language OS Chinese Dictionary page. | Rebuild: `node scripts/build-cedict.cjs <cedict_ts.u8>`. |
+| `hanzi/<hex>.json` | **Generated** stroke data for the Language OS writing practice (Make Me a Hanzi, Arphic Public License, `hanzi/ARPHICPL.TXT`). | Rebuild: `node scripts/build-hanzi.cjs <hanzi-writer-data package>`. |
 | `config.json` | Live Worker URLs. | Ask the owner first (rule 5). |
 
 **Reading the repo in a Claude chat:** the accounting questions exist twice (source `acc-questions/` and generated `courses/acc.js` + `courses/acc-extra.js`). One copy is enough to read; the snapshots are frozen history.

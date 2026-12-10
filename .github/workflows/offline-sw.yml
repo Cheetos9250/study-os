@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   offline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # 26.04 lacks packages that playwright install --with-deps needs
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
