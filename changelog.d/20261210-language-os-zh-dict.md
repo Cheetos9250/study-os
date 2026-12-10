@@ -1,0 +1,1 @@
+- Language OS Chinese: new Dictionary page (CC-CEDICT, about 120,000 words) with pinyin, meanings and audio. The back of a Chinese flashcard links to it.
