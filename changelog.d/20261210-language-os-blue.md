@@ -1,0 +1,1 @@
+- Language OS has a blue theme and a blue parrot icon. Study OS stays pink.

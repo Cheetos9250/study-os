@@ -1,5 +1,9 @@
 /* Language OS in the Study OS Bento look (owner, 1 Dec 2026; matched to Study OS Today on 10 Dec 2026).
    Loaded after ../assets/study-bento.css. Colours come from its tokens, so light and dark follow Study OS. */
+/* Language OS is blue, Study OS stays pink (owner, 10 Dec 2026). Same selectors as study-bento.css, loaded later. */
+html:root:root:root{--a10:#1d63d8;--a10-ink:#ffffff;--a10-soft:#e0efff;--acc:#1d63d8;--acc-ink:#ffffff;--acc-t:#1957c0;--acc-soft:#e0efff;--hero-g:linear-gradient(140deg,#d6eaff,#e3f7fb)}
+@media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){--a10:#93c5fd;--a10-ink:#0b1c33;--a10-soft:#1b2a40;--acc:#93c5fd;--acc-ink:#0b1c33;--acc-t:#93c5fd;--acc-soft:#1b2a40;--hero-g:linear-gradient(140deg,#1b2a40,#10323d)}}
+html:root:root:root[data-theme="dark"]{--a10:#93c5fd;--a10-ink:#0b1c33;--a10-soft:#1b2a40;--acc:#93c5fd;--acc-ink:#0b1c33;--acc-t:#93c5fd;--acc-soft:#1b2a40;--hero-g:linear-gradient(140deg,#1b2a40,#10323d)}
 /* decorations off: kicker lines, sparkles, breadcrumb, date, music note, avatar, footer, study tips */
 .eyebrow,.topbar-date,#soundToggle,.avatar,.breadcrumb,.nav-section-label,.main-footer,.sidebar-footer,.floating-label,.section-kicker,.lesson-side>.panel+.panel{display:none!important}
 html body{padding-top:env(safe-area-inset-top)!important}
