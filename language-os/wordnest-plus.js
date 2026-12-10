@@ -278,7 +278,7 @@
   switch(a){
    case 'wn-panic':panicStart();return;
    case 'wn-panic-pick':panicPick(+el.dataset.k);return;
-   case 'wn-panic-exit':clearInterval(P.timer);ui.page=LANG==='zh'?'zhgames':'progress';render();return;
+   case 'wn-panic-exit':clearInterval(P.timer);ui.page='progress';render();return;
    case 'wn-weak':weakStart();return;
    case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();el.setAttribute('aria-pressed',String(!data.settings.hidePinyin));el.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');render();return;
    case 'wn-compare':compare(el.dataset.lang,el.dataset.a,el.dataset.b);return;

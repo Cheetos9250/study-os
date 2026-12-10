@@ -143,8 +143,7 @@
    +'<div class="u-cats" role="group" aria-label="Words"><button class="'+(G.miss?'':'on')+'" data-action="zg-miss" data-v="0" aria-pressed="'+!G.miss+'">All words</button><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="1" aria-pressed="'+G.miss+'">Only my mistakes ('+miss+')</button>'
    +'</div>'
    +'<p class="subheading">'+due+(due===1?' word':' words')+' due · due words come first, then new ones. A wrong answer brings the word back soon.</p>'
-   +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+'</div>'
-   +(window.WordNestZhMenuExtra?WordNestZhMenuExtra():'');
+   +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+'</div>';
  }
  function matchHTML(){
   const b=G.board,left=b.left.map(w=>{const on=b.sel===w.mid,done=b.done[w.mid],bad=b.flash&&b.flash[0]===w.mid;
@@ -196,17 +195,17 @@
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
-  const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'Chinese games';
-  const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'';
+  const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'Learn';
+  const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'<button class="btn btn-outline" data-page="studymerge">Flashcards</button>';
   let body;
   if(!deck())body='<div class="panel"><h3>Loading words…</h3></div>';
   else if(!m)body=menuHTML();
   else if(G.mode==='match')body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
   else body=G.i>=G.items.length?resultHTML():questionHTML();
-  return heading(title,m?m[3]:'Match, listen, tones, typing and speaking for '+words().length+' words',back)+body;
+  return heading(title,m?m[3]:'Play a game or open flashcards.',back)+body;
  }
  function paint(){
-  updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Games';
+  updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Learn';
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhgames'));
   document.getElementById('mainContent').innerHTML=html();
   const f=document.querySelector('[data-zg-form]');
@@ -266,9 +265,9 @@
  document.head.appendChild(css);
  // nav: "Games" next to Flashcards
  const navCards=document.querySelector('#sideNav [data-page=studymerge]');
- if(navCards){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhgames';b.innerHTML='<span class="nav-icon">🎮</span> Games';navCards.after(b);}
+ if(navCards){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhgames';b.innerHTML='<span class="nav-icon">🎮</span> Learn';navCards.after(b);}
  const mobCards=document.querySelector('.mobile-nav [data-page=studymerge]');
- if(mobCards){const b=document.createElement('button');b.dataset.page='zhgames';b.textContent='Games';mobCards.after(b);}
+ if(mobCards){const b=document.createElement('button');b.dataset.page='zhgames';b.textContent='Learn';mobCards.after(b);}
  const baseRender=render;
  render=function(){if(ui.page==='zhgames')return paint();return baseRender();};
  const baseHandle=handleAction;
