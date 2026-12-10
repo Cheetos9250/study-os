@@ -108,8 +108,11 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .wn-garden-row{grid-template-columns:1fr!important}
 
 /* ---- phone: bottom tab bar like Study OS ---- */
-.mobile-nav .lo-more{display:none}
-@media(max-width:1000px){.lo-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.path-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* English: four places only; the other pages open from Today and Learn */
+body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[data-page=progress],[data-page=studymerge]){display:none!important}
+.lo-link{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.lo-bento .lo-hero{grid-row:span 2}
+@media(max-width:1000px){.lo-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.lo-bento .lo-hero{grid-row:auto}.path-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:761px){body.wn-en .topbar{display:none!important}.content{padding-top:28px!important}.topbar .wn-hswitch{display:none!important}}
 @media(max-width:760px){
  .lo-bento{grid-auto-rows:minmax(104px,auto);gap:10px}
@@ -117,16 +120,11 @@ html body{padding-top:env(safe-area-inset-top)!important}
  .lo-hero{grid-row:auto;min-height:190px}
  .content{padding-bottom:110px!important}
  .content h1{font-size:28px!important}
- .mobile-nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:1000;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom))!important;background:var(--bg)!important;border:0!important;border-top:1px solid var(--line)!important;overflow:visible!important;height:auto!important}
+ .mobile-nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:1000;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom))!important;background:var(--bg)!important;border:0!important;border-top:1px solid var(--line)!important;overflow:visible!important;height:auto!important}
  .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--muted)!important;font:600 12px var(--ui)!important}
  .mobile-nav button::before{background:currentColor}
  .mobile-nav button.active{background:var(--a10)!important;color:var(--a10-ink)!important}
- .mobile-nav .lo-more{display:flex}
- .mobile-nav:not(.open) :is([data-page=review],[data-page=library],[data-page=progress],[data-page=settings]){display:none}
- .mobile-nav :is([data-page=review],[data-page=library],[data-page=progress],[data-page=settings]){order:-1}
- .mobile-nav [data-page=settings]{grid-column:span 2}
  body.wn-zh .mobile-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
- body.wn-zh .mobile-nav .lo-more{display:none}
  .toast-container{bottom:90px!important}
  #studyThemeBtn{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
