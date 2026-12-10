@@ -69,9 +69,11 @@
  const meaning=w=>w.th+(w.en&&w.en!==w.th?' · '+w.en:'');
  function srs(){return uReadSrs(deck());}
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
+ /* the filter is one chapter or one topic ("t:food") */
+ const inCat=(w,cat)=>cat==='all'||w.cat===cat||(cat.startsWith('t:')&&!!window.WordNestTopics&&'t:'+WordNestTopics.of(w.hz)===cat);
  function pool(mode){
   const s=srs().s,now=Date.now();
-  let all=words().filter(w=>G.cat==='all'||w.cat===G.cat);
+  let all=words().filter(w=>inCat(w,G.cat));
   if(G.miss)all=all.filter(w=>isMiss(s[w.mid]));
   if(mode==='tones'||mode==='type'||mode==='dictate')all=all.filter(w=>PY_OK.test(nfd(w.py)));
   const due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now),fresh=all.filter(w=>!s[w.mid]),rest=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)>now);
@@ -136,10 +138,17 @@
  const cleanZh=s=>String(s||'').replace(/[\s。，！？、.,!?]/g,'');
  window.WordNestHear=hear;
  /* ---------- screens ---------- */
+ function topicsHTML(all){
+  const T=window.WordNestTopics;
+  if(!T)return '';
+  const n={};for(const w of all){const t=T.of(w.hz);n[t]=(n[t]||0)+1;}
+  return '<div class="u-cats" role="group" aria-label="Topic">'+T.list.filter(t=>n[t[0]]).map(t=>'<button class="'+(G.cat==='t:'+t[0]?'on':'')+'" data-action="zg-cat" data-cat="t:'+t[0]+'">'+esc(t[1])+' ('+n[t[0]]+')</button>').join('')+'</div>';
+ }
  function menuHTML(){
   const d=deck(),all=words(),s=srs().s,now=Date.now(),due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).length,miss=all.filter(w=>isMiss(s[w.mid])).length;
   return '<div class="u-cats" role="group" aria-label="Chapter"><button class="'+(G.cat==='all'?'on':'')+'" data-action="zg-cat" data-cat="all">All ('+all.length+')</button>'
    +(d?d.cats.map(c=>'<button class="'+(G.cat===c[0]?'on':'')+'" data-action="zg-cat" data-cat="'+esc(c[0])+'">'+esc(c[1])+'</button>').join(''):'')+'</div>'
+   +topicsHTML(all)
    +'<div class="u-cats" role="group" aria-label="Words"><button class="'+(G.miss?'':'on')+'" data-action="zg-miss" data-v="0" aria-pressed="'+!G.miss+'">All words</button><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="1" aria-pressed="'+G.miss+'">Only my mistakes ('+miss+')</button>'
    +'</div>'
    +'<p class="subheading">'+due+(due===1?' word':' words')+' due · due words come first, then new ones. A wrong answer brings the word back soon.</p>'
@@ -272,7 +281,7 @@
  render=function(){if(ui.page==='zhgames')return paint();return baseRender();};
  const baseHandle=handleAction;
  handleAction=function(el){if(String(el.dataset.action||'').startsWith('zg-')&&act(el))return;return baseHandle(el);};
- window.WordNestZhGames={words,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
+ window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};
  if(want!==null){if(deck())open();else{let n=0;const t=setInterval(()=>{if(deck()||++n>40){clearInterval(t);open();}},250);}}
