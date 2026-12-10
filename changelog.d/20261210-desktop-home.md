@@ -1,0 +1,1 @@
+- Home on a computer: the top tiles sit in one row and the Pomodoro timer sits beside Today and Tasks, so there is much less scrolling.
