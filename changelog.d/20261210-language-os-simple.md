@@ -1,0 +1,1 @@
+- Language OS: simpler screens. Home shows only the review count, today's goal, streak and topics. The word garden and Panic review moved to My progress. Chinese games come first on their page. The word library shows 50 words at a time.

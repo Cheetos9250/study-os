@@ -82,6 +82,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .lo-tile small{color:var(--muted);font-size:13px;font-weight:600}
 .lo-tile b{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .lo-tile b i{font-size:14px;font-style:normal;font-weight:600;color:var(--muted);letter-spacing:0}
+.lo-side{grid-row:span 2}
 .lo-hero{grid-column:span 2;grid-row:span 2;background:var(--hero-g);padding:22px 24px;justify-content:center;align-items:flex-start}
 .lo-hero strong{font-size:clamp(72px,11vw,128px);line-height:1;letter-spacing:-.04em;color:var(--acc-t);font-variant-numeric:tabular-nums}
 .lo-hero p{margin:0 0 6px;font-weight:700;font-size:16px}
@@ -112,6 +113,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 @media(min-width:761px){body.wn-en .topbar{display:none!important}.content{padding-top:28px!important}.topbar .wn-hswitch{display:none!important}}
 @media(max-width:760px){
  .lo-bento{grid-auto-rows:minmax(104px,auto);gap:10px}
+ .lo-side{grid-row:auto}
  .lo-hero{grid-row:auto;min-height:190px}
  .content{padding-bottom:110px!important}
  .content h1{font-size:28px!important}

@@ -220,8 +220,8 @@
     if(g.mode==='sdict'){const el=root.querySelector('textarea#gameAnswer');if(el&&!el.dataset.wn){el.dataset.wn='1';el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el.form.requestSubmit();}});}}
    }
    if(ui.page==='learn'){const b=root.querySelector('[data-action="speak-example"][data-word]');if(b&&!root.querySelector('.wn-conf')){const w=getWord(b.dataset.word);const html=w&&window.WordNestConfuse.enLine(w);if(html)(b.closest('.lesson-actions')||b.parentElement).insertAdjacentHTML('afterend',html);}}
-   if(ui.page==='home'&&!root.querySelector('.wn-garden')){
-    const anchor=[...root.querySelectorAll('.section-header')].find(x=>/^topics/i.test(x.textContent.trim()));
+   if(ui.page==='progress'&&!root.querySelector('.wn-garden')){
+    const anchor=[...root.querySelectorAll('.section-header')].find(x=>/^your word collections/i.test(x.textContent.trim()));
     const html=gardenHTML()+heatHTML();if(anchor)anchor.insertAdjacentHTML('beforebegin',html);else root.insertAdjacentHTML('beforeend',html);}
    if(ui.page==='settings'&&!root.querySelector('#wnCsvIn'))root.insertAdjacentHTML('beforeend',csvPanel());
   }
@@ -278,7 +278,7 @@
   switch(a){
    case 'wn-panic':panicStart();return;
    case 'wn-panic-pick':panicPick(+el.dataset.k);return;
-   case 'wn-panic-exit':clearInterval(P.timer);ui.page=LANG==='zh'?'zhgames':'home';render();return;
+   case 'wn-panic-exit':clearInterval(P.timer);ui.page=LANG==='zh'?'zhgames':'progress';render();return;
    case 'wn-weak':weakStart();return;
    case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();el.setAttribute('aria-pressed',String(!data.settings.hidePinyin));el.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');render();return;
    case 'wn-compare':compare(el.dataset.lang,el.dataset.a,el.dataset.b);return;
