@@ -1,0 +1,1 @@
+- New browser-tab icons on the computer for Study OS (owl) and Language OS (macaw). The Home Screen icons on iPad and phone stay the same.
