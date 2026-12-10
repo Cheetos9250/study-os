@@ -1,0 +1,2 @@
+- Language OS iPad board: every stroke now shows on the computer, also wrong ones.
+- Language OS Write: a faint guide character to trace, with a button to hide it.
