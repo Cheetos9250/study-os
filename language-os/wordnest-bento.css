@@ -130,3 +130,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
  .toast-container{bottom:90px!important}
  #studyThemeBtn{bottom:calc(76px + env(safe-area-inset-bottom))!important}
 }
+
+/* dialogs sit above the phone tab bar and scroll when taller than the screen */
+.modal-layer:not([hidden]){z-index:1100}
+.modal-box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}

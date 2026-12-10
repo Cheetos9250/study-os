@@ -1,6 +1,8 @@
 /* Language OS English dictionary: tap a word (word library, or the first lesson step) to see its meanings,
    an example and the pronunciation, from the free dictionaryapi.dev (Wiktionary data, no key).
-   Only the tapped word is sent. Nothing is saved; looked-up words are kept in memory until the page closes. */
+   Adding a word: the Add form (also offered when a library search finds no such word) shows the meaning and
+   fills the example sentence. Only that one word is sent. Looked-up entries are kept in memory until the page
+   closes; nothing is saved unless the owner presses Save word. */
 'use strict';
 (function(){
  const API='https://api.dictionaryapi.dev/api/v2/entries/en/';
@@ -18,7 +20,16 @@
   }).filter(m=>m.defs.length).slice(0,3);
   return meanings.length?{phonetic,audio,meanings}:null;
  }
- if(typeof module==='object'&&module.exports){module.exports={parseEntry};return;}
+ function firstExample(entry){
+  const d=entry&&entry.meanings.flatMap(m=>m.defs).find(d=>d.example);
+  return d?d.example.slice(0,220):'';                            // 220 = the form's maxlength
+ }
+ /* the searched text, when it looks like an English word that is not in the list yet */
+ function newWord(query,words){
+  const q=String(query||'').trim().toLowerCase();
+  return /^[a-z][a-z' -]{0,63}[a-z]$/.test(q)&&!words.some(w=>w.en.toLowerCase()===q)?q:'';
+ }
+ if(typeof module==='object'&&module.exports){module.exports={parseEntry,firstExample,newWord};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='en')return;
  const cache=new Map();
  let current=null,opener=null;
@@ -32,19 +43,37 @@
   const box=document.getElementById('wnDictBody');
   if(box&&current===w.id)box.innerHTML=html;                     // closed, or another word opened meanwhile: ignore
  }
- async function lookUp(w){
-  const key=w.en.trim().toLowerCase();
-  if(cache.has(key)){show(w,cache.get(key).html);return;}
+ /* entry, or null when the dictionary does not know the word; throws when it cannot be reached */
+ async function fetchEntry(key){
+  if(cache.has(key))return cache.get(key);
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),10000);
   try{
    const res=await fetch(API+encodeURIComponent(key),{signal:ctrl.signal});
    if(!res.ok&&res.status!==404)throw Error('HTTP '+res.status);
    const entry=res.ok?parseEntry(await res.json()):null;
-   const hit={audio:entry?entry.audio:'',html:entry?body(entry):'<p>No dictionary entry for this word.</p>'};
-   cache.set(key,hit);show(w,hit.html);
-  }catch{show(w,'<p>Could not reach the dictionary. Check your connection and try again.</p>');}
-  finally{clearTimeout(timer);}
+   cache.set(key,entry);return entry;
+  }finally{clearTimeout(timer);}
  }
+ const NONE='<p>No dictionary entry for this word.</p>',OFFLINE='<p>Could not reach the dictionary. Check your connection and try again.</p>';
+ async function lookUp(w){
+  try{const entry=await fetchEntry(w.en.trim().toLowerCase());show(w,entry?body(entry):NONE);}
+  catch{show(w,OFFLINE);}
+ }
+ async function fillForm(input){
+  const key=input.value.trim().toLowerCase(),example=document.getElementById('newExample');
+  let box=document.getElementById('wnAddDict');
+  if(!box){box=document.createElement('div');box.id='wnAddDict';box.className='wide wn-dict-box';box.style.cssText='padding:4px 14px;border-radius:14px';box.setAttribute('aria-live','polite');input.form.insertBefore(box,input.form.querySelector('.modal-actions'));}
+  if(example.dataset.auto===example.value)example.value='';          // our own fill for the previous word
+  if(!key){box.innerHTML='';return;}
+  box.innerHTML='<p>Looking up…</p>';
+  let entry,html;
+  try{entry=await fetchEntry(key);html=entry?body(entry):NONE;}catch{html=OFFLINE;}
+  if(!box.isConnected||input.value.trim().toLowerCase()!==key)return; // closed, or the word changed meanwhile
+  box.innerHTML=html;
+  const text=firstExample(entry);
+  if(text&&!example.value){example.value=text;example.dataset.auto=text;}
+ }
+ document.addEventListener('change',e=>{if(e.target.id==='newWord')fillForm(e.target);});
  function open(w,from){
   current=w.id;opener=from;
   const m=document.getElementById('modalLayer');m.hidden=false;
@@ -63,9 +92,15 @@
  }
  const baseClose=closeModal;
  closeModal=function(){baseClose();current=null;if(opener&&opener.isConnected)opener.focus();opener=null;};
+ const baseRows=libraryRowsHTML;
+ libraryRowsHTML=function(){
+  const q=newWord(ui.libraryFilter,allWords());
+  return (q?'<button type="button" class="btn btn-primary" data-action="dict-add">+ Add “'+h(q)+'”</button>':'')+baseRows();
+ };
  const baseHandle=handleAction;
  handleAction=function(el){
   const a=el.dataset.action;
+  if(a==='dict-add'){const q=newWord(ui.libraryFilter,allWords());if(q){openModal();const i=document.getElementById('newWord');i.value=q;fillForm(i);document.getElementById('newThai').focus();}return;}
   if(a==='dict'||a==='dict-play'){const w=getWord(el.dataset.word);if(w)(a==='dict'?open(w,el):play(w));return;}
   return baseHandle(el);
  };
