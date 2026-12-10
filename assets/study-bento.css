@@ -327,3 +327,29 @@ html body #tab-prac #qBody:has(>.qcard+.cells){display:grid!important;grid-templ
 .page>main>.top>.pomo{grid-column:2;grid-row:1/span 12;margin-top:12px}
 .page>main:has(>.top)>h2{margin-top:20px!important}
 }
+/* Computer, other pages (owner, 10 Dec 2026): use two columns where a page was one long column. */
+@media screen and (min-width:1280px){
+/* calendar: month left, exam schedule right, timetable full width below */
+.page>main:has(>#ttBox){display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+.page>main:has(>#ttBox)>*{grid-column:1/-1;min-width:0}
+.page>main:has(>#ttBox)>section[aria-label="Month"]{grid-column:1;grid-row:1/span 2}
+.page>main:has(>#ttBox)>h2:not(#ttH){grid-column:2;grid-row:1;margin-top:20px!important}
+.page>main:has(>#ttBox)>section[aria-label="Exam schedule"]{grid-column:2;grid-row:2}
+/* grades: courses side by side */
+.page #courses:has(>:nth-child(2)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+/* stats: charts in pairs */
+.page>main:has(>section[aria-labelledby="qh"]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.page>main:has(>section[aria-labelledby="qh"])>*{min-width:0}
+.page>main:has(>section[aria-labelledby="qh"])>:is(.tf,h2,h2~section){grid-column:1/-1;justify-self:start}
+.page>main:has(>section[aria-labelledby="qh"])>h2~section{justify-self:stretch}
+/* mock exam setup: your own mock left, exam-guide mock right */
+.page #app:has(>#gpanel){display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:12px;align-items:start}
+.page #app:has(>#gpanel)>*{grid-column:1/-1;min-width:0}
+.page #app>#gpanel{grid-column:2;grid-row:1;margin-top:0}
+.page #app>#gpanel+.panel{grid-column:1;grid-row:1;margin-top:0}
+/* mistakes: subjects side by side */
+.page:has(#subs) #app:has(>section.panel~section.panel){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.page:has(#subs) #app>:not(section){grid-column:1/-1}
+/* course summary: as wide as practice */
+html body .wrap:has(>#tab-sum:not([hidden])){max-width:1180px}
+}
