@@ -11,7 +11,7 @@ test('Study OS pages expose the shared browser and iOS icons',()=>{
 });
 test('icons contain valid local SVG, ICO and 180px PNG assets',()=>{
   const svg=fs.readFileSync(path.join(root,'assets/favicon.svg'),'utf8');
-  assert.match(svg,/viewBox="0 0 64 64"/);assert.doesNotMatch(svg,/<script|foreignObject|href=|https?:\/\/(?!www.w3.org)/i);
+  assert.match(svg,/viewBox="0 0 64 64"/);assert.doesNotMatch(svg,/<script|foreignObject|href=(?!"data:image\/png;base64,)|https?:\/\/(?!www.w3.org)/i);
   const ico=fs.readFileSync(path.join(root,'assets/favicon.ico'));
   assert.equal(ico.readUInt16LE(0),0);assert.equal(ico.readUInt16LE(2),1);assert.equal(ico.readUInt16LE(4),3);
   const png=fs.readFileSync(path.join(root,'assets/apple-touch-icon.png'));

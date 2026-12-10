@@ -1,0 +1,1 @@
+- New app icons for Study OS (owl) and Language OS (macaw). To see them on the Home Screen, remove the app and add it again.
