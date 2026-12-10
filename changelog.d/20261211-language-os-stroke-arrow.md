@@ -1,1 +1,2 @@
 - Language OS iPad board: a blue arrow shows where the next stroke starts and which way it goes.
+- Language OS iPad board: stroke order numbers on the guide character.
