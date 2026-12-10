@@ -42,3 +42,18 @@ test('the board needs the key, keeps only recent strokes and refuses bad input',
  const {events,seq}=await (await req('GET','/board?after=0')).json();
  assert.equal(events.length,40);assert.equal(seq,45);
 });
+
+test('a computer signed in with a session token can read the board, without a storage write per poll',async()=>{
+ const stores=new Map();let writes=0;
+ const env={PROGRESS_CAS_ENABLED:'true',PROGRESS_SYNC_KEY:KEY,PROD_PROGRESS_DO:{idFromName:s=>s,get(id){
+  if(!stores.has(id)){const d=new Map();stores.set(id,new ProductionProgressDO({storage:{kv:{get:k=>structuredClone(d.get(k)),put:(k,v)=>{writes++;d.set(k,structuredClone(v));}}}}));}
+  return stores.get(id);
+ }}};
+ const req=(method,path,headers={},body)=>entry.fetch(new Request(HOST+path,{method,headers:{Origin:ORIGIN,...headers},body:body&&JSON.stringify(body)}),env);
+ const {code,poll}=await (await req('POST','/pair/start')).json();
+ assert.equal((await req('POST','/pair/approve',{'X-Sync-Key':KEY},{code})).status,200);
+ const {token}=await (await req('POST','/pair/poll',{'X-Pair-Poll':poll})).json();
+ const before=writes;
+ for(let i=0;i<3;i++)assert.equal((await req('GET','/board?after=0',{'X-Sync-Key':token})).status,200);
+ assert.equal(writes,before);
+});

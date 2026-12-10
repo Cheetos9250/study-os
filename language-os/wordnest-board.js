@@ -17,7 +17,7 @@
  }
  if(typeof module==='object'&&module.exports){module.exports={unit,thin};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh')return;
- const isPad=navigator.maxTouchPoints>1;
+ const isPad=!matchMedia('(hover:hover) and (pointer:fine)').matches;   // a touch laptop has a mouse: it listens
  let page=null,listening=false,note='';
  async function call(path,body){
   const c=window.StudyCloud&&await StudyCloud.creds();
@@ -67,11 +67,14 @@
   const size=cv.clientWidth,dpr=window.devicePixelRatio||1;
   cv.width=cv.height=size*dpr;ctx.scale(dpr,dpr);
   ctx.lineWidth=Math.max(8,size/40);ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(cv).color;
-  let points=null,queue=Promise.resolve();
+  let points=null,pen=false,queue=Promise.resolve();
   const send=body=>{queue=queue.then(()=>call('/board',body)).then(()=>{status.textContent='Sent ✓';},e=>{status.textContent=e.message;});};
   const clear=()=>ctx.clearRect(0,0,size,size);
   const at=e=>unit(e.clientX,e.clientY,cv.getBoundingClientRect());
-  cv.onpointerdown=e=>{if(points)return;e.preventDefault();cv.setPointerCapture(e.pointerId);points=[at(e)];points.id=e.pointerId;};
+  cv.onpointerdown=e=>{
+   if(e.pointerType==='pen'){pen=true;if(points&&points.type==='touch'){points=null;clear();}}   // palm landed first
+   if(points||(pen&&e.pointerType==='touch'))return;e.preventDefault();cv.setPointerCapture(e.pointerId);points=[at(e)];points.id=e.pointerId;points.type=e.pointerType;
+  };
   cv.onpointermove=e=>{
    if(!points||e.pointerId!==points.id)return;
    const a=points[points.length-1],b=at(e);points.push(b);

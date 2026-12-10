@@ -146,7 +146,8 @@ export class ProductionProgressDO {
   // No await below this line: synchronous kv get + put is atomic in a SQLite-backed Durable Object.
   const pairs=this.ctx.storage.kv.get('pairs')||{},sess=this.ctx.storage.kv.get('sessions')||{};
   for(const c of Object.keys(pairs))if(pairs[c].exp<now)delete pairs[c];
-  for(const h of Object.keys(sess))if(sess[h]<now)delete sess[h];
+  let expired=false;
+  for(const h of Object.keys(sess))if(sess[h]<now){delete sess[h];expired=true;}
   const save=()=>{this.ctx.storage.kv.put('pairs',pairs);this.ctx.storage.kv.put('sessions',sess);};
   if(op==='start'){
    if(Object.keys(pairs).length>=MAX_PAIRS){save();return json({error:'Too many sign-in requests, try again in a few minutes'},429);}
@@ -177,7 +178,8 @@ export class ProductionProgressDO {
   }
   // iPad popup (owner, 30 Nov 2026): a key holder sees codes still waiting, so it can approve with one tap.
   if(op==='pending'){save();return json({pending:Object.keys(pairs).filter(c=>!pairs[c].token).map(c=>({code:c,expires:pairs[c].exp}))},200);}
-  if(op==='check'){save();return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
+  if(op==='check'){if(expired)save();               // runs on every request (the drawing board polls), so write only when needed
+   return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
   if(op==='logout'){delete sess[tokenHash];save();return json({ok:true},200);}
   if(op==='revoke'){const n=Object.keys(sess).length;for(const h of Object.keys(sess))delete sess[h];save();return json({ok:true,revoked:n},200);}
   return json({error:'Unknown endpoint'},404);
