@@ -94,6 +94,7 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 ## Overview
 
 - White ground, soft blue-grey tiles, 22px corners, 1px hairlines (`--line`). No shadows (the clean pass removes them everywhere).
+- **Language OS uses a blue accent** instead (owner, 10 Dec 2026), set at the top of `language-os/wordnest-bento.css`.
 - **One pink accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use soft blue (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
 - Light and dark: dark follows the system unless the theme menu sets `data-theme`. Theme choices are Auto / Dark / Light. **Warm paper was removed** (#293): a saved `warm` reads as Auto (`scripts/study-theme.js`).
