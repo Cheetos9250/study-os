@@ -1,0 +1,1 @@
+- Language OS iPad board: the character you are writing now shows faintly on the iPad too.

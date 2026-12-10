@@ -57,3 +57,15 @@ test('a computer signed in with a session token can read the board, without a st
  for(let i=0;i<3;i++)assert.equal((await req('GET','/board?after=0',{'X-Sync-Key':token})).status,200);
  assert.equal(writes,before);
 });
+
+test('the computer sets the guide character; it is kept apart from the strokes',async()=>{
+ const {req,writes}=fixture();
+ const read=async()=>(await req('GET','/board?after=0')).json();
+ assert.equal((await read()).guide,'');
+ assert.equal((await req('POST','/board',{guide:'国'})).status,200);
+ assert.deepEqual([(await read()).guide,(await read()).events,(await read()).seq],['国',[],0]);
+ assert.equal((await req('POST','/board',{guide:''})).status,200);
+ assert.equal((await read()).guide,'');
+ for(const bad of ['国家','a','<'])assert.equal((await req('POST','/board',{guide:bad})).status,400,bad);
+ assert.deepEqual(writes,[]);
+});
