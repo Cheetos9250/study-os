@@ -69,3 +69,11 @@ test('the computer sets the guide character; it is kept apart from the strokes',
  for(const bad of ['国家','a','<'])assert.equal((await req('POST','/board',{guide:bad})).status,400,bad);
  assert.deepEqual(writes,[]);
 });
+
+test('the next stroke number travels with the guide; nonsense becomes 0',async()=>{
+ const {req}=fixture();
+ for(const [sent,got] of [[3,3],[-1,0],['2',0],[500,0]]){
+  await req('POST','/board',{guide:'话',at:sent});
+  assert.equal((await (await req('GET','/board?after=0')).json()).at,got,String(sent));
+ }
+});

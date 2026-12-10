@@ -15,7 +15,16 @@
   if(p.length<=max)return p;
   return Array.from({length:max},(_,i)=>p[Math.round(i*(p.length-1)/(max-1))]);
  }
- if(typeof module==='object'&&module.exports){module.exports={unit,thin};return;}
+ /* arrow head at the end of a stroke, pointing the way the pen moves */
+ function head(way,size=80){
+  const [x,y]=way[way.length-1];
+  let i=way.length-2;
+  while(i>0&&Math.hypot(x-way[i][0],y-way[i][1])<40)i--;
+  const a=Math.atan2(y-way[i][1],x-way[i][0]);
+  const point=(turn,r)=>[Math.round(x+r*Math.cos(a+turn)),Math.round(y+r*Math.sin(a+turn))];
+  return [point(0,size*.7),point(2.4,size),point(-2.4,size)];
+ }
+ if(typeof module==='object'&&module.exports){module.exports={unit,thin,head};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh')return;
  const isPad=!matchMedia('(hover:hover) and (pointer:fine)').matches;   // a touch laptop has a mouse: it listens
  let page=null,listening=false,note='';
@@ -50,7 +59,7 @@
      say('Ready. On the iPad open Write → Use as drawing board.');
      for(const e of events){last=Date.now();if(e.next)page.next();else if(e.p)page.stroke(e.p);}
      const want=page.guide();                                   // tell the iPad which character to show
-     if(typeof d.guide==='string'&&d.guide!==want)await call('/board',{guide:want});
+     if(typeof d.guide==='string'&&(d.guide!==want.guide||(typeof d.at==='number'&&d.at!==want.at)))await call('/board',want);
     }catch(e){say(e.message);if(!/connection|answer/.test(e.message))break;}
     if(Date.now()-last>IDLE){say('Stopped after 10 quiet minutes.');break;}
    }
@@ -60,10 +69,14 @@
  }
  /* iPad side */
  /* same placement as the writer on the computer: 12px padding in its 320px box */
- function showGuide(svg,strokes){
+ function showGuide(svg,data,at){
   const pad=1024*12/(320-24);
   svg.setAttribute('viewBox',[-pad,-pad,1024+2*pad,1024+2*pad].join(' '));
-  svg.replaceChildren(...strokes.map(d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('transform','translate(0 900) scale(1 -1)');return p;}));
+  const shape=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);e.setAttribute('transform','translate(0 900) scale(1 -1)');return e;};
+  const parts=(data?data.strokes:[]).map(d=>shape('path',{d}));
+  const way=data&&data.medians[at];                              // arrow along the next stroke: dot = start
+  if(way)parts.push(shape('polyline',{class:'zb-way',points:way.join(' ')}),shape('circle',{class:'zb-dot',cx:way[0][0],cy:way[0][1],r:34}),shape('polygon',{class:'zb-dot',points:head(way).join(' ')}));
+  svg.replaceChildren(...parts);
  }
  function openPad(){
   const el=document.createElement('div');
@@ -96,18 +109,21 @@
   };
   /* the computer's current character, drawn faintly under the pen; a new one clears the ink */
   (async()=>{
-   let shown='';
+   let shown='',data=null,at=-1;
    while(el.isConnected){
     if(!document.hidden&&Date.now()-active<IDLE){
      try{
-      const want=(await call('/board?after='+Number.MAX_SAFE_INTEGER)).guide||'';
-      if(want!==shown){
-       const strokes=want?(await (await fetch('../data/hanzi/'+want.codePointAt(0).toString(16)+'.json')).json()).strokes:[];
-       shown=want;active=Date.now();clear();showGuide(el.querySelector('.zb-sq svg'),strokes);
+      const d=await call('/board?after='+Number.MAX_SAFE_INTEGER),want=d.guide||'',next=typeof d.at==='number'?d.at:-1;   // no "at": older server, no arrow
+      if(want!==shown||next!==at){
+       if(want!==shown){
+        data=want?await (await fetch('../data/hanzi/'+want.codePointAt(0).toString(16)+'.json')).json():null;
+        shown=want;clear();
+       }
+       at=next;active=Date.now();showGuide(el.querySelector('.zb-sq svg'),data,at);
       }
      }catch{}                                                  // the next round tries again
     }
-    await new Promise(ok=>setTimeout(ok,1000));
+    await new Promise(ok=>setTimeout(ok,700));
    }
   })();
   el.onclick=e=>{
@@ -124,6 +140,7 @@
   +'.zb-pad p{color:var(--muted);margin:0}.zb-sq{position:relative;width:min(92vw,calc(100dvh - 190px));aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r,22px);'
   +'background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}'
   +'.zb-sq svg,.zb-sq canvas{position:absolute;inset:0;width:100%;height:100%}.zb-sq svg{fill:rgba(128,128,145,.3);pointer-events:none}.zb-sq canvas{color:var(--text);touch-action:none}'
+  +'.zb-sq .zb-way{fill:none;stroke:#1c7cff;stroke-width:22;stroke-linecap:round;stroke-linejoin:round}.zb-sq .zb-dot{fill:#1c7cff}'
   +'.zb-pad .pill-row{justify-content:center;flex-wrap:wrap}';
  document.head.appendChild(css);
  document.addEventListener('click',e=>{

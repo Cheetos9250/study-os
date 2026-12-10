@@ -1,0 +1,1 @@
+- Language OS iPad board: a blue arrow shows where the next stroke starts and which way it goes.

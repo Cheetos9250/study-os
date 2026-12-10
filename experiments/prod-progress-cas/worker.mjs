@@ -201,7 +201,7 @@ export class ProductionProgressDO {
   const b=this.strokes||(this.strokes={epoch:crypto.randomUUID(),seq:0,list:[]});
   if(request.method==='GET'){
    const after=Number(new URL(request.url).searchParams.get('after'));
-   return json({epoch:b.epoch,seq:b.seq,guide:b.guide||'',events:b.list.filter(e=>e.n>after)},200);
+   return json({epoch:b.epoch,seq:b.seq,guide:b.guide||'',at:b.at||0,events:b.list.filter(e=>e.n>after)},200);
   }
   const raw=await request.text();
   if(raw.length>MAX_BOARD_BYTES)return json({error:'Payload too large'},413);
@@ -209,7 +209,7 @@ export class ProductionProgressDO {
   const event=cleanBoardEvent(body);
   if(!event)return json({error:'Bad stroke'},400);
   // the character the computer is asking for: the iPad shows it faintly. Kept apart from the strokes.
-  if('guide' in event){b.guide=event.guide;return json({ok:true,seq:b.seq},200);}
+  if('guide' in event){b.guide=event.guide;b.at=event.at;return json({ok:true,seq:b.seq},200);}
   b.list.push({n:++b.seq,...event});
   if(b.list.length>40)b.list.shift();
   return json({ok:true,seq:b.seq},200);
@@ -257,7 +257,7 @@ const MAX_BOARD_BYTES=8192;
 /* {next:true}, {guide:'' or one Chinese character} or {p:[[x,y],…]} with 2–300 points inside the unit square */
 function cleanBoardEvent(v){
  if(v&&v.next===true)return {next:true};
- if(v&&typeof v.guide==='string'&&/^\p{Script=Han}?$/u.test(v.guide))return {guide:v.guide};
+ if(v&&typeof v.guide==='string'&&/^\p{Script=Han}?$/u.test(v.guide))return {guide:v.guide,at:Number.isInteger(v.at)&&v.at>=0&&v.at<100?v.at:0};   // at: the stroke to write next
  const p=v&&v.p;
  const unit=n=>typeof n==='number'&&n>=0&&n<=1;
  if(!Array.isArray(p)||p.length<2||p.length>300||!p.every(q=>Array.isArray(q)&&q.length===2&&unit(q[0])&&unit(q[1])))return null;
