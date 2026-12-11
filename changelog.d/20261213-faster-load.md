@@ -1,0 +1,1 @@
+Language OS: faster start. The page is shown as soon as the decks arrive; the old verified-words and quiz files load afterwards, files are revalidated instead of re-downloaded, and the old Notion word list is no longer downloaded at every start (Settings → Refresh still works).
