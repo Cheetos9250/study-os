@@ -19,7 +19,13 @@
    return {cat,name:(names&&names[cat])||cat,nodes,total:list.length,done:nodes.reduce((a,n)=>a+n.done,0)};
   });
  }
- if(typeof module==='object'&&module.exports){module.exports={units,SIZE};return;}
+ /* XP and daily quests (owner, 13 Dec 2026, Duolingo style). Nothing is stored: both are worked out from the answers the app already keeps per day
+    (answered, correct). A right answer is worth 2 XP, a wrong one 1 XP, so a 10-question lesson is 10 to 20 XP. */
+ const xpOf=d=>{const a=Number(d&&d.answered)||0,c=Math.min(a,Number(d&&d.correct)||0);return c*2+(a-c);};
+ const xpTotal=days=>Object.values(days||{}).reduce((s,d)=>s+xpOf(d),0);
+ const QUESTS=[['Earn 20 XP',d=>xpOf(d),20],['Get 10 answers right',d=>Math.min(Number(d.correct)||0,10),10],['Answer 25 questions',d=>Math.min(Number(d.answered)||0,25),25]];
+ const quests=d=>QUESTS.map(([text,f,goal])=>{const n=Math.min(goal,f(d||{}));return{text,n,goal,done:n>=goal};});
+ if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests};return;}
  if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
  const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
  /* Chinese order (owner, 13 Dec 2026): HSK 1, then 2, then 3, each cut into topics (people, food, time …) so every topic has its own
@@ -59,11 +65,13 @@
   const due=deck?uStats(deck).due:0;
   const stats='<div class="dp-stats"><span class="dp-chip">'+a.flag+'</span>'
    +'<button type="button" class="dp-chip" data-page="progress" aria-label="Streak '+streakCount()+' days">'+ico('1f525')+' <b>'+streakCount()+'</b></button>'
+   +'<span class="dp-chip" aria-label="'+xpTotal(data.days)+' XP in total">'+ico('26a1')+' <b>'+xpTotal(data.days)+'</b></span>'
    +'<span class="dp-chip dp-goal" style="--p:'+Math.min(100,done/goal*100)+'%" aria-label="Today '+Math.min(done,goal)+' of '+goal+'"><i></i><b>'+Math.min(done,goal)+'/'+goal+'</b></span>'
    +(due?'<button type="button" class="dp-chip dp-due" data-page="studymerge">↻ <b>'+due+'</b> due</button>':'')+'</div>';
   const pct=Math.min(100,Math.round(done/goal*100));
   const side='<aside class="dp-side">'+stats
    +'<section class="dp-card"><h3>Daily goal</h3><p>Answer '+goal+' words today</p><div class="dp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(done,goal)+'"><i style="width:'+pct+'%"></i><b>'+Math.min(done,goal)+' / '+goal+'</b><span aria-hidden="true">'+ico('1f381',34)+'</span></div></section>'
+   +'<section class="dp-card"><h3>Daily quests</h3>'+quests(dayData()).map(q=>'<div class="dp-q'+(q.done?' dp-qd':'')+'"><p>'+(q.done?'✓ ':'')+q.text+'</p><div class="dp-meter dp-qm" role="progressbar" aria-valuemin="0" aria-valuemax="'+q.goal+'" aria-valuenow="'+q.n+'"><i style="width:'+Math.round(q.n/q.goal*100)+'%"></i><b>'+q.n+' / '+q.goal+'</b></div></div>').join('')+'</section>'
    +'<section class="dp-card"><h3>Review</h3><p>'+(due?due+' card'+(due===1?' is':'s are')+' ready to review':'Nothing to review right now')+'</p>'+(due?'<button type="button" class="btn btn-primary" data-page="studymerge">Review now</button>':'')+'</section>'
    +(zh()?'<section class="dp-card"><h3>HSK 3 plan</h3><p>Your path to test day</p><button type="button" class="btn btn-outline" data-action="zp-open">Open the plan</button></section>':'')+'</aside>';
   let n=0;
@@ -88,6 +96,7 @@
   +'@media(min-width:1100px){.dp{display:grid;grid-template-columns:minmax(0,620px) 340px;gap:44px;justify-content:center;align-items:start}.dp-main{margin:0;width:100%}.dp-top{display:none}.dp-side{display:block;position:sticky;top:20px}.dp-side .dp-stats{justify-content:space-between;margin:0 0 18px}}'
   +'.dp-card{margin:0 0 16px;padding:18px 20px;border:2px solid var(--line);border-radius:20px;background:var(--panel,var(--white))}.dp-card h3{margin:0 0 6px;font-size:20px}.dp-card p{margin:0 0 12px;color:var(--text);font-weight:700}'
   +'.dp-meter{position:relative;display:flex;align-items:center;height:28px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,var(--panel));overflow:visible}.dp-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#58b80f;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}.dp-meter b{position:relative;margin:0 auto;font-size:14px}.dp-meter span{position:absolute;right:-6px;display:flex}.dp-ico{display:block}'
+  +'.dp-q{margin:0 0 12px}.dp-q p{margin:0 0 6px}.dp-qm{height:22px}.dp-qm b{font-size:13px}.dp-qd p{color:#58b80f}'
   +'.dp-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:2px 0 14px}'
   +'.dp .dp-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--panel,var(--white));color:var(--text);font:inherit;font-size:16px;font-weight:800}'
   +'.dp button.dp-chip{cursor:pointer}.dp button.dp-chip:active{transform:translateY(3px);border-bottom-width:2px}'

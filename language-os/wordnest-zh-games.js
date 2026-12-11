@@ -241,7 +241,7 @@
   const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<p class="zg-xp"><b>+'+(G.score*2+(total-G.score))+' XP</b></p>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
