@@ -22,9 +22,26 @@
  if(typeof module==='object'&&module.exports){module.exports={units,SIZE};return;}
  if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
  const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
+ /* Chinese order (owner, 13 Dec 2026): HSK 1, then 2, then 3, each cut into topics (people, food, time …) so every topic has its own
+    unit; the book lessons come after. A word keeps its id; only the chapter key changes to e.g. "h1:food". */
+ const LEVEL=/^h([123])$/;
+ function zhWords(){
+  const T=window.WordNestTopics,all=ZG.words();
+  if(!T)return all;
+  const topic=id=>T.list.findIndex(t=>t[0]===id);
+  const rank=(w,i)=>{const m=LEVEL.exec(w.cat);return m?+m[1]*100+topic(T.of(w.hz)):1000+i;};
+  return all.map((w,i)=>({w:LEVEL.test(w.cat)?Object.assign({},w,{cat:w.cat+':'+T.of(w.hz)}):w,r:rank(w,i),i}))
+   .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.w);
+ }
+ function zhNames(){
+  const names=Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]]));
+  const T=window.WordNestTopics;
+  if(T)for(const lv of [1,2,3])for(const t of T.list)names['h'+lv+':'+t[0]]='HSK '+lv+' · '+t[1];
+  return names;
+ }
  /* what each language provides: its words, which are studied, chapter names, and how to play a lesson */
  const A={
-  zh:{flag:'<b>中文</b>',words:()=>ZG.words(),seen:()=>ZG.srs().s,names:()=>Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]])),
+  zh:{flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
    play(l){ZG.state.miss=false;ZG.start('meaning',l.words);if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
