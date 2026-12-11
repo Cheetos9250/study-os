@@ -63,10 +63,10 @@
   return d.cards.map(x=>{
    const py=(Array.isArray(x[7])&&x[7][1])||((/\*\*([^*]+)\*\*/.exec(x[2]||'')||[])[1])||'';
    const lines=String(x[5]||x[2]||'').replace(/\*\*/g,'').split('\n').map(s=>s.trim()).filter(Boolean);
-   return {cat:x[0],hz:String(x[1]||''),py:String(py).trim(),th:lines[0]||'',en:lines[1]||'',mid:x[4]};
-  }).filter(w=>w.hz&&w.py&&w.th);
+   return {cat:x[0],hz:String(x[1]||''),py:String(py).trim(),en:lines[0]||'',mid:x[4]};
+  }).filter(w=>w.hz&&w.py&&w.en);
  }
- const meaning=w=>w.th+(w.en&&w.en!==w.th?' · '+w.en:'');
+ const meaning=w=>w.en;
  function srs(){return uReadSrs(deck());}
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
  /* the filter is one chapter or one topic ("t:food") */
@@ -112,7 +112,8 @@
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
-   const pick=list.slice(0,PAIRS);
+   /* two tiles with the same text would make one of them "wrong" for no visible reason */
+   const seen=new Set(),pick=list.filter(w=>!seen.has(meaning(w))&&seen.add(meaning(w))).slice(0,PAIRS);
    G.board={left:shuffle(pick),right:shuffle(pick),sel:null,done:{},wrong:{},flash:null};
    G.items=pick;
   }else{

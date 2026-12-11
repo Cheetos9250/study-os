@@ -22,13 +22,13 @@
   });
  }
  const plain=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f\s]/g,'').toLowerCase();
- /* deck words matching characters, pinyin (tones optional) or a Thai / English meaning */
+ /* deck words matching characters, pinyin (tones optional) or an English meaning */
  function deckMatches(query,words){
   const q=query.trim().toLowerCase();
   if(!q)return [];
   if(HAN.test(q))return words.filter(w=>w.hz.includes(q)||(q.includes(w.hz)&&w.hz.length>1)).slice(0,MAX);
   const p=plain(q);
-  return words.filter(w=>plain(w.py).startsWith(p)||(q.length>1&&(w.th+' '+w.en).toLowerCase().includes(q))).slice(0,MAX);
+  return words.filter(w=>plain(w.py).startsWith(p)||(q.length>1&&w.en.toLowerCase().includes(q))).slice(0,MAX);
  }
  if(typeof module==='object'&&module.exports){module.exports={SHARDS,shard,toneMarks,deckMatches};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh'||!window.WordNestZhGames)return;

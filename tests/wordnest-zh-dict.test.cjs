@@ -17,12 +17,12 @@ test('every word sits in the shard the page will ask for',()=>{
 });
 
 test('deckMatches finds cards by characters, pinyin without tones, and meaning',()=>{
- const words=[{hz:'学习',py:'xué xí',th:'เรียน',en:'to study'},{hz:'书',py:'shū',th:'หนังสือ',en:'book'}];
+ const words=[{hz:'学习',py:'xué xí',en:'to study'},{hz:'书',py:'shū',en:'book'}];
  const hz=q=>D.deckMatches(q,words).map(w=>w.hz);
  assert.deepEqual(hz('学'),['学习']);
  assert.deepEqual(hz('xuexi'),['学习']);
  assert.deepEqual(hz('book'),['书']);
- assert.deepEqual(hz('หนังสือ'),['书']);
+ assert.deepEqual(hz('study'),['学习']);
  assert.deepEqual(hz(''),[]);
 });
 
