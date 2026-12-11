@@ -183,6 +183,8 @@
       if (value.awake !== undefined && typeof value.awake !== "boolean") dkBad();
       if (value.pages !== undefined && (!Array.isArray(value.pages) || value.pages.length > 8 ||
           !value.pages.every(function (id) { return ["home", "air", "cal", "study", "wx", "tasks", "week", "prog"].indexOf(id) >= 0; }))) dkBad();
+    } else if (key === "studyos.hskplan.v1") {
+      if (typeof value.exam !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.exam)) throw new Error("Invalid HSK plan test date");
     } else if (key === "studyos.excel.v1") {
       if ((value.done !== undefined && !object(value.done)) || (value.ans !== undefined && !object(value.ans)))
         throw new Error("Invalid Excel lesson progress");
