@@ -190,7 +190,7 @@
  }
  function matchHTML(){
   const b=G.board,left=b.left.map(w=>{const on=b.sel===w.mid,done=b.done[w.mid],bad=b.flash&&b.flash[0]===w.mid;
-    return '<button class="u-option zg-tile zg-hz'+(done?' right':bad?' wrong':on?' zg-on':'')+'" data-action="zg-left" data-id="'+esc(w.mid)+'" '+(done?'disabled':'')+' aria-pressed="'+on+'" lang="zh">'+esc(w.hz)+'</button>';}).join('');
+    return '<button class="u-option zg-tile zg-hz'+(done?' right':bad?' wrong':on?' zg-on':'')+'" data-action="zg-left" data-id="'+esc(w.mid)+'" '+(done?'disabled':'')+' aria-pressed="'+on+'" lang="zh">'+esc(w.hz)+'<small class="zg-opy">'+esc(w.py)+'</small></button>';}).join('');
   const right=b.right.map(w=>{const done=b.done[w.mid],bad=b.flash&&b.flash[1]===w.mid;
     return '<button class="u-option zg-tile'+(done?' right':bad?' wrong':'')+'" data-action="zg-right" data-id="'+esc(w.mid)+'" '+(done?'disabled':'')+'>'+esc(meaning(w))+'</button>';}).join('');
   const n=Object.keys(b.done).length;
@@ -226,8 +226,9 @@
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
    :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button>'+(G.mode==='meaning'&&found?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
+  const py=G.mode==='listen'?Object.fromEntries(words().map(x=>[x.hz,x.py])):{};                      // listen answers are characters: show their pinyin
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
-   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+'</button>';}).join('');
+   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+(G.mode==='listen'&&py[o]?' <small class="zg-opy">'+esc(py[o])+'</small>':'')+'</button>';}).join('');
   return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  function resultHTML(){
