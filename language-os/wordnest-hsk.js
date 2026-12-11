@@ -1,4 +1,4 @@
-/* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai, English]; only English is shown)
+/* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai (may be empty), English, topic guess (optional)]; only English is shown)
    added to the Chinese deck as chapters "HSK 1"–"HSK 3", so flashcards, games and the dictionary use them.
    Only words the lesson chapters do not already have. Card ids are "hsk-<characters>": never change them,
    review progress (zh-vocab-v1-srs) hangs on them. */
@@ -23,7 +23,7 @@
   const d=baseDeck(key);
   return d&&d.key==='zh'&&rows?merge(d,rows):d;
  };
- fetch('./hsk-cards.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
-  .then(j=>{rows=j;render();})
+ fetch('./hsk-cards.json?v=3').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+  .then(j=>{rows=j;if(window.WordNestTopics)for(const r of j)if(r[5])WordNestTopics.hint(r[1],r[5]);render();})
   .catch(()=>toast('Could not load the HSK words'));
 })();

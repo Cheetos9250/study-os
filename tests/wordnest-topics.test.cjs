@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path');
 const T=require('../language-os/wordnest-topics.js');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+const hsk=JSON.parse(read('language-os/hsk-cards.json'));for(const r of hsk)if(r[5])T.hint(r[1],r[5]);
 const words=[...new Set(JSON.parse(read('language-os/study-decks.json')).decks.find(d=>d.key==='zh').cards.map(c=>c[1])
  .concat(JSON.parse(read('language-os/hsk-cards.json')).map(r=>r[1])))];
 

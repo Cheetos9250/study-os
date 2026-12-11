@@ -8,7 +8,7 @@ test('every HSK row has a level, characters, pinyin, Thai and English, once',()=
  for(const r of rows){
   assert.ok([1,2,3].includes(r[0]),r[1]);
   assert.match(r[1],/^\p{Script=Han}+$/u);
-  assert.match(r[3],/[\u0e00-\u0e7f]/,r[1]);
+  assert.ok(r[3]===''||/[\u0e00-\u0e7f]/.test(r[3]),r[1]);   // Thai is optional (never shown)
   assert.ok(r[2]&&r[4],r[1]);
  }
  assert.equal(new Set(rows.map(r=>r[1])).size,rows.length);
