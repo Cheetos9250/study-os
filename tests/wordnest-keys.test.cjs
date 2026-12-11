@@ -21,3 +21,9 @@ test('Enter on the result screen goes back to the path',()=>{
 test('Enter on the path starts the START lesson',()=>{
  assert.match(fs.readFileSync(path.join(__dirname,'..','language-os/wordnest-path.js'),'utf8'),/Enter on the path starts the lesson/);
 });
+test('the Speak question has a live sound meter that stores nothing',()=>{
+ assert.match(js,/id="zgWave"/);
+ assert.match(js,/function startMeter/);
+ const m=js.slice(js.indexOf('function startMeter'),js.indexOf('function hear'));
+ assert.ok(!/localStorage/.test(m));
+});

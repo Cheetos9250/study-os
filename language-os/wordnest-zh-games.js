@@ -189,6 +189,29 @@
  /* ---------- speech recognition (Speak game; Safari on iPad needs Dictation turned on) ---------- */
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  let rec=null;
+ /* a live sound meter while the microphone is open (owner, 13 Dec 2026: "show me that it hears me"). Bars follow the loudness of the mic;
+    nothing is recorded or stored. Skipped on iPad/iPhone, where a second microphone stream can interrupt speech recognition. */
+ let meter=null;
+ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||navigator.userAgent));
+ function stopMeter(){if(meter){meter.stop=true;if(meter.end)meter.end();}}
+ function startMeter(){
+  stopMeter();if(IOS||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  const m=meter={stop:false,peak:0};
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(m.stop||!AC){stream.getTracks().forEach(t=>t.stop());return;}
+   const ctx=new AC(),an=ctx.createAnalyser(),buf=new Uint8Array(256);an.fftSize=256;ctx.createMediaStreamSource(stream).connect(an);
+   m.end=()=>{stream.getTracks().forEach(t=>t.stop());ctx.close().catch(()=>{});m.end=null;};
+   (function tick(){
+    if(m.stop){if(m.end)m.end();document.querySelectorAll('#zgWave i').forEach(b=>{b.style.height='';});return;}
+    an.getByteTimeDomainData(buf);let sum=0;for(const v of buf)sum+=(v-128)*(v-128);
+    const lv=Math.min(1,Math.sqrt(sum/buf.length)/40);m.peak=Math.max(m.peak,lv);
+    const bars=document.querySelectorAll('#zgWave i');
+    bars.forEach((b,i)=>{const k=1-Math.abs(i-(bars.length-1)/2)/(bars.length/2+.5);b.style.height=Math.round(6+lv*54*(.45+k*.55)*(.8+Math.random()*.4))+'px';});
+    requestAnimationFrame(tick);
+   })();
+  }).catch(()=>{});
+ }
  function hear(lang){
   return new Promise((ok,fail)=>{
    if(!SR){fail(Error('Speech recognition is not available in this browser'));return;}
@@ -246,7 +269,7 @@
   }
   if(G.mode==='speak'){
    return head+'<div class="zg-q"><div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(w.py)+'</p><p class="subheading">'+esc(meaning(w))+'</p>'
-    +(found?'':'<div class="pill-row" style="justify-content:center"><button class="btn btn-outline" data-action="zg-say">♫ Hear it first</button><button class="btn btn-primary btn-lg" data-action="zg-mic">🎤 Say it</button><button class="btn btn-outline" data-action="zg-skip">Skip</button></div>')
+    +(found?'':'<div class="pill-row" style="justify-content:center"><button class="btn btn-outline" data-action="zg-say">♫ Hear it first</button><button class="btn btn-primary btn-lg" data-action="zg-mic">🎤 Say it</button><button class="btn btn-outline" data-action="zg-skip">Skip</button></div><div class="zg-wave" id="zgWave" aria-hidden="true">'+'<i></i>'.repeat(11)+'</div>')
     +(SR?'':'<p class="footnote mt10">This browser cannot check speech. On iPad use Safari with Dictation on (Settings → General → Keyboard).</p>')
     +'<p class="footnote" id="zgHeard" role="status">'+esc(G.heard)+'</p></div>'
     +(found?feedback(w,G.answer===1,G.answer===1?'I heard: '+esc(G.heard):G.answer===2?'Skipped.':'I heard: '+esc(G.heard||'nothing')):'')+'</div>';
@@ -310,9 +333,9 @@
   if(a==='zg-sayw'){say(el.dataset.hz);return true;}
   if(a==='zg-skip'){if(G.answer===null){settle(null);paint();}return true;}
   if(a==='zg-mic'){
-   const w=G.items[G.i].w;G.heard='Listening… say the word now';paint();
-   hear('zh-CN').then(alts=>{if(G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){const ok=alts.some(t=>cleanZh(t).includes(cleanZh(w.hz)));G.heard=alts[0]||'';settle(ok);paint();}})
-    .catch(e=>{G.heard=String(e.message||e);paint();});
+   const w=G.items[G.i].w;G.heard='Listening… say the word now';paint();startMeter();
+   hear('zh-CN').then(alts=>{stopMeter();if(G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){const ok=alts.some(t=>cleanZh(t).includes(cleanZh(w.hz)));G.heard=alts[0]||'';settle(ok);paint();}})
+    .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.08);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
    return true;
   }
   if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);paint();}return true;}
