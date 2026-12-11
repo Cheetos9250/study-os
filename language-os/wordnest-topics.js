@@ -39,9 +39,11 @@
  ];
  const BY={};
  for(const [id,,words] of TOPICS)for(const w of words.trim().split(/\s+/))if(!BY[w])BY[w]=id;
- const of=hz=>BY[hz]||'other';
+ const HINT={};   // topic guesses for HSK words not listed above, sent by wordnest-hsk.js (6th column of hsk-cards.json)
+ const of=hz=>BY[hz]||HINT[hz]||'other';
+ const hint=(hz,id)=>{if(!BY[hz])HINT[hz]=id;};
  const list=TOPICS.map(([id,name])=>[id,name]).concat([['other','Other']]);
- const api={list,of,words:TOPICS};
+ const api={list,of,hint,words:TOPICS};
  if(typeof module==='object'&&module.exports)module.exports=api;
  else window.WordNestTopics=api;
 })();
