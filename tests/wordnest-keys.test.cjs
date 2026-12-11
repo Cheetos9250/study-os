@@ -8,3 +8,7 @@ test('answers can be picked with 1-4 (top row or numpad) and Enter checks / cont
 test('the sidebar has no link back to Study OS',()=>{
  assert.ok(!/wn-back"[^>]*>← Study OS/.test(fs.readFileSync(path.join(__dirname,'..','language-os/wordnest.js'),'utf8')));
 });
+test('typed pinyin turns numbers into tone marks live, only in the answer field',()=>{
+ assert.match(js,/liveTones/);
+ assert.match(js,/el\.id!=="zgIn"/);
+});
