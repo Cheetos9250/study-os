@@ -286,10 +286,10 @@ document.addEventListener('change',e=>{if(e.target.id==='libraryCategory'){ui.li
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalLayer').hidden)closeModal()});
 $('soundToggle').addEventListener('click',()=>speak('Welcome to Language OS. Learn a little, every day.'));
 render();
-syncNotionWords(false);
+/* no automatic download of the old Notion word list at start (it only slowed the page; Settings still has Refresh) */
 
 </script>
-<script src="./study-integration.js"></script>
+<script src="./study-integration.js?v=2"></script>
 <script src="./unified-progress.js"></script>
 <script src="./wordnest.js"></script>
 <script>window.STUDY_BASE='../';</script>
