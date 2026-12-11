@@ -39,7 +39,7 @@
  }
  if(typeof module==='object'&&module.exports){module.exports={svg};return;}
  const css=document.createElement('style');
- css.textContent='.pd{overflow:visible}.pd *{transform-box:fill-box}'
+ css.textContent='.pd{overflow:visible}.pd-all,.pd-body,.pd-eyes,.pd-arm,.pd-head,.pd-shadow{transform-box:fill-box}'
   +'@media(prefers-reduced-motion:no-preference){'
   +'.pd-all{transform-origin:50% 100%;animation:pdBob 2.4s ease-in-out infinite}'
   +'.pd-body{transform-origin:50% 100%;animation:pdBreath 2.4s ease-in-out infinite}'
