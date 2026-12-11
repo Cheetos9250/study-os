@@ -1,0 +1,1 @@
+Language OS lessons: chime for a right answer, low note for a wrong one, fanfare at the end (made in the browser, no files); the progress bar turns yellow then orange with "N in a row"; the panda cheers; the lesson-complete screen shows XP and accuracy cards; a slow-speech button (turtle) next to Listen.
