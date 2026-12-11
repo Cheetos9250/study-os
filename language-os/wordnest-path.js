@@ -11,9 +11,9 @@
   let found=false;
   return [...by].map(([cat,list])=>{
    const nodes=[];
-   const step=Math.ceil(list.length/Math.max(1,Math.round(list.length/SIZE)));     // even lessons, never a tiny last one
-   for(let i=0;i<list.length;i+=step){
-    const ws=list.slice(i,i+step),done=ws.filter(w=>seen[w.mid]).length;
+   const k=Math.max(1,Math.ceil(list.length/SIZE));      // fewest lessons of at most 10 words (a lesson plays 10), sizes as even as possible
+   for(let j=0,i=0;j<k;j++){
+    const ws=list.slice(i,i+=Math.floor(list.length/k)+(j<list.length%k?1:0)),done=ws.filter(w=>seen[w.mid]).length;
     nodes.push({words:ws,total:ws.length,done,state:done>=ws.length?'done':found?'open':(found=true,'now')});
    }
    return {cat,name:(names&&names[cat])||cat,nodes,total:list.length,done:nodes.reduce((a,n)=>a+n.done,0)};
