@@ -1,0 +1,1 @@
+Language OS: removed "Don't mix up with" from the Chinese game answer screen; every Chinese question except picture ones, now including type and speak, plays its word by itself, and the sound start is more reliable on Android.
