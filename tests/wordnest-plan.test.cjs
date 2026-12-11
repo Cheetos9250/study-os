@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path');
-const {DATES,defaultExam,stages,current,count}=require('../language-os/wordnest-plan.js');
+const {DATES,defaultExam,stages,weeks,current,count}=require('../language-os/wordnest-plan.js');
 const backup=require('../scripts/study-progress-backup.js'),restore=require('../scripts/study-progress-restore.js');
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 
@@ -40,4 +40,12 @@ test('the page loads the plan after the test it links to, and writes only its ow
  assert.match(read('language-os/index.html'),/wordnest-mock\.js\?v=\d+"><\/script>\s*<script src="\.\/wordnest-plan\.js\?v=\d+">/);
  const code=read('language-os/wordnest-plan.js');
  assert.deepEqual(code.match(/localStorage\.setItem\([A-Za-z]+/g),['localStorage.setItem(KEY']);
+});
+
+test('the path has one button a week, with no gaps up to the test day',()=>{
+ const all=stages('2027-03-14').flatMap(weeks);
+ assert.deepEqual(stages('2027-03-14').map(s=>weeks(s).length),[3,6,3,1,1]);
+ assert.deepEqual([all[0].from,all[all.length-1].to],['2026-12-14','2027-03-14']);
+ for(let i=1;i<all.length;i++)assert.equal(Date.parse(all[i].from)-Date.parse(all[i-1].to),86400000);
+ assert.ok(fs.statSync(path.join(__dirname,'..','language-os/panda.png')).size<200000);
 });

@@ -1,0 +1,2 @@
+- Language OS: the HSK 3 plan is now a winding path with a round button for each week and a panda beside it.
+- The Home Screen icons on iPad and phone now use the same owl and macaw art as the computer. Remove the app and add it again to see them.
