@@ -85,7 +85,7 @@
    }).join('');
    return '<section class="dp-unit dp-u'+(i%4)+'"><div class="dp-banner"><div><small>Unit '+(i+1)+'</small><h2>'+u.name+'</h2><small>'+u.done+' / '+u.total+' words</small></div>'
     +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">'+ico('1f5fa',26)+' <span>Plan</span></button>':'')+'</div>'
-    +'<div class="dp-trail">'+(i%2===0?'<img class="dp-panda" src="./panda.png" alt="" width="96" height="96">':'')+'<ol>'+nodes+'</ol></div></section>';
+    +'<div class="dp-trail">'+(i%2===0?'<img class="dp-panda" src="./panda-3d.png" alt="" width="96" height="96">':'')+'<ol>'+nodes+'</ol></div></section>';
   }).join('');
   return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'+html
    +(zh()?'<section class="dp-unit dp-u4"><div class="dp-banner"><div><small>Next goal</small><h2>HSK 3 plan</h2></div></div>'
@@ -115,7 +115,7 @@
   +'.dp-now .dp-ring{width:104px;height:104px}'
   +'.dp-bubble{padding:6px 14px;border-radius:12px;background:var(--panel,var(--white));color:var(--text);border:2px solid var(--muted);font-weight:800;font-size:14px;animation:dp-hop 1.4s ease-in-out infinite}'
   +'@keyframes dp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.dp-bubble{animation:none}}'
-  +'.dp-panda{position:absolute;width:96px;height:96px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 8px 0 rgba(128,128,128,.35);top:50%;margin-top:-48px;right:4%;pointer-events:none}'
+  +'.dp-panda{position:absolute;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));top:50%;margin-top:-48px;right:4%;pointer-events:none}'
   +'@media(max-width:520px){.dp-panda{width:76px;height:76px;margin-top:-38px;right:0}}';
  document.head.appendChild(css);
  const baseHandle=handleAction;

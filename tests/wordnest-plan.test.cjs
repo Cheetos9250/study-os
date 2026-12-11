@@ -47,5 +47,5 @@ test('the path has one button a week, with no gaps up to the test day',()=>{
  assert.deepEqual(stages('2027-03-14').map(s=>weeks(s).length),[3,6,3,1,1]);
  assert.deepEqual([all[0].from,all[all.length-1].to],['2026-12-14','2027-03-14']);
  for(let i=1;i<all.length;i++)assert.equal(Date.parse(all[i].from)-Date.parse(all[i-1].to),86400000);
- assert.ok(fs.statSync(path.join(__dirname,'..','language-os/panda.png')).size<200000);
+ assert.ok(fs.statSync(path.join(__dirname,'..','language-os/panda-3d.png')).size<200000);
 });

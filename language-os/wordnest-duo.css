@@ -64,5 +64,5 @@ body.wn-zh .zg-pic{position:relative;display:flex;flex-direction:column;justify-
 .zg-cards{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.zg-card{min-width:104px;padding:0 0 8px;border-radius:16px;border:2px solid;text-align:center;overflow:hidden}
 .zg-card small{display:block;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff}.zg-card b{display:block;margin-top:8px;font-size:24px}
 .zg-card.gold{border-color:#f5c400}.zg-card.gold small{background:#f5c400;color:#2b1700}.zg-card.gold b{color:#f5c400}.zg-card.green{border-color:#58b80f}.zg-card.green small{background:#58b80f}.zg-card.green b{color:#58b80f}
-.zg-cards img{margin-left:4px;border-radius:50%}
+.zg-cards img{margin-left:4px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 @media(prefers-reduced-motion:no-preference){.zg-cards .zg-card{animation:zgpop .45s cubic-bezier(.2,1.4,.4,1) both}.zg-cards .zg-card.green{animation-delay:.12s}@keyframes zgpop{from{transform:scale(.6);opacity:0}}}

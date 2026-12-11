@@ -203,7 +203,7 @@
  }
  function feedback(w,ok,extra){
   const cheer=!G.mix?'':ok?(G.combo>=5?"You're on fire!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer"><img src="./panda.png" alt="" width="44" height="44"><span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer"><img src="./panda-3d.png" alt="" width="44" height="44"><span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
@@ -242,7 +242,7 @@
   const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><img src="./panda.png" alt="" width="72" height="72"></div>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><img src="./panda-3d.png" alt="" width="72" height="72"></div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
