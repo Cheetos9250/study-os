@@ -336,7 +336,8 @@
  /* keys: 1–4 (top row or numpad, also with NumLock off) pick an answer; Enter checks / continues */
  if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
   if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
-  const it=G.items&&G.items[G.i];if(!it)return;
+  const it=G.items&&G.items[G.i];
+  if(!it){if(e.key==='Enter'){const b=document.querySelector('.zg-result [data-action="zg-menu"],#mainContent .btn-primary[data-action="zg-menu"]');if(b){e.preventDefault();b.click();}}return;}   // result screen: Enter goes back
   if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"]':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
   if(G.answer!==null||!it.opts)return;
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;

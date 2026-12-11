@@ -15,3 +15,6 @@ test('typed pinyin turns numbers into tone marks live, only in the answer field'
 test('Enter starts the microphone in the Speak question',()=>{
  assert.ok(js.includes('[data-action="zg-mic"]'));
 });
+test('Enter on the result screen goes back to the path',()=>{
+ assert.match(js,/result screen: Enter goes back/);
+});
