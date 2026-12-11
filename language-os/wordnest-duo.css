@@ -43,3 +43,12 @@ body.wn-zh .zg-fb .btn-primary{flex:1}
 body.wn-zh .zg-fb.no .btn-primary{background:var(--du-red)!important;box-shadow:0 4px 0 var(--du-red-d)}
 @keyframes zg-up{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){.zg-fb{animation:none}.zg-bar i{transition:none}}
+
+/* picture questions ("Which of these is tea?"): three big cards, picture on top, pinyin + character and the key number below */
+.zg-lesson .zg-q .zg-picq{font-size:26px;font-weight:800;margin:8px 0 18px;text-align:left;color:var(--text)}
+.zg-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
+body.wn-zh .zg-pic{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:14px;text-align:left;cursor:pointer}
+.zg-pic-img{display:grid;place-items:center;flex:1;font-size:64px;line-height:1.1}.zg-pic-img img{width:96px;height:96px}
+.zg-pic-txt{display:flex;flex-direction:column}.zg-pic-txt small{color:var(--muted);font-size:15px;font-weight:700}.zg-pic-txt b{font-size:22px}
+.zg-pic kbd{position:absolute;right:12px;bottom:12px;min-width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--line);border-radius:8px;font:700 13px inherit;color:var(--muted)}
+@media(max-width:560px){.zg-pics{grid-template-columns:1fr}body.wn-zh .zg-pic{flex-direction:row;align-items:center;min-height:84px}.zg-pic-img{flex:none;font-size:44px;margin-right:14px}.zg-pic-img img{width:60px;height:60px}.zg-pic kbd{display:none}.zg-lesson .zg-q .zg-picq{font-size:22px}}

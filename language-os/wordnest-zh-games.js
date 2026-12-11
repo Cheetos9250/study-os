@@ -104,6 +104,22 @@
   for(const x of same.concat(other)){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v)||x.hz===w.hz)continue;seen.add(v);out.push(v);}
   return shuffle(out);
  }
+ /* picture questions: the right word and two other words that have a picture (emoji from wordnest-emoji.js) */
+ const pic=hz=>(window.WordNestEmoji||{})[hz]||'';
+ const picSrc=e=>'./pics/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(x=>x!=='fe0f').join('-')+'.svg';      // flat picture file for an emoji
+ function pictureOptions(w,list){
+  if(!pic(w.hz))return null;
+  const seen=new Set([w.hz,pic(w.hz)]),pick=[];
+  for(const x of shuffle(list.filter(x=>x.cat===w.cat)).concat(shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
+  return pick.length===2?shuffle([w.hz].concat(pick)):null;
+ }
+ function picHTML(it,w,found,head){
+  const byHz=new Map(words().map(x=>[x.hz,x]));
+  const cards=it.opts.map((o,k)=>{const x=byHz.get(o)||{hz:o,py:''},cls=found?(o===w.hz?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
+   return '<button class="u-option zg-pic'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'><span class="zg-pic-img" aria-hidden="true"><img src="'+picSrc(pic(o))+'" alt="" width="96" height="96" data-e="'+pic(o)+'" onerror="this.replaceWith(document.createTextNode(this.dataset.e))"></span><span class="zg-pic-txt"><small>'+esc(x.py)+'</small><b lang="zh">'+esc(o)+'</b></span><kbd aria-hidden="true">'+(k+1)+'</kbd></button>';}).join('');
+  return head+'<div class="zg-q"><p class="zg-picq">Which of these is “'+esc(meaning(w).split(/[;,(]/)[0].trim())+'”?</p></div><div class="zg-pics">'+cards+'</div>'
+   +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
+ }
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
@@ -118,6 +134,7 @@
    G.items=pick;
   }else{
    G.items=list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
+   if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
    if(mode==='listen'||mode==='tones'||mode==='dictate')setTimeout(()=>say(G.items[0].w.hz),250);
   }
  }
@@ -185,6 +202,7 @@
     +'<p class="footnote" id="zgHeard" role="status">'+esc(G.heard)+'</p></div>'
     +(found?feedback(w,G.answer===1,G.answer===1?'I heard: '+esc(G.heard):G.answer===2?'Skipped.':'I heard: '+esc(G.heard||'nothing')):'')+'</div>';
   }
+  if(it.pic)return picHTML(it,w,found,head);
   const right=rightOf(G.mode,w);
   const prompt=G.mode==='listen'
    ?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Which word did you hear?</p>'
@@ -244,7 +262,7 @@
   }
   if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);paint();}return true;}
   if(a==='zg-check'){
-   if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===rightOf(G.mode,w);
+   if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
    G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
    paint();return true;
@@ -284,6 +302,11 @@
  render=function(){if(ui.page==='zhgames')return paint();return baseRender();};
  const baseHandle=handleAction;
  handleAction=function(el){if(String(el.dataset.action||'').startsWith('zg-')&&act(el))return;return baseHandle(el);};
+ if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
+  if(!G.mode||G.answer!==null||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
+  const it=G.items&&G.items[G.i];if(!it||!it.pic)return;
+  const k=Number(e.key)-1;if(k>=0&&k<it.opts.length){G.sel=k;paint();}
+ });
  window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};
