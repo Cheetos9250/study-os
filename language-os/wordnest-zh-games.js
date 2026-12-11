@@ -26,6 +26,7 @@
   s=s.replace(/([a-zü\u0300-\u036f]+)([1-5])/g,(m,syl,d)=>withTone(syl,+d));
   return s.replace(/[\s'’\-]/g,'').normalize('NFC');
  }
+ const noUml=s=>nfd(s).replace(/\u0308/g,'').normalize('NFC');
  function sameLetters(a,b){return toneless(normPy(a))===toneless(normPy(b));}
  /* up to 4 tone-marked spellings: the right one and others with different tones */
  function toneOptions(py,rnd=Math.random){
@@ -142,7 +143,7 @@
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it)G.mode=it.mode;};          // the screens read G.mode, so it follows the question
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.mix=mode==='mix';G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  G.mix=mode==='mix';G.lenient=false;G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
@@ -210,9 +211,9 @@
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
    return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
-    +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo or ni3 hao3)</label><div class="pill-row"><input id="zgIn" class="answer-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
+    +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo or ni3 hao3)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
     +(found?'':'<button class="btn btn-primary" type="submit">Check</button>'+(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':''))+'</div></form>'
-    +(found?feedback(w,ok,ok?'':(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+'</div>';
+    +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+'</div>';
   }
   if(G.mode==='speak'){
    return head+'<div class="zg-q"><div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(w.py)+'</p><p class="subheading">'+esc(meaning(w))+'</p>'
@@ -264,7 +265,8 @@
  function settle(ok){const w=G.items[G.i].w;G.answer=ok===null?2:ok?1:0;if(ok)G.score++;else if(ok===false)G.missed.push(w);if(ok!==null)record(w,ok);}
  function check(text){
   if(G.answer!==null)return;G.typed=String(text||'').trim();if(!G.typed){toast('Type the pinyin first');return;}
-  const w=G.items[G.i].w;settle(normPy(G.typed)===normPy(w.py));say(w.hz);paint();
+  const w=G.items[G.i].w,exact=normPy(G.typed)===normPy(w.py),plainU=!exact&&noUml(normPy(G.typed))===noUml(normPy(w.py));   // nu3 for nǚ: most keyboards have no ü
+  G.lenient=plainU;settle(exact||plainU);say(w.hz);paint();
  }
  function act(el){
   const a=el.dataset.action;
