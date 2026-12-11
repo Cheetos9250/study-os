@@ -43,7 +43,7 @@
  const A={
   zh:{flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
-   play(l){ZG.state.miss=false;ZG.start('meaning',l.words);if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
+   play(l){ZG.state.miss=false;ZG.start('mix',l.words);if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}
