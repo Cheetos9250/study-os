@@ -23,7 +23,7 @@
   const d=baseDeck(key);
   return d&&d.key==='zh'&&rows?merge(d,rows):d;
  };
- fetch('./hsk-cards.json?v=3').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+ fetch('./hsk-cards.json?v=4').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
   .then(j=>{rows=j;if(window.WordNestTopics)for(const r of j)if(r[5])WordNestTopics.hint(r[1],r[5]);render();})
   .catch(()=>toast('Could not load the HSK words'));
 })();
