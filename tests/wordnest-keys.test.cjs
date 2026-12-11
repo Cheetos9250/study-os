@@ -18,3 +18,6 @@ test('Enter starts the microphone in the Speak question',()=>{
 test('Enter on the result screen goes back to the path',()=>{
  assert.match(js,/result screen: Enter goes back/);
 });
+test('Enter on the path starts the START lesson',()=>{
+ assert.match(fs.readFileSync(path.join(__dirname,'..','language-os/wordnest-path.js'),'utf8'),/Enter on the path starts the lesson/);
+});
