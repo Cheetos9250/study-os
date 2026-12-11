@@ -224,7 +224,7 @@
    ?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Which word did you hear?</p>'
    :G.mode==='tones'
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
-   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button>'+(G.mode==='meaning'&&found?'<p class="zg-py">'+esc(w.py)+'</p>':'')
+   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button>'+(G.mode==='meaning'?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
   const py=G.mode==='listen'?Object.fromEntries(words().map(x=>[x.hz,x.py])):{};                      // listen answers are characters: show their pinyin
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';

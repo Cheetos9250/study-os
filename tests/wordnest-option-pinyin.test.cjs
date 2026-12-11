@@ -5,3 +5,6 @@ test('Listen answers and Match word tiles show their pinyin',()=>{
  assert.match(code,/G\.mode==='listen'&&py\[o\]/);
  assert.match(code,/zg-hz[^\n]*zg-opy/);
 });
+test('the Meaning question shows the pinyin before you answer',()=>{
+ assert.match(code,/G\.mode==='meaning'\?'<p class="zg-py">'/);
+});
