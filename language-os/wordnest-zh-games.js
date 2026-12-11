@@ -53,7 +53,7 @@
   ['speak','🎤','Speak','Say the word; the iPad checks it'],
   ['dictate','👂','Dictation','Hear the word, type its pinyin']];
  const ROUND=10,PAIRS=5;
- const G={mode:'',cat:'all',miss:false,items:[],i:0,answer:null,typed:'',heard:'',score:0,missed:[],board:null};
+ const G={mode:'',cat:'all',miss:false,items:[],i:0,answer:null,sel:null,typed:'',heard:'',score:0,missed:[],board:null};
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  function deck(){return typeof uDeck==='function'?uDeck('zh'):null;}
@@ -108,7 +108,7 @@
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.mode=mode;G.i=0;G.answer=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
@@ -164,11 +164,11 @@
    +'<div class="zg-match"><div>'+left+'</div><div>'+right+'</div></div></div>';
  }
  function feedback(w,ok,extra){
-  return '<div class="notice mt20" role="status"><b>'+(ok?'✓ Correct':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
-   +(window.WordNestConfuse?WordNestConfuse.zhLine(w):'')+'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Next →':'See result →')+'</button></div></div>';
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin"><b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
+   +(window.WordNestConfuse?WordNestConfuse.zhLine(w):'')+'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
-  const it=G.items[G.i],w=it.w,found=G.answer!==null,head='<div class="panel"><div class="panel-header"><span class="badge">'+(G.i+1)+' / '+G.items.length+'</span><span class="question-number">'+G.score+' correct</span></div>';
+  const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div></div><div class="panel">';
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
@@ -191,9 +191,9 @@
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
    :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div>'+(G.mode==='meaning'&&found?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
-  const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):'';
-   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+'</button>';}).join('');
-  return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'')+'</div>';
+  const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
+   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+'</button>';}).join('');
+  return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  function resultHTML(){
   const total=G.items.length,miss=G.missed;
@@ -211,6 +211,7 @@
   else if(!m)body=menuHTML();
   else if(G.mode==='match')body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
   else body=G.i>=G.items.length?resultHTML():questionHTML();
+  if(m&&G.mode!=='match'&&G.i<G.items.length&&deck())return '<div class="zg-lesson">'+body+'</div>';
   return heading(title,m?m[3]:'Play a game or open flashcards.',back)+body;
  }
  function paint(){
@@ -240,13 +241,14 @@
     .catch(e=>{G.heard=String(e.message||e);paint();});
    return true;
   }
-  if(a==='zg-pick'){
-   if(G.answer!==null)return true;const it=G.items[G.i],w=it.w,k=Number(el.dataset.k),ok=it.opts[k]===rightOf(G.mode,w);
+  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);paint();}return true;}
+  if(a==='zg-check'){
+   if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===rightOf(G.mode,w);
    G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
    paint();return true;
   }
-  if(a==='zg-next'){G.i++;G.answer=null;G.typed='';G.heard='';paint();const it=G.items[G.i];if((G.mode==='listen'||G.mode==='tones'||G.mode==='dictate')&&it)setTimeout(()=>say(it.w.hz),200);return true;}
+  if(a==='zg-next'){G.i++;G.answer=null;G.sel=null;G.typed='';G.heard='';paint();const it=G.items[G.i];if((G.mode==='listen'||G.mode==='tones'||G.mode==='dictate')&&it)setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}

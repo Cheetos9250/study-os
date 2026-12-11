@@ -1,0 +1,1 @@
+- Language OS (Chinese): practice now feels like a game. One question per screen with a progress bar, pick an answer then press **Check**, and a green or red sheet with **Continue**. Chunky buttons that press down.

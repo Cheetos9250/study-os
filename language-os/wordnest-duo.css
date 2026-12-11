@@ -1,0 +1,45 @@
+/* Language OS Chinese: game-style look (owner, 11 Dec 2026): chunky buttons that press down, a progress bar,
+   one question per screen, and a green / red sheet for the answer. Chinese side only (body.wn-zh). */
+body.wn-zh,body.wn-zh button,body.wn-zh input{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
+body.wn-zh{--du-green:#2f7d07;--du-green-d:#1f5604;--du-blue:#1169b0;--du-red:#b3261e;--du-red-d:#7e1812}
+
+/* buttons */
+body.wn-zh .btn{min-height:46px;border-radius:16px!important;font-weight:800!important;transition:transform .08s,box-shadow .08s}
+body.wn-zh .btn-primary{background:var(--du-green)!important;color:#fff!important;box-shadow:0 4px 0 var(--du-green-d);text-transform:uppercase;letter-spacing:.4px}
+body.wn-zh .btn-outline,body.wn-zh .btn-ghost{border:2px solid var(--line)!important;border-bottom-width:5px!important}
+body.wn-zh .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+body.wn-zh .btn-outline:active:not(:disabled),body.wn-zh .btn-ghost:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px!important}
+body.wn-zh .btn-primary:disabled{background:color-mix(in srgb,var(--muted) 30%,var(--panel))!important;box-shadow:0 4px 0 color-mix(in srgb,var(--muted) 45%,var(--panel));color:var(--muted)!important;opacity:1}
+
+/* answer choices and game tiles */
+body.wn-zh .u-option,body.wn-zh .zg-mode{border:2px solid var(--line)!important;border-bottom-width:5px!important;border-radius:18px!important;transition:transform .08s}
+body.wn-zh .u-option:active:not(:disabled),body.wn-zh .zg-mode:active{transform:translateY(3px);border-bottom-width:2px!important}
+body.wn-zh .zg-lesson .u-option.zg-sel{outline:3px solid #2b90e0!important;outline-offset:-3px;background:color-mix(in srgb,var(--du-blue) 22%,var(--bg))!important}
+body.wn-zh .zg-lesson .u-option.right{outline:3px solid #4da60d!important;outline-offset:-3px;background:color-mix(in srgb,#4da60d 24%,var(--bg))!important;color:var(--text)!important;opacity:1}
+body.wn-zh .zg-lesson .u-option.wrong{outline:3px solid #e0453b!important;outline-offset:-3px;background:color-mix(in srgb,#e0453b 24%,var(--bg))!important;color:var(--text)!important;opacity:1}
+
+/* one question per screen */
+body.wn-zh:has(.zg-lesson) :is(.mobile-nav,.sidebar,.topbar,#studyThemeBtn){display:none!important}
+.zg-lesson{max-width:640px;margin:0 auto;padding-bottom:250px}
+.zg-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+body.wn-zh .zg-quit{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:24px;font-weight:800;cursor:pointer}
+.zg-bar{flex:1;height:18px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,var(--panel));overflow:hidden}
+.zg-bar i{display:block;height:100%;border-radius:99px;background:#58b80f;box-shadow:inset 0 4px 0 rgba(255,255,255,.28);transition:width .25s}
+.zg-lesson .panel{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.wn-zh .zg-lesson .zg-check{width:100%;margin-top:14px}
+
+/* the answer sheet */
+.zg-fb{position:fixed;left:0;right:0;bottom:0;z-index:1100;max-height:60vh;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom));animation:zg-up .18s ease-out}
+.zg-fb.ok{background:#dcf7c5;color:#1d5203}
+.zg-fb.no{background:#ffe0de;color:#8a1a13}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .zg-fb.ok{background:#1c3510;color:#bdee96}:root:not([data-theme=light]) .zg-fb.no{background:#3f1715;color:#ffc2bd}}
+:root[data-theme=dark] .zg-fb.ok{background:#1c3510;color:#bdee96}
+:root[data-theme=dark] .zg-fb.no{background:#3f1715;color:#ffc2bd}
+.zg-fbin{max-width:640px;margin:0 auto}
+.zg-fb>.zg-fbin>b{display:block;font-size:22px;margin-bottom:6px}
+body .zg-fb p{color:inherit!important;margin:0 0 8px;font-size:15px}
+body.wn-zh .zg-fb .pill-row{display:flex;gap:10px;margin-top:10px}
+body.wn-zh .zg-fb .btn-primary{flex:1}
+body.wn-zh .zg-fb.no .btn-primary{background:var(--du-red)!important;box-shadow:0 4px 0 var(--du-red-d)}
+@keyframes zg-up{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.zg-fb{animation:none}.zg-bar i{transition:none}}

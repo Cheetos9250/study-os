@@ -176,3 +176,7 @@ Don't:
 
 - `study-bento.css` still carries `.warm` tokens that nothing turns on; safe to remove in a cleanup.
 - Older stylesheets (`study-world.css`, `study-eink*.css`) are still loaded under Bento; folding them in would make pages lighter but needs careful screenshot checks.
+
+## Exception: Language OS, Chinese side (owner, 11 Dec 2026)
+
+The owner asked for a game-style look like popular language apps, so `language-os/wordnest-duo.css` (scoped to `body.wn-zh`) overrides Bento there: rounded system font, chunky buttons that press down, green primary buttons, one question per screen with a progress bar, pick then Check, and a green / red answer sheet. The HSK 3 plan is a winding path of round buttons. Do not "fix" these back to Bento. Everything else stays Bento. Use no other company's name, mascot or artwork.
