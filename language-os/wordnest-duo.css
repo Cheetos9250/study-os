@@ -56,3 +56,13 @@ body.wn-zh .zg-pic{position:relative;display:flex;flex-direction:column;justify-
 
 .zg-opy{margin-left:8px;font-size:15px;font-weight:600;color:var(--muted)}.zg-tile .zg-opy{display:block;margin:2px 0 0;font-size:13px}
 .zg-xp{margin:4px 0 8px;font-size:20px;color:#58b80f}
+
+.zg-bar i.zg-c2{background:#f5c400}.zg-bar i.zg-c3{background:#ff9600}
+.zg-combo{flex:none;padding:3px 10px;border-radius:99px;background:#ff9600;color:#2b1700;font-weight:800;font-size:13px;white-space:nowrap}
+.zg-cheer{display:flex;align-items:center;gap:10px;margin:0 0 8px}.zg-cheer img{flex:none}.zg-cheer span{padding:6px 12px;border-radius:14px;background:color-mix(in srgb,currentColor 12%,transparent);font-weight:800}
+.zg-center{justify-content:center}.zg-hearrow{display:inline-flex;gap:8px;align-items:center}
+.zg-cards{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.zg-card{min-width:104px;padding:0 0 8px;border-radius:16px;border:2px solid;text-align:center;overflow:hidden}
+.zg-card small{display:block;padding:3px 8px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff}.zg-card b{display:block;margin-top:8px;font-size:24px}
+.zg-card.gold{border-color:#f5c400}.zg-card.gold small{background:#f5c400;color:#2b1700}.zg-card.gold b{color:#f5c400}.zg-card.green{border-color:#58b80f}.zg-card.green small{background:#58b80f}.zg-card.green b{color:#58b80f}
+.zg-cards img{margin-left:4px;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.zg-cards .zg-card{animation:zgpop .45s cubic-bezier(.2,1.4,.4,1) both}.zg-cards .zg-card.green{animation-delay:.12s}@keyframes zgpop{from{transform:scale(.6);opacity:0}}}

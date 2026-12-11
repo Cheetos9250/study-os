@@ -94,10 +94,10 @@
  }
  /* Android Chrome drops a speak() that comes right after cancel(), and collects an utterance nobody holds: wait a moment and keep it in a variable */
  let said=null,sayTimer=0;
- function say(text){
+ function say(text,rate){
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
   clearTimeout(sayTimer);speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.8;said=u;
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;said=u;
   const v=speechSynthesis.getVoices().find(x=>/^zh(-|_)?(CN|Hans)?/i.test(x.lang));if(v)u.voice=v;
   sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},60);
  }
@@ -143,7 +143,7 @@
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it)G.mode=it.mode;};          // the screens read G.mode, so it follows the question
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.mix=mode==='mix';G.lenient=false;G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
@@ -202,11 +202,12 @@
    +'<div class="zg-match"><div>'+left+'</div><div>'+right+'</div></div></div>';
  }
  function feedback(w,ok,extra){
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin"><b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
+  const cheer=!G.mix?'':ok?(G.combo>=5?"You're on fire!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer"><img src="./panda.png" alt="" width="44" height="44"><span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
-  const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div></div><div class="panel">';
+  const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
@@ -225,10 +226,10 @@
   if(it.pic)return picHTML(it,w,found,head);
   const right=rightOf(G.mode,w);
   const prompt=G.mode==='listen'
-   ?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Which word did you hear?</p>'
+   ?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">🐢</button></div><p class="subheading mt10">Which word did you hear?</p>'
    :G.mode==='tones'
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
-   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button>'+(G.mode==='meaning'?'<p class="zg-py">'+esc(w.py)+'</p>':'')
+   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><span class="zg-hearrow"><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button><button type="button" class="btn btn-outline zg-hear" data-action="zg-slow" aria-label="Play slowly">🐢</button></span>'+(G.mode==='meaning'?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
   const py=G.mode==='listen'?Object.fromEntries(words().map(x=>[x.hz,x.py])):{};                      // listen answers are characters: show their pinyin
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
@@ -241,7 +242,7 @@
   const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<p class="zg-xp"><b>+'+(G.score*2+(total-G.score))+' XP</b></p>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><img src="./panda.png" alt="" width="72" height="72"></div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
@@ -262,7 +263,9 @@
   const f=document.querySelector('[data-zg-form]');
   if(f){f.onsubmit=e=>{e.preventDefault();check(document.getElementById('zgIn').value);};const inp=document.getElementById('zgIn');if(inp&&!inp.disabled)inp.focus({preventScroll:true});}
  }
- function settle(ok){const w=G.items[G.i].w;G.answer=ok===null?2:ok?1:0;if(ok)G.score++;else if(ok===false)G.missed.push(w);if(ok!==null)record(w,ok);}
+ /* right answers in a row: colours the progress bar, shows a badge and the panda cheers; the chime or low note plays */
+ function reward(ok){G.combo=ok?(G.combo||0)+1:0;if(ok!==null&&window.WordNestFx)WordNestFx.answer(ok,G.combo);}
+ function settle(ok){reward(ok);const w=G.items[G.i].w;G.answer=ok===null?2:ok?1:0;if(ok)G.score++;else if(ok===false)G.missed.push(w);if(ok!==null)record(w,ok);}
  function check(text){
   if(G.answer!==null)return;G.typed=String(text||'').trim();if(!G.typed){toast('Type the pinyin first');return;}
   const w=G.items[G.i].w,exact=normPy(G.typed)===normPy(w.py),plainU=!exact&&noUml(normPy(G.typed))===noUml(normPy(w.py));   // nu3 for nǚ: most keyboards have no ü
@@ -275,6 +278,7 @@
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){G.mode='';paint();return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
+  if(a==='zg-slow'){const it=G.items[G.i];if(it)say(it.w.hz,.45);return true;}
   if(a==='zg-sayw'){say(el.dataset.hz);return true;}
   if(a==='zg-skip'){if(G.answer===null){settle(null);paint();}return true;}
   if(a==='zg-mic'){
@@ -286,11 +290,11 @@
   if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);paint();}return true;}
   if(a==='zg-check'){
    if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
-   G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);
+   G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);reward(ok);
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
    paint();return true;
   }
-  if(a==='zg-next'){G.i++;G.answer=null;G.sel=null;G.typed='';G.heard='';syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
+  if(a==='zg-next'){G.i++;if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
