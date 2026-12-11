@@ -91,11 +91,14 @@
   try{const old=JSON.parse(localStorage.getItem(d.markKey+'-srs')||'{}')||{};localStorage.setItem(d.markKey+'-srs',JSON.stringify({...old,s:p.s,m:p.m}));}catch{toast('Could not save progress');return;}
   if(window.StudyCloud)StudyCloud.dirty();
  }
+ /* Android Chrome drops a speak() that comes right after cancel(), and collects an utterance nobody holds: wait a moment and keep it in a variable */
+ let said=null,sayTimer=0;
  function say(text){
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.8;
+  clearTimeout(sayTimer);speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.8;said=u;
   const v=speechSynthesis.getVoices().find(x=>/^zh(-|_)?(CN|Hans)?/i.test(x.lang));if(v)u.voice=v;
-  speechSynthesis.speak(u);
+  sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},60);
  }
  function options(w,field,list){
   if(field==='tone')return shuffle(toneOptions(w.py));
@@ -121,7 +124,7 @@
    +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  /* every question plays its word when it appears; picture questions would give the answer away, so they play the card you tap */
- const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin'].includes(G.mode);
+ const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode);
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* a path lesson: one word per question, each asked a different way (read, listen, picture, pinyin, tones, type, speak) */
@@ -199,7 +202,7 @@
  }
  function feedback(w,ok,extra){
   return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin"><b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
-   +(window.WordNestConfuse?WordNestConfuse.zhLine(w):'')+'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
+   +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
   const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div></div><div class="panel">';
