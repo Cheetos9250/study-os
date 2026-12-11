@@ -1,0 +1,1 @@
+- Language OS Chinese is English only: card meanings, examples, chapter names and story translations no longer show Thai. Review progress is unchanged.

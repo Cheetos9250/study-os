@@ -1,4 +1,4 @@
-/* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai, English])
+/* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai, English]; only English is shown)
    added to the Chinese deck as chapters "HSK 1"–"HSK 3", so flashcards, games and the dictionary use them.
    Only words the lesson chapters do not already have. Card ids are "hsk-<characters>": never change them,
    review progress (zh-vocab-v1-srs) hangs on them. */
@@ -8,9 +8,9 @@
   if(deck.cards.some(c=>String(c[4]).startsWith('hsk-')))return deck;
   const have=new Set(deck.cards.map(c=>c[1]));
   for(const n of [1,2,3])deck.cats.push(['h'+n,'HSK '+n]);
-  for(const [n,hz,py,th,en] of rows){
+  for(const [n,hz,py,,en] of rows){
    if(have.has(hz))continue;
-   const short=th+'\n'+en;
+   const short=en;
    deck.cards.push(['h'+n,hz,'**'+py+'**\n'+short,'HSK '+n,'hsk-'+hz,short,'**'+hz+' · '+py+'**\n'+short,[hz,py,py]]);
   }
   return deck;

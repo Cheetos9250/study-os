@@ -1,50 +1,50 @@
 [
-{"level":1,"title":"我的家","th":"บ้านของฉัน","lines":[
-["我 叫 小明:xiǎo míng ， 我 是 学生 。","ฉันชื่อเสี่ยวหมิง ฉันเป็นนักเรียน"],
-["我 家 有 四 个 人 。","บ้านฉันมีสี่คน"],
-["爸爸 是 老师 ， 妈妈 是 医生 。","พ่อเป็นครู แม่เป็นหมอ"],
-["我 有 一 个 姐姐 。","ฉันมีพี่สาวหนึ่งคน"],
-["她 很 喜欢 喝 茶 。","เธอชอบดื่มชามาก"],
-["我们 都 很 爱 我们 的 家 。","พวกเราทุกคนรักบ้านของเรามาก"]
+{"level":1,"title":"我的家","en":"My family","lines":[
+["我 叫 小明:xiǎo míng ， 我 是 学生 。","My name is Xiaoming. I am a student."],
+["我 家 有 四 个 人 。","There are four people in my family."],
+["爸爸 是 老师 ， 妈妈 是 医生 。","Dad is a teacher. Mum is a doctor."],
+["我 有 一 个 姐姐 。","I have an older sister."],
+["她 很 喜欢 喝 茶 。","She really likes drinking tea."],
+["我们 都 很 爱 我们 的 家 。","We all love our family very much."]
 ]},
-{"level":1,"title":"今天 吃 什么","th":"วันนี้กินอะไร","lines":[
-["今天 是 星期天 。","วันนี้เป็นวันอาทิตย์"],
-["中午 ， 我 和 朋友 去 饭店 。","ตอนเที่ยง ฉันกับเพื่อนไปร้านอาหาร"],
-["我 朋友 问 ： 你 想 吃 什么 ？","เพื่อนถามว่า เธออยากกินอะไร"],
-["我 说 ： 我 想 吃 饺子 。","ฉันตอบว่า ฉันอยากกินเกี๊ยว"],
-["饺子 很 好吃 ， 也 不 贵 。","เกี๊ยวอร่อยมาก และไม่แพง"],
-["我们 很 高兴 。","พวกเราดีใจมาก"]
+{"level":1,"title":"今天 吃 什么","en":"What shall we eat today?","lines":[
+["今天 是 星期天 。","Today is Sunday."],
+["中午 ， 我 和 朋友 去 饭店 。","At noon, my friend and I go to a restaurant."],
+["我 朋友 问 ： 你 想 吃 什么 ？","My friend asks: what would you like to eat?"],
+["我 说 ： 我 想 吃 饺子 。","I say: I'd like to eat dumplings."],
+["饺子 很 好吃 ， 也 不 贵 。","The dumplings are tasty and not expensive."],
+["我们 很 高兴 。","We are very happy."]
 ]},
-{"level":2,"title":"去 超市","th":"ไปซูเปอร์มาร์เก็ต","lines":[
-["昨天 下午 ， 我 和 妈妈 去 超市 买 东西 。","เมื่อวานตอนบ่าย ฉันกับแม่ไปซื้อของที่ซูเปอร์มาร์เก็ต"],
-["超市 离 我们 家 很 近 ， 走路 十 分钟 就 到 了 。","ซูเปอร์ฯ อยู่ใกล้บ้านมาก เดินสิบนาทีก็ถึง"],
-["我们 买 了 水果 、 面包 和 牛奶 。","พวกเราซื้อผลไม้ ขนมปัง และนม"],
-["妈妈 还 想 买 一 件 衣服 ， 但是 太 贵 了 。","แม่ยังอยากซื้อเสื้อหนึ่งตัว แต่แพงเกินไป"],
-["回来 的 时候 ， 天 下雨 了 。","ตอนกลับมา ฝนก็ตก"],
-["我们 打车 回 家 。","พวกเราเรียกแท็กซี่กลับบ้าน"]
+{"level":2,"title":"去 超市","en":"Going to the supermarket","lines":[
+["昨天 下午 ， 我 和 妈妈 去 超市 买 东西 。","Yesterday afternoon, Mum and I went shopping at the supermarket."],
+["超市 离 我们 家 很 近 ， 走路 十 分钟 就 到 了 。","The supermarket is close to our home: ten minutes on foot."],
+["我们 买 了 水果 、 面包 和 牛奶 。","We bought fruit, bread and milk."],
+["妈妈 还 想 买 一 件 衣服 ， 但是 太 贵 了 。","Mum also wanted to buy some clothes, but they were too expensive."],
+["回来 的 时候 ， 天 下雨 了 。","On the way back, it started to rain."],
+["我们 打车 回 家 。","We took a taxi home."]
 ]},
-{"level":2,"title":"我 的 一 天","th":"หนึ่งวันของฉัน","lines":[
-["我 每天 早上 七 点 起床 。","ฉันตื่นนอนทุกวันตอนเจ็ดโมงเช้า"],
-["吃 了 早饭 ， 我 坐 公交车 去 学校 。","กินข้าวเช้าแล้ว ฉันนั่งรถเมล์ไปโรงเรียน"],
-["上午 有 汉语 课 ， 我 觉得 很 有意思 。","ตอนเช้ามีวิชาภาษาจีน ฉันคิดว่าสนุกมาก"],
-["下午 我 跟 同学 一起 打:dǎ 篮球 。","ตอนบ่ายฉันเล่นบาสกับเพื่อนร่วมชั้น"],
-["晚上 我 在 家 看书 ， 有时候:yǒu shí hou 也 看 电视 。","ตอนกลางคืนฉันอ่านหนังสือที่บ้าน บางครั้งก็ดูทีวี"],
-["十一:shí yī 点 我 就 睡觉 了 。","ห้าทุ่มฉันก็เข้านอนแล้ว"]
+{"level":2,"title":"我 的 一 天","en":"My day","lines":[
+["我 每天 早上 七 点 起床 。","I get up at seven every morning."],
+["吃 了 早饭 ， 我 坐 公交车 去 学校 。","After breakfast, I take the bus to school."],
+["上午 有 汉语 课 ， 我 觉得 很 有意思 。","In the morning I have Chinese class. I find it very interesting."],
+["下午 我 跟 同学 一起 打:dǎ 篮球 。","In the afternoon I play basketball with my classmates."],
+["晚上 我 在 家 看书 ， 有时候:yǒu shí hou 也 看 电视 。","In the evening I read at home, and sometimes watch TV."],
+["十一:shí yī 点 我 就 睡觉 了 。","At eleven o'clock I go to bed."]
 ]},
-{"level":3,"title":"第一 次 旅游","th":"เที่ยวครั้งแรก","lines":[
-["去年 夏天 ， 我 第一:dì yī 次 坐 飞机 去 北京 旅游 。","ฤดูร้อนปีที่แล้ว ฉันนั่งเครื่องบินไปเที่ยวปักกิ่งเป็นครั้งแรก"],
-["出发 以前 ， 我 又 高兴 又 担心 。","ก่อนออกเดินทาง ฉันทั้งดีใจทั้งกังวล"],
-["北京 是 一 个 很 大 的 城市 ， 人 非常 多 。","ปักกิ่งเป็นเมืองใหญ่มาก คนเยอะมาก"],
-["那里 的 天气 很 热 ， 所以 我 每天 喝 很 多 水 。","อากาศที่นั่นร้อน ฉันจึงดื่มน้ำเยอะทุกวัน"],
-["我 在 公园 认识 了 一 位 老人 ， 他 热情 地 告诉 我 很 多 北京 的 历史 。","ฉันรู้จักคุณตาคนหนึ่งที่สวนสาธารณะ เขาเล่าประวัติศาสตร์ปักกิ่งให้ฟังอย่างมีน้ำใจ"],
-["虽然 只 有 一 个 星期 ， 但是 我 不 会 忘记 这 次 旅游 。","ถึงจะมีแค่หนึ่งสัปดาห์ แต่ฉันจะไม่ลืมการเที่ยวครั้งนี้"]
+{"level":3,"title":"第一 次 旅游","en":"My first trip","lines":[
+["去年 夏天 ， 我 第一:dì yī 次 坐 飞机 去 北京 旅游 。","Last summer, I flew to Beijing on a trip for the first time."],
+["出发 以前 ， 我 又 高兴 又 担心 。","Before leaving, I was both happy and worried."],
+["北京 是 一 个 很 大 的 城市 ， 人 非常 多 。","Beijing is a very big city with a lot of people."],
+["那里 的 天气 很 热 ， 所以 我 每天 喝 很 多 水 。","The weather there is hot, so I drank a lot of water every day."],
+["我 在 公园 认识 了 一 位 老人 ， 他 热情 地 告诉 我 很 多 北京 的 历史 。","In a park I met an old man who warmly told me a lot about Beijing's history."],
+["虽然 只 有 一 个 星期 ， 但是 我 不 会 忘记 这 次 旅游 。","It was only one week, but I will never forget this trip."]
 ]},
-{"level":3,"title":"生病 了","th":"ป่วยแล้ว","lines":[
-["昨天 我 觉得 身体 不 舒服 ， 头 很 疼 。","เมื่อวานฉันรู้สึกไม่สบาย ปวดหัวมาก"],
-["妈妈 看 了 看 我 ， 说 ： 你 可能 发烧 了 。","แม่มองดูฉันแล้วบอกว่า ลูกอาจจะเป็นไข้"],
-["她 马上 带 我 去 医院 看病 。","แม่รีบพาฉันไปหาหมอที่โรงพยาบาล"],
-["医生 检查 以后 说 我 感冒 了 ， 需要 好好:hǎo hǎo 休息:xiū xi 。","หมอตรวจแล้วบอกว่าฉันเป็นหวัด ต้องพักผ่อนให้ดี"],
-["回 家 以后 ， 我 吃 了 药 ， 睡 了 很 久 。","กลับบ้านแล้ว ฉันกินยาและนอนไปนานมาก"],
-["今天 我 已经 好 多 了 。","วันนี้ฉันดีขึ้นมากแล้ว"]
+{"level":3,"title":"生病 了","en":"Being ill","lines":[
+["昨天 我 觉得 身体 不 舒服 ， 头 很 疼 。","Yesterday I didn't feel well. My head hurt a lot."],
+["妈妈 看 了 看 我 ， 说 ： 你 可能 发烧 了 。","Mum looked at me and said: you might have a fever."],
+["她 马上 带 我 去 医院 看病 。","She took me to the hospital to see a doctor right away."],
+["医生 检查 以后 说 我 感冒 了 ， 需要 好好:hǎo hǎo 休息:xiū xi 。","After checking me, the doctor said I had a cold and needed a good rest."],
+["回 家 以后 ， 我 吃 了 药 ， 睡 了 很 久 。","When I got home, I took some medicine and slept for a long time."],
+["今天 我 已经 好 多 了 。","Today I feel much better."]
 ]}
 ]

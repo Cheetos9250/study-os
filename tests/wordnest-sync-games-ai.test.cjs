@@ -57,7 +57,7 @@ test('Chinese games build 4 distinct options with the right answer',()=>{
  const G=ctx.window.WordNestZhGames,words=G.words();
  assert.ok(words.length>=270,'most of the 279 cards have characters, pinyin and meaning ('+words.length+')');
  for(const field of ['hz','py','mean'])for(const w of words.slice(0,40)){
-  const o=G.options(w,field,words),right=field==='mean'?w.th+(w.en&&w.en!==w.th?' · '+w.en:''):w[field];
+  const o=G.options(w,field,words),right=field==='mean'?w.en:w[field];
   assert.equal(o.length,4);assert.equal(new Set(o).size,4);assert.ok(o.includes(right));
  }
 });

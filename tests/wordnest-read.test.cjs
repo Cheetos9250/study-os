@@ -11,10 +11,10 @@ test('tokens keep pinyin written after a colon, spaces included',()=>{
   [{hz:'我',py:'wǒ'},{hz:'叫',py:''},{hz:'小明',py:'xiǎo míng'},{hz:'，',py:''},{hz:'好',py:''}]);
 });
 
-test('every word in every story has pinyin, and every line a Thai translation',()=>{
+test('every word in every story has pinyin, and every line an English translation',()=>{
  const missing=[];
- for(const s of stories)for(const [zh,th] of s.lines){
-  assert.match(th,/[฀-๿]/);
+ for(const s of stories)for(const [zh,en] of s.lines){
+  assert.match(en,/[A-Za-z]{2}/);
   for(const t of tokens(zh,lookup))if(/\p{Script=Han}/u.test(t.hz)&&!t.py)missing.push(t.hz);
  }
  assert.deepEqual([...new Set(missing)],[]);

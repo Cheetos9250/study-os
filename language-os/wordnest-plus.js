@@ -155,7 +155,7 @@
  }
  function exportCSV(which){
   const day=today();
-  if(LANG==='zh'){const g=ZG();download('wordnest-chinese-'+day+'.csv',T.toCSV([['characters','pinyin','thai','english','chapter']].concat(g.words().map(w=>[w.hz,w.py,w.th,w.en,w.cat]))));return;}
+  if(LANG==='zh'){const g=ZG();download('wordnest-chinese-'+day+'.csv',T.toCSV([['characters','pinyin','english','chapter']].concat(g.words().map(w=>[w.hz,w.py,w.en,w.cat]))));return;}
   const list=which==='mine'?(data.custom||[]):enWords();
   if(!list.length){toast('No words to export yet');return;}
   download('wordnest-english-'+(which==='mine'?'my-words-':'')+day+'.csv',T.toCSV([['word','meaning','example','level','category']].concat(list.map(w=>[w.en,w.th,w.example,w.level||'',w.category||'']))));
