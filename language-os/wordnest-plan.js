@@ -49,7 +49,7 @@
  }
  function load(){
   error=false;
-  fetch('./hsk-cards.json?v=4').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+  fetch('./hsk-cards.json?v=5').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
    .then(j=>{rows=j;},()=>{error=true;}).then(()=>{if(ui.page==='zhplan')paint();});
  }
  const BEND=[0,-46,-72,-46,0,46,72,46];          // how far each button sits from the middle
