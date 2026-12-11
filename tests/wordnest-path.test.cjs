@@ -4,11 +4,11 @@ const {units,SIZE}=require('../language-os/wordnest-path.js');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const words=(cat,n,from=0)=>Array.from({length:n},(_,i)=>({cat,mid:cat+(from+i)}));
 test('a chapter is cut into even lessons of about 10 words, never a tiny last one',()=>{
- for(const [n,want] of [[10,[10]],[15,[8,7]],[36,[9,9,9,9]],[41,[11,11,11,8]],[467,[]]]){
+ for(const [n,want] of [[10,[10]],[14,[7,7]],[15,[8,7]],[36,[9,9,9,9]],[41,[9,8,8,8,8]],[467,[]]]){
   const got=units(words('c',n),{},{})[0].nodes.map(x=>x.total);
   assert.equal(got.reduce((a,b)=>a+b,0),n);
   assert.ok(Math.min(...got)>=Math.min(4,n),'tiny lesson in '+n);
-  assert.ok(Math.max(...got)<=SIZE+3);
+  assert.ok(Math.max(...got)<=SIZE,"lesson longer than the 10 questions it plays");
   if(n<=41)assert.deepEqual(got,want);
  }
 });
