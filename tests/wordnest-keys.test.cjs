@@ -1,0 +1,10 @@
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path');
+const js=fs.readFileSync(path.join(__dirname,'..','language-os/wordnest-zh-games.js'),'utf8');
+test('answers can be picked with 1-4 (top row or numpad) and Enter checks / continues',()=>{
+ assert.match(js,/\(\?:Digit\|Numpad\)/);
+ assert.match(js,/e\.key==='Enter'/);
+ assert.ok(js.includes("'+(k+1)+'. '"),'options are numbered, not lettered');
+});
+test('the sidebar has no link back to Study OS',()=>{
+ assert.ok(!/wn-back"[^>]*>← Study OS/.test(fs.readFileSync(path.join(__dirname,'..','language-os/wordnest.js'),'utf8')));
+});
