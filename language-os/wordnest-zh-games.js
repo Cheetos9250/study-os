@@ -237,9 +237,10 @@
  function resultHTML(){
   const total=G.items.length,miss=G.missed;
   const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
-  return '<div class="panel"><h2>'+G.score+' / '+total+' correct</h2>'+list
-   +'<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
-   +'<button class="btn btn-outline" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div></div>';
+  const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
+   +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
+  /* a path lesson ends on its own full screen with the way back first; the word list comes after */
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
@@ -250,7 +251,7 @@
   else if(!m)body=menuHTML();
   else if(G.mode==='match')body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
   else body=G.i>=G.items.length?resultHTML():questionHTML();
-  if(m&&G.mode!=='match'&&G.i<G.items.length&&deck())return '<div class="zg-lesson">'+body+'</div>';
+  if(m&&G.mode!=='match'&&(G.i<G.items.length||G.mix)&&deck())return '<div class="zg-lesson">'+body+'</div>';
   return heading(title,m?m[3]:'Play a game or open flashcards.',back)+body;
  }
  function paint(){
