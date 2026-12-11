@@ -205,7 +205,7 @@
    (function tick(){
     if(m.stop){if(m.end)m.end();document.querySelectorAll('#zgWave i').forEach(b=>{b.style.height='';});return;}
     an.getByteTimeDomainData(buf);let sum=0;for(const v of buf)sum+=(v-128)*(v-128);
-    const lv=Math.min(1,Math.sqrt(sum/buf.length)/40);m.peak=Math.max(m.peak,lv);
+    const lv=Math.min(1,Math.sqrt(sum/buf.length)/16);m.peak=Math.max(m.peak,lv);
     const bars=document.querySelectorAll('#zgWave i');
     bars.forEach((b,i)=>{const k=1-Math.abs(i-(bars.length-1)/2)/(bars.length/2+.5);b.style.height=Math.round(6+lv*54*(.45+k*.55)*(.8+Math.random()*.4))+'px';});
     requestAnimationFrame(tick);
@@ -335,7 +335,7 @@
   if(a==='zg-mic'){
    const w=G.items[G.i].w;G.heard='Listening… say the word now';paint();startMeter();
    hear('zh-CN').then(alts=>{stopMeter();if(G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){const ok=alts.some(t=>cleanZh(t).includes(cleanZh(w.hz)));G.heard=alts[0]||'';settle(ok);paint();}})
-    .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.08);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
+    .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
    return true;
   }
   if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);paint();}return true;}
