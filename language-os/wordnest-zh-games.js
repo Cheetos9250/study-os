@@ -127,13 +127,13 @@
  const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode);
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
- /* a path lesson: one word per question, each asked a different way (read, listen, picture, pinyin, tones, type, speak) */
- const KINDS=['meaning','listen','pic','pinyin','tones','type','speak'];
+ /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, tones, type, speak) */
+ const KINDS=['meaning','listen','pic','meaning','tones','type','speak'];
  function mixItems(list,all){
   const ks=KINDS.filter(k=>k!=='speak'||SR);
   return list.map((w,i)=>{
    let k=ks[i%ks.length];const it={w,opts:[]};
-   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;k='meaning';}else k='pinyin';}
+   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;}k='meaning';}
    if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py)))k='meaning';
    if(!it.pic&&FIELD[k])it.opts=options(w,FIELD[k],all);
    it.mode=k;return it;
