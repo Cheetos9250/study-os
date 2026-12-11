@@ -192,12 +192,12 @@
  /* a live sound meter while the microphone is open (owner, 13 Dec 2026: "show me that it hears me"). Bars follow the loudness of the mic;
     nothing is recorded or stored. Skipped on iPad/iPhone, where a second microphone stream can interrupt speech recognition. */
  let meter=null;
- const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||navigator.userAgent));
+ const NAV=typeof navigator==='object'?navigator:{userAgent:''},IOS=/iPad|iPhone|iPod/.test(NAV.userAgent)||(NAV.maxTouchPoints>1&&/Mac/.test(NAV.platform||NAV.userAgent));
  function stopMeter(){if(meter){meter.stop=true;if(meter.end)meter.end();}}
  function startMeter(){
-  stopMeter();if(IOS||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
+  stopMeter();if(IOS||!NAV.mediaDevices||!NAV.mediaDevices.getUserMedia)return;
   const m=meter={stop:false,peak:0};
-  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  NAV.mediaDevices.getUserMedia({audio:true}).then(stream=>{
    const AC=window.AudioContext||window.webkitAudioContext;
    if(m.stop||!AC){stream.getTracks().forEach(t=>t.stop());return;}
    const ctx=new AC(),an=ctx.createAnalyser(),buf=new Uint8Array(256);an.fftSize=256;ctx.createMediaStreamSource(stream).connect(an);
