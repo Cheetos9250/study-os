@@ -120,6 +120,8 @@
   return head+'<div class="zg-q"><p class="zg-picq">Which of these is “'+esc(meaning(w).split(/[;,(]/)[0].trim())+'”?</p></div><div class="zg-pics">'+cards+'</div>'
    +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
+ /* every question plays its word when it appears; picture questions would give the answer away, so they play the card you tap */
+ const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin'].includes(G.mode);
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
@@ -135,7 +137,7 @@
   }else{
    G.items=list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
-   if(mode==='listen'||mode==='tones'||mode==='dictate')setTimeout(()=>say(G.items[0].w.hz),250);
+   if(speaksOnShow(G.items[0]))setTimeout(()=>say(G.items[0].w.hz),250);
   }
  }
  /* ---------- speech recognition (Speak game; Safari on iPad needs Dictation turned on) ---------- */
@@ -208,7 +210,7 @@
    ?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Which word did you hear?</p>'
    :G.mode==='tones'
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
-   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div>'+(G.mode==='meaning'&&found?'<p class="zg-py">'+esc(w.py)+'</p>':'')
+   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button>'+(G.mode==='meaning'&&found?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
    return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+'</button>';}).join('');
@@ -260,14 +262,14 @@
     .catch(e=>{G.heard=String(e.message||e);paint();});
    return true;
   }
-  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);paint();}return true;}
+  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);paint();}return true;}
   if(a==='zg-check'){
    if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
    G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
    paint();return true;
   }
-  if(a==='zg-next'){G.i++;G.answer=null;G.sel=null;G.typed='';G.heard='';paint();const it=G.items[G.i];if((G.mode==='listen'||G.mode==='tones'||G.mode==='dictate')&&it)setTimeout(()=>say(it.w.hz),200);return true;}
+  if(a==='zg-next'){G.i++;G.answer=null;G.sel=null;G.typed='';G.heard='';paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
@@ -305,7 +307,7 @@
  if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
   if(!G.mode||G.answer!==null||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
   const it=G.items&&G.items[G.i];if(!it||!it.pic)return;
-  const k=Number(e.key)-1;if(k>=0&&k<it.opts.length){G.sel=k;paint();}
+  const k=Number(e.key)-1;if(k>=0&&k<it.opts.length){G.sel=k;say(it.opts[k]);paint();}
  });
  window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
