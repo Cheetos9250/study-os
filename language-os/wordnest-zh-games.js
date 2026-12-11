@@ -212,7 +212,7 @@
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
    return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
-    +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo or ni3 hao3)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
+    +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo, or type ni3 hao3 and it changes as you type)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
     +(found?'':'<button class="btn btn-primary" type="submit">Check</button>'+(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':''))+'</div></form>'
     +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+'</div>';
   }
@@ -329,6 +329,10 @@
  render=function(){if(ui.page==='zhgames')return paint();return baseRender();};
  const baseHandle=handleAction;
  handleAction=function(el){if(String(el.dataset.action||'').startsWith('zg-')&&act(el))return;return baseHandle(el);};
+ /* typing pinyin on a computer keyboard: "ni3 hao3" turns into "nǐ hǎo" as you type, v becomes ü (only in this field) */
+ const MK={a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù","ü":"ǖǘǚǜ"};
+ const liveTones=t=>t.replace(/v/g,"ü").replace(/([a-zü]+)([1-4])/gi,(m,w,n)=>{const l=w.toLowerCase();let i=l.indexOf("a");if(i<0)i=l.indexOf("e");if(i<0&&l.includes("ou"))i=l.indexOf("o");if(i<0)for(let k=l.length-1;k>=0;k--)if("iouü".includes(l[k])){i=k;break;}return i<0?m:w.slice(0,i)+MK[l[i]][n-1]+w.slice(i+1);});
+ if(typeof document.addEventListener==="function")document.addEventListener("input",e=>{const el=e.target;if(!el||el.id!=="zgIn"||e.isComposing)return;const v=liveTones(el.value);if(v!==el.value){const d=v.length-el.value.length,p=el.selectionStart;el.value=v;try{el.setSelectionRange(p+d,p+d);}catch(x){}}});
  /* keys: 1–4 (top row or numpad, also with NumLock off) pick an answer; Enter checks / continues */
  if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
   if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
