@@ -128,5 +128,10 @@
   if(ZG&&el.dataset.action==='zg-menu'&&ZG.state.back){ZG.state.back=false;ZG.state.mode='';ui.page='home';render();window.scrollTo({top:0,behavior:'instant'});return;}
   return baseHandle(el);
  };
+ /* Enter on the path starts the lesson marked START */
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKey||ui.page!=='home'||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test((e.target||{}).tagName))return;
+  const b=document.querySelector('.dp-now .dp-node');if(b){e.preventDefault();b.click();}
+ });
  if(ui.page==='home')render();
 })();
