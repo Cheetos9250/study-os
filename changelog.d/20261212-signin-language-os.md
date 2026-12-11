@@ -1,0 +1,1 @@
+- The sign-in screen shows the Language OS name and parrot icon when you come from Language OS.

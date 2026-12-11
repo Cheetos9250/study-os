@@ -79,6 +79,8 @@ if(h.get('id_token')||h.get('error')){
  else if(!n||payload(tok).nonce!==n)msg.textContent='Sign-in expired. Try again.';
  else{msg.textContent='Signing in…';var pl=payload(tok);C.googleSignIn(tok).then(function(r){if(r.ok){if(C.setAccount)C.setAccount({name:pl.name||pl.given_name||'',picture:pl.picture||''});msg.textContent='Signed in. Syncing…';Promise.resolve(r.sync).then(go,go);}else msg.textContent=r.error==='This Google account is not allowed'?'This Google account is not allowed.':r.error;});}
 }else if(new URLSearchParams(location.search).get('go')==='1')start();
+/* one login for both apps: show the name of the app that sent you here (after the block above, which restores next from Google) */
+if(/^(?:language-os|vocabloom)\//.test(next)){document.querySelector('.logo img').src='language-os/icon-192.png';document.querySelector('.logo h1').textContent='Language OS';document.title='Sign in — Language OS';}
 document.getElementById('gGo').onclick=start;
 document.getElementById('other').onclick=function(){C.open('other');var t=setInterval(function(){if(C.signedIn())(clearInterval(t),go());},1000);};
 document.getElementById('skip').onclick=function(){try{localStorage.setItem('studyos.signin.skip.v1','1');}catch(e){}go();};
