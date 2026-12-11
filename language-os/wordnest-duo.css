@@ -68,3 +68,5 @@ body.wn-zh .zg-pic{position:relative;display:flex;flex-direction:column;justify-
 @media(prefers-reduced-motion:no-preference){.zg-cards .zg-card{animation:zgpop .45s cubic-bezier(.2,1.4,.4,1) both}.zg-cards .zg-card.green{animation-delay:.12s}@keyframes zgpop{from{transform:scale(.6);opacity:0}}}
 
 .zg-pd{flex:none;width:52px;height:62px}.zg-pdbig{width:84px;height:101px;margin-left:4px}
+
+body.wn-zh .zg-big.zg-long{font-size:clamp(26px,4.6vw,40px);line-height:1.35}

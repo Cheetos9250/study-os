@@ -52,7 +52,8 @@
   ['tones','〰️','Tones','Hear the word, pick the right tones'],
   ['type','⌨️','Type pinyin','Type the pinyin: nǐ hǎo or ni3 hao3'],
   ['speak','🎤','Speak','Say the word; the app checks it'],
-  ['dictate','👂','Dictation','Hear the word, type its pinyin']];
+  ['dictate','👂','Dictation','Hear the word, type its pinyin'],
+  ['sentence','✍️','Sentences','Type the pinyin of a whole sentence']];
  const ROUND=10,PAIRS=5;
  const G={mode:'',mix:false,cat:'all',miss:false,items:[],i:0,answer:null,sel:null,typed:'',heard:'',score:0,missed:[],board:null};
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -82,6 +83,7 @@
  }
  /* record one answer in the Chinese schedule */
  function record(w,correct){
+  if(w.sent){if(window.WordNestSync)WordNestSync.count(correct,'zs:'+w.mid);return;}          // a sentence is not a card: it only counts toward the daily goal, nothing else is saved
   if(window.WordNestSync)WordNestSync.count(correct,'zh:'+w.mid);                 // every answer counts toward the daily goal
   const d=deck();if(!d||typeof uSchedule!=='function')return;
   const p=uReadSrs(d),cur=p.s[w.mid],now=Date.now(),isDue=!cur||Number(cur.due||0)<=now;
@@ -141,9 +143,31 @@
   });
  }
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it)G.mode=it.mode;};          // the screens read G.mode, so it follows the question
+ /* Sentences: typed pinyin of the lines in stories.json (HSK 1–3). A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
+ let SEN=null;
+ function buildSentences(j){
+  const py=new Map(words().map(w=>[w.hz,w.py])),HZ=/\p{Script=Han}/u,out=[];
+  (j||[]).filter(st=>st.level<=3).forEach((st,a)=>st.lines.forEach((l,b)=>{
+   const t=l[0].split(/ (?=[^\u0000-ɏ])/).map(x=>{const i=x.indexOf(':'),hz=i<0?x:x.slice(0,i);return{hz,py:i<0?(HZ.test(hz)?py.get(hz)||'':''):x.slice(i+1)};});
+   const han=t.filter(x=>HZ.test(x.hz)),p=han.map(x=>x.py.trim()).join(' ');
+   if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,mid:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence'});
+  }));
+  return out;
+ }
+ function loadSentences(){
+  toast('Loading sentences…');
+  fetch('./stories.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(j=>{SEN=buildSentences(j);},()=>{SEN=null;toast('Could not load the sentences. Check your connection.');})
+   .then(()=>{if(SEN){start('sentence');paint();}});
+ }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  G.sent=mode==='sentence';G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=G.sent?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  if(G.sent){
+   if(!SEN){G.mode='';loadSentences();return;}
+   G.items=shuffle(SEN).slice(0,ROUND).map(w=>({w,opts:[]}));syncMode();
+   if(!G.items.length){G.mode='';toast('No sentences yet');return;}
+   setTimeout(()=>say(G.items[0].w.hz),250);return;
+  }
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
@@ -211,7 +235,7 @@
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
-   return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
+   return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big'+(w.hz.length>6?' zg-long':'')+'" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
     +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo, or type ni3 hao3 and it changes as you type)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
     +(found?'':'<button class="btn btn-primary" type="submit">Check</button>'+(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':''))+'</div></form>'
     +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+'</div>';
@@ -239,7 +263,7 @@
  function resultHTML(){
   const total=G.items.length,miss=G.missed;
   const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
-  const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>')
+  const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
   return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
