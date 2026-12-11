@@ -196,8 +196,8 @@
    rec=new SR();rec.lang=lang;rec.interimResults=false;rec.maxAlternatives=5;
    let done=false;
    rec.onresult=e=>{done=true;const r=e.results[0];ok([...r].map(a=>a.transcript));};
-   rec.onerror=e=>{done=true;fail(Error(e.error==='not-allowed'?'Microphone blocked: allow it in Settings → Safari → Microphone':e.error==='no-speech'?'No speech heard. Try again.':'Could not listen ('+e.error+')'));};
-   rec.onend=()=>{if(!done)fail(Error('No speech heard. Try again.'));};
+   rec.onerror=e=>{done=true;fail(Error(e.error==='not-allowed'?'Microphone blocked: allow it in Settings → Safari → Microphone':e.error==='no-speech'?'Nothing was recognised. Press Say it, speak right away, clearly and a little slower, or Skip.':'Could not listen ('+e.error+')'));};
+   rec.onend=()=>{if(!done)fail(Error('Nothing was recognised. Press Say it, speak right away, clearly and a little slower, or Skip.'));};
    rec.start();
   });
  }
