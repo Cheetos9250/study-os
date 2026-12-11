@@ -12,3 +12,6 @@ test('typed pinyin turns numbers into tone marks live, only in the answer field'
  assert.match(js,/liveTones/);
  assert.match(js,/el\.id!=="zgIn"/);
 });
+test('Enter starts the microphone in the Speak question',()=>{
+ assert.ok(js.includes('[data-action="zg-mic"]'));
+});

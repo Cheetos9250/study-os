@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f8ff" />
   <meta name="description" content="Language OS — English and Chinese vocabulary with pictures, audio, games and spaced repetition." />
   <title>Language OS</title>
@@ -205,13 +205,9 @@ function nextStep(cards,words,topic){const n=cards||words;/* the number is what 
 /* Chinese has one queue, the flashcards: due cards, else new ones, else a game */
 function zhStep(due,queue){if(due||queue)return {n:due||queue,text:due?'to review today':'new words for you',button:due?'Review now':'Start learning',go:'data-page="studymerge"'};return {n:0,text:'left today. Nicely done',button:'Play a game',go:'data-page="zhgames"'};}
 const isZh=()=>new URLSearchParams(location.search).get('lang')==='zh';
-function homeHTML(){const done=dayData().answered,goal=Math.max(1,Number(data.settings.goal)||10),zh=isZh(),deck=typeof uDeck==='function'&&USTATE.ready?uDeck(zh?'zh':'eng'):null;
-if(typeof USTATE==='object')Object.assign(USTATE,{cat:'all',mode:'due',tab:'cards',flip:false});/* so the cards page opens on what the number counted */
-const step=!zh?nextStep(deck?uStats(deck).due:0,dueWords().length,allWords().some(w=>w.category==='notion')?'notion':'finance'):deck?zhStep(uStats(deck).due,uQueue(deck,uCards(deck)).items.length):{n:'…',text:'loading your cards',button:'Open cards',go:'data-page="studymerge"'};
-return `<div class="lo-head"><h1>Today</h1><p>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p></div>
-<div class="lo-bento"><section class="lo-tile lo-hero"><strong>${step.n}</strong><p>${step.text}</p><button class="lo-go" ${step.go}>${step.button} →</button></section>
-<div class="lo-tile"><small>Today's goal</small><div class="lo-ring" style="--p:${Math.min(100,done/goal*100)}%"><span>${Math.min(done,goal)}/${goal}</span></div></div>
-<button class="lo-tile lo-link" data-page="progress"><small>Streak</small><b>${streakCount()} <i>days</i></b><small>See progress →</small></button></div>`}
+/* the real Today (the learning path) is installed by the path script; until it loads, show only a loading line so the old tiles never flash */
+function homeHTML(){if(typeof USTATE==='object')Object.assign(USTATE,{cat:'all',mode:'due',tab:'cards',flip:false});/* so the cards page opens on what the number counted */
+return '<div class="dp"><div class="dp-main"><p class="subheading">Loading your path…</p></div></div>'}
 function initLearn(category='everyday',review=false){const pool=review?dueWords():allWords().filter(w=>w.category===category);if(!pool.length){toast('No words are due yet. Try a category first.');ui.learn=null;return}ui.learn={category,review,ids:shuffled(pool).slice(0,10).map(w=>w.id),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}
 function currentLearnWord(){return ui.learn?getWord(ui.learn.ids[ui.learn.index]):null}
 function lessonAside(){return `<div class="lesson-side"><div class="panel"><span class="section-kicker">HOW IT WORKS</span><h3 class="mt10">Learn in 3 steps</h3><div class="step-list">${[['👀','See & hear'],['⌨️','Type the word'],['✍️','Finish a sentence']].map((x,i)=>`<div class="step-item ${ui.learn.stage===i?'active':ui.learn.stage>i?'done':''}"><span class="step-index">${ui.learn.stage>i?'✓':i+1}</span>${x[1]}</div>`).join('')}</div></div><div class="panel"><span class="section-kicker">STUDY TIP</span><div class="aside-tips mt20"><span class="tips-emoji">🌱</span><p style="margin:0">Say the word aloud before typing. Active recall improves learning.</p></div></div></div>`}
@@ -304,7 +300,7 @@ syncNotionWords(false);
 <script src="./wordnest-fx.js?v=1"></script>
 <script src="./wordnest-panda.js?v=2"></script>
 <script src="./wordnest-emoji.js?v=1"></script>
-<script src="./wordnest-zh-games.js?v=31"></script>
+<script src="./wordnest-zh-games.js?v=32"></script>
 <script src="./wordnest-zh-dict.js?v=3"></script>
 <script src="./wordnest-hsk.js?v=6"></script>
 <script src="./wordnest-board.js?v=4"></script>
