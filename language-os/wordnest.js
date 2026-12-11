@@ -29,7 +29,7 @@
  +'.wn-zh .main-nav [data-page]:not([data-page=home]):not([data-page=zhgames]):not([data-page=zhdict]),.wn-zh .mobile-nav [data-page]:not([data-page=home]):not([data-page=zhgames]):not([data-page=zhdict]):not([data-page=settings]),.wn-zh .sidebar-target{display:none!important}';
  document.head.appendChild(css);
  const sw=document.createElement('div');
- sw.innerHTML='<a class="wn-back" href="../index.html">← Study OS</a><div class="wn-switch" role="group" aria-label="Language"><a href="./?lang=en"'+(LANG==='en'?' aria-current="page"':'')+'>English</a><a href="./?lang=zh"'+(LANG==='zh'?' aria-current="page"':'')+'>中文</a></div>';
+ sw.innerHTML='<div class="wn-switch" role="group" aria-label="Language"><a href="./?lang=en"'+(LANG==='en'?' aria-current="page"':'')+'>English</a><a href="./?lang=zh"'+(LANG==='zh'?' aria-current="page"':'')+'>中文</a></div>';
  if(brand)brand.after(sw);
 
  // Flashcards: one deck per language

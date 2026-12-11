@@ -233,7 +233,7 @@
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
   const py=G.mode==='listen'?Object.fromEntries(words().map(x=>[x.hz,x.py])):{};                      // listen answers are characters: show their pinyin
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
-   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+'ABCD'[k]+'. '+esc(o)+(G.mode==='listen'&&py[o]?' <small class="zg-opy">'+esc(py[o])+'</small>':'')+'</button>';}).join('');
+   return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+(k+1)+'. '+esc(o)+(G.mode==='listen'&&py[o]?' <small class="zg-opy">'+esc(py[o])+'</small>':'')+'</button>';}).join('');
   return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  function resultHTML(){
@@ -329,10 +329,14 @@
  render=function(){if(ui.page==='zhgames')return paint();return baseRender();};
  const baseHandle=handleAction;
  handleAction=function(el){if(String(el.dataset.action||'').startsWith('zg-')&&act(el))return;return baseHandle(el);};
+ /* keys: 1–4 (top row or numpad, also with NumLock off) pick an answer; Enter checks / continues */
  if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
-  if(!G.mode||G.answer!==null||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
-  const it=G.items&&G.items[G.i];if(!it||!it.pic)return;
-  const k=Number(e.key)-1;if(k>=0&&k<it.opts.length){G.sel=k;say(it.opts[k]);paint();}
+  if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
+  const it=G.items&&G.items[G.i];if(!it)return;
+  if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled])':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
+  if(G.answer!==null||!it.opts)return;
+  const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
+  if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);paint();}
  });
  window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
