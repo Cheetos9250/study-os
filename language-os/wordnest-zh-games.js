@@ -106,8 +106,12 @@
  function options(w,field,list){
   if(field==='tone')return shuffle(toneOptions(w.py));
   const val=x=>field==='mean'?meaning(x):x[field];
-  const same=shuffle(list.filter(x=>x.cat===w.cat)),other=shuffle(list.filter(x=>x.cat!==w.cat)),out=[val(w)],seen=new Set(out);
-  for(const x of same.concat(other)){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v)||x.hz===w.hz)continue;seen.add(v);out.push(v);}
+  /* wrong answers that look or sound like the right one (owner, 13 Dec 2026): a shared character, the same sound without tones, the same first
+     syllable or length rank first; a little randomness keeps the choices changing. Shortcut: scans the whole list each question, fine for ~2300 words. */
+  const out=[val(w)],seen=new Set(out),tl=x=>toneless(x.py).replace(/\s+/g,''),syl=x=>toneless(x.py).split(/\s+/)[0],mine=new Set(w.hz);
+  const score=x=>[...x.hz].filter(c=>mine.has(c)).length*4+(tl(x)===tl(w)?4:0)+(syl(x)===syl(w)?1:0)+(x.hz.length===w.hz.length?1:0)+(x.cat===w.cat?1:0)+Math.random()*1.5;
+  const ranked=list.filter(x=>x.hz!==w.hz).map(x=>[score(x),x]).sort((p,q)=>q[0]-p[0]);
+  for(const [,x] of ranked){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v))continue;seen.add(v);out.push(v);}
   return shuffle(out);
  }
  /* picture questions: the right word and two other words that have a picture (emoji from wordnest-emoji.js) */
