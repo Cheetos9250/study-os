@@ -12,3 +12,7 @@ test('a path lesson ends on its own screen: "Lesson complete" with Back to path 
  assert.match(code,/Lesson complete · /);assert.match(code,/G\.mix\?btns\+list:list\+btns/);
  assert.match(code,/\(G\.i<G\.items\.length\|\|G\.mix\)&&deck\(\)/);
 });
+test('typing pinyin accepts plain u for ü (nu3 for nǚ) and the field asks for an English keyboard',()=>{
+ assert.match(code,/const noUml=/);assert.match(code,/exact\|\|plainU/);
+ assert.match(code,/id="zgIn" class="answer-input" lang="en" inputmode="text"/);
+});
