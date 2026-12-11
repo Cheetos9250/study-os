@@ -6,7 +6,7 @@ const zh=()=>JSON.parse(read('language-os/study-decks.json')).decks.find(d=>d.ke
 
 test('every HSK row has a level, characters, pinyin, Thai and English, once',()=>{
  for(const r of rows){
-  assert.ok([1,2,3].includes(r[0]),r[1]);
+  assert.ok([1,2,3,4].includes(r[0]),r[1]);   // 4 = More words
   assert.match(r[1],/^\p{Script=Han}+$/u);
   assert.ok(r[3]===''||/[\u0e00-\u0e7f]/.test(r[3]),r[1]);   // Thai is optional (never shown)
   assert.ok(r[2]&&r[4],r[1]);
@@ -20,7 +20,7 @@ test('merge keeps the lesson cards and adds each new word once',()=>{
  assert.equal(new Set(d.cards.map(c=>c[4])).size,d.cards.length);
  assert.ok(d.cards.length>1000);
  assert.equal(merge(d,rows).cards.length,d.cards.length);
- assert.deepEqual(d.cats.slice(-3).map(c=>c[1]),['HSK 1','HSK 2','HSK 3']);
+ assert.deepEqual(d.cats.slice(-4).map(c=>c[1]),['HSK 1','HSK 2','HSK 3','More words']);
 });
 
 test('progress for every card still fits in cloud sync (340 KB)',()=>{

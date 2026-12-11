@@ -7,11 +7,11 @@
  function merge(deck,rows){
   if(deck.cards.some(c=>String(c[4]).startsWith('hsk-')))return deck;
   const have=new Set(deck.cards.map(c=>c[1]));
-  for(const n of [1,2,3])deck.cats.push(['h'+n,'HSK '+n]);
+  for(const n of [1,2,3,4])deck.cats.push(['h'+n,n===4?'More words':'HSK '+n]);   // 4 = words of older HSK lists that the 2026 HSK 1-3 lists do not have
   for(const [n,hz,py,,en] of rows){
    if(have.has(hz))continue;
    const short=en;
-   deck.cards.push(['h'+n,hz,'**'+py+'**\n'+short,'HSK '+n,'hsk-'+hz,short,'**'+hz+' · '+py+'**\n'+short,[hz,py,py]]);
+   deck.cards.push(['h'+n,hz,'**'+py+'**\n'+short,(n===4?'More words':'HSK '+n),'hsk-'+hz,short,'**'+hz+' · '+py+'**\n'+short,[hz,py,py]]);
   }
   return deck;
  }
@@ -23,7 +23,7 @@
   const d=baseDeck(key);
   return d&&d.key==='zh'&&rows?merge(d,rows):d;
  };
- fetch('./hsk-cards.json?v=4').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+ fetch('./hsk-cards.json?v=5').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
   .then(j=>{rows=j;if(window.WordNestTopics)for(const r of j)if(r[5])WordNestTopics.hint(r[1],r[5]);render();})
   .catch(()=>toast('Could not load the HSK words'));
 })();
