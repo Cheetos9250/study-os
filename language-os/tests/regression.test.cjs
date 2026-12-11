@@ -29,7 +29,7 @@ test('UI fixes and all required resources are present',()=>{
  assert.ok(html.includes('href="./favicon.svg"'));
  assert.ok(read('language-os/favicon.svg').includes('<svg'));
  assert.ok(!html.includes('WEDNESDAY OR ANY DAY'));
- assert.ok(html.includes('src="./study-integration.js"'));
+ assert.ok(html.includes('src="./study-integration.js'));
  assert.ok(html.includes('src="./unified-progress.js"'));
  assert.ok(html.includes('background:linear-gradient(to right,var(--white)'));
  assert.ok(cloud.includes("CLOUD.enabled=cSafeGet(CLOUD_AUTO)==='1'"));
