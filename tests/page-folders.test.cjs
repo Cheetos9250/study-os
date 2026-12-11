@@ -64,7 +64,7 @@ test('404.html sends an old address to the new folder with the same ?query and #
 
 test('service worker: v2 cache, precaches the new paths, redirects old root addresses, reads <base> when precaching',()=>{
  const s=R('sw.js');
- assert.match(s,/const VERSION = 'studyos-v9'/);
+ assert.match(s,/const VERSION = 'studyos-v10'/);
  assert.match(s,/importScripts\('scripts\/study-pages\.js'\)/);
  const core=JSON.parse(/const CORE = (\[[\s\S]*?\]);/.exec(s)[1].replace(/'/g,'"'));
  for(const c of core)if(c!=='./'&&!c.endsWith('/'))assert.ok(fs.existsSync(path.join(ROOT,c)),c);

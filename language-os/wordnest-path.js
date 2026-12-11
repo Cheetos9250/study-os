@@ -51,10 +51,9 @@
  const L=()=>zh()?A.zh:A.en;
  const ico=(h,n)=>'<img class="dp-ico" src="./pics/'+h+'.svg" alt="" width="'+(n||24)+'" height="'+(n||24)+'">';
  const BEND=[0,-46,-72,-46,0,46,72,46];
- const baseHome=homeHTML;
- homeHTML=function(){
+  homeHTML=function(){
   const a=L(),words=a.words();
-  if(!words.length)return baseHome();                  // cards still loading: keep the old page
+  if(!words.length)return '<div class="dp"><div class="dp-main"><p class="subheading">Loading your path…</p></div></div>';          // cards still loading
   const list=units(words,a.seen(),a.names());
   const done=dayData().answered,goal=Math.max(1,Number(data.settings.goal)||10),deck=a.deck();
   const due=deck?uStats(deck).due:0;
