@@ -50,7 +50,7 @@
   ['meaning','💬','Meaning','See the characters, pick the meaning'],
   ['tones','〰️','Tones','Hear the word, pick the right tones'],
   ['type','⌨️','Type pinyin','Type the pinyin: nǐ hǎo or ni3 hao3'],
-  ['speak','🎤','Speak','Say the word; the iPad checks it'],
+  ['speak','🎤','Speak','Say the word; the app checks it'],
   ['dictate','👂','Dictation','Hear the word, type its pinyin']];
  const ROUND=10,PAIRS=5;
  const G={mode:'',mix:false,cat:'all',miss:false,items:[],i:0,answer:null,sel:null,typed:'',heard:'',score:0,missed:[],board:null};
