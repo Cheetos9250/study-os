@@ -8,3 +8,7 @@ test('the answer screen of the Chinese games no longer shows "Don\'t mix up with
  const fb=code.slice(code.indexOf('function feedback'),code.indexOf('function questionHTML'));
  assert.doesNotMatch(fb,/WordNestConfuse/);
 });
+test('a path lesson ends on its own screen: "Lesson complete" with Back to path before the word list',()=>{
+ assert.match(code,/Lesson complete · /);assert.match(code,/G\.mix\?btns\+list:list\+btns/);
+ assert.match(code,/\(G\.i<G\.items\.length\|\|G\.mix\)&&deck\(\)/);
+});
