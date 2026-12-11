@@ -71,7 +71,7 @@
     +(state==='now'&&!exam?'<span class="zp-do" aria-hidden="true">'+act.text+'</span>':'')+'</li>';
   }).join('');
   return '<section class="zp-unit zp-u'+i+'"><div class="zp-banner"><small>'+(exam?'Finish':'Part '+(i+1))+' · '+dates+'</small><h3>'+s.title+'</h3><span>'+info+'</span></div>'
-   +'<div class="zp-trail">'+(i===0||i===2?'<img class="zp-panda zp-panda'+i+'" src="./panda-3d.png" alt="" width="120" height="120">':'')+'<ol>'+nodes+'</ol></div></section>';
+   +'<div class="zp-trail">'+(i===0||i===2?WordNestPanda.svg('wave','zp-panda zp-panda'+i):'')+'<ol>'+nodes+'</ol></div></section>';
  }
  function html(){
   const back='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
@@ -106,8 +106,8 @@
   +'.zp-bubble{padding:6px 14px;border-radius:12px;background:var(--panel);color:var(--text);border:2px solid var(--muted);font-weight:800;font-size:14px;animation:zp-hop 1.4s ease-in-out infinite}'
   +'.zp-do{margin-top:6px;font-weight:700;font-size:14px;color:var(--text)}'
   +'@keyframes zp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.zp-bubble{animation:none}}'
-  +'.zp-panda{position:absolute;width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));top:50%;margin-top:-60px;pointer-events:none}'
-  +'.zp-panda0{right:6%}.zp-panda2{right:6%}@media(max-width:520px){.zp-panda{width:92px;height:92px;margin-top:-46px;right:0}}';
+  +'.zp-panda{position:absolute;width:120px;height:144px;top:50%;margin-top:-72px;pointer-events:none}'
+  +'.zp-panda0{right:6%}.zp-panda2{right:6%}@media(max-width:520px){.zp-panda{width:92px;height:110px;margin-top:-55px;right:0}}';
  document.head.appendChild(css);
  (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zp-open"><span class="zg-ic" aria-hidden="true">🗺️</span><b>HSK 3 plan</b><small>Your path to test day</small></button>');
  const baseRender=render;
