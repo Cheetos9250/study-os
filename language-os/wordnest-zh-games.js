@@ -201,7 +201,7 @@
   const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
   return '<div class="panel"><h2>'+G.score+' / '+total+' correct</h2>'+list
    +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="zg-start" data-mode="'+G.mode+'">Play again</button>'
-   +'<button class="btn btn-outline" data-action="zg-menu">All games</button></div></div>';
+   +'<button class="btn btn-outline" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div></div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
