@@ -32,6 +32,7 @@
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}
  };
  const L=()=>zh()?A.zh:A.en;
+ const ico=(h,n)=>'<img class="dp-ico" src="./pics/'+h+'.svg" alt="" width="'+(n||24)+'" height="'+(n||24)+'">';
  const BEND=[0,-46,-72,-46,0,46,72,46];
  const baseHome=homeHTML;
  homeHTML=function(){
@@ -40,10 +41,15 @@
   const list=units(words,a.seen(),a.names());
   const done=dayData().answered,goal=Math.max(1,Number(data.settings.goal)||10),deck=a.deck();
   const due=deck?uStats(deck).due:0;
-  const bar='<div class="dp-stats"><span class="dp-chip">'+a.flag+'</span>'
-   +'<button type="button" class="dp-chip" data-page="progress" aria-label="Streak '+streakCount()+' days">🔥 <b>'+streakCount()+'</b></button>'
+  const stats='<div class="dp-stats"><span class="dp-chip">'+a.flag+'</span>'
+   +'<button type="button" class="dp-chip" data-page="progress" aria-label="Streak '+streakCount()+' days">'+ico('1f525')+' <b>'+streakCount()+'</b></button>'
    +'<span class="dp-chip dp-goal" style="--p:'+Math.min(100,done/goal*100)+'%" aria-label="Today '+Math.min(done,goal)+' of '+goal+'"><i></i><b>'+Math.min(done,goal)+'/'+goal+'</b></span>'
    +(due?'<button type="button" class="dp-chip dp-due" data-page="studymerge">↻ <b>'+due+'</b> due</button>':'')+'</div>';
+  const pct=Math.min(100,Math.round(done/goal*100));
+  const side='<aside class="dp-side">'+stats
+   +'<section class="dp-card"><h3>Daily goal</h3><p>Answer '+goal+' words today</p><div class="dp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(done,goal)+'"><i style="width:'+pct+'%"></i><b>'+Math.min(done,goal)+' / '+goal+'</b><span aria-hidden="true">'+ico('1f381',34)+'</span></div></section>'
+   +'<section class="dp-card"><h3>Review</h3><p>'+(due?due+' card'+(due===1?' is':'s are')+' ready to review':'Nothing to review right now')+'</p>'+(due?'<button type="button" class="btn btn-primary" data-page="studymerge">Review now</button>':'')+'</section>'
+   +(zh()?'<section class="dp-card"><h3>HSK 3 plan</h3><p>Your path to test day</p><button type="button" class="btn btn-outline" data-action="zp-open">Open the plan</button></section>':'')+'</aside>';
   let n=0;
   const html=list.map((u,i)=>{
    const nodes=u.nodes.map((l,j)=>{
@@ -54,15 +60,18 @@
      +'<span class="dp-ring" style="--p:'+pct+'%"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+u.cat+'" data-n="'+j+'" aria-label="'+label+'"'+(l.state==='now'?' aria-current="step"':'')+'><span aria-hidden="true">'+(l.state==='done'?'★':j+1)+'</span></button></span></li>';
    }).join('');
    return '<section class="dp-unit dp-u'+(i%4)+'"><div class="dp-banner"><div><small>Unit '+(i+1)+'</small><h2>'+u.name+'</h2><small>'+u.done+' / '+u.total+' words</small></div>'
-    +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">🗺️</button>':'')+'</div>'
+    +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">'+ico('1f5fa',26)+' <span>Plan</span></button>':'')+'</div>'
     +'<div class="dp-trail">'+(i%2===0?'<img class="dp-panda" src="./panda.png" alt="" width="96" height="96">':'')+'<ol>'+nodes+'</ol></div></section>';
   }).join('');
-  return '<div class="dp">'+bar+html
+  return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'+html
    +(zh()?'<section class="dp-unit dp-u4"><div class="dp-banner"><div><small>Next goal</small><h2>HSK 3 plan</h2></div></div>'
-   +'<div class="dp-trail"><ol><li style="--x:0px"><span class="dp-ring"><button type="button" class="dp-node" data-action="zp-open" aria-label="Open the HSK 3 plan"><span aria-hidden="true">🏆</span></button></span></li></ol></div></section>':'')+'</div>';
+   +'<div class="dp-trail"><ol><li style="--x:0px"><span class="dp-ring"><button type="button" class="dp-node" data-action="zp-open" aria-label="Open the HSK 3 plan"><span aria-hidden="true">'+ico('1f3c6',40)+'</span></button></span></li></ol></div></section>':'')+'</div>'+side+'</div>';
  };
  const css=document.createElement('style');
- css.textContent='.dp{max-width:620px;margin:0 auto}'
+ css.textContent='.dp-main{max-width:620px;margin:0 auto}.dp-side{display:none}'
+  +'@media(min-width:1100px){.dp{display:grid;grid-template-columns:minmax(0,620px) 340px;gap:44px;justify-content:center;align-items:start}.dp-main{margin:0;width:100%}.dp-top{display:none}.dp-side{display:block;position:sticky;top:20px}.dp-side .dp-stats{justify-content:space-between;margin:0 0 18px}}'
+  +'.dp-card{margin:0 0 16px;padding:18px 20px;border:2px solid var(--line);border-radius:20px;background:var(--panel,var(--white))}.dp-card h3{margin:0 0 6px;font-size:20px}.dp-card p{margin:0 0 12px;color:var(--text);font-weight:700}'
+  +'.dp-meter{position:relative;display:flex;align-items:center;height:28px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,var(--panel));overflow:visible}.dp-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#58b80f;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}.dp-meter b{position:relative;margin:0 auto;font-size:14px}.dp-meter span{position:absolute;right:-6px;display:flex}.dp-ico{display:block}'
   +'.dp-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:2px 0 14px}'
   +'.dp .dp-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--panel,var(--white));color:var(--text);font:inherit;font-size:16px;font-weight:800}'
   +'.dp button.dp-chip{cursor:pointer}.dp button.dp-chip:active{transform:translateY(3px);border-bottom-width:2px}'

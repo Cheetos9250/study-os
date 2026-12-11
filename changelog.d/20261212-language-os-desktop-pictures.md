@@ -1,0 +1,1 @@
+Language OS: on computers the learning path has a right column (stats, daily goal, review). Chinese lessons now ask "Which of these is ...?" with three pictures for words you can see. Flat pictures are Twemoji (CC-BY 4.0).
