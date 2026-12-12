@@ -9,10 +9,10 @@ const home={home:{tasks:[{id:'t1',title:'Open high',date:'2026-12-01',pri:'High'
  {id:'t3',title:'No date',pri:'Low',link:'javascript:alert(1)'},{id:'gc-9',title:'Classroom',date:'2026-12-03',pri:'Medium',link:'https://classroom.google.com/c/x'}]}};
 let V,W;
 test.before(async()=>{
- V=await import(path.join(root,'workers/gemini-mcp/ecosystem-v1.mjs'));
+ V=await import(require('url').pathToFileURL(path.join(root,'workers/gemini-mcp/ecosystem-v1.mjs')).href);
  const b=path.join(root,'workers/gemini-mcp/bank.json');
  if(!fs.existsSync(b))require('./bank-file.cjs').writeBank();
- W=(await import(path.join(root,'workers/gemini-mcp/worker.mjs'))).default;
+ W=(await import(require('url').pathToFileURL(path.join(root,'workers/gemini-mcp/worker.mjs')).href)).default;
 });
 
 test('the shared fixture is valid ecosystem/v1 and holds no personal data',()=>{

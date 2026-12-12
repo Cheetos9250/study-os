@@ -17,7 +17,7 @@ function env(calls){return {MCP_READ_TOKEN:TOKEN,PROGRESS_SYNC_KEY:'k'.repeat(30
  SITE_FETCH:async u=>new Response(read(u.replace(/^https:\/\/cheetos9250\.github\.io\/study-os\//,'')),{status:200})};}
 
 test('courseDigest: counts, recent accuracy, weak chapters and due reviews, no question text',async()=>{
- const {courseDigest}=await import(path.join(root,'workers/gemini-mcp/study-digest.mjs'));
+ const {courseDigest}=await import(require('url').pathToFileURL(path.join(root,'workers/gemini-mcp/study-digest.mjs')).href);
  const c=courseDigest({key:'acc',name:'Accounting'},D,{study,srs},NOW);
  assert.equal(c.answered,4);assert.equal(c.correct,1);assert.equal(c.pct,25);
  assert.deepEqual(c.recent,{days:7,answered:4,correct:1,pct:25});
@@ -33,7 +33,7 @@ test('courseDigest: counts, recent accuracy, weak chapters and due reviews, no q
 let W;test.before(async()=>{
  const b=path.join(root,'workers/gemini-mcp/bank.json');
  if(!fs.existsSync(b))require('./bank-file.cjs').writeBank();
- W=(await import(path.join(root,'workers/gemini-mcp/worker.mjs'))).default;});
+ W=(await import(require('url').pathToFileURL(path.join(root,'workers/gemini-mcp/worker.mjs')).href)).default;});
 const get=(e,p,h,m='GET')=>W.fetch(new Request('https://x.workers.dev'+p,{method:m,headers:h||{}}),e);
 
 test('GET /digest needs the Bearer token (never in the URL), is GET only and reads upstream with GET only',async()=>{

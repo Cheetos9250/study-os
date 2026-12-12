@@ -1,7 +1,7 @@
 // Ask-Gemini MCP Worker (workers/ask-gemini/worker.mjs): auth, MCP handshake, the Gemini call, and that the key never leaks.
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('path');
 const TOKEN='t'.repeat(40),KEY='AIzaFAKEKEY_1234567890';
-let W;test.before(async()=>{W=(await import(path.join(__dirname,'..','workers/ask-gemini/worker.mjs'))).default;});
+let W;test.before(async()=>{W=(await import(require('url').pathToFileURL(path.join(__dirname,'..','workers/ask-gemini/worker.mjs')).href)).default;});
 function env(calls,reply){
  return {CLAUDE_MCP_TOKEN:TOKEN,GEMINI_API_KEY:KEY,
   GEMINI_FETCH:async(url,init)=>{calls.push({url,init,body:JSON.parse(init.body)});const r=reply||{status:200,body:{candidates:[{content:{parts:[{text:'Hello from Gemini'}]},finishReason:'STOP'}],modelVersion:'gemini-x'}};
