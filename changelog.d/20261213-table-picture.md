@@ -1,0 +1,1 @@
+- Language OS: the picture for 桌子 is now a table (it showed a chair); the selected tab text is darker.
