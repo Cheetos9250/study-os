@@ -1,0 +1,58 @@
+<!-- Source of language-os/panda/*.webp (owner, 13 Dec 2026). To re-render: serve a folder holding this file and node_modules/three, open it, run window.draw("wave"|"cheer"|"sad") -> webp data URL. Not part of the app. -->
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:transparent">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+window.draw=pose=>{
+ const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(720,864);R.setClearColor(0,0);
+ document.body.replaceChildren(R.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(22,720/864,.1,100);cam.position.set(2.3,1.1,14.6);cam.lookAt(0,-.04,0);
+ sc.add(new T.HemisphereLight(0xffffff,0x6f74a8,1.15));
+ const key=new T.DirectionalLight(0xffffff,1.15);key.position.set(-3,5,6);sc.add(key);
+ const rim=new T.DirectionalLight(0xbfd4ff,1.1);rim.position.set(5,2,-4);sc.add(rim);
+ const g=new Uint8Array([130,190,235,255]),grad=new T.DataTexture(g,4,1,T.RedFormat);grad.needsUpdate=true;grad.magFilter=T.LinearFilter;grad.minFilter=T.LinearFilter;
+ const toon=c=>new T.MeshToonMaterial({color:c,gradientMap:grad});
+ const white=toon(0xf4f2fa),black=toon(0x343748),pink=new T.MeshBasicMaterial({color:0xff8fa8,transparent:true,opacity:.75}),
+  eye=new T.MeshBasicMaterial({color:0x0d0d16}),iris=new T.MeshBasicMaterial({color:0x5b3a2e}),glint=new T.MeshBasicMaterial({color:0xffffff}),
+  line=new T.MeshBasicMaterial({color:0x1a1b26}),edge=new T.MeshBasicMaterial({color:0x23253a,side:T.BackSide});
+ const mesh=(geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1,outline=0,parent=sc)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);
+  if(outline){const o=new T.Mesh(geo,edge);o.scale.set(1+outline/sx,1+outline/sy,1+outline/sz);m.add(o);}return m;};
+ const S=new T.SphereGeometry(1,64,48),cap=(r,l)=>new T.CapsuleGeometry(r,l,16,32);
+ /* body and legs */
+ mesh(S,white,0,-1.05,0,1.18,1.22,1.0,.035);
+ for(const s of[-1,1]){mesh(S,black,s*.68,-2.02,.36,.6,.5,.66,.04);mesh(S,toon(0x8d8fa6),s*.7,-2.06,.99,.24,.2,.08);}
+ mesh(S,black,0,-.55,-.08,1.2,.5,1.0,0);
+ mesh(S,white,0,-1.2,.2,1.05,1.05,.86,0);
+ /* arms: pivot at the shoulder, angle from hanging down (radians, + = outwards) */
+ const arm=(s,ang,fwd)=>{const p=new T.Group();p.position.set(s*.98,-.55,.12);p.rotation.z=s*ang;p.rotation.x=fwd;sc.add(p);mesh(cap(.31,.72),black,0,-.55,0,1,1,1,.04,p);};
+ if(pose==='wave'){arm(-1,.38,-.15);arm(1,2.45,-.1);}else if(pose==='cheer'){arm(-1,2.55,-.1);arm(1,2.55,-.1);}else{arm(-1,.18,-.55);arm(1,.18,-.55);}
+ /* head */
+ const h=new T.Group();h.position.set(0,.78,.06);sc.add(h);
+ if(pose==='wave')h.rotation.z=-.09;if(pose==='sad'){h.rotation.x=.14;h.rotation.z=.1;h.position.y=.66;}
+ mesh(S,white,0,0,0,1.62,1.4,1.3,.035,h);
+ for(const s of[-1,1]){const e=mesh(S,black,s*1.17,1.08,-.12,.52,.52,.34,.04,h);mesh(S,toon(0x55586e),0,0,.72,.55,.55,.4,0,e);}
+ /* put a feature on the head ellipsoid at (x,y), pushed out by d, facing outwards */
+ const on=(obj,x,y,d=0)=>{const z=1.3*Math.sqrt(Math.max(0,1-(x/1.62)**2-(y/1.4)**2));const n=new T.Vector3(x/1.62**2,y/1.4**2,z/1.3**2).normalize();obj.position.set(x,y,z).addScaledVector(n,d);obj.lookAt(obj.position.clone().add(n).applyMatrix4(h.matrixWorld));h.add(obj);return obj;};
+ h.updateMatrixWorld(true);
+ const disc=(mat,x,y,w,ht,d,rot=0,depth=.1)=>{const g=new T.Group();on(g,x,y,d);const m=new T.Mesh(S,mat);m.scale.set(w,ht,depth);m.rotation.z=rot;g.add(m);return g;};
+ for(const s of[-1,1]){
+  disc(black,s*.66,-.05,.4,.52,.03,s*.55,.11);
+  if(pose==='cheer'){const g=new T.Group();on(g,s*.62,-.02,.27);g.add(new T.Mesh(new T.TorusGeometry(.19,.05,12,32,Math.PI),glint));}
+  else{const g=disc(eye,s*.6,.0,.24,.29,.17,0,.09);
+   const ir=new T.Mesh(S,iris);ir.scale.set(.17,.13,.04);ir.position.set(0,-.12,.075);g.add(ir);
+   const a=new T.Mesh(S,glint);a.scale.set(.095,.1,.03);a.position.set(-.07,.1,.11);g.add(a);
+   const b=new T.Mesh(S,glint);b.scale.set(.045,.045,.02);b.position.set(.09,-.08,.11);g.add(b);}
+  disc(pink,s*1.06,-.5,.24,.13,.07,0,.04);
+  if(pose==='sad'){const g=new T.Group();on(g,s*.58,.56,.04);const m=new T.Mesh(cap(.035,.26),line);m.rotation.z=Math.PI/2+s*-.38;g.add(m);}
+ }
+ disc(line,0,-.4,.17,.115,.05,0,.1);
+ const arc=(x,y,r,a0,d=.09)=>{const g=new T.Group();on(g,x,y,d);const m=new T.Mesh(new T.TorusGeometry(r,.032,12,32,Math.PI),line);m.rotation.z=a0;g.add(m);};
+ if(pose==='wave'){arc(-.13,-.58,.13,Math.PI);arc(.13,-.58,.13,Math.PI);}
+ else if(pose==='cheer'){const g=new T.Group();on(g,0,-.6,.06);const m=new T.Mesh(new T.CircleGeometry(.27,48,Math.PI,Math.PI),new T.MeshBasicMaterial({color:0x8a2436}));g.add(m);
+   const t=new T.Mesh(S,new T.MeshBasicMaterial({color:0xff7d8e}));t.scale.set(.14,.09,.03);t.position.set(0,-.18,.02);g.add(t);
+   const l=new T.Mesh(cap(.028,.5),line);l.rotation.z=Math.PI/2;g.add(l);}
+ else{arc(0,-.72,.16,0);const g=new T.Group();on(g,-.98,-.44,.13);const m=new T.Mesh(S,new T.MeshBasicMaterial({color:0x6fc3ff}));m.scale.set(.11,.17,.06);g.add(m);}
+ R.render(sc,cam);const c=document.createElement('canvas');c.width=360;c.height=432;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(R.domElement,0,0,360,432);return c.toDataURL('image/webp',.9);
+};
+window.ready=true;
+</script>

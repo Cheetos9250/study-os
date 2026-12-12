@@ -70,5 +70,5 @@ body.wn-zh .zg-pic{position:relative;display:flex;flex-direction:column;justify-
 .zg-pd{flex:none;width:52px;height:62px}.zg-pdbig{width:84px;height:101px;margin-left:4px}
 
 body.wn-zh .zg-big.zg-long{font-size:clamp(26px,4.6vw,40px);line-height:1.35}
-.pd{color-scheme:only light}
+
 body.wn-zh .zg-wave{display:flex;gap:5px;align-items:center;justify-content:center;height:64px;margin-top:10px}body.wn-zh .zg-wave i{width:7px;height:6px;border-radius:4px;background:#58b80f;transition:height .06s}
