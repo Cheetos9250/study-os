@@ -8,9 +8,10 @@ test('every Chinese card has a Thai meaning',()=>{
  for(const c of merge(zh(),read('language-os/hsk-cards.json')).cards)assert.match(thai[c[1]]||'',/[\u0E00-\u0E7F]/,c[1]);
 });
 
-test('Thai goes in front of the English once, ids stay',()=>{
+test('only the Thai shows, English is kept unseen, ids stay',()=>{
  const before=zh().cards[0],d=addThai(addThai(zh(),thai),thai),c=d.cards[0];
  assert.equal(c[4],before[4]);
- assert.equal(c[5],thai[c[1]]+' · '+before[5]);
- for(const i of [2,6])assert.equal(c[i],before[i].replace('\n','\n'+thai[c[1]]+'\n'));
+ assert.equal(c[5],thai[c[1]]);
+ assert.equal(c[8],before[5]);
+ for(const i of [2,6])assert.equal(c[i],before[i].split('\n')[0]+'\n'+thai[c[1]]);
 });

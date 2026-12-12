@@ -1,6 +1,7 @@
 /* Language OS Chinese: HSK 1–3 words (language-os/hsk-cards.json, rows [level, characters, pinyin, Thai (not used), English, topic guess (optional)])
    added to the Chinese deck as chapters "HSK 1"–"HSK 3", so flashcards, games and the dictionary use them.
-   Only words the lesson chapters do not already have. Meanings show as "Thai · English": the Thai comes from zh-thai.json ({characters: Thai}, AI-made).
+   Only words the lesson chapters do not already have. Word meanings show in Thai only (owner, 12 Dec 2026), from zh-thai.json ({characters: Thai}, AI-made);
+   the English stays unseen in slot 8, for telling same-meaning words apart and for dictionary search.
    Card ids are "hsk-<characters>": never change them,
    review progress (zh-vocab-v1-srs) hangs on them. */
 'use strict';
@@ -21,8 +22,8 @@
   deck.thai=true;
   for(const c of deck.cards){
    const t=thai[c[1]];if(!t)continue;
-   const line=s=>String(s).replace('\n',()=>'\n'+t+'\n');
-   c[2]=line(c[2]);c[6]=line(c[6]);c[5]=t+' · '+c[5];
+   const only=s=>String(s).split('\n')[0]+'\n'+t;          // the heading line, then Thai
+   c[8]=c[5];c[2]=only(c[2]);c[6]=only(c[6]);c[5]=t;
   }
   return deck;
  }
