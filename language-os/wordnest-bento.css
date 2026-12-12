@@ -133,3 +133,16 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 /* Chinese settings: hide what only touches English data (Thai switch, English word list, and backup/reset, which would clear English progress, not the Chinese cards) */
 body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion]),.panel:has([data-action=reset-data])){display:none!important}
 body.wn-zh .spaced-line:has(+.setting-line [data-action=toggle-thai]){display:none}
+/* colour tab icons (owner, 13 Dec 2026): our own drawings in ./icons, over the line icons of wordnest-bento.css */
+body :is(.sidebar,.mobile-nav) [data-page=home]{--ic:url("./icons/nav-home.svg")}
+body :is(.sidebar,.mobile-nav) :is([data-page=zhgames],[data-page=practice]){--ic:url("./icons/nav-play.svg")}
+body :is(.sidebar,.mobile-nav) :is([data-page=library],[data-page=zhdict]){--ic:url("./icons/nav-words.svg")}
+body :is(.sidebar,.mobile-nav) [data-page=learn]{--ic:url("./icons/nav-book.svg")}
+body :is(.sidebar,.mobile-nav) [data-page=studymerge]{--ic:url("./icons/nav-cards.svg")}
+body :is(.sidebar,.mobile-nav) [data-page=review]{--ic:url("./icons/nav-review.svg")}
+body :is(.sidebar,.mobile-nav) [data-page=progress]{--ic:url("./icons/nav-progress.svg")}
+body :is(.sidebar,.mobile-nav) [data-page=settings]{--ic:url("./icons/nav-settings.svg")}
+body .sidebar .nav-item::before,body .mobile-nav button::before{width:30px;height:30px;-webkit-mask:none;mask:none;background:var(--ic) center/contain no-repeat}
+body .sidebar .nav-item,body.dark .sidebar .nav-item{min-height:52px!important;border-radius:14px!important;font-weight:800!important;border:2px solid transparent!important}
+body .sidebar .nav-item:not(#x){border-color:transparent!important;box-shadow:none!important}
+body .sidebar .nav-item.active:not(#x){border-color:#84d8ff!important;background:color-mix(in srgb,#1cb0f6 14%,transparent)!important;color:#1899d6!important}
