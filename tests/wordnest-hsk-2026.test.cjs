@@ -17,5 +17,5 @@ test('spot checks of 2026 levels and the eight words added',()=>{
 });
 test('the path puts More words last and names it',()=>{
  const p=read('language-os/wordnest-path.js');
- assert.match(p,/\[1234\]/);assert.match(p,/\+m\[1\]===4\?2000/);assert.match(p,/More words/);
+ assert.match(p,/\[1234\]/);assert.match(p,/lv===4\?5:lv/);assert.match(p,/More words/);
 });

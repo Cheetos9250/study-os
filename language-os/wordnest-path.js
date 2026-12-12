@@ -25,24 +25,35 @@
  const xpTotal=days=>Object.values(days||{}).reduce((s,d)=>s+xpOf(d),0);
  const QUESTS=[['Earn 20 XP',d=>xpOf(d),20],['Get 10 answers right',d=>Math.min(Number(d.correct)||0,10),10],['Answer 25 questions',d=>Math.min(Number(d.answered)||0,25),25]];
  const quests=d=>QUESTS.map(([text,f,goal])=>{const n=Math.min(goal,f(d||{}));return{text,n,goal,done:n>=goal};});
- if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests};return;}
- if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
- const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
- /* Chinese order (owner, 13 Dec 2026): HSK 1, then 2, then 3, each cut into topics (people, food, time …) so every topic has its own
-    unit; the book lessons come after. A word keeps its id; only the chapter key changes to e.g. "h1:food". */
+ /* Chinese order, easy to hard (owner, 13 Dec 2026): first the core words in teaching order, then HSK 1, 2, 3, each cut into topics
+    (people, food, time …) in the topic's own order; book-lesson words go to their HSK level, More words and the rest of the book come after.
+    A word keeps its id; only the chapter key changes to e.g. "h1:food". */
  const LEVEL=/^h([1234])$/;
- function zhWords(){
-  const T=window.WordNestTopics,all=ZG.words();
-  if(!T)return all;
+ const CORE='你好 我 你 他 她 是 叫 什么 名字 吗 我们 你们 好 很 不 人 的 这 那 谢谢 喝 吃 水 茶 米饭 喜欢 想 要 有 没有 爸爸 妈妈 朋友 老师 学生 学习 汉语 中国 呢 哪'.split(' ');
+ function order(all,level,T){
+  const levelOf=w=>{const m=LEVEL.exec(w.cat);return CORE.includes(w.hz)?1:m?+m[1]:level[w.hz]<=3?level[w.hz]:0;};
+  const place=new Map();T.words.forEach((t,a)=>t[2].split(/\s+/).forEach((hz,b)=>{if(!place.has(hz))place.set(hz,a*1000+b);}));
   const topic=id=>T.list.findIndex(t=>t[0]===id);
-  const rank=(w,i)=>{const m=LEVEL.exec(w.cat);return m?(+m[1]===4?2000:+m[1]*100)+topic(T.of(w.hz)):1000+i;};
+  const rank=(w,i,lv)=>{if(!lv)return 35e5+i;const c=CORE.indexOf(w.hz);if(c>=0)return c;
+   return (lv===4?5:lv)*1e6+(place.has(w.hz)?place.get(w.hz):topic(T.of(w.hz))*1000+999);};
   const had=new Map(),once=w=>{const k=w.hz+'|'+w.py.replace(/\s/g,'').toLowerCase(),first=had.get(k);if(first){first.also.push(w.mid);return false;}had.set(k,w);return true;};
-  return all.map((w,i)=>({w:LEVEL.test(w.cat)?Object.assign({},w,{cat:w.cat+':'+T.of(w.hz)}):w,r:rank(w,i),i}))
+  return all.map((w,i)=>{const lv=levelOf(w),r=rank(w,i,lv);return {w:lv?Object.assign({},w,{cat:r<CORE.length?'h1:start':'h'+lv+':'+T.of(w.hz)}):w,r,i};})
    .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>Object.assign({},x.w,{also:[]})).filter(once);
  }
+ if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests,order,CORE};return;}
+ if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
+ const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
+ function zhWords(){
+  const T=window.WordNestTopics,all=ZG.words();
+  const deck=typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null;
+  return T?order(all,deck&&deck.level||{},T):all;
+ }
+ /* the words met by the end of this lesson: its sentences and wrong choices use only these */
+ function known(lesson){const all=zhWords(),last=lesson[lesson.length-1],end=all.findIndex(w=>w.mid===last.mid);return new Set(all.slice(0,end+1).map(w=>w.hz));}
  function zhNames(){
   const names=Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]]));
   const T=window.WordNestTopics;
+  names['h1:start']='HSK 1 · First words';
   if(T)for(const lv of [1,2,3,4])for(const t of T.list)names['h'+lv+':'+t[0]]=(lv===4?'More words':'HSK '+lv)+' · '+t[1];
   return names;
  }
@@ -50,7 +61,7 @@
  const A={
   zh:{flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
-   play(l){ZG.state.miss=false;ZG.start('mix',l.words);if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
+   play(l){ZG.state.miss=false;ZG.state.known=known(l.words);ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}
