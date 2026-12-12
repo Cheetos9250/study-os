@@ -29,7 +29,8 @@
     if (!object(value)) throw new Error("Malformed learning-progress data: " + key);
 
     if (key.startsWith("study-")) {
-      if (!Array.isArray(value.known) || !object(value.ans))
+      // mock exams save answers without a known list, so a missing one is fine
+      if ((value.known !== undefined && !Array.isArray(value.known)) || !object(value.ans))
         throw new Error("Invalid quiz-history structure: " + key);
     } else if (key.endsWith("-srs")) {
       if (!object(value.s) || !object(value.m))
