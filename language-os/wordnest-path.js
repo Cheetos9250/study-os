@@ -53,7 +53,7 @@
   return out;
  }
  /* the first 40 words are shown as four small themes of two lessons each (only the heading changes, lesson numbers stay) */
- const THEMES=['Meet people','Family and drinks','Food and friends','Names and study'];
+ const THEMES=['Hello, how are you?','Family and drinks','Food, friends, things','Names and study'];
  if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests,order,CORE,trail};return;}
  if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
  const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
@@ -121,7 +121,7 @@
     const n=b.from+l.n,pct=l.kind==='lesson'?Math.round(l.done/l.total*100):0;
     const label=b.name+', '+(l.kind==='lesson'?'lesson '+(n+1)+', '+l.done+' of '+l.total+' words learned':what[l.kind])+(l.state==='now'?', start here':'');
     return '<li class="dp-'+l.state+(ahead?' dp-ahead':'')+'" style="--x:'+x+'px">'
-     +(l.state==='now'?'<span class="dp-bubble" aria-hidden="true">START</span>':ahead&&!j&&l.state!=='done'?'<span class="dp-bubble dp-jump" aria-hidden="true">JUMP HERE?</span>':'')
+     +(l.state==='now'?'<span class="dp-bubble" aria-hidden="true">START</span>':'')
      +'<span class="dp-ring" style="--p:'+pct+'%"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+b.u.cat+'" data-n="'+(l.kind==='lesson'?n:b.from+l.n)+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'" aria-label="'+label+'"'+(l.state==='now'?' aria-current="step"':'')+'>'+icon(l.kind,l.state)+'</button></span></li>';
    }).join('');
    const h=xs.length*ROW,d=xs.map((x,j)=>j?'C'+xs[j-1]+' '+(j*ROW)+' '+x+' '+(j*ROW)+' '+x+' '+(j*ROW+ROW/2):'M'+x+' '+(ROW/2)).join(' ');
@@ -162,12 +162,12 @@
   +'.dp .dp-node{display:grid;place-items:center;width:72px;height:66px;border:0;border-radius:50%!important;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%),inset 0 4px 0 rgba(255,255,255,.28);transition:transform .08s,box-shadow .08s}'
   +'.dp .dp-node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c),#000 32%)}'
   +'.dp .dp-open .dp-node,.dp .dp-ahead .dp-node{background:color-mix(in srgb,var(--muted) 34%,var(--panel,var(--white)));color:var(--muted);box-shadow:0 7px 0 color-mix(in srgb,var(--muted) 48%,var(--panel,var(--white)))}'
-  +'.dp .dp-ahead .dp-bubble+.dp-ring .dp-node{background:var(--c);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%)}'
+  +'.dp .dp-ahead:first-child .dp-node{background:var(--c);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%)}'
   +'.dp .dp-done .dp-node{background:#ffc800;color:#7a4b00;box-shadow:0 7px 0 #c79500,inset 0 4px 0 rgba(255,255,255,.4)}'
   +'.dp-bubble{position:absolute;z-index:2;bottom:calc(50% + 40px);padding:5px 12px;border:2px solid var(--c);border-radius:10px;background:var(--panel,var(--white));color:var(--c);font-weight:900;font-size:13px;white-space:nowrap;animation:dp-hop 1.4s ease-in-out infinite}'
-  +'.dp-jump{animation:none}@keyframes dp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.dp-bubble{animation:none}}'
+  +'@keyframes dp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.dp-bubble{animation:none}}'
   +'.dp .dp-section{display:flex;flex-direction:column;align-items:center;width:100%;margin:6px 0 16px;padding:12px;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;background:transparent;color:var(--text);font:inherit;cursor:pointer}.dp-section small{opacity:.75}.dp-section b{font-size:19px}'
-  +'.dp .dp-back{position:sticky;bottom:150px;z-index:6;display:block;width:48px;height:48px;margin:0 0 0 auto;border:2px solid var(--line);border-bottom-width:5px;border-radius:50%;background:var(--panel,var(--white));color:var(--text);font-size:22px;font-weight:900;cursor:pointer}'
+  +'.dp .dp-back{position:sticky;bottom:92px;z-index:6;display:block;width:48px;height:48px;margin:0 auto 0 0;border:2px solid var(--line);border-bottom-width:5px;border-radius:50%;background:var(--panel,var(--white));color:var(--text);font-size:22px;font-weight:900;cursor:pointer}'
   +'.dp .dp-back[hidden]{display:none}.dp-panda{position:absolute;width:96px;height:115px;top:40px;right:4%;pointer-events:none}'
   +'@media(max-width:520px){.dp .dp-guide span{display:none}.dp-panda{width:70px;height:84px;right:0}}';
  document.head.appendChild(css);
