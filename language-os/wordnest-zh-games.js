@@ -100,13 +100,16 @@
   if(window.StudyCloud)StudyCloud.dirty();
  }
  /* Android Chrome drops a speak() that comes right after cancel(), and collects an utterance nobody holds: wait a moment and keep it in a variable */
- let said=null,sayTimer=0;
+ let said=null,sayTimer=0,quietUntil=0;
+/* sounds never run into each other (owner, 13 Dec 2026): a word waits for the right / wrong chime to end, and a new question stops the old word */
+function hush(){clearTimeout(sayTimer);if('speechSynthesis' in window)speechSynthesis.cancel();}
+function chime(ms){hush();quietUntil=Date.now()+ms;}
  function say(text,rate){
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
   clearTimeout(sayTimer);speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;said=u;
   if(typeof useVoice==='function')useVoice(u);
-  sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},60);
+  sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},Math.max(60,quietUntil-Date.now()));
  }
  /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered
     against each other as right and wrong (owner, 13 Dec 2026) */
@@ -519,7 +522,7 @@
  }
  /* right answers in a row: colours the progress bar, shows a badge and the panda cheers; the chime or low note plays */
  const fxp=name=>{if(window.WordNestFx&&WordNestFx[name])WordNestFx[name]();};
- function reward(ok){G.combo=ok?(G.combo||0)+1:0;if(ok!==null&&window.WordNestFx)WordNestFx.answer(ok,G.combo);}
+ function reward(ok){G.combo=ok?(G.combo||0)+1:0;if(ok!==null&&window.WordNestFx){chime(ok?700:600);WordNestFx.answer(ok,G.combo);}}
  function settle(ok){reward(ok);const it=G.items[G.i],w=it.w;G.answer=ok===null?2:ok?1:0;tally(it,ok);if(ok!==null)record(w,ok);}
  /* a wrong answer in a path lesson comes back once at the end; the score counts first tries only */
  function tally(it,ok){if(ok===null||it.again)return;if(ok)G.score++;else{G.missed.push(it.w);if(G.mix)G.wrong.push(it);}}
@@ -533,7 +536,7 @@
   if(a==='zg-cat'){G.cat=el.dataset.cat;paint();return true;}
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
-  if(a==='zg-menu'){G.mode='';paint();return true;}
+  if(a==='zg-menu'){hush();G.mode='';paint();return true;}
   if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];if(it.dir==='fill'&&G.picked.length>=it.target.length)return true;G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);else fxp('tap');paint();}return true;}
   if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);fxp('tap');paint();}return true;}
   if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length>=(it.dir==='fill'?it.target.length:1)){settle(isRight(it));say(it.w.hz);paint();}return true;}
@@ -554,7 +557,7 @@
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);          // after checking a sentence or a word, hear it once
    paint();return true;
   }
-  if(a==='zg-next'){G.i++;
+  if(a==='zg-next'){hush();quietUntil=0;G.i++;
    if(G.mix&&G.i>=G.items.length&&G.wrong.length)G.items.push(...G.wrong.splice(0).map(x=>({...x,again:true,isNew:false})));
    if(G.i>=G.items.length&&G.hold){G.hold=false;G.held.splice(0).forEach(([w,ok])=>record(w,ok,true));}
    if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';G.picked=[];syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
@@ -562,9 +565,9 @@
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
    const w=b.left.find(x=>x.mid===b.sel);
-   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);fxp('match');b.sel=null;b.flash=null;
+   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);chime(350);fxp('match');b.sel=null;b.flash=null;
     if(G.mix&&Object.keys(b.done).length===b.left.length&&!Object.keys(b.wrong).length)G.score++;}          // in a lesson the whole round is one question
-   else{fxp('wrong');if(!b.wrong[b.sel]){b.wrong[b.sel]=1;G.missed.push(w);}b.flash=[b.sel,el.dataset.id];}
+   else{chime(600);fxp('wrong');if(!b.wrong[b.sel]){b.wrong[b.sel]=1;G.missed.push(w);}b.flash=[b.sel,el.dataset.id];}
    paint();
    if(b.flash){const f=b.flash;setTimeout(()=>{if(G.board===b&&b.flash===f){b.flash=null;paint();}},700);}
    return true;

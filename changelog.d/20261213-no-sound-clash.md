@@ -1,0 +1,1 @@
+- Language OS Chinese lessons: the spoken word waits for the right / wrong chime to end, and moving on or leaving stops the old word.
