@@ -68,8 +68,10 @@
    return {cat:x[0],hz:String(x[1]||''),py:String(py).trim(),en:lines[0]||'',alt:x[8]||'',mid:x[4]};
   }).filter(w=>w.hz&&w.py&&w.en);
  }
- const meaning=w=>w.en;
- const sensesOf=w=>meaning(w)+';'+(w.alt||'');          // shown (Thai) and unshown (English) meanings
+ /* answers show one English meaning (owner, 12 Dec 2026); w.alt is the full English, w.en the Thai of the flashcard */
+ const NOTE=/^(surname|variant|old variant|CL:|abbr\.|\(bound form\))/i;
+ const meaning=w=>{if(!w.alt)return w.en;const s=String(w.alt).split(';').map(x=>x.trim()).filter(Boolean);return s.find(x=>!NOTE.test(x))||s[0]||w.en;};
+ const sensesOf=w=>meaning(w)+';'+(w.alt||'');          // the shown meaning plus the rest, so same-meaning words are never set against each other
  function srs(){return uReadSrs(deck());}
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
  /* the filter is one chapter or one topic ("t:food") */
