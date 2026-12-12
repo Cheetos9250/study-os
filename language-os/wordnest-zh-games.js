@@ -184,7 +184,7 @@
   const ask=it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?'Write this in Chinese':'Tap what you hear';
   const prompt=it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
    :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
-   :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+esc(w.hz)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
+   :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+hoverHTML(w)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
   const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
   const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
   return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div>'+(it.dir==='gap'?'':'<div class="zg-line">'+line+'</div>')+'<div class="zg-bank">'+bank+'</div>'
@@ -290,6 +290,16 @@
   const deckW=new Map(words().map(x=>[x.hz,x]));
   return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map(t=>{const c=deckW.get(t.hz);
    return '<li><b lang="zh">'+esc(t.hz)+'</b><small>'+esc(t.py)+'</small><span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></li>';}).join('')+'</ul>';
+ }
+ /* the Chinese sentence of a question: point at a word (tap on an iPad) for its pinyin and English meaning; a click also says it */
+ function hoverHTML(w){
+  const deckW=new Map(words().map(x=>[x.hz,x]));let at=0,out='';
+  for(const t of w.toks){
+   const i=w.hz.indexOf(t.hz,at);if(i<0)continue;const c=deckW.get(t.hz);
+   out+=esc(w.hz.slice(at,i))+'<span class="zg-w" tabindex="0" data-action="zg-sayw" data-hz="'+esc(t.hz)+'">'+esc(t.hz)+'<span class="zg-tip" role="tooltip"><b>'+esc(t.hz)+'</b> '+esc(t.py)+' · <span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></span></span>';
+   at=i+t.hz.length;
+  }
+  return out+esc(w.hz.slice(at));
  }
  const DICT=new Map();
  function shard(ch){          // 64 shards, as scripts/build-cedict.cjs writes them

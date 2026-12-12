@@ -1,0 +1,1 @@
+- Language OS: point at (or tap) a Chinese word in a sentence question to see its pinyin and English meaning.

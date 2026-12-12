@@ -16,3 +16,6 @@ test('sentence feedback shows every word with its meaning',()=>{
 test('speaking accepts characters that sound the same',()=>{
  assert.match(js,/async function saidIt/);assert.match(js,/await saidIt\(alts,w\)/);
 });
+test('words of the question sentence show their meaning',()=>{
+ assert.match(js,/hoverHTML\(w\)/);assert.match(js,/class="zg-tip"/);
+});
