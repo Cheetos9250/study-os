@@ -26,3 +26,6 @@ test('answer tiles are coloured and the path returns to the lesson played',()=>{
 test('answer words can be dragged to reorder',()=>{
  assert.match(js,/pointermove/);assert.match(js,/G\.picked=\[\.\.\.d\.el\.parentNode\.children\]/);
 });
+test('wrong choices never share a meaning with the answer',()=>{
+ assert.match(js,/fresh=field===.mean.\?distinct\(\)/);
+});
