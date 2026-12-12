@@ -145,4 +145,4 @@ body :is(.sidebar,.mobile-nav) [data-page=settings]{--ic:url("./icons/nav-settin
 body .sidebar .nav-item::before,body .mobile-nav button::before{width:30px;height:30px;-webkit-mask:none;mask:none;background:var(--ic) center/contain no-repeat}
 body .sidebar .nav-item,body.dark .sidebar .nav-item{min-height:52px!important;border-radius:14px!important;font-weight:800!important;border:2px solid transparent!important}
 body .sidebar .nav-item:not(#x){border-color:transparent!important;box-shadow:none!important}
-body .sidebar .nav-item.active:not(#x){border-color:#84d8ff!important;background:color-mix(in srgb,#1cb0f6 14%,transparent)!important;color:#1899d6!important}
+body .sidebar .nav-item.active:not(#x){border-color:#84d8ff!important;background:color-mix(in srgb,#1cb0f6 14%,transparent)!important;color:color-mix(in srgb,#1cb0f6 45%,var(--text))!important}
