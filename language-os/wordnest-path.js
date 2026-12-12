@@ -36,8 +36,9 @@
   if(!T)return all;
   const topic=id=>T.list.findIndex(t=>t[0]===id);
   const rank=(w,i)=>{const m=LEVEL.exec(w.cat);return m?(+m[1]===4?2000:+m[1]*100)+topic(T.of(w.hz)):1000+i;};
+  const had=new Set(),once=w=>{const k=w.hz+'|'+w.py.replace(/\s/g,'').toLowerCase();return had.has(k)?false:had.add(k);};
   return all.map((w,i)=>({w:LEVEL.test(w.cat)?Object.assign({},w,{cat:w.cat+':'+T.of(w.hz)}):w,r:rank(w,i),i}))
-   .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.w);
+   .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.w).filter(once);
  }
  function zhNames(){
   const names=Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]]));

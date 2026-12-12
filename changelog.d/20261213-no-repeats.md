@@ -1,0 +1,1 @@
+- Language OS: about 160 more sentences, fewer pick-the-meaning questions, three sentences a lesson, and a word no longer appears on the path twice.

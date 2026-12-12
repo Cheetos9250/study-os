@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f
 const games=read('language-os/wordnest-zh-games.js'),pathJs=read('language-os/wordnest-path.js'),html=read('language-os/index.html');
 test('the path starts lessons in mixed mode and the games engine builds one skill per word',()=>{
  assert.match(pathJs,/ZG\.start\('mix',l\.words\)/);
- assert.match(games,/const KINDS=\['meaning','listen','pic','meaning','type','speak'\]/);
+ assert.match(games,/const KINDS=\['meaning','listen','pic','type','listen','speak'\]/);
  assert.match(games,/G\.mix\?mixItems\(/);
 });
 test('speaking is only asked when the browser can listen; typing and tones need plain pinyin',()=>{

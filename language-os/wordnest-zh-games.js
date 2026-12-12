@@ -140,20 +140,20 @@
  const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh'&&it.dir!=='gap';
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
- /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, type, speak) */
- const KINDS=['meaning','listen','pic','meaning','type','speak'];
+ /* a path lesson: one word per question, each asked a different way (read, listen, picture, type, listen again, speak) */
+ const KINDS=['meaning','listen','pic','type','listen','speak'];
  function mixItems(list,all){
   const ks=KINDS.filter(k=>k!=='speak'||SR);
   return list.map((w,i)=>{
    let k=ks[i%ks.length];const it={w,opts:[]};
-   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;}k='meaning';}
+   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;k='meaning';}else k=w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
    if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py)))k='meaning';
    if(!it.pic&&FIELD[k])it.opts=options(w,FIELD[k],all);
    it.mode=k;return it;
   });
  }
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it){G.mode=it.mode;G.board=it.board||null;}};          // the screens read G.mode, so it follows the question
- /* Sentences: typed pinyin of the lines in stories.json (HSK 1–3). A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
+ /* Sentences: the lines of stories.json and sentences.json (HSK 1–3). A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
  let SEN=null;
  function buildSentences(j){
   const py=new Map(words().map(w=>[w.hz,w.py])),HZ=/\p{Script=Han}/u,out=[];
@@ -164,7 +164,8 @@
   }));
   return out;
  }
- function fetchSentences(){return fetch('./stories.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(j=>{const b=buildSentences(j);SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
+ function fetchSentences(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
+  return Promise.all([get('./stories.json?v=2'),get('./sentences.json?v=1')]).then(([st,more])=>{const b=buildSentences(st.concat({level:1,lines:more}));SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
  function loadSentences(mode){
   toast('Loading sentences…');
   fetchSentences().then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
@@ -226,7 +227,7 @@
    G.items=G.mix?mixItems(list.slice(0,ROUND),all):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
    /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
-   if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,2).map((w,i)=>bankItem(w,k+i)));}
+   if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));}
    /* and one round of matching pairs in the middle of the lesson */
    if(G.mix){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(meaning(w))).slice(0,PAIRS);
     if(five.length>=4)G.items.splice(Math.ceil(G.items.length/2),0,{w:five[0],opts:[],mode:'match',board:{left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}});}
