@@ -249,7 +249,7 @@
  const rubyHTML=w=>'<span class="zg-ruby" lang="zh">'+w.toks.map(t=>'<span><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>').join('')+'</span>';
  function transHTML(it,w,found,head){
   const list=it.choices.map((x,k)=>{const cls=found?(x===w?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
-   return '<button class="u-option'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'>'+(it.toZh?rubyHTML(x):esc(x.en))+'</button>';}).join('');
+   return '<button class="u-option'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'>'+(k+1)+'. '+(it.toZh?rubyHTML(x):esc(x.en))+'</button>';}).join('');
   const play=(label)=>'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ '+label+'</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>';
   const mine=G.answer===null?G.sel:G.answer,chat=it.chat?'<div class="zg-chat"><button type="button" class="zg-said" data-action="zg-sayw" data-hz="'+esc(it.chat.hz)+'" aria-label="Listen">♫ '+rubyHTML(it.chat)+'</button><span class="zg-reply">'+(mine===null?'':rubyHTML(it.choices[mine]))+'</span></div>':'';
   const ask=it.ask?chat:it.hear?play('Play again'):it.toZh?'<p class="zg-picq">'+esc(w.en)+'</p>':'<div class="zg-bubble"><p><button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> '+rubyHTML(w)+'</p></div>';
@@ -579,7 +579,7 @@
   +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:700 20px var(--num,serif)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{font-size:28px}'
   +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
   +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
-  +'.zg-match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
+  +'.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
   +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--ink);color:var(--paper)}'
   +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
   +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
@@ -612,7 +612,7 @@
   }
   if(G.mode==='bank'){          // 1-9 take a tile, Backspace puts the last one back
    const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),i=n?Number(n[1])-1:-1;
-   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){if(it.dir==='gap')G.picked=[];G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);else fxp('tap');paint();}
+   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0){const b=document.querySelector('#mainContent .zg-bank [data-action="zg-tile"][data-k="'+i+'"]');if(b&&!b.disabled)b.click();}
    return;
   }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;

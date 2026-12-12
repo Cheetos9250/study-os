@@ -1,0 +1,2 @@
+- Language OS Chinese matching: the two sets are rows of cards, one on top and one below.
+- Language OS Chinese with a keyboard: the words to pick show their number; pressing it puts the word in (no more words than there are blanks). Translation choices show numbers too.
