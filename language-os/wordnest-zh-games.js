@@ -139,16 +139,18 @@
    +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  /* every question plays its word when it appears; picture questions would give the answer away, so they play the card you tap */
- const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh'&&it.dir!=='gap';
+ const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh'&&it.dir!=='gap'||!!it&&G.mode==='trans'&&!it.toZh;
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* a path lesson: one word per question, each asked a different way (read, listen, picture, type, listen again, speak) */
  const KINDS=['meaning','listen','pic','type','listen','speak'];
- function mixItems(list,all){
+ const EASY=['pic','meaning'];          // a word met for the first time: see it and pick it out; no listening-only, typing or saying yet
+ function mixItems(list,all,seen){
   const ks=KINDS.filter(k=>k!=='speak'||SR);
   return list.map((w,i)=>{
-   let k=ks[i%ks.length];const it={w,opts:[]};
-   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;k='meaning';}else k=w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
+   const fresh=seen&&!seen[w.mid]&&!(w.also||[]).some(m=>seen[m]);
+   let k=fresh?EASY[i%EASY.length]:ks[i%ks.length];const it={w,opts:[],isNew:!!fresh};
+   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;k='meaning';}else k=fresh||w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
    if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py)))k='meaning';
    if(!it.pic&&FIELD[k])it.opts=options(w,FIELD[k],all);
    it.mode=k;return it;
@@ -167,7 +169,7 @@
   return out;
  }
  function fetchSentences(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
-  return Promise.all([get('./stories.json?v=2'),get('./sentences.json?v=2').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
+  return Promise.all([get('./stories.json?v=2'),get('./sentences.json?v=3').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
  function loadSentences(mode){
   toast('Loading sentences…');
   fetchSentences().then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
@@ -190,6 +192,20 @@
   const have=new Set(right.map(x=>x.t)),extra=[],ok=dir==='en'?()=>true:other(w.toks);
   for(const x of shuffle(others.flatMap(o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}))))){if(extra.length>=3)break;if(!have.has(x.t)&&(dir==='en'||ok({hz:x.t,py:x.py}))){have.add(x.t);extra.push(x);}}
   return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right.concat(extra))};
+ }
+ /* "Select the correct translation" (HelloChinese style): a Chinese sentence and four English ones, or the other way round */
+ function transItem(w,pool,toZh){
+  const mine=new Set(w.toks.map(t=>t.hz)),seen=new Set([w.en.toLowerCase(),w.hz]),opts=[w];
+  const near=x=>x.toks.filter(t=>mine.has(t.hz)).length+Math.random();          // look-alikes first, so every word has to be read
+  for(const x of pool.filter(x=>x!==w).map(x=>[near(x),x]).sort((p,q)=>q[0]-p[0]).map(p=>p[1])){if(opts.length>=4)break;if(seen.has(x.en.toLowerCase())||seen.has(x.hz))continue;seen.add(x.en.toLowerCase());seen.add(x.hz);opts.push(x);}
+  return opts.length<4?null:{w,mode:'trans',toZh,choices:shuffle(opts),opts:[]};
+ }
+ const rubyHTML=w=>'<span class="zg-ruby" lang="zh">'+w.toks.map(t=>'<span><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>').join('')+'</span>';
+ function transHTML(it,w,found,head){
+  const list=it.choices.map((x,k)=>{const cls=found?(x===w?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
+   return '<button class="u-option'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'>'+(it.toZh?rubyHTML(x):esc(x.en))+'</button>';}).join('');
+  const ask=it.toZh?'<p class="zg-picq">'+esc(w.en)+'</p>':'<div class="zg-bubble"><p><button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> '+rubyHTML(w)+'</p></div>';
+  return head+'<div class="zg-q"><p class="zg-ask">Select the correct translation</p>'+ask+'</div>'+list+(found?feedback(w,it.choices[G.answer]===w):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  const tileHTML=x=>(x.py?'<small>'+esc(x.py)+'</small>':'')+'<span'+(x.py?' lang="zh"':'')+'>'+esc(x.t==='i'?'I':x.t)+'</span>';
  /* which words of the answer are right: the longest run of words in the same order on both sides */
@@ -236,11 +252,21 @@
    G.board={left:shuffle(pick),right:shuffle(pick),sel:null,done:{},wrong:{},flash:null};
    G.items=pick;
   }else{
-   G.items=G.mix?mixItems(list.slice(0,ROUND),all):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
+   /* in a path lesson (G.known): choices and sentences use only words met so far, in this lesson or before */
+   const met=G.mix&&G.known?new Set([...G.known,...all.filter(w=>srs().s[w.mid]).map(w=>w.hz)]):null,near=met?all.filter(w=>met.has(w.hz)):all;
+   G.items=G.mix?mixItems(list.slice(0,ROUND),near.length<8?all:near,met&&srs().s):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
    /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
    refreshSentences();
-   if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));}
+   if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);
+    if(!met)G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));
+    else{
+     /* sentences made only of met words, this lesson's first, short before long; easy to hard: pick the English, pick the Chinese, fill the gap, build it */
+     const can=SEN.filter(x=>x.toks.every(t=>met.has(t.hz))),rankS=x=>(x.toks.some(t=>hz.has(t.hz))?0:100)+x.toks.length+Math.random()*2;
+     const [a,b,c,d]=can.map(x=>[rankS(x),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+     const review=G.items.every(x=>!x.isNew),more=[a&&transItem(a,can,false),b&&transItem(b,can,true),c&&bankItem(c,review?3:2),d&&bankItem(d,review?1:0)].filter(Boolean);
+     G.items=G.items.concat(more);
+    }}
    /* and one round of matching pairs in the middle of the lesson */
    if(G.mix){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
     if(five.length>=4)G.items.splice(Math.ceil(G.items.length/2),0,{w:five[0],opts:[],mode:'match',board:{left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}});}
@@ -374,7 +400,8 @@
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
-  const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
+  let it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
+  if(it.isNew)head+='<p class="zg-new">New word</p>';
   if(G.mode==='bank')return head+bankHTML(it,w,found);
   if(G.mode==='match'){const all=Object.keys(G.board.done).length===G.board.left.length;
    return head+matchHTML()+(all?'<button type="button" class="btn btn-primary zg-cont" data-action="zg-next">Continue</button>':'')+'</div>';}
@@ -393,6 +420,7 @@
     +'<p class="footnote" id="zgHeard" role="status">'+esc(G.heard)+'</p></div>'
     +(found?feedback(w,G.answer===1,G.answer===1?'I heard: '+esc(G.heard):G.answer===2?'Skipped.':'I heard: '+esc(G.heard||'nothing')):'')+'</div>';
   }
+  if(it.mode==='trans')return transHTML(it,w,found,head);
   if(it.pic)return picHTML(it,w,found,head);
   const right=rightOf(G.mode,w);
   const prompt=G.mode==='listen'
@@ -415,7 +443,7 @@
   return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'All correct! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
-  const m=MODES.find(x=>x[0]===G.mode);
+  const m=MODES.find(x=>x[0]===(G.mode==='trans'?'meaning':G.mode));          // 'trans' only occurs inside a lesson
   const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'Learn';
   const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'<button class="btn btn-outline" data-page="studymerge">Flashcards</button>';
   let body;
@@ -462,11 +490,11 @@
     .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
    return true;
   }
-  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);else fxp('tap');paint();}return true;}
+  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);else if(it&&it.toZh)say(it.choices[G.sel].hz);else fxp('tap');paint();}return true;}
   if(a==='zg-check'){
-   if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
-   G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);reward(ok);
-   if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
+   if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.choices?it.choices[k]===w:it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
+   G.answer=k;if(ok)G.score++;else if(!w.sent)G.missed.push(w);record(w,ok);reward(ok);
+   if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);          // after checking a sentence or a word, hear it once
    paint();return true;
   }
   if(a==='zg-next'){G.i++;if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';G.picked=[];syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
@@ -527,7 +555,7 @@
    return;
   }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
-  if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);else fxp('tap');paint();}
+  if(k>=0&&k<(it.choices||it.opts).length){G.sel=k;if(it.pic)say(it.opts[k]);else if(it.toZh)say(it.choices[k].hz);else fxp('tap');paint();}
  });
  /* drag a word of the answer line to another place (mouse or finger); a tap without moving still takes it back */
  if(typeof document.addEventListener==='function'){

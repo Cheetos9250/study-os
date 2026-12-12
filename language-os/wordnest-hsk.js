@@ -10,7 +10,9 @@
   if(deck.cards.some(c=>String(c[4]).startsWith('hsk-')))return deck;
   const have=new Set(deck.cards.map(c=>c[1]));
   for(const n of [1,2,3,4])deck.cats.push(['h'+n,n===4?'More words':'HSK '+n]);   // 4 = words of older HSK lists that the 2026 HSK 1-3 lists do not have
+  deck.level={};          // HSK level of every word, also of book-lesson words: the path puts those in their level
   for(const [n,hz,py,,en] of rows){
+   deck.level[hz]=n;
    if(have.has(hz))continue;
    const short=en;
    deck.cards.push(['h'+n,hz,'**'+py+'**\n'+short,(n===4?'More words':'HSK '+n),'hsk-'+hz,short,'**'+hz+' · '+py+'**\n'+short,[hz,py,py]]);

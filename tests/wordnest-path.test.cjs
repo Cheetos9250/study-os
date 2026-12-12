@@ -29,15 +29,17 @@ test('the path is loaded on the Language OS page for both languages, and stores 
  assert.doesNotMatch(code,/localStorage\.setItem|sessionStorage/);
  assert.match(code,/en:\{/);assert.match(code,/zh:\{/);
 });
-test('the Chinese path runs HSK 1, 2, 3 by topic, then the book lessons',()=>{
+test('the Chinese path runs core words, then HSK 1, 2, 3 by topic, then the book lessons',()=>{
  const code=read('language-os/wordnest-path.js');
  assert.match(code,/function zhWords/);
- assert.match(code,/\+m\[1\]\*100\)\+topic\(T\.of\(w\.hz\)\):1000\+i/);     // HSK level first, then topic, then the lessons in book order
  assert.match(code,/'HSK '\+lv\)\+' · '\+t\[1\]/);
- // same ordering rule on plain data: levels 1..3 by topic rank, everything else after, original order kept
- const LEVEL=/^h([1234])$/,topics=['people','food','other'];
- const rank=(w,i)=>{const m=LEVEL.exec(w.cat);return m?(+m[1]===4?2000:+m[1]*100)+topics.indexOf(w.t):1000+i;};
- const ws=[{cat:'zr'},{cat:'h2',t:'people'},{cat:'h1',t:'other'},{cat:'h1',t:'people'},{cat:'z6'},{cat:'h3',t:'food'},{cat:'h4',t:'people'}];
- const out=ws.map((w,i)=>({w,r:rank(w,i),i})).sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.w.cat+(x.w.t?':'+x.w.t:''));
- assert.deepEqual(out,['h1:people','h1:other','h2:people','h3:food','zr','z6','h4:people']);
+ const {order}=require('../language-os/wordnest-path.js');
+ const T={list:[['people'],['food'],['other']],words:[['people','People','爸 哥'],['food','Food','饭']],of:hz=>'爸哥'.includes(hz)?'people':hz==='饭'?'food':'other'};
+ const w=(cat,hz)=>({cat,hz,py:hz,mid:cat+hz});
+ const out=order([w('zr','书本'),w('h2','爸'),w('h1','饭'),w('h1','哥'),w('zr','爸爸'),w('z6','我'),w('h4','难'),w('z7','马')],{'马':1},T).map(x=>x.cat+' '+x.hz);
+ assert.deepEqual(out.slice(0,2),['h1:start 我','h1:start 爸爸']);
+ assert.ok(out.indexOf('h1:people 哥')<out.indexOf('h1:food 饭'),'topic order inside a level');
+ assert.ok(out.indexOf('h1:food 饭')<out.indexOf('h2:people 爸'),'level before topic');
+ assert.ok(out.indexOf('h2:people 爸')<out.indexOf('zr 书本'),'rest of the book after HSK 1-3');
+ assert.equal(out.at(-1),'h4:other 难');
 });
