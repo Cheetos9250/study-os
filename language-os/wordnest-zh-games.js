@@ -3,7 +3,7 @@
    Progress goes into the Chinese flashcard schedule (zh-vocab-v1-srs, already backed up and synced):
    - a wrong answer counts as "Again" (the word comes back soon);
    - a right answer on a word that is due or new counts as "Good"; a right answer on a word that is not due yet changes nothing.
-   No new storage keys. Deep link: language-os/?lang=zh&game=match|listen|pinyin|meaning|tones|type|speak[&miss=1] */
+   No new storage keys. Deep link: language-os/?lang=zh&game=match|listen|pinyin|meaning|type|speak[&miss=1] */
 'use strict';
 (function(){
  /* ---------- pinyin helpers (also used by tests) ---------- */
@@ -49,7 +49,6 @@
   ['listen','🎧','Listen','Hear the word, pick the characters'],
   ['pinyin','🔤','Pinyin','See the characters, pick the pinyin'],
   ['meaning','💬','Meaning','See the characters, pick the meaning'],
-  ['tones','〰️','Tones','Hear the word, pick the right tones'],
   ['type','⌨️','Type pinyin','Type the pinyin: nǐ hǎo or ni3 hao3'],
   ['speak','🎤','Speak','Say the word; the app checks it'],
   ['dictate','👂','Dictation','Hear the word, type its pinyin'],
@@ -136,8 +135,8 @@
  const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh'&&it.dir!=='gap';
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
- /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, tones, type, speak) */
- const KINDS=['meaning','listen','pic','meaning','tones','type','speak'];
+ /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, type, speak) */
+ const KINDS=['meaning','listen','pic','meaning','type','speak'];
  function mixItems(list,all){
   const ks=KINDS.filter(k=>k!=='speak'||SR);
   return list.map((w,i)=>{

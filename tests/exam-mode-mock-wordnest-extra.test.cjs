@@ -69,9 +69,9 @@ test('pinyin: numbers become tone marks, tones go on the right vowel, letters-on
  assert.ok(n>=270,'most words can be typed ('+n+')');
 });
 
-test('Chinese games: 7 modes, mistakes filter, answers count toward the daily goal; English speaking check',()=>{
+test('Chinese games: 6 modes, mistakes filter, answers count toward the daily goal; English speaking check',()=>{
  const g=read('language-os/wordnest-zh-games.js'),s=read('language-os/wordnest-sync.js');
- for(const m of ['match','listen','pinyin','meaning','tones','type','speak'])assert.match(g,new RegExp("\\['"+m+"'"));
+ for(const m of ['match','listen','pinyin','meaning','type','speak'])assert.match(g,new RegExp("\\['"+m+"'"));
  assert.match(g,/if\(G\.miss\)all=all\.filter\(w=>isMiss\(s\[w\.mid\]\)\)/);
  assert.match(g,/WordNestSync\.count\(correct,'zh:'\+w\.mid\)/);
  assert.match(s,/data\.days\[today\(\)\]=d;/);assert.match(s,/cLocalRecord\(id\|\|null,correct\)/);

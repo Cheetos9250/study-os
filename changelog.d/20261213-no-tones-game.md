@@ -1,0 +1,1 @@
+- Language OS: the pick-the-tones game is gone (owner's choice), from Learn and from path lessons.
