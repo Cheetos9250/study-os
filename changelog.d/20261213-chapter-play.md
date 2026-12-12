@@ -1,0 +1,1 @@
+- Language OS: tapping a topic in Chapters starts its next lesson straight away.
