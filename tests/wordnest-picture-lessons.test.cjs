@@ -27,3 +27,13 @@ test('a wrong answer comes back once and does not change the score count',()=>{
  assert.match(games,/function tally\(it,ok\)\{if\(ok===null\|\|it\.again\)return;/);
  assert.match(games,/G\.items\.filter\(x=>!x\.again\)\.length/);
 });
+test('hand-written drills use only first-lesson words and have one right answer',()=>{
+ const core=new Set(/const CORE='([^']+)'/.exec(pathJs)[1].split(' '));
+ const rows=eval(/const DRILLS=(\[[\s\S]*?\]);\r?\n/.exec(games)[1]);
+ assert.ok(rows.filter(r=>r[0]).length>=4&&rows.filter(r=>!r[0]).length>=6,'chats and grammar questions');
+ for(const [q,right,en,...wrong] of rows){
+  assert.ok(en&&wrong.length===2,right);assert.equal(new Set([right,...wrong]).size,3,right);
+  for(const z of [q,right,...wrong].filter(Boolean))for(const t of z.split(' '))if(/\p{Script=Han}/u.test(t))assert.ok(core.has(t),z+': '+t);
+  if(!q)for(const w of wrong)assert.deepEqual(w.split(' ').sort(),right.split(' ').sort(),'a grammar question only reorders the words');
+ }
+});
