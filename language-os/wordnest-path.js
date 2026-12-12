@@ -124,14 +124,15 @@
   +'.dp-panda{position:absolute;width:96px;height:115px;top:50%;margin-top:-58px;right:4%;pointer-events:none}'
   +'@media(max-width:520px){.dp .dp-guide span{display:none}.dp-panda{width:76px;height:91px;margin-top:-46px;right:0}}';
  document.head.appendChild(css);
- /* table of contents: every chapter with its progress; tap one to jump to it on the path */
+ /* table of contents: every chapter with its progress; tap one to play its next lesson (the first one again when all are done) */
  function chapters(){
   const a=L(),list=units(a.words(),a.seen(),a.names()),now=list.findIndex(u=>u.nodes.some(n=>n.state==='now'));
   const d=document.createElement('dialog');d.className='dp-toc';d.setAttribute('aria-label','Chapters');
   d.innerHTML='<div class="dp-toc-head"><h2>Chapters</h2><button type="button" data-x aria-label="Close">✕</button></div>'
    +list.map((u,i)=>'<button type="button" class="dp-u'+(i%4)+'" data-n="'+i+'"'+(i===now?' aria-current="step"':'')+'><i>'+(u.done>=u.total?'★':i+1)+'</i><span><b>'+u.name+'</b><small>'+u.done+' / '+u.total+' words</small></span></button>').join('');
   d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;      // a tap outside the list closes it
-   d.close();if(b&&b.dataset.n){const s=document.querySelectorAll('.dp-main .dp-unit')[+b.dataset.n];if(s)s.scrollIntoView({block:'start'});}};
+   d.close();const u=b&&b.dataset.n&&list[+b.dataset.n];if(!u)return;
+   const j=Math.max(0,u.nodes.findIndex(n=>n.state!=='done'));last=[u.cat,String(j)];a.play(u.nodes[j]);window.scrollTo({top:0,behavior:'instant'});};
   d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();
   const cur=d.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
  }
