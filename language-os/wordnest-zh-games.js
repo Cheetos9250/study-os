@@ -105,7 +105,7 @@
  }
  /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered
     against each other as right and wrong (owner, 13 Dec 2026) */
- const senses=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,'').split(/[;,\/]| or /).map(p=>p.trim().replace(/^(to be|to|a|an|the) /,'').replace(/ bit$/,'')).filter(Boolean);
+ const senses=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,'').split(/[;,\/·]| or /).map(p=>p.trim().replace(/^(to be|to|a|an|the) /,'').replace(/ bit$/,'')).filter(Boolean);
  function distinct(){const taken=new Set();return text=>{const s=senses(text);if(s.some(x=>taken.has(x)))return false;s.forEach(x=>taken.add(x));return true;};}
  function options(w,field,list){
   if(field==='tone')return shuffle(toneOptions(w.py));
