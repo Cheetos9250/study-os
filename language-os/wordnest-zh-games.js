@@ -509,6 +509,29 @@
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
   if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);else fxp('tap');paint();}
  });
+ /* drag a word of the answer line to another place (mouse or finger); a tap without moving still takes it back */
+ if(typeof document.addEventListener==='function'){
+  let drag=null,dropped=false;
+  document.addEventListener('pointerdown',e=>{
+   const t=e.target.closest&&e.target.closest('.zg-line [data-action="zg-untile"]');
+   if(t&&!t.disabled&&!e.button)drag={el:t,x:e.clientX,y:e.clientY,moved:false};
+  });
+  document.addEventListener('pointermove',e=>{
+   if(!drag||!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+   drag.moved=true;drag.el.classList.add('zg-drag');
+   const line=drag.el.parentNode,under=document.elementFromPoint(e.clientX,e.clientY),over=under&&under.closest('.zg-tile');
+   if(over&&over!==drag.el&&over.parentNode===line){const r=over.getBoundingClientRect();line.insertBefore(drag.el,e.clientX>r.left+r.width/2?over.nextSibling:over);}
+   else if(under===line&&line.lastElementChild!==drag.el){const r=line.lastElementChild.getBoundingClientRect();if(e.clientX>r.right&&e.clientY>r.top)line.appendChild(drag.el);}
+  });
+  const drop=()=>{
+   if(!drag)return;const d=drag;drag=null;
+   if(!d.moved||!d.el.parentNode)return;
+   G.picked=[...d.el.parentNode.children].map(c=>G.picked[Number(c.dataset.k)]);paint();
+   dropped=true;setTimeout(()=>{dropped=false;},50);
+  };
+  document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+  document.addEventListener('click',e=>{if(dropped){e.stopPropagation();e.preventDefault();}},true);   // the click after a drag must not remove the word
+ }
  window.WordNestZhGames={saidIt,words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
