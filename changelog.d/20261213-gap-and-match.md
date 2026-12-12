@@ -1,0 +1,1 @@
+- Language OS: new fill-in-the-blank exercise (in Build and path lessons), one round of matching pairs inside each path lesson, streak count in the cheer and an "All correct!" lesson ending.
