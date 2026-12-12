@@ -1,5 +1,5 @@
-/* Language OS: small sound effects for lessons (owner, 13 Dec 2026, Duolingo style): a chime for a right answer, a low note for a wrong one,
-   and a short fanfare when a lesson is finished. Made with the Web Audio API, so there are no sound files and nothing is stored.
+/* Language OS: small sound effects for lessons (owner, 13 Dec 2026, Duolingo style): a bright two-note ding for a right answer, a low note for a wrong one,
+   a tick when a tile or answer is tapped, a small ding for a matched pair and a short fanfare when a lesson is finished. Made with the Web Audio API, so there are no sound files and nothing is stored.
    The phone volume (or silent mode) is the only switch. */
 'use strict';
 (function(){
@@ -10,18 +10,23 @@
   try{ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();}catch{return null;}
   return ctx;
  }
- /* one soft note: frequency, start offset, length, wave, loudness */
+ /* one mallet note: the tone plus two quieter overtones, a fast start and a fading tail */
  function note(f,at,len,type,vol){
   const a=audio();if(!a)return;
-  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+at;
-  o.type=type;o.frequency.setValueAtTime(f,t);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+len);
-  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+len+0.05);
+  const t=a.currentTime+at;
+  for(const [m,v] of [[1,1],[2,.35],[3,.12]]){
+   const o=a.createOscillator(),g=a.createGain(),end=t+len/m;          // overtones die first, like a struck bar
+   o.type=type;o.frequency.setValueAtTime(f*m,t);
+   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol*v,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,end);
+   o.connect(g);g.connect(a.destination);o.start(t);o.stop(end+0.05);
+  }
  }
  const fx={
-  right(combo){note(1568,0,0.16,'sine',0.09);note(2093,0.09,0.28,'sine',0.09);if(combo>=3)note(2637,0.2,0.3,'sine',0.07);},    // G6, C7 (and E7 on a streak of right answers)
-  wrong(){note(247,0,0.22,'triangle',0.1);note(185,0.14,0.3,'triangle',0.1);},
-  done(){[523,659,784,1047].forEach((f,i)=>note(f,i*0.12,0.25,'triangle',0.09));[523,659,784,1047].forEach(f=>note(f,0.5,0.7,'sine',0.05));},
+  tap(){note(880,0,0.07,'sine',0.1);},                                   // a tile or an answer is picked
+  match(){note(988,0,0.18,'sine',0.2);note(1319,0.07,0.25,'sine',0.2);},  // one pair matched
+  right(combo){note(659,0,0.22,'sine',0.3);note(988,0.11,0.45,'sine',0.3);if(combo>=3)note(1319,0.22,0.5,'sine',0.22);},          // E5, B5 (and E6 on a streak of right answers)
+  wrong(){note(311,0,0.2,'triangle',0.3);note(233,0.15,0.4,'triangle',0.3);},
+  done(){[523,659,784,1047].forEach((f,i)=>note(f,i*0.11,0.3,'triangle',0.2));[523,659,784,1047].forEach(f=>note(f,0.48,0.9,'sine',0.1));},
   answer(ok,combo){return ok?fx.right(combo):fx.wrong();}
  };
  if(typeof module==='object'&&module.exports){module.exports=fx;return;}
