@@ -53,7 +53,8 @@
   ['type','⌨️','Type pinyin','Type the pinyin: nǐ hǎo or ni3 hao3'],
   ['speak','🎤','Speak','Say the word; the app checks it'],
   ['dictate','👂','Dictation','Hear the word, type its pinyin'],
-  ['sentence','✍️','Sentences','Type the pinyin of a whole sentence']];
+  ['sentence','✍️','Sentences','Type the pinyin of a whole sentence'],
+  ['bank','🧱','Build','Tap word tiles to build the sentence']];
  const ROUND=10,PAIRS=5;
  const G={mode:'',mix:false,cat:'all',miss:false,items:[],i:0,answer:null,sel:null,typed:'',heard:'',score:0,missed:[],board:null};
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -132,7 +133,7 @@
    +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  /* every question plays its word when it appears; picture questions would give the answer away, so they play the card you tap */
- const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode);
+ const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh';
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, tones, type, speak) */
@@ -155,23 +156,42 @@
   (j||[]).filter(st=>st.level<=3).forEach((st,a)=>st.lines.forEach((l,b)=>{
    const t=l[0].split(/ (?=[^\u0000-ɏ])/).map(x=>{const i=x.indexOf(':'),hz=i<0?x:x.slice(0,i);return{hz,py:i<0?(HZ.test(hz)?py.get(hz)||'':''):x.slice(i+1)};});
    const han=t.filter(x=>HZ.test(x.hz)),p=han.map(x=>x.py.trim()).join(' ');
-   if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,mid:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence'});
+   if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,toks:han,mid:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence'});
   }));
   return out;
  }
- function loadSentences(){
+ function fetchSentences(){return fetch('./stories.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(j=>{const b=buildSentences(j);SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
+ function loadSentences(mode){
   toast('Loading sentences…');
-  fetch('./stories.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(j=>{SEN=buildSentences(j);},()=>{SEN=null;toast('Could not load the sentences. Check your connection.');})
-   .then(()=>{if(SEN){start('sentence');paint();}});
+  fetchSentences().then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
+ }
+ /* Build (Duolingo style word tiles): read Chinese and build the English, read English and build the Chinese, or hear it and tap the words */
+ const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
+ function bankItem(w,i){
+  const dir=['en','zh','listen'][i%3],others=(SEN||[]).filter(x=>x!==w);
+  const right=dir==='en'?enWords(w.en).map(t=>({t})):w.toks.map(x=>({t:x.hz,py:x.py}));
+  const have=new Set(right.map(x=>x.t)),extra=[];
+  for(const x of shuffle(others.flatMap(o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}))))){if(extra.length>=3)break;if(!have.has(x.t)){have.add(x.t);extra.push(x);}}
+  return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right.concat(extra))};
+ }
+ const tileHTML=x=>(x.py?'<small>'+esc(x.py)+'</small>':'')+'<span'+(x.py?' lang="zh"':'')+'>'+esc(x.t==='i'?'I':x.t)+'</span>';
+ function bankHTML(it,w,found){
+  const ask=it.dir==='en'?'Write this in English':it.dir==='zh'?'Write this in Chinese':'Tap what you hear';
+  const prompt=it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
+   :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+esc(w.hz)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
+  const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
+  const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
+  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div><div class="zg-line">'+line+'</div><div class="zg-bank">'+bank+'</div>'
+   +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length?'':'disabled')+'>Check</button>')+'</div>';
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.sent=mode==='sentence';G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=G.sent?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
+  G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;
   if(G.sent){
-   if(!SEN){G.mode='';loadSentences();return;}
-   G.items=shuffle(SEN).slice(0,ROUND).map(w=>({w,opts:[]}));syncMode();
+   if(!SEN){G.mode='';loadSentences(mode);return;}
+   G.items=shuffle(SEN).slice(0,ROUND).map((w,i)=>mode==='bank'?bankItem(w,i):({w,opts:[]}));syncMode();
    if(!G.items.length){G.mode='';toast('No sentences yet');return;}
-   setTimeout(()=>say(G.items[0].w.hz),250);return;
+   if(speaksOnShow(G.items[0]))setTimeout(()=>say(G.items[0].w.hz),250);return;
   }
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
@@ -183,6 +203,8 @@
   }else{
    G.items=G.mix?mixItems(list.slice(0,ROUND),all):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
+   /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
+   if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,2).map((w,i)=>bankItem(w,k+i)));}
    syncMode();
    if(speaksOnShow(G.items[0]))setTimeout(()=>say(G.items[0].w.hz),250);
   }
@@ -260,6 +282,7 @@
  }
  function questionHTML(){
   const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
+  if(G.mode==='bank')return head+bankHTML(it,w,found);
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
@@ -329,6 +352,9 @@
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){G.mode='';paint();return true;}
+  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);paint();}return true;}
+  if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);paint();}return true;}
+  if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length){settle(G.picked.length===it.target.length&&G.picked.every((k,p)=>it.tiles[k].t===it.target[p]));say(it.w.hz);paint();}return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
   if(a==='zg-slow'){const it=G.items[G.i];if(it)say(it.w.hz,.45);return true;}
   if(a==='zg-sayw'){say(el.dataset.hz);return true;}
@@ -346,7 +372,7 @@
    if((G.mode!=='listen'&&G.mode!=='tones')||!ok)say(w.hz);
    paint();return true;
   }
-  if(a==='zg-next'){G.i++;if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
+  if(a==='zg-next'){G.i++;if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';G.picked=[];syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
@@ -392,10 +418,16 @@
   if(!it){if(e.key==='Enter'){const b=document.querySelector('.zg-result [data-action="zg-menu"],#mainContent .btn-primary[data-action="zg-menu"]');if(b){e.preventDefault();b.click();}}return;}   // result screen: Enter goes back
   if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"]':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
   if(G.answer!==null||!it.opts)return;
+  if(G.mode==='bank'){          // 1-9 take a tile, Backspace puts the last one back
+   const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),i=n?Number(n[1])-1:-1;
+   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);paint();}
+   return;
+  }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
   if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);paint();}
  });
  window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
+ if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};
  if(want!==null){if(deck())open();else{let n=0;const t=setInterval(()=>{if(deck()||++n>40){clearInterval(t);open();}},250);}}
