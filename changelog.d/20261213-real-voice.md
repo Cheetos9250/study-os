@@ -1,0 +1,1 @@
+- Language OS speaks with the most human voice each device has (Edge Natural, iPad Premium / Enhanced, Chrome Google) instead of the first one in the list; offline or when a network voice fails it uses the device voice.

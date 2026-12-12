@@ -194,7 +194,21 @@ function streakCount(){let n=0,d=new Date();d.setHours(12,0,0,0);if(!dayData(loc
 function recordAnswer(id,correct){const old=progressFor(id);const n={...old};n.seen=true;n.correct=(n.correct||0)+(correct?1:0);n.wrong=(n.wrong||0)+(correct?0:1);n.streak=correct?(n.streak||0)+1:0;n.interval=correct?Math.min(30,(n.interval||0)===0?1:(n.interval||0)<3?3:(n.interval||0)<7?7:(n.interval||0)<14?14:30):1;n.due=addDays(n.interval);n.last=today();n.mastered=n.streak>=3;data.progress[id]=n;const d=dayData();d.answered++;if(correct)d.correct++;d.ids=Array.isArray(d.ids)?d.ids:[];if(!d.ids.includes(id))d.ids.push(id);data.days[today()]=d;store();updateChrome();}
 function updateChrome(){const answered=dayData().answered,goal=Math.max(1,Number(data.settings.goal)||10),pct=Math.min(100,answered/goal*100);$('sidebarTarget').innerHTML=`<div class="small-label"><span>DAILY TARGET</span><span>${Math.min(answered,goal)}/${goal}</span></div><div class="big-number">${Math.round(pct)}<span style="font-size:13px">%</span></div><div class="mini-track"><span style="width:${pct}%"></span></div><p>${answered>=goal?'Goal complete! Keep growing.':'A few words today make a big difference.'}</p>`;$('todayLabel').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});document.body.classList.remove('dark');}
 function toast(msg){const box=document.createElement('div');box.className='toast';box.textContent=msg;$('toastContainer').append(box);setTimeout(()=>box.remove(),3100)}
-function speak(s){if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.83;u.pitch=1;window.speechSynthesis.speak(u)}
+/* voice: the most human one the device has (owner, 13 Dec 2026). Edge "Natural", iOS Premium / Enhanced, Chrome "Google"; the iOS
+   joke and Eloquence voices go last. English keeps the system default when nothing better exists. Google voices need the network. */
+function bestVoice(lang,localOnly){if(!('speechSynthesis' in window))return null;
+ const want=lang==='zh-CN'?/^(zh|cmn)([-_]Hans)?([-_]CN)?([-_]#.*)?$/i:/^en[-_]US/i;
+ const rank=v=>{const n=v.name+' '+(v.voiceURI||'');return /eloquence|speech\.synthesis|^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i.test(n)?-1:/natural|neural/i.test(n)?4:/premium/i.test(n)?3:/enhanced/i.test(n)?2:/^Google/.test(v.name)?1:0};
+ const best=speechSynthesis.getVoices().filter(v=>want.test(v.lang)&&!(localOnly&&v.localService===false)).sort((a,b)=>rank(b)-rank(a))[0];
+ return best&&(lang==='zh-CN'||rank(best)>0)?best:null}
+let retrySaid=null;
+function useVoice(u,localOnly){const v=bestVoice(u.lang,localOnly||navigator.onLine===false);if(v)u.voice=v;
+ if(v&&v.localService===false)u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;/* a network voice failed: say it once with a voice on the device */
+  const r=retrySaid=new SpeechSynthesisUtterance(u.text);r.lang=u.lang;r.rate=u.rate;useVoice(r,true);speechSynthesis.speak(r)};
+ return u}
+if('speechSynthesis' in window)speechSynthesis.getVoices(); /* the list loads late: ask once now so the first tap already has it */
+/* /voice */
+function speak(s){if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.83;u.pitch=1;window.speechSynthesis.speak(useVoice(u))}
 function page(name){ui.page=name;ui.game=null;ui.learn=null;ui.reviewOnly=false;render();window.scrollTo({top:0,behavior:'instant'})}
 function render(){updateChrome();const titles={home:'Overview',learn:'Learn words',practice:'Practice games',review:'Daily review',library:'Word library',progress:'My progress',settings:'Settings'};$('breadcrumbCurrent').textContent=titles[ui.page]||'Overview';const tab=isZh()?({studymerge:'zhgames',progress:'home'})[ui.page]||ui.page:({learn:'practice',studymerge:'practice',review:'home',progress:'home',panic:'home'})[ui.page]||ui.page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===tab));const content=$('mainContent');switch(ui.page){case'home':content.innerHTML=homeHTML();break;case'learn':content.innerHTML=learnHTML();break;case'practice':content.innerHTML=practiceHTML();break;case'review':content.innerHTML=reviewHTML();break;case'library':content.innerHTML=libraryHTML();break;case'progress':content.innerHTML=progressHTML();break;case'settings':content.innerHTML=settingsHTML();break;}}
 function heading(title,sub,button=''){return `<div class="page-heading"><div><div class="eyebrow mb16">YOUR LEARNING SPACE</div><h1>${title}</h1><p class="subheading">${sub}</p></div>${button}</div>`}
@@ -300,7 +314,7 @@ render();
 <script src="./wordnest-fx.js?v=2"></script>
 <script src="./wordnest-panda.js?v=3"></script>
 <script src="./wordnest-emoji.js?v=2"></script>
-<script src="./wordnest-zh-games.js?v=59"></script>
+<script src="./wordnest-zh-games.js?v=60"></script>
 <script src="./wordnest-zh-dict.js?v=4"></script>
 <script src="./wordnest-hsk.js?v=10"></script>
 <script src="./wordnest-board.js?v=4"></script>
