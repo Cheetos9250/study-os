@@ -1,0 +1,1 @@
+- Language OS Chinese listening choices show the characters only, without pinyin.
