@@ -351,6 +351,7 @@
   if(f){f.onsubmit=e=>{e.preventDefault();check(document.getElementById('zgIn').value);};const inp=document.getElementById('zgIn');if(inp&&!inp.disabled)inp.focus({preventScroll:true});}
  }
  /* right answers in a row: colours the progress bar, shows a badge and the panda cheers; the chime or low note plays */
+ const fxp=name=>{if(window.WordNestFx&&WordNestFx[name])WordNestFx[name]();};
  function reward(ok){G.combo=ok?(G.combo||0)+1:0;if(ok!==null&&window.WordNestFx)WordNestFx.answer(ok,G.combo);}
  function settle(ok){reward(ok);const w=G.items[G.i].w;G.answer=ok===null?2:ok?1:0;if(ok)G.score++;else if(ok===false)G.missed.push(w);if(ok!==null)record(w,ok);}
  function check(text){
@@ -364,8 +365,8 @@
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){G.mode='';paint();return true;}
-  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);paint();}return true;}
-  if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);paint();}return true;}
+  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);else fxp('tap');paint();}return true;}
+  if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);fxp('tap');paint();}return true;}
   if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length){settle(G.picked.length===it.target.length&&G.picked.every((k,p)=>it.tiles[k].t===it.target[p]));say(it.w.hz);paint();}return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
   if(a==='zg-slow'){const it=G.items[G.i];if(it)say(it.w.hz,.45);return true;}
@@ -377,7 +378,7 @@
     .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
    return true;
   }
-  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);paint();}return true;}
+  if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.pic)say(it.opts[G.sel]);else fxp('tap');paint();}return true;}
   if(a==='zg-check'){
    if(G.answer!==null||G.sel===null)return true;const it=G.items[G.i],w=it.w,k=G.sel,ok=it.opts[k]===(it.pic?w.hz:rightOf(G.mode,w));
    G.answer=k;if(ok)G.score++;else G.missed.push(w);record(w,ok);reward(ok);
@@ -389,9 +390,9 @@
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
    const w=b.left.find(x=>x.mid===b.sel);
-   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);b.sel=null;b.flash=null;
+   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);fxp('match');b.sel=null;b.flash=null;
     if(G.mix&&Object.keys(b.done).length===b.left.length&&!Object.keys(b.wrong).length)G.score++;}          // in a lesson the whole round is one question
-   else{if(!b.wrong[b.sel]){b.wrong[b.sel]=1;G.missed.push(w);}b.flash=[b.sel,el.dataset.id];}
+   else{fxp('wrong');if(!b.wrong[b.sel]){b.wrong[b.sel]=1;G.missed.push(w);}b.flash=[b.sel,el.dataset.id];}
    paint();
    if(b.flash){const f=b.flash;setTimeout(()=>{if(G.board===b&&b.flash===f){b.flash=null;paint();}},700);}
    return true;
@@ -438,11 +439,11 @@
   }
   if(G.mode==='bank'){          // 1-9 take a tile, Backspace puts the last one back
    const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),i=n?Number(n[1])-1:-1;
-   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){if(it.dir==='gap')G.picked=[];G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);paint();}
+   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){if(it.dir==='gap')G.picked=[];G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);else fxp('tap');paint();}
    return;
   }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
-  if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);paint();}
+  if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);else fxp('tap');paint();}
  });
  window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
