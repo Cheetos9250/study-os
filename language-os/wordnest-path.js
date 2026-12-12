@@ -84,7 +84,8 @@
      +'<span class="dp-ring" style="--p:'+pct+'%"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+u.cat+'" data-n="'+j+'" aria-label="'+label+'"'+(l.state==='now'?' aria-current="step"':'')+'><span aria-hidden="true">'+(l.state==='done'?'★':j+1)+'</span></button></span></li>';
    }).join('');
    return '<section class="dp-unit dp-u'+(i%4)+'"><div class="dp-banner"><div><small>Unit '+(i+1)+'</small><h2>'+u.name+'</h2><small>'+u.done+' / '+u.total+' words</small></div>'
-    +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">'+ico('1f5fa',26)+' <span>Plan</span></button>':'')+'</div>'
+    +'<span class="dp-acts"><button type="button" class="dp-guide" data-action="dp-toc" aria-label="All chapters"><b aria-hidden="true">☰</b> <span>Chapters</span></button>'
+    +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">'+ico('1f5fa',26)+' <span>Plan</span></button>':'')+'</span></div>'
     +'<div class="dp-trail">'+(i%2===0?WordNestPanda.svg('wave','dp-panda'):'')+'<ol>'+nodes+'</ol></div></section>';
   }).join('');
   return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'+html
@@ -105,6 +106,11 @@
   +'.dp-banner{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 6px;padding:14px 18px;border-radius:20px;background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c),#000 30%)}'
   +'.dp-banner small{color:#fff;font-weight:800;opacity:.92}.dp-banner h2{margin:2px 0 0;font-size:22px;color:#fff}'
   +'.dp .dp-guide{flex:none;width:48px;height:48px;border:0;border-left:2px solid rgba(255,255,255,.35);border-radius:0;background:transparent;font-size:26px;cursor:pointer}'
+  +'.dp-acts{display:flex;flex:none}.dp .dp-guide b{display:block;line-height:1}.dp .dp-guide{width:auto;min-width:56px;padding:0 6px;color:#fff;font-size:22px}.dp .dp-guide span{font-size:12px;font-weight:800}'
+  +'.dp-toc{width:min(520px,94vw);max-height:80vh;padding:0 14px 14px;border:2px solid var(--line);border-radius:22px;background:var(--panel,var(--white));color:var(--text)}.dp-toc::backdrop{background:rgba(0,0,0,.55)}'
+  +'.dp-toc-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 4px 10px;background:var(--panel,var(--white))}.dp-toc-head h2{margin:0;font-size:20px}.dp-toc-head button{width:44px;height:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer}'
+  +'.dp-toc>button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.dp-toc>button[aria-current]:not(#x){border-color:var(--c)!important;border-width:3px!important}'
+  +'.dp-toc i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900}.dp-toc b,.dp-toc small{display:block}.dp-toc small{opacity:.75}'
   +'.dp-trail{position:relative}.dp-trail ol{list-style:none;margin:0;padding:14px 0 6px}'
   +'.dp-trail li{display:flex;flex-direction:column;align-items:center;width:max-content;margin:0 auto;padding:10px 0;position:relative;left:var(--x)}'
   +'.dp-ring{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--c) var(--p,0%),color-mix(in srgb,var(--muted) 28%,transparent) 0)}'
@@ -116,10 +122,22 @@
   +'.dp-bubble{padding:6px 14px;border-radius:12px;background:var(--panel,var(--white));color:var(--text);border:2px solid var(--muted);font-weight:800;font-size:14px;animation:dp-hop 1.4s ease-in-out infinite}'
   +'@keyframes dp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.dp-bubble{animation:none}}'
   +'.dp-panda{position:absolute;width:96px;height:115px;top:50%;margin-top:-58px;right:4%;pointer-events:none}'
-  +'@media(max-width:520px){.dp-panda{width:76px;height:91px;margin-top:-46px;right:0}}';
+  +'@media(max-width:520px){.dp .dp-guide span{display:none}.dp-panda{width:76px;height:91px;margin-top:-46px;right:0}}';
  document.head.appendChild(css);
+ /* table of contents: every chapter with its progress; tap one to jump to it on the path */
+ function chapters(){
+  const a=L(),list=units(a.words(),a.seen(),a.names()),now=list.findIndex(u=>u.nodes.some(n=>n.state==='now'));
+  const d=document.createElement('dialog');d.className='dp-toc';d.setAttribute('aria-label','Chapters');
+  d.innerHTML='<div class="dp-toc-head"><h2>Chapters</h2><button type="button" data-x aria-label="Close">✕</button></div>'
+   +list.map((u,i)=>'<button type="button" class="dp-u'+(i%4)+'" data-n="'+i+'"'+(i===now?' aria-current="step"':'')+'><i>'+(u.done>=u.total?'★':i+1)+'</i><span><b>'+u.name+'</b><small>'+u.done+' / '+u.total+' words</small></span></button>').join('');
+  d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;      // a tap outside the list closes it
+   d.close();if(b&&b.dataset.n){const s=document.querySelectorAll('.dp-main .dp-unit')[+b.dataset.n];if(s)s.scrollIntoView({block:'start'});}};
+  d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();
+  const cur=d.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
+ }
  const baseHandle=handleAction;
  handleAction=function(el){
+  if(el.dataset.action==='dp-toc')return chapters();
   if(el.dataset.action==='dp-go'){
    const a=L(),u=units(a.words(),a.seen(),a.names()).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
    if(l){a.play(l);window.scrollTo({top:0,behavior:'instant'});}
