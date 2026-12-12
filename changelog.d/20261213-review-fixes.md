@@ -1,0 +1,1 @@
+- Language OS: fixes from a second review: the blank is in the right place, wrong tiles never sound or mean the same, another correct word order is accepted, number keys work in Match, erhua words can be spoken, and a repeated word keeps its progress on the path.

@@ -13,7 +13,7 @@
    const nodes=[];
    const k=Math.max(1,Math.ceil(list.length/SIZE));      // fewest lessons of at most 10 words (a lesson plays 10), sizes as even as possible
    for(let j=0,i=0;j<k;j++){
-    const ws=list.slice(i,i+=Math.floor(list.length/k)+(j<list.length%k?1:0)),done=ws.filter(w=>seen[w.mid]).length;
+    const ws=list.slice(i,i+=Math.floor(list.length/k)+(j<list.length%k?1:0)),done=ws.filter(w=>seen[w.mid]||(w.also||[]).some(m=>seen[m])).length;
     nodes.push({words:ws,total:ws.length,done,state:done>=ws.length?'done':found?'open':(found=true,'now')});
    }
    return {cat,name:(names&&names[cat])||cat,nodes,total:list.length,done:nodes.reduce((a,n)=>a+n.done,0)};
@@ -36,9 +36,9 @@
   if(!T)return all;
   const topic=id=>T.list.findIndex(t=>t[0]===id);
   const rank=(w,i)=>{const m=LEVEL.exec(w.cat);return m?(+m[1]===4?2000:+m[1]*100)+topic(T.of(w.hz)):1000+i;};
-  const had=new Set(),once=w=>{const k=w.hz+'|'+w.py.replace(/\s/g,'').toLowerCase();return had.has(k)?false:had.add(k);};
+  const had=new Map(),once=w=>{const k=w.hz+'|'+w.py.replace(/\s/g,'').toLowerCase(),first=had.get(k);if(first){first.also.push(w.mid);return false;}had.set(k,w);return true;};
   return all.map((w,i)=>({w:LEVEL.test(w.cat)?Object.assign({},w,{cat:w.cat+':'+T.of(w.hz)}):w,r:rank(w,i),i}))
-   .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>x.w).filter(once);
+   .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>Object.assign({},x.w,{also:[]})).filter(once);
  }
  function zhNames(){
   const names=Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]]));
