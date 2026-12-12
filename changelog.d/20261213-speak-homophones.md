@@ -1,0 +1,1 @@
+- Language OS: the speaking check accepts characters that sound the same (见 heard as 件 counts).
