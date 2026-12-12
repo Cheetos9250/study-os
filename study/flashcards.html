@@ -116,7 +116,7 @@ h1{margin:8px 0 0}
 <h1>Flashcards</h1>
 <section class="lead-panel" id="lead" aria-label="Next step" hidden></section>
 <main>
-<h2>Subjects</h2>
+<h2 id="coursesHead">Subjects</h2>
 <section class="grid" id="courses" aria-label="Flashcards by subject"></section>
 <h2>Languages · Language OS</h2>
 <section class="grid" id="langs" aria-label="Language flashcards"></section>
@@ -142,6 +142,7 @@ function render(){
  let wideKey='';
  const box=(emoji,name,s,acts,err,key)=>'<div class="pc'+(key&&key===wideKey?' wide':'')+'"><h3>'+emoji+esc(name)+'</h3>'+(s?'<div class="big'+(s.reviewNow?' due':'')+'">'+s.reviewNow+'<small>due</small> <span style="color:var(--text)">'+s.newToday+'</span><small>new</small></div>':'<p class="empty" style="padding:0">'+(err?'Could not load':'Loading…')+'</p>')+'<div class="acts">'+acts+'</div></div>';
  $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)).join('')+'';
+ $('#courses').hidden=$('#coursesHead').hidden=!$('#courses').innerHTML; /* every subject archived: no empty heading */
  const sums=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>({c,s:data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null})).filter(x=>x.s),ne=nextExam(now);
  if(sums.length){const due=sums.slice().sort((a,b)=>b.s.reviewNow-a.s.reviewNow)[0],ex=ne&&sums.find(x=>x.c.key===ne.course);
   const why=x=>ne&&ne.course===x.c.key?'Before '+esc(ne.title)+' '+inDays(ne.d):'';

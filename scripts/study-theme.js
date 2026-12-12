@@ -8,6 +8,8 @@
  /* warm = the light theme with warm paper colours (class .warm), so every light-mode rule still applies */
  function apply(m){root.classList.toggle('warm',m==='warm');if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m==='warm'?'light':m);}
  var mode=read();apply(mode);
+ /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
+ try{var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
  if(collapsed)root.classList.add('sn-collapsed');
@@ -34,5 +36,6 @@
   b.onclick=function(){cycle();paint();};
   paint();document.body.appendChild(b);
  }
- if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+ /* wait for the whole page: study-nav.js sits at the end of it and brings its own theme button */
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
