@@ -135,15 +135,18 @@
   d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();
   const cur=d.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
  }
+ let last=null;
  const baseHandle=handleAction;
  handleAction=function(el){
   if(el.dataset.action==='dp-toc')return chapters();
   if(el.dataset.action==='dp-go'){
    const a=L(),u=units(a.words(),a.seen(),a.names()).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
-   if(l){a.play(l);window.scrollTo({top:0,behavior:'instant'});}
+   if(l){last=[el.dataset.cat,el.dataset.n];a.play(l);window.scrollTo({top:0,behavior:'instant'});}
    return;
   }
-  if(ZG&&el.dataset.action==='zg-menu'&&ZG.state.back){ZG.state.back=false;ZG.state.mode='';ui.page='home';render();window.scrollTo({top:0,behavior:'instant'});return;}
+  if(ZG&&el.dataset.action==='zg-menu'&&ZG.state.back){ZG.state.back=false;ZG.state.mode='';ui.page='home';render();
+   const b=last&&[...document.querySelectorAll('[data-action="dp-go"]')].find(x=>x.dataset.cat===last[0]&&x.dataset.n===last[1]);
+   if(b)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
   return baseHandle(el);
  };
  /* Enter on the path starts the lesson marked START */

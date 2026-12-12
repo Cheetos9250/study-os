@@ -19,3 +19,7 @@ test('speaking accepts characters that sound the same',()=>{
 test('words of the question sentence show their meaning',()=>{
  assert.match(js,/hoverHTML\(w\)/);assert.match(js,/class="zg-tip"/);
 });
+test('answer tiles are coloured and the path returns to the lesson played',()=>{
+ assert.match(js,/function sameOrder/);assert.match(js,/zg-missed/);
+ assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname,'..','language-os/wordnest-path.js'),'utf8'),/last=\[el\.dataset\.cat,el\.dataset\.n\]/);
+});
