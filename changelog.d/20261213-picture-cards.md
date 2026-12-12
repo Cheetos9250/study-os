@@ -1,0 +1,2 @@
+- Language OS Chinese: a word that has a picture is always chosen from three picture cards, side by side (also on a phone); pictures added for the first lessons and more HSK 1 words.
+- Language OS path: buttons no longer show above the sticky topic title while scrolling.
