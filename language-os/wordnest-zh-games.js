@@ -179,15 +179,26 @@
   return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right.concat(extra))};
  }
  const tileHTML=x=>(x.py?'<small>'+esc(x.py)+'</small>':'')+'<span'+(x.py?' lang="zh"':'')+'>'+esc(x.t==='i'?'I':x.t)+'</span>';
+ /* which words of the answer are right: the longest run of words in the same order on both sides */
+ function sameOrder(a,b){
+  const n=a.length,m=b.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0)),inA=new Set(),inB=new Set();
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  for(let i=0,j=0;i<n&&j<m;){if(a[i]===b[j]){inA.add(i++);inB.add(j++);}else if(L[i+1][j]>=L[i][j+1])i++;else j++;}
+  return [inA,inB];
+ }
  function bankHTML(it,w,found){
+  const [good,got]=found?sameOrder(G.picked.map(k=>it.tiles[k].t),it.target):[],right=found&&good.size===it.target.length&&G.picked.length===it.target.length;
   const at=it.dir==='gap'?w.hz.indexOf(it.target[0]):0;
   const ask=it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?'Write this in Chinese':'Tap what you hear';
-  const prompt=it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
+  const prompt=it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap'+(found?(right?' zg-ok':' zg-bad'):'')+'">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
    :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
    :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+hoverHTML(w)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
-  const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
+  const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile'+(found?(good.has(p)?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
   const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
-  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div>'+(it.dir==='gap'?'':'<div class="zg-line">'+line+'</div>')+'<div class="zg-bank">'+bank+'</div>'
+  /* after a wrong answer: the right sentence under mine, the words I missed or misplaced in yellow */
+  const answer=found&&!right&&it.dir!=='gap'?'<p class="zg-key">Green: right · Red: wrong or out of place · Yellow: you missed it</p><div class="zg-line zg-answer" aria-label="Correct answer">'
+   +it.target.map((t,j)=>'<span class="zg-tile '+(got.has(j)?'zg-ok':'zg-missed')+'">'+tileHTML(it.tiles.find(x=>x.t===t)||{t})+'</span>').join('')+'</div>':'';
+  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div>'+(it.dir==='gap'?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
    +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length?'':'disabled')+'>Check</button>')+'</div>';
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
@@ -339,7 +350,7 @@
  }
  function feedback(w,ok,extra){
   const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+(w.sent?glossHTML(w):'')
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
@@ -353,7 +364,7 @@
    return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big'+(w.hz.length>6?' zg-long':'')+'" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
     +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo, or type ni3 hao3 and it changes as you type)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
     +(found?'':'<button class="btn btn-primary" type="submit">Check</button>'+(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':''))+'</div></form>'
-    +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+'</div>';
+    +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+(found&&w.sent?glossHTML(w):'')+'</div>';
   }
   if(G.mode==='speak'){
    return head+'<div class="zg-q"><div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(w.py)+'</p><p class="subheading">'+esc(meaning(w))+'</p>'

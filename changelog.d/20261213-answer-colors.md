@@ -1,0 +1,1 @@
+- Language OS: after a word-tile answer, right words are green, wrong ones red and missed ones yellow; finishing a lesson returns to that lesson on the path.
