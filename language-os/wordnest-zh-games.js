@@ -292,6 +292,29 @@
    return '<li><b lang="zh">'+esc(t.hz)+'</b><small>'+esc(t.py)+'</small><span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></li>';}).join('')+'</ul>';
  }
  const DICT=new Map();
+ function shard(ch){          // 64 shards, as scripts/build-cedict.cjs writes them
+  const n=ch.codePointAt(0)%64;
+  if(!DICT.has(n)){const p=fetch('../data/cedict/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();});p.catch(()=>DICT.delete(n));DICT.set(n,p);}
+  return DICT.get(n);
+ }
+ /* The speaking check. The recogniser writes characters, and for a short word it often picks another character with the same sound
+    (见 comes back as 件 or 建), so the answer counts when the sound is right: same pinyin letters, tones not judged. */
+ async function saidIt(alts,w){
+  const want=cleanZh(w.hz),syl=toneless(w.py).toLowerCase().trim().split(/\s+/),NUM='零一二三四五六七八九';
+  const heard=alts.map(t=>cleanZh(t).replace(/10/g,'十').replace(/[0-9]/g,d=>NUM[d]));
+  if(heard.some(t=>t.includes(want)))return true;
+  if(syl.length!==[...want].length)return false;
+  const readings=async ch=>((await shard(ch))[ch]||[]).map(e=>e[0].toLowerCase().replace(/u:/g,'ü').replace(/[0-9\s]/g,''));
+  try{
+   for(const t of heard){const c=[...t];
+    for(let i=0;i+syl.length<=c.length;i++){
+     let j=0;while(j<syl.length&&(await readings(c[i+j])).includes(syl[j]))j++;
+     if(j===syl.length)return true;
+    }
+   }
+  }catch{}          // no dictionary (offline): only the exact characters count
+  return false;
+ }
  function pickSense(list,py){
   const mine=py.split(/\s+/).map(s=>toneless(s)+toneOf(s)).join('').toLowerCase(),ok=(list||[]).filter(e=>!/^(surname|old variant|variant)/.test(e[1]));
   const e=ok.find(x=>x[0].toLowerCase().replace(/u:/g,'ü').replace(/\s/g,'')===mine)||ok[0]||(list||[])[0];
@@ -300,9 +323,8 @@
  function fillGloss(){
   if(!document.querySelectorAll)return;
   document.querySelectorAll('[data-gl]').forEach(el=>{
-   const hz=el.dataset.gl,n=hz.codePointAt(0)%64;          // 64 shards, as scripts/build-cedict.cjs writes them
-   if(!DICT.has(n)){const p=fetch('../data/cedict/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();});p.catch(()=>DICT.delete(n));DICT.set(n,p);}
-   DICT.get(n).then(s=>{el.textContent=pickSense(s[hz],el.dataset.py)||'–';},()=>{el.textContent='–';});
+   const hz=el.dataset.gl;
+   shard(hz).then(s=>{el.textContent=pickSense(s[hz],el.dataset.py)||'–';},()=>{el.textContent='–';});
   });
  }
  function feedback(w,ok,extra){
@@ -395,7 +417,7 @@
   if(a==='zg-skip'){if(G.answer===null){settle(null);paint();}return true;}
   if(a==='zg-mic'){
    const w=G.items[G.i].w;G.heard='Listening… say the word now';paint();startMeter();
-   hear('zh-CN').then(alts=>{stopMeter();if(G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){const ok=alts.some(t=>cleanZh(t).includes(cleanZh(w.hz)));G.heard=alts[0]||'';settle(ok);paint();}})
+   hear('zh-CN').then(async alts=>{stopMeter();const ok=await saidIt(alts,w);if(G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){G.heard=alts[0]||'';settle(ok);paint();}})
     .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
    return true;
   }
@@ -466,7 +488,7 @@
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
   if(k>=0&&k<it.opts.length){G.sel=k;if(it.pic)say(it.opts[k]);else fxp('tap');paint();}
  });
- window.WordNestZhGames={words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
+ window.WordNestZhGames={saidIt,words,inCat,options,start,state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};

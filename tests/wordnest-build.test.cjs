@@ -13,3 +13,6 @@ test('a path lesson has one matching-pairs round and Build has fill-in-the-blank
 test('sentence feedback shows every word with its meaning',()=>{
  assert.match(js,/w\.sent\?glossHTML\(w\)/);assert.match(js,/data\/cedict\//);
 });
+test('speaking accepts characters that sound the same',()=>{
+ assert.match(js,/async function saidIt/);assert.match(js,/await saidIt\(alts,w\)/);
+});
