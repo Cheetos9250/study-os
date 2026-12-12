@@ -65,10 +65,11 @@
   return d.cards.map(x=>{
    const py=(Array.isArray(x[7])&&x[7][1])||((/\*\*([^*]+)\*\*/.exec(x[2]||'')||[])[1])||'';
    const lines=String(x[5]||x[2]||'').replace(/\*\*/g,'').split('\n').map(s=>s.trim()).filter(Boolean);
-   return {cat:x[0],hz:String(x[1]||''),py:String(py).trim(),en:lines[0]||'',mid:x[4]};
+   return {cat:x[0],hz:String(x[1]||''),py:String(py).trim(),en:lines[0]||'',alt:x[8]||'',mid:x[4]};
   }).filter(w=>w.hz&&w.py&&w.en);
  }
  const meaning=w=>w.en;
+ const sensesOf=w=>meaning(w)+';'+(w.alt||'');          // shown (Thai) and unshown (English) meanings
  function srs(){return uReadSrs(deck());}
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
  /* the filter is one chapter or one topic ("t:food") */
@@ -116,8 +117,9 @@
   const score=x=>[...x.hz].filter(c=>mine.has(c)).length*4+(tl(x)===tl(w)?4:0)+(syl(x)===syl(w)?1:0)+(x.hz.length===w.hz.length?1:0)+(x.cat===w.cat?1:0)+Math.random()*1.5;
   /* Listen: a word that sounds exactly the same (前 / 钱, both qián) cannot be told apart by ear, so it is never offered as a wrong answer */
   const ranked=list.filter(x=>x.hz!==w.hz&&!(field==='hz'&&normPy(x.py)===normPy(w.py))).map(x=>[score(x),x]).sort((p,q)=>q[0]-p[0]);
-  fresh(val(w));
-  for(const [,x] of ranked){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v)||!fresh(v))continue;seen.add(v);out.push(v);}
+  const sense=x=>field==='mean'?sensesOf(x):val(x);
+  fresh(sense(w));
+  for(const [,x] of ranked){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v)||!fresh(sense(x)))continue;seen.add(v);out.push(v);}
   return shuffle(out);
  }
  /* picture questions: the right word and two other words that have a picture (emoji from wordnest-emoji.js) */
@@ -230,7 +232,7 @@
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
    /* two tiles with the same text would make one of them "wrong" for no visible reason */
-   const fresh=distinct(),pick=list.filter(w=>fresh(meaning(w))).slice(0,PAIRS);
+   const fresh=distinct(),pick=list.filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
    G.board={left:shuffle(pick),right:shuffle(pick),sel:null,done:{},wrong:{},flash:null};
    G.items=pick;
   }else{
@@ -240,7 +242,7 @@
    refreshSentences();
    if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));}
    /* and one round of matching pairs in the middle of the lesson */
-   if(G.mix){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(meaning(w))).slice(0,PAIRS);
+   if(G.mix){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
     if(five.length>=4)G.items.splice(Math.ceil(G.items.length/2),0,{w:five[0],opts:[],mode:'match',board:{left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}});}
    syncMode();
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);

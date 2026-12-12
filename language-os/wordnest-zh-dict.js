@@ -28,7 +28,7 @@
   if(!q)return [];
   if(HAN.test(q))return words.filter(w=>w.hz.includes(q)||(q.includes(w.hz)&&w.hz.length>1)).slice(0,MAX);
   const p=plain(q);
-  return words.filter(w=>plain(w.py).startsWith(p)||(q.length>1&&w.en.toLowerCase().includes(q))).slice(0,MAX);
+  return words.filter(w=>plain(w.py).startsWith(p)||(q.length>1&&(w.en+' '+(w.alt||'')).toLowerCase().includes(q))).slice(0,MAX);
  }
  if(typeof module==='object'&&module.exports){module.exports={SHARDS,shard,toneMarks,deckMatches};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh'||!window.WordNestZhGames)return;
