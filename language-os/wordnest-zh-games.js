@@ -133,7 +133,7 @@
    +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  /* every question plays its word when it appears; picture questions would give the answer away, so they play the card you tap */
- const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh';
+ const speaksOnShow=it=>!!it&&!it.pic&&['listen','tones','dictate','meaning','pinyin','type','speak'].includes(G.mode)||!!it&&G.mode==='bank'&&it.dir!=='zh'&&it.dir!=='gap';
  const FIELD={listen:'hz',pinyin:'py',meaning:'mean',tones:'tone'};
  const rightOf=(mode,w)=>mode==='listen'?w.hz:mode==='pinyin'?w.py:mode==='tones'?w.py.trim().split(/\s+/).join(' '):meaning(w);
  /* a path lesson: one word per question, each asked a different way (read, listen, picture, read again, tones, type, speak) */
@@ -148,7 +148,7 @@
    it.mode=k;return it;
   });
  }
- const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it)G.mode=it.mode;};          // the screens read G.mode, so it follows the question
+ const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it){G.mode=it.mode;G.board=it.board||null;}};          // the screens read G.mode, so it follows the question
  /* Sentences: typed pinyin of the lines in stories.json (HSK 1–3). A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
  let SEN=null;
  function buildSentences(j){
@@ -168,7 +168,12 @@
  /* Build (Duolingo style word tiles): read Chinese and build the English, read English and build the Chinese, or hear it and tap the words */
  const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
  function bankItem(w,i){
-  const dir=['en','zh','listen'][i%3],others=(SEN||[]).filter(x=>x!==w);
+  const dir=['en','zh','gap','listen'][i%4],others=(SEN||[]).filter(x=>x!==w);
+  if(dir==='gap'){          // one word of the sentence is blank; pick it from four
+   const gap=w.toks[Math.floor(Math.random()*w.toks.length)],have=new Set(w.toks.map(x=>x.hz)),extra=[];
+   for(const x of shuffle(others.flatMap(o=>o.toks))){if(extra.length>=3)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
+   return {w,opts:[],mode:'bank',dir,target:[gap.hz],tiles:shuffle(extra.concat({t:gap.hz,py:gap.py}))};
+  }
   const right=dir==='en'?enWords(w.en).map(t=>({t})):w.toks.map(x=>({t:x.hz,py:x.py}));
   const have=new Set(right.map(x=>x.t)),extra=[];
   for(const x of shuffle(others.flatMap(o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}))))){if(extra.length>=3)break;if(!have.has(x.t)){have.add(x.t);extra.push(x);}}
@@ -176,12 +181,14 @@
  }
  const tileHTML=x=>(x.py?'<small>'+esc(x.py)+'</small>':'')+'<span'+(x.py?' lang="zh"':'')+'>'+esc(x.t==='i'?'I':x.t)+'</span>';
  function bankHTML(it,w,found){
-  const ask=it.dir==='en'?'Write this in English':it.dir==='zh'?'Write this in Chinese':'Tap what you hear';
-  const prompt=it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
+  const at=it.dir==='gap'?w.hz.indexOf(it.target[0]):0;
+  const ask=it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?'Write this in Chinese':'Tap what you hear';
+  const prompt=it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
+   :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
    :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+esc(w.hz)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
   const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
   const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
-  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div><div class="zg-line">'+line+'</div><div class="zg-bank">'+bank+'</div>'
+  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+prompt+'</div>'+(it.dir==='gap'?'':'<div class="zg-line">'+line+'</div>')+'<div class="zg-bank">'+bank+'</div>'
    +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length?'':'disabled')+'>Check</button>')+'</div>';
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
@@ -205,6 +212,9 @@
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
    /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
    if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,2).map((w,i)=>bankItem(w,k+i)));}
+   /* and one round of matching pairs in the middle of the lesson */
+   if(G.mix){const seen=new Set(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>!seen.has(meaning(w))&&seen.add(meaning(w))).slice(0,PAIRS);
+    if(five.length>=4)G.items.splice(Math.ceil(G.items.length/2),0,{w:five[0],opts:[],mode:'match',board:{left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}});}
    syncMode();
    if(speaksOnShow(G.items[0]))setTimeout(()=>say(G.items[0].w.hz),250);
   }
@@ -276,13 +286,15 @@
    +'<div class="zg-match"><div>'+left+'</div><div>'+right+'</div></div></div>';
  }
  function feedback(w,ok,extra){
-  const cheer=!G.mix?'':ok?(G.combo>=5?"You're on fire!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
+  const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
   return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
   const it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
   if(G.mode==='bank')return head+bankHTML(it,w,found);
+  if(G.mode==='match'){const all=Object.keys(G.board.done).length===G.board.left.length;
+   return head+matchHTML()+(all?'<button type="button" class="btn btn-primary zg-cont" data-action="zg-next">Continue</button>':'')+'</div>';}
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
@@ -317,7 +329,7 @@
   const btns='<div class="pill-row mt20">'+(G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'All correct! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===G.mode);
@@ -326,9 +338,9 @@
   let body;
   if(!deck())body='<div class="panel"><h3>Loading words…</h3></div>';
   else if(!m)body=menuHTML();
-  else if(G.mode==='match')body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
+  else if(G.mode==='match'&&!G.mix)body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
   else body=G.i>=G.items.length?resultHTML():questionHTML();
-  if(m&&G.mode!=='match'&&(G.i<G.items.length||G.mix)&&deck())return '<div class="zg-lesson">'+body+'</div>';
+  if(m&&(G.mode!=='match'||G.mix)&&(G.i<G.items.length||G.mix)&&deck())return '<div class="zg-lesson">'+body+'</div>';
   return heading(title,m?m[3]:'Play a game or open flashcards.',back)+body;
  }
  function paint(){
@@ -352,7 +364,7 @@
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){G.mode='';paint();return true;}
-  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);paint();}return true;}
+  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);paint();}return true;}
   if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);paint();}return true;}
   if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length){settle(G.picked.length===it.target.length&&G.picked.every((k,p)=>it.tiles[k].t===it.target[p]));say(it.w.hz);paint();}return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
@@ -377,7 +389,8 @@
   if(a==='zg-right'){
    const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
    const w=b.left.find(x=>x.mid===b.sel);
-   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel])G.score++;record(w,!b.wrong[b.sel]);b.sel=null;b.flash=null;}
+   if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);b.sel=null;b.flash=null;
+    if(G.mix&&Object.keys(b.done).length===b.left.length&&!Object.keys(b.wrong).length)G.score++;}          // in a lesson the whole round is one question
    else{if(!b.wrong[b.sel]){b.wrong[b.sel]=1;G.missed.push(w);}b.flash=[b.sel,el.dataset.id];}
    paint();
    if(b.flash){const f=b.flash;setTimeout(()=>{if(G.board===b&&b.flash===f){b.flash=null;paint();}},700);}
@@ -416,11 +429,16 @@
   if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
   const it=G.items&&G.items[G.i];
   if(!it){if(e.key==='Enter'){const b=document.querySelector('.zg-result [data-action="zg-menu"],#mainContent .btn-primary[data-action="zg-menu"]');if(b){e.preventDefault();b.click();}}return;}   // result screen: Enter goes back
-  if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"]':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
+  if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"],.zg-cont':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
   if(G.answer!==null||!it.opts)return;
+  if(G.mode==='match'){          // 1-5 the Chinese column, 6-0 the meanings
+   const n=/^(?:Digit|Numpad)([0-9])$/.exec(e.code||'');if(!n)return;
+   const d=(Number(n[1])+9)%10,b=document.querySelectorAll('#mainContent .zg-match [data-action="zg-'+(d<5?'left':'right')+'"]')[d%5];
+   if(b&&!b.disabled)b.click();return;
+  }
   if(G.mode==='bank'){          // 1-9 take a tile, Backspace puts the last one back
    const n=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),i=n?Number(n[1])-1:-1;
-   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);paint();}
+   if(e.key==='Backspace'){e.preventDefault();G.picked.pop();paint();}else if(i>=0&&i<it.tiles.length&&!G.picked.includes(i)){if(it.dir==='gap')G.picked=[];G.picked.push(i);if(it.tiles[i].py)say(it.tiles[i].t);paint();}
    return;
   }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
