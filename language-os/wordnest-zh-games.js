@@ -131,9 +131,9 @@
  const picSrc=e=>e.startsWith('p:')?'./pics/scene/'+e.slice(2)+'.jpg':'./pics/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(x=>x!=='fe0f').join('-')+'.svg';      // a photo, or the flat picture for an emoji
  function pictureOptions(w,list){
   if(!pic(w.hz))return null;
-  const seen=new Set([w.hz,pic(w.hz)]),pick=[];
-  const photos=pic(w.hz).startsWith('p:')?shuffle(list.filter(x=>pic(x.hz).startsWith('p:'))):[];          // a photo stands among photos
-  for(const x of photos.concat(shuffle(list.filter(x=>x.cat===w.cat)),shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
+  const seen=new Set([w.hz,pic(w.hz)]),pick=[],fresh=distinct(),isPhoto=x=>pic(x.hz).startsWith('p:'),alike=list.filter(x=>pic(x.hz)&&isPhoto(x)===isPhoto(w));          // a photo stands among photos, a drawing among drawings: the odd one would give itself away
+  fresh(sensesOf(w));
+  for(const x of shuffle(alike.filter(x=>x.cat===w.cat)).concat(shuffle(alike),shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz))||!fresh(sensesOf(x)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
   return pick.length===2?shuffle([w.hz].concat(pick)):null;
  }
  function picHTML(it,w,found,head){
@@ -155,7 +155,8 @@
   return list.map((w,i)=>{
    const fresh=seen&&!seen[w.mid]&&!(w.also||[]).some(m=>seen[m]);
    let k=fresh?EASY[0]:ks[i%ks.length];const it={w,opts:[],isNew:!!fresh};
-   if(k==='pic'){const o=pictureOptions(w,all);if(o){it.pic=true;it.opts=o;k='meaning';}else k=fresh||w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
+   if(k==='pic'||k==='meaning'){const o=pictureOptions(w,all);          // a word with a picture is always picked from picture cards (owner, 13 Dec 2026)
+    if(o){it.pic=true;it.opts=o;k='meaning';}else if(k==='pic')k=fresh||w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
    if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py)))k='meaning';
    if(!it.pic&&FIELD[k])it.opts=options(w,FIELD[k],all);
    it.mode=k;return it;
@@ -612,7 +613,7 @@
    return;
   }
   const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code||''),k=m?Number(m[1])-1:Number(e.key)-1;
-  if(k>=0&&k<(it.choices||it.opts).length){G.sel=k;if(it.pic)say(it.opts[k]);else if(it.toZh)say(it.choices[k].hz);else fxp('tap');paint();}
+  if(k>=0&&k<(it.choices||it.opts).length){G.sel=k;if(it.toZh)say(it.choices[k].hz);else fxp('tap');paint();}
  });
  /* drag a word of the answer line to another place (mouse or finger); a tap without moving still takes it back */
  if(typeof document.addEventListener==='function'){
