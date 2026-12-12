@@ -11,7 +11,7 @@
      online or offline; 404.html does the same when no service worker is running.
    - New deploy: a changed sw.js installs, skips waiting and claims open pages; old caches are deleted. */
 'use strict';
-const VERSION = 'studyos-v11'; // v11 (12 Dec 2026): Formulas and HSK exam open offline, failed links go to Today; v10 (13 Dec 2026): phones drop the old Language OS Today page; v9 (11 Dec 2026): illustrated app icons on every device; v8 (10 Dec 2026): new app icons; v7 (10 Dec 2026): vocabloom/ renamed to language-os/; v6 (5 Dec 2026): AI tutor removed; v5 (5 Dec 2026): accounting-textbook.html moved into subjects/; v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
+const VERSION = 'studyos-v12'; // v12 (12 Dec 2026): Thai meanings for Chinese words open offline; v11 (12 Dec 2026): Formulas and HSK exam open offline, failed links go to Today; v10 (13 Dec 2026): phones drop the old Language OS Today page; v9 (11 Dec 2026): illustrated app icons on every device; v8 (10 Dec 2026): new app icons; v7 (10 Dec 2026): vocabloom/ renamed to language-os/; v6 (5 Dec 2026): AI tutor removed; v5 (5 Dec 2026): accounting-textbook.html moved into subjects/; v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
 const CACHE = VERSION + '-files';
 importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [
@@ -22,7 +22,7 @@ const CORE = [
   'manifest.webmanifest', 'data/quiz.json', 'data/cards.json', 'data/accounting-textbook-index.json',
   'data/textbook-sos/ch5.json', 'data/textbook-sos/ch6.json', 'data/textbook-sos/ch7.json',
   'data/textbook-sos/ch8.json', 'data/textbook-sos/ch9.json',
-  'study/formulas.html', 'data/formulas.json', 'language-os/hsk-cards.json', 'language-os/hsk3-mock.json',
+  'study/formulas.html', 'data/formulas.json', 'language-os/hsk-cards.json', 'language-os/zh-thai.json', 'language-os/hsk3-mock.json',
   'data/math-written/ch5.json', 'data/math-written/ch6.json', 'data/math-written/ch7.json'
 ];
 const ROOT = new URL('./', self.location.href).pathname; // /study-os/ on GitHub Pages

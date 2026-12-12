@@ -1,0 +1,1 @@
+- Language OS Chinese: word meanings show Thai and English together. Review progress is unchanged.
