@@ -10,3 +10,6 @@ test('a path lesson has one matching-pairs round and Build has fill-in-the-blank
  assert.match(js,/mode:'match',board/);
  assert.match(js,/Fill in the blank/);
 });
+test('sentence feedback shows every word with its meaning',()=>{
+ assert.match(js,/w\.sent\?glossHTML\(w\)/);assert.match(js,/data\/cedict\//);
+});

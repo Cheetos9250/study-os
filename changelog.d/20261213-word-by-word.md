@@ -1,0 +1,1 @@
+- Language OS: after a sentence exercise, each word is shown with its pinyin and English meaning.

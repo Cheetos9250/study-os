@@ -284,9 +284,30 @@
   return '<div class="panel"><div class="panel-header"><span class="badge">'+n+' / '+b.left.length+' matched</span><span class="question-number">Tap a word, then its meaning</span></div>'
    +'<div class="zg-match"><div>'+left+'</div><div>'+right+'</div></div></div>';
  }
+ /* after a sentence: every word with its pinyin and meaning (owner, 13 Dec 2026). The meaning is the flashcard's; a word that has no card is
+    looked up in CC-CEDICT (data/cedict/, shared with the dictionary page) after painting. Nothing is stored. */
+ function glossHTML(w){
+  const deckW=new Map(words().map(x=>[x.hz,x]));
+  return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map(t=>{const c=deckW.get(t.hz);
+   return '<li><b lang="zh">'+esc(t.hz)+'</b><small>'+esc(t.py)+'</small><span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></li>';}).join('')+'</ul>';
+ }
+ const DICT=new Map();
+ function pickSense(list,py){
+  const mine=py.split(/\s+/).map(s=>toneless(s)+toneOf(s)).join('').toLowerCase(),ok=(list||[]).filter(e=>!/^(surname|old variant|variant)/.test(e[1]));
+  const e=ok.find(x=>x[0].toLowerCase().replace(/u:/g,'ü').replace(/\s/g,'')===mine)||ok[0]||(list||[])[0];
+  return e?e[1].split(/[;\/]/).slice(0,2).join(', ').trim():'';
+ }
+ function fillGloss(){
+  if(!document.querySelectorAll)return;
+  document.querySelectorAll('[data-gl]').forEach(el=>{
+   const hz=el.dataset.gl,n=hz.codePointAt(0)%64;          // 64 shards, as scripts/build-cedict.cjs writes them
+   if(!DICT.has(n)){const p=fetch('../data/cedict/'+n+'.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json();});p.catch(()=>DICT.delete(n));DICT.set(n,p);}
+   DICT.get(n).then(s=>{el.textContent=pickSense(s[hz],el.dataset.py)||'–';},()=>{el.textContent='–';});
+  });
+ }
  function feedback(w,ok,extra){
   const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+esc(w.py)+' · '+esc(meaning(w))+'</p>'
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+(w.sent?glossHTML(w):'')
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
@@ -346,6 +367,7 @@
   updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Learn';
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhgames'));
   document.getElementById('mainContent').innerHTML=html();
+  fillGloss();
   const f=document.querySelector('[data-zg-form]');
   if(f){f.onsubmit=e=>{e.preventDefault();check(document.getElementById('zgIn').value);};const inp=document.getElementById('zgIn');if(inp&&!inp.disabled)inp.focus({preventScroll:true});}
  }
