@@ -530,21 +530,31 @@
  /* drag a word of the answer line to another place (mouse or finger); a tap without moving still takes it back */
  if(typeof document.addEventListener==='function'){
   let drag=null,dropped=false;
+  /* the word under the finger follows it, the others glide to their new places. zoom: big screens zoom the lesson */
+  const zoom=el=>el.getBoundingClientRect().width/el.offsetWidth||1;
+  const still=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const glide=(el,from)=>{if(!el.animate||still())return;const n=el.getBoundingClientRect(),z=zoom(el),dx=(from.left-n.left)/z,dy=(from.top-n.top)/z;if(dx||dy)el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});};
+  const reorder=move=>{const els=[...drag.el.parentNode.children],was=els.map(c=>c.getBoundingClientRect());move();els.forEach((c,i)=>{if(c!==drag.el)glide(c,was[i]);});};
+  const follow=e=>{const el=drag.el;el.style.transform='';const r=el.getBoundingClientRect(),z=r.width/el.offsetWidth||1;el.style.transform='translate('+(e.clientX-drag.ox-r.left)/z+'px,'+(e.clientY-drag.oy-r.top)/z+'px) scale(1.06)';};
   document.addEventListener('pointerdown',e=>{
    const t=e.target.closest&&e.target.closest('.zg-line [data-action="zg-untile"]');
-   if(t&&!t.disabled&&!e.button)drag={el:t,x:e.clientX,y:e.clientY,moved:false};
+   if(t&&!t.disabled&&!e.button){const r=t.getBoundingClientRect();drag={el:t,x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false};}
   });
   document.addEventListener('pointermove',e=>{
    if(!drag||!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
    drag.moved=true;drag.el.classList.add('zg-drag');
    const line=drag.el.parentNode,under=document.elementFromPoint(e.clientX,e.clientY),over=under&&under.closest('.zg-tile');
-   if(over&&over!==drag.el&&over.parentNode===line){const r=over.getBoundingClientRect();line.insertBefore(drag.el,e.clientX>r.left+r.width/2?over.nextSibling:over);}
-   else if(under===line&&line.lastElementChild!==drag.el){const r=line.lastElementChild.getBoundingClientRect();if(e.clientX>r.right&&e.clientY>r.top)line.appendChild(drag.el);}
+   if(over&&over!==drag.el&&over.parentNode===line){const r=over.getBoundingClientRect(),to=e.clientX>r.left+r.width/2?over.nextElementSibling:over;
+    if(!(over.getAnimations&&over.getAnimations().length)&&to!==drag.el&&to!==drag.el.nextElementSibling)reorder(()=>line.insertBefore(drag.el,to));}
+   else if(under===line&&line.lastElementChild!==drag.el){const r=line.lastElementChild.getBoundingClientRect();if(e.clientX>r.right&&e.clientY>r.top)reorder(()=>line.appendChild(drag.el));}
+   follow(e);
   });
   const drop=()=>{
    if(!drag)return;const d=drag;drag=null;
    if(!d.moved||!d.el.parentNode)return;
+   const line=d.el.parentNode,at=[...line.children].indexOf(d.el),from=d.el.getBoundingClientRect();
    G.picked=[...d.el.parentNode.children].map(c=>G.picked[Number(c.dataset.k)]);paint();
+   const now=document.querySelectorAll('.zg-line [data-action="zg-untile"]')[at];if(now)glide(now,from);   // let go: it settles into its place
    dropped=true;setTimeout(()=>{dropped=false;},50);
   };
   document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
