@@ -85,12 +85,14 @@
   return shuffle(due).concat(shuffle(fresh),shuffle(rest));                 // due words first, then new, then the rest
  }
  /* record one answer in the Chinese schedule */
- function record(w,correct){
+ function record(w,correct,kept){          // kept: a held answer being saved now, already counted
   if(w.sent){if(window.WordNestSync)WordNestSync.count(correct,'zs:'+w.mid);return;}          // a sentence is not a card: it only counts toward the daily goal, nothing else is saved
-  if(window.WordNestSync)WordNestSync.count(correct,'zh:'+w.mid);                 // every answer counts toward the daily goal
+  if(window.WordNestSync&&!kept)WordNestSync.count(correct,'zh:'+w.mid);                 // every answer counts toward the daily goal
   const d=deck();if(!d||typeof uSchedule!=='function')return;
   const p=uReadSrs(d),cur=p.s[w.mid],now=Date.now(),isDue=!cur||Number(cur.due||0)<=now;
   if(correct&&!isDue)return;
+  /* a path lesson left half way does not mark its new words as studied (owner, 13 Dec 2026): they are saved when the lesson ends */
+  if(!cur&&G.hold&&ui.page==='zhgames'){G.held.push([w,correct]);return;}
   const day=uStartDay(now);if(p.m.day!==day){p.m.day=day;p.m.newDone=0;}
   if(!cur)p.m.newDone=(Number(p.m.newDone)||0)+1;
   p.s[w.mid]=uSchedule(cur,correct?3:1);
@@ -284,7 +286,7 @@
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
    G.items=shuffle(SEN).slice(0,ROUND).map((w,i)=>mode==='bank'?bankItem(w,i):({w,opts:[]}));syncMode();
@@ -555,6 +557,7 @@
   }
   if(a==='zg-next'){G.i++;
    if(G.mix&&G.i>=G.items.length&&G.wrong.length)G.items.push(...G.wrong.splice(0).map(x=>({...x,again:true,isNew:false})));
+   if(G.i>=G.items.length&&G.hold){G.hold=false;G.held.splice(0).forEach(([w,ok])=>record(w,ok,true));}
    if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';G.picked=[];syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){

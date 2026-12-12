@@ -76,7 +76,7 @@
  const A={
   zh:{size:5,flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
-   play(l){ZG.ready().then(()=>{ZG.state.miss=false;ZG.state.known=known(l.words);if(l.kind==='speak')ZG.start('speak',l.words);else ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
+   play(l){ZG.ready().then(()=>{ZG.state.miss=false;ZG.state.known=known(l.words);if(l.kind==='speak')ZG.start('speak',l.words);else ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ZG.state.hold=true;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}

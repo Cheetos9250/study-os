@@ -1,0 +1,1 @@
+- Language OS Chinese path: leaving a lesson half way no longer marks its new words as studied; they are saved when the lesson ends.
