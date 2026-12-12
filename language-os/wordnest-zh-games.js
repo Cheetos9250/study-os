@@ -182,7 +182,7 @@
  /* Build (Duolingo style word tiles): read Chinese and build the English, read English and build the Chinese, or hear it and tap the words */
  const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
  function refreshSentences(){if(RAW&&words().length!==SENN){SENN=words().length;SEN=buildSentences(RAW);}}
- function bankItem(w,i){
+ function bankItem(w,i,pool=[]){          // pool: sentences of met words, their words are offered first
   const dir=['en','zh','gap','listen'][i%4],others=(SEN||[]).filter(x=>x!==w);
   const deckW=new Map(words().map(x=>[x.hz,x]));
   const other=right=>{const snd=new Set(right.map(t=>normPy(t.py))),sense=distinct();right.forEach(t=>{const c=deckW.get(t.hz);if(c)sense(meaning(c));});
@@ -190,14 +190,15 @@
   if(dir==='gap'){          // one word of the sentence is blank; pick it from four
    const once=w.toks.filter(t=>w.toks.filter(x=>x.hz.includes(t.hz)).length===1),from=once.length?once:w.toks,gap=from[Math.floor(Math.random()*from.length)],have=new Set(w.toks.map(x=>x.hz)),fits=other([gap]),extra=[];
    let at=0,pos=0;for(const t of w.toks){const k=w.hz.indexOf(t.hz,pos);if(t===gap){at=k;break;}pos=k+t.hz.length;}
-   for(const x of shuffle(others.flatMap(o=>o.toks))){if(extra.length>=3)break;if(!have.has(x.hz)&&fits(x)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
+   for(const x of shuffle(pool.flatMap(o=>o.toks)).concat(shuffle(others.flatMap(o=>o.toks)))){if(extra.length>=3)break;if(!have.has(x.hz)&&fits(x)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
    return {w,opts:[],mode:'bank',dir,at,target:[gap.hz],tiles:shuffle(extra.concat({t:gap.hz,py:gap.py}))};
   }
   const right=dir==='en'?enWords(w.en).map(t=>({t})):w.toks.map(x=>({t:x.hz,py:x.py}));
   if(w.img&&dir==='zh')return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right)};          // picture lesson: use all the words
   if(w.img&&dir==='zh')return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right)};          // picture lesson: use all the words
   const have=new Set(right.map(x=>x.t)),extra=[],ok=dir==='en'?()=>true:other(w.toks);
-  for(const x of shuffle(others.flatMap(o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}))))){if(extra.length>=3)break;if(!have.has(x.t)&&(dir==='en'||ok({hz:x.t,py:x.py}))){have.add(x.t);extra.push(x);}}
+  const tok=o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}));
+  for(const x of shuffle(pool.flatMap(tok)).concat(shuffle(others.flatMap(tok)))){if(extra.length>=3)break;if(!have.has(x.t)&&(dir==='en'||ok({hz:x.t,py:x.py}))){have.add(x.t);extra.push(x);}}
   return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right.concat(extra))};
  }
  /* "Select the correct translation" (HelloChinese style): a Chinese sentence and four English ones, or the other way round */
@@ -208,9 +209,9 @@
   return opts.length<4?null:{w,mode:'trans',toZh,choices:shuffle(opts),opts:[]};
  }
  /* "Complete the sentence": two or three words are blank, the rest of the sentence stays */
- function fillItem(w){
+ function fillItem(w,pool){
   const n=w.toks.length>4?3:2,blanks=shuffle(w.toks.map((t,i)=>i)).slice(0,n).sort((a,b)=>a-b),target=blanks.map(i=>w.toks[i].hz),have=new Set(w.toks.map(t=>t.hz)),extra=[];
-  for(const x of shuffle((SEN||[]).flatMap(o=>o.toks))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
+  for(const x of shuffle(pool.flatMap(o=>o.toks)).concat(shuffle((SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
   return {w,opts:[],mode:'bank',dir:'fill',blanks,target,tiles:shuffle(extra.concat(blanks.map(i=>({t:w.toks[i].hz,py:w.toks[i].py}))))};
  }
  function fillHTML(it,w,found){
@@ -234,10 +235,11 @@
   ['你 想 喝 水 吗 ？','我 不 想 喝 水 。','I don\'t want to drink water.','这 是 我 的 妈妈 。','他 是 老师 。']];
  function drills(met,hz){
   const line=(z,en)=>buildSentences([{level:1,lines:[[z,en||'-']]}])[0];
-  return shuffle(DRILLS).map(([q,right,en,...wrong])=>{
+  return shuffle(DRILLS).map(row=>{const [q,right,en,...wrong]=row;
    const all=[q,right,...wrong].filter(Boolean),ok=all.every(z=>z.split(' ').every(t=>!/\p{Script=Han}/u.test(t)||met.has(t)));
    if(!ok||!all.some(z=>z.split(' ').some(t=>hz.has(t))))return null;
    const w=line(right,en),ch=wrong.map(z=>line(z)),chat=q?line(q):null;
+   if(w)w.mid='d'+DRILLS.indexOf(row);          // its own id in the day's answer log
    return w&&ch.every(Boolean)&&(!q||chat)?{w,mode:'trans',toZh:true,ask:q?'Complete the chat':'Choose the correct sentence',chat,choices:shuffle([w,...ch]),opts:[]}:null;
   }).filter(Boolean);
  }
@@ -260,7 +262,7 @@
  }
  function isRight(it){
   const mine=G.picked.map(k=>it.tiles[k].t);
-  if(it.dir==='en'||it.dir==='gap')return mine.join(' ')===it.target.join(' ');
+  if(it.dir==='en'||it.dir==='gap'||it.dir==='fill')return mine.join(' ')===it.target.join(' ');
   const s=mine.join('');return s===it.target.join('')||(it.dir==='zh'&&(it.w.alt||[]).includes(s));
  }
  function bankHTML(it,w,found){
@@ -277,7 +279,7 @@
   const answer=found&&!right&&it.dir!=='gap'?'<p class="zg-key">Green: right · Red: wrong or out of place · Yellow: you missed it</p><div class="zg-line zg-answer" aria-label="Correct answer">'
    +it.target.map((t,j)=>'<span class="zg-tile '+(got.has(j)?'zg-ok':'zg-missed')+'">'+tileHTML(it.tiles.find(x=>x.t===t)||{t})+'</span>').join('')+'</div>':'';
   return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+scene+prompt+'</div>'+(it.dir==='gap'||it.dir==='fill'?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
-   +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length?'':'disabled')+'>Check</button>')+'</div>';
+   +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length>=(it.dir==='fill'?it.target.length:1)?'':'disabled')+'>Check</button>')+'</div>';
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
@@ -311,10 +313,10 @@
      const line=can.map(x=>[rankS(x),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]),pick=k=>line[k%line.length];
      const ask=G.items,pool2=near.length<8?all:near,fresh=distinct(),five=ask.map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
      const match=audio=>five.length>=4&&{w:five[0],opts:[],mode:'match',board:{audio,left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}};
-     const read=(k,toZh)=>line.length&&transItem(pick(k),can,toZh),build=(k,dir)=>line.length&&bankItem(pick(k),dir);
+     const read=(k,toZh)=>line.length&&transItem(pick(k),can,toZh),build=(k,dir)=>line.length&&bankItem(pick(k),dir,can);
      const again=shuffle(ask).map(x=>({w:x.w,mode:'listen',opts:options(x.w,'hz',pool2)})),hear=read(2,false),extra=drills(met,hz),chat=extra.find(x=>x.chat),gram=extra.find(x=>!x.chat);
      if(hear)hear.hear=true;
-     G.items=[...ask.slice(0,2),read(0,false),...ask.slice(2,4),gram||read(1,true),...ask.slice(4),match(false),...again,match(true),hear,line.length&&fillItem(pick(2)),chat,build(3,3),build(4,1)].filter(Boolean);
+     G.items=[...ask.slice(0,2),read(0,false),...ask.slice(2,4),gram||read(1,true),...ask.slice(4),match(false),...again,match(true),hear,line.length&&fillItem(pick(3),can),chat,build(4,3),build(1,1)].filter(Boolean);
     }}
    /* otherwise: one round of matching pairs in the middle of the lesson */
    if(G.mix&&!(met&&SEN)){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
@@ -532,7 +534,7 @@
   if(a==='zg-menu'){G.mode='';paint();return true;}
   if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];if(it.dir==='fill'&&G.picked.length>=it.target.length)return true;G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);else fxp('tap');paint();}return true;}
   if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);fxp('tap');paint();}return true;}
-  if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length){settle(isRight(it));say(it.w.hz);paint();}return true;}
+  if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length>=(it.dir==='fill'?it.target.length:1)){settle(isRight(it));say(it.w.hz);paint();}return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
   if(a==='zg-slow'){const it=G.items[G.i];if(it)say(it.w.hz,.45);return true;}
   if(a==='zg-sayw'){say(el.dataset.hz);return true;}
