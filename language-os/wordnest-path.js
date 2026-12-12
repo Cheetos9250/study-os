@@ -5,13 +5,13 @@
 (function(){
  const SIZE=10;                                       // words in one lesson button (one 10-question round)
  /* chapters in book order, each cut into lessons of 10 words; the first lesson not finished is "now" */
- function units(words,seen,names){
+ function units(words,seen,names,size=SIZE){
   const by=new Map();
   for(const w of words){if(!by.has(w.cat))by.set(w.cat,[]);by.get(w.cat).push(w);}
   let found=false;
   return [...by].map(([cat,list])=>{
    const nodes=[];
-   const k=Math.max(1,Math.ceil(list.length/SIZE));      // fewest lessons of at most 10 words (a lesson plays 10), sizes as even as possible
+   const k=Math.max(1,Math.ceil(list.length/size));      // fewest lessons of at most `size` words (English 10, Chinese 5), sizes as even as possible
    for(let j=0,i=0;j<k;j++){
     const ws=list.slice(i,i+=Math.floor(list.length/k)+(j<list.length%k?1:0)),done=ws.filter(w=>seen[w.mid]||(w.also||[]).some(m=>seen[m])).length;
     nodes.push({words:ws,total:ws.length,done,state:done>=ws.length?'done':found?'open':(found=true,'now')});
@@ -29,7 +29,7 @@
     (people, food, time …) in the topic's own order; book-lesson words go to their HSK level, More words and the rest of the book come after.
     A word keeps its id; only the chapter key changes to e.g. "h1:food". */
  const LEVEL=/^h([1234])$/;
- const CORE='你好 我 你 他 她 是 叫 什么 名字 吗 我们 你们 好 很 不 人 的 这 那 谢谢 喝 吃 水 茶 米饭 喜欢 想 要 有 没有 爸爸 妈妈 朋友 老师 学生 学习 汉语 中国 呢 哪'.split(' ');
+ const CORE='你好 我 是 老师 学生 你 他 她 中国 人 很 好 不 吗 呢 爸爸 妈妈 喝 水 茶 吃 米饭 喜欢 朋友 我们 这 那 的 叫 什么 名字 想 要 有 没有 你们 谢谢 学习 汉语 哪'.split(' ');   // five per lesson, each five makes sentences
  function order(all,level,T){
   const levelOf=w=>{const m=LEVEL.exec(w.cat);return CORE.includes(w.hz)?1:m?+m[1]:level[w.hz]<=3?level[w.hz]:0;};
   const place=new Map();T.words.forEach((t,a)=>t[2].split(/\s+/).forEach((hz,b)=>{if(!place.has(hz))place.set(hz,a*1000+b);}));
@@ -59,9 +59,9 @@
  }
  /* what each language provides: its words, which are studied, chapter names, and how to play a lesson */
  const A={
-  zh:{flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
+  zh:{size:5,flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
-   play(l){ZG.state.miss=false;ZG.state.known=known(l.words);ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();}},
+   play(l){ZG.ready().then(()=>{ZG.state.miss=false;ZG.state.known=known(l.words);ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}
@@ -72,7 +72,7 @@
   homeHTML=function(){
   const a=L(),words=a.words();
   if(!words.length)return '<div class="dp"><div class="dp-main"><p class="subheading">Loading your path…</p></div></div>';          // cards still loading
-  const list=units(words,a.seen(),a.names());
+  const list=units(words,a.seen(),a.names(),a.size);
   const done=dayData().answered,goal=Math.max(1,Number(data.settings.goal)||10),deck=a.deck();
   const due=deck?uStats(deck).due:0;
   const stats='<div class="dp-stats"><span class="dp-chip">'+a.flag+'</span>'
@@ -106,7 +106,7 @@
  };
  const css=document.createElement('style');
  css.textContent='.dp-main{max-width:620px;margin:0 auto}.dp-side{display:none}'
-  +'@media(min-width:1100px){.dp{display:grid;grid-template-columns:minmax(0,620px) 340px;gap:44px;justify-content:center;align-items:start}.dp-main{margin:0;width:100%}.dp-top{display:none}.dp-side{display:block;position:sticky;top:20px}.dp-side .dp-stats{justify-content:space-between;margin:0 0 18px}}'
+  +'@media(min-width:1100px){.dp{display:grid;grid-template-columns:minmax(0,620px) 340px;gap:44px;justify-content:center;align-items:start}.dp-main{margin:0;width:100%}.dp-top{display:none}.dp-side{display:block;position:sticky;top:20px}.dp-side .dp-stats{justify-content:space-between;gap:6px;margin:0 0 18px}.dp-side .dp-chip{padding:0 10px}}'
   +'.dp-card{margin:0 0 16px;padding:18px 20px;border:2px solid var(--line);border-radius:20px;background:var(--panel,var(--white))}.dp-card h3{margin:0 0 6px;font-size:20px}.dp-card p{margin:0 0 12px;color:var(--text);font-weight:700}'
   +'.dp-meter{position:relative;display:flex;align-items:center;height:28px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,var(--panel));overflow:visible}.dp-meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#58b80f;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}.dp-meter b{position:relative;margin:0 auto;font-size:14px}.dp-meter span{position:absolute;right:-6px;display:flex}.dp-ico{display:block}'
   +'.dp-q{margin:0 0 12px}.dp-q p{margin:0 0 6px}.dp-qm{height:22px}.dp-qm b{font-size:13px}.dp-qd p{color:#58b80f}'
@@ -138,7 +138,7 @@
  document.head.appendChild(css);
  /* table of contents: every chapter with its progress; tap one to play its next lesson (the first one again when all are done) */
  function chapters(){
-  const a=L(),list=units(a.words(),a.seen(),a.names()),now=list.findIndex(u=>u.nodes.some(n=>n.state==='now'));
+  const a=L(),list=units(a.words(),a.seen(),a.names(),a.size),now=list.findIndex(u=>u.nodes.some(n=>n.state==='now'));
   const d=document.createElement('dialog');d.className='dp-toc';d.setAttribute('aria-label','Chapters');
   d.innerHTML='<div class="dp-toc-head"><h2>Chapters</h2><button type="button" data-x aria-label="Close">✕</button></div>'
    +list.map((u,i)=>'<button type="button" class="dp-u'+(i%4)+'" data-n="'+i+'"'+(i===now?' aria-current="step"':'')+'><i>'+(u.done>=u.total?'★':i+1)+'</i><span><b>'+u.name+'</b><small>'+u.done+' / '+u.total+' words</small></span></button>').join('');
@@ -153,7 +153,7 @@
  handleAction=function(el){
   if(el.dataset.action==='dp-toc')return chapters();
   if(el.dataset.action==='dp-go'){
-   const a=L(),u=units(a.words(),a.seen(),a.names()).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
+   const a=L(),u=units(a.words(),a.seen(),a.names(),a.size).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
    if(l){last=[el.dataset.cat,el.dataset.n];a.play(l);window.scrollTo({top:0,behavior:'instant'});}
    return;
   }
