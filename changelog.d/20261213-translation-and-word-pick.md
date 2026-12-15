@@ -1,0 +1,1 @@
+- Language OS Chinese path lesson: two new question types. "Complete the translation" (Chinese sentence, English sentence with blanks, English word chips) and "Select the word that matches the picture".
