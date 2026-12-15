@@ -141,7 +141,16 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   for(const x of shuffle(alike.filter(x=>x.cat===w.cat)).concat(shuffle(alike),shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz))||!fresh(sensesOf(x)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
   return pick.length===2?shuffle([w.hz].concat(pick)):null;
  }
+ /* "Select the word that matches the picture" (owner, 13 Dec 2026): the picture is the question, the choices are words with their pinyin */
+function revHTML(it,w,found,head){
+  const byHz=new Map(words().map(x=>[x.hz,x])),e=pic(w.hz);
+  const cards=it.opts.map((o,k)=>{const x=byHz.get(o)||{hz:o,py:''},cls=found?(o===w.hz?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
+   return '<button class="u-option zg-pic zg-wc'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'><b lang="zh">'+esc(o)+'</b><small>'+esc(x.py)+'</small><kbd aria-hidden="true">'+(k+1)+'</kbd></button>';}).join('');
+  return head+'<div class="zg-q"><p class="zg-picq">Select the word that matches the picture</p><img class="'+(e.startsWith('p:')?'zg-scene':'zg-bigpic')+'" src="'+picSrc(e)+'" alt="Picture" width="480" height="320"></div><div class="zg-pics">'+cards+'</div>'
+   +(found?feedback(w,it.opts[G.answer]===w.hz):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
+ }
  function picHTML(it,w,found,head){
+  if(it.rev)return revHTML(it,w,found,head);
   const byHz=new Map(words().map(x=>[x.hz,x]));
   const cards=it.opts.map((o,k)=>{const x=byHz.get(o)||{hz:o,py:''},cls=found?(o===w.hz?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
    const e=pic(o);return '<button class="u-option zg-pic'+(e.startsWith('p:')?' zg-photo':'')+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'><span class="zg-pic-img" aria-hidden="true"><img src="'+picSrc(pic(o))+'" alt="" width="96" height="96" onerror="this.remove()"></span><span class="zg-pic-txt"><b>'+esc(x.py?meaning(x).split(/[;(]/)[0].trim()||meaning(x):o)+'</b></span><kbd aria-hidden="true">'+(k+1)+'</kbd></button>';}).join('');
@@ -220,6 +229,22 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   for(const x of shuffle(pool.flatMap(o=>o.toks)).concat(shuffle((SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
   return {w,opts:[],mode:'bank',dir:'fill',blanks,target,tiles:shuffle(extra.concat(blanks.map(i=>({t:w.toks[i].hz,py:w.toks[i].py}))))};
  }
+ /* "Complete the translation" (owner, 13 Dec 2026): the Chinese sentence with its pinyin, the English one with one or two words missing, English word chips */
+ function enFillItem(w,pool){
+  const toks=w.en.split(/\s+/),clean=x=>x.replace(/[^A-Za-z0-9']/g,'').toLowerCase(),ok=toks.map((x,i)=>i>0&&clean(x).length>=2?i:-1).filter(i=>i>0);
+  if(toks.length<3||!ok.length)return null;
+  const blanks=shuffle(ok).slice(0,ok.length>=3&&toks.length>=5?2:1).sort((a,b)=>a-b),target=blanks.map(i=>clean(toks[i])),have=new Set(toks.map(clean)),extra=[];
+  for(const x of shuffle([...pool,...(SEN||[])].flatMap(o=>enWords(o.en)))){if(extra.length>=2)break;if(x.length>=2&&!have.has(x)){have.add(x);extra.push({t:x});}}
+  return {w,opts:[],mode:'bank',dir:'enfill',eng:toks,blanks,target,tiles:shuffle(extra.concat(target.map(x=>({t:x}))))};
+ }
+ function enFillHTML(it,w,found){
+  const zh=w.toks.map(x=>'<span class="zg-word"><small>'+esc(x.py)+'</small>'+esc(x.hz)+'</span>').join('');let k=0;
+  const en=it.eng.map((x,i)=>{if(!it.blanks.includes(i))return '<span class="zg-word zg-enw">'+esc(x)+'</span>';
+   const n=k++,p=G.picked[n],tail=(x.match(/[^A-Za-z0-9']+$/)||[''])[0];
+   return (p===undefined?'<span class="zg-slot"></span>':'<button type="button" class="zg-tile'+(found?(it.tiles[p].t===it.target[n]?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+n+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[p])+'</button>')+(tail?'<span class="zg-punct">'+esc(tail)+'</span>':'');}).join('');
+  return '<div class="zg-ask-word"><button type="button" class="btn btn-primary" data-action="zg-say" aria-label="Play the sentence">♫</button><div class="zg-fill zg-zhline" lang="zh">'+zh+'</div></div><div class="zg-fill">'+en+'</div>';
+ }
+ const FILL=d=>d==='fill'||d==='enfill';
  function fillHTML(it,w,found){
   let pos=0,k=0,out='';
   w.toks.forEach((t,i)=>{const at=w.hz.indexOf(t.hz,pos);if(at>pos)out+='<span class="zg-punct">'+esc(w.hz.slice(pos,at))+'</span>';pos=at+t.hz.length;
@@ -268,15 +293,15 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
  }
  function isRight(it){
   const mine=G.picked.map(k=>it.tiles[k].t);
-  if(it.dir==='en'||it.dir==='gap'||it.dir==='fill')return mine.join(' ')===it.target.join(' ');
+  if(it.dir==='en'||it.dir==='gap'||FILL(it.dir))return mine.join(' ')===it.target.join(' ');
   const s=mine.join('');return s===it.target.join('')||(it.dir==='zh'&&(it.w.alt||[]).includes(s));
  }
  function bankHTML(it,w,found){
   const right=found&&isRight(it),[good,got]=right?[new Set(G.picked.map((k,p)=>p)),new Set()]:found?sameOrder(G.picked.map(k=>it.tiles[k].t),it.target):[];
   const at=it.at||0;
-  const ask=it.dir==='fill'?'Complete the sentence':it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?(w.img?'Make the sentence, using all the words':'Write this in Chinese'):w.img?'What do you hear?':'Tap what you hear';
+  const ask=it.dir==='enfill'?'Complete the translation':FILL(it.dir)?'Complete the sentence':it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?(w.img?'Make the sentence, using all the words':'Write this in Chinese'):w.img?'What do you hear?':'Tap what you hear';
   const scene=w.img?'<img class="zg-scene" src="./pics/scene/'+esc(w.img)+'.jpg" alt="" width="480" height="320" onerror="this.remove()">':'';
-  const prompt=it.dir==='fill'?'<p class="zg-picq">'+esc(w.en)+'</p><div class="zg-fill" lang="zh">'+fillHTML(it,w,found)+'</div>':it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap'+(found?(right?' zg-ok':' zg-bad'):'')+'">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
+  const prompt=it.dir==='enfill'?enFillHTML(it,w,found):FILL(it.dir)?'<p class="zg-picq">'+esc(w.en)+'</p><div class="zg-fill" lang="zh">'+fillHTML(it,w,found)+'</div>':it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap'+(found?(right?' zg-ok':' zg-bad'):'')+'">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
    :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
    :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+hoverHTML(w)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
   const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile'+(found?(good.has(p)?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
@@ -284,8 +309,8 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   /* after a wrong answer: the right sentence under mine, the words I missed or misplaced in yellow */
   const answer=found&&!right&&it.dir!=='gap'?'<p class="zg-key">Green: right · Red: wrong or out of place · Yellow: you missed it</p><div class="zg-line zg-answer" aria-label="Correct answer">'
    +it.target.map((t,j)=>'<span class="zg-tile '+(got.has(j)?'zg-ok':'zg-missed')+'">'+tileHTML(it.tiles.find(x=>x.t===t)||{t})+'</span>').join('')+'</div>':'';
-  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+scene+prompt+'</div>'+(it.dir==='gap'||it.dir==='fill'?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
-   +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length>=(it.dir==='fill'?it.target.length:1)?'':'disabled')+'>Check</button>')+'</div>';
+  return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+scene+prompt+'</div>'+(it.dir==='gap'||FILL(it.dir)?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
+   +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length>=(FILL(it.dir)?it.target.length:1)?'':'disabled')+'>Check</button>')+'</div>';
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
@@ -322,7 +347,8 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
      const read=(k,toZh)=>line.length&&transItem(pick(k),can,toZh),build=(k,dir)=>line.length&&bankItem(pick(k),dir,can);
      const again=shuffle(ask).map(x=>({w:x.w,mode:'listen',opts:options(x.w,'hz',pool2)})),hear=read(2,false),extra=drills(met,hz),chat=extra.find(x=>x.chat),gram=extra.find(x=>!x.chat);
      if(hear)hear.hear=true;
-     G.items=[...ask.slice(0,2),read(0,false),...ask.slice(2,4),gram||read(1,true),...ask.slice(4),match(false),...again,match(true),hear,line.length&&fillItem(pick(3),can),chat,build(4,3),build(1,1)].filter(Boolean);
+     const enf=line.length&&enFillItem(pick(5),can),revs=ask.map(x=>x.w).filter(w=>pic(w.hz)).slice(0,2).map(w=>{const o=pictureOptions(w,pool2);return o&&{w,opts:o,mode:'revpic',pic:true,rev:true};}).filter(Boolean);
+     G.items=[...ask.slice(0,2),read(0,false),...ask.slice(2,4),gram||read(1,true),enf,...ask.slice(4),...revs,match(false),...again,match(true),hear,line.length&&fillItem(pick(3),can),chat,build(4,3),build(1,1)].filter(Boolean);
     }}
    /* otherwise: one round of matching pairs in the middle of the lesson */
    if(G.mix&&!(met&&SEN)){const fresh=distinct(),five=G.items.filter(x=>!x.w.sent).map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
@@ -501,7 +527,7 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>TIME</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
-  const m=MODES.find(x=>x[0]===(G.mode==='trans'?'meaning':G.mode));          // 'trans' only occurs inside a lesson
+  const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
   const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'Learn';
   const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'<button class="btn btn-outline" data-page="studymerge">Flashcards</button>';
   let body;
@@ -537,9 +563,9 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){hush();G.mode='';paint();return true;}
-  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];if(it.dir==='fill'&&G.picked.length>=it.target.length)return true;G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);else fxp('tap');paint();}return true;}
+  if(a==='zg-tile'){const it=G.items[G.i],k=Number(el.dataset.k);if(G.answer===null&&!G.picked.includes(k)){if(it.dir==='gap')G.picked=[];if(FILL(it.dir)&&G.picked.length>=it.target.length)return true;G.picked.push(k);if(it.tiles[k].py)say(it.tiles[k].t);else fxp('tap');paint();}return true;}
   if(a==='zg-untile'){if(G.answer===null){G.picked.splice(Number(el.dataset.k),1);fxp('tap');paint();}return true;}
-  if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length>=(it.dir==='fill'?it.target.length:1)){settle(isRight(it));say(it.w.hz);paint();}return true;}
+  if(a==='zg-check'&&G.mode==='bank'){const it=G.items[G.i];if(G.answer===null&&G.picked.length>=(FILL(it.dir)?it.target.length:1)){settle(isRight(it));say(it.w.hz);paint();}return true;}
   if(a==='zg-say'){const it=G.items[G.i];if(it)say(it.w.hz);return true;}
   if(a==='zg-slow'){const it=G.items[G.i];if(it)say(it.w.hz,.45);return true;}
   if(a==='zg-sayw'){say(el.dataset.hz);return true;}
@@ -581,7 +607,7 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:700 20px var(--num,serif)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{font-size:28px}'
   +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
   +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
-  +'.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
+  +'.zg-bigpic{display:block;width:100%;max-width:180px;height:auto;margin:6px auto 14px}.zg-zhline{margin:0}.zg-enw{font-weight:700}.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
   +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--ink);color:var(--paper)}'
   +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
   +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
