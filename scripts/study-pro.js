@@ -17,12 +17,16 @@ var PAGES={
  'formulas.html':function(){return ['.fbar input'].map($);},
  'archive.html':function(){return [];}
 };
+/* pages with nothing to move: the panel holds the search field, so every page has the same frame.
+   Not je-drill or cycle: their journal tables need the full width. */
+['hub.html','mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
+var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
 var pick=PAGES[file];
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
 var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
 if(cards)pick=function(){return ['#srsCounts','#tab-cards > .controls','#cats'].map($);};
-function root(){return $('body > .page, body > .container, html.runner body > main.wrap, html.cardpage body > main.wrap');}
+function root(){return $('body > .page, body > .container, body > main:not(.wrap), html.runner body > main.wrap, html.cardpage body > main.wrap');}
 /* Practice question page (acc, eco, math with ?tab=prac): score, tools and the question numbers go in the side panel.
    The engine re-renders #qBody on every answer, so the new pieces replace the old ones each time. */
 var runner=/^(acc|eco|math)\.html$/.test(file)&&/[?&]tab=prac\b/.test(location.search)&&!/[?&]cram=1\b/.test(location.search),tools=null,FAB=['calcBtn','qnBtn','swBox'];
@@ -72,6 +76,11 @@ function off(){
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
  if(cards)document.documentElement.classList.add('cardpage');
+ var h1=CRUMB[file]!==undefined&&$('h1');
+ if(h1&&!$('.course-crumb')){var n=document.createElement('div');n.className='course-crumb';
+  var a=link('study/practice.html','← Practice');a.className='';n.appendChild(a);
+  if(CRUMB[file]){n.appendChild(document.createTextNode('/'));var t=document.createElement('span');t.className='course-tag';t.textContent=CRUMB[file];t.style.setProperty('--sc','#3f9b7c');n.appendChild(t);}
+  h1.parentNode.insertBefore(n,h1);}
  if(runner){runnerStart();}else if(!pick)return;
  apply();
  if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
