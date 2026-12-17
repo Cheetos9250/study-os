@@ -1,0 +1,1 @@
+- Excel is no longer shown in Lessons, Practice, the Pomodoro subject list or the Formulas drawer. Saved Excel progress is kept.
