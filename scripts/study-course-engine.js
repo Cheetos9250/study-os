@@ -89,9 +89,10 @@ function renderCard(){
   show.hidden=false; show.textContent='Show answer'; rt.hidden=true;
   const typ=TYPING&&cur.ans&&cur.ans.length; const front=typ?cur.tp:(dirBack?cur.b:cur.f), back=typ?cur.tb:(dirBack?cur.f:cur.b);
   checked=false; suggest=0; $('#typeBox').hidden=!typ; $('#typeRes').textContent=''; $('#typeRes').className=''; $('#typeIn').value=''; $('#typeIn').disabled=false; $('#typeGo').disabled=false; document.querySelectorAll('#rate4 .btn').forEach(b=>b.classList.remove('sug'));
+  const head='<span class="cat-tag">'+esc(catLabel(cur.cat))+'</span><span class="left-n">'+(q.L.length+q.R.length+q.N.length)+' left</span>';
   st.innerHTML='<div class="card" tabindex="0" role="button" aria-label="Card, tap to flip">'+
-   '<div class="face"><span class="cat-tag">'+esc(catLabel(cur.cat))+'</span><div class="front-t'+(String(front).length<=6?' big':'')+'">'+rich(front)+'</div><span class="hint">Tap to see the answer</span></div>'+
-   '<div class="face back"><span class="cat-tag">'+esc(catLabel(cur.cat))+'</span><div class="back-t">'+rich(back)+'</div>'+(cur.ref?'<span class="ref">'+esc(cur.ref)+'</span>':'')+'<span class="hint" style="bottom:28px">Tap to see the question</span></div></div>';
+   '<div class="face">'+head+'<div class="front-t'+(String(front).length<=6?' big':'')+'">'+rich(front)+'</div><span class="hint"><span class="h-touch">Tap to see the answer</span><span class="h-key">Press Space or click to flip</span></span></div>'+
+   '<div class="face back">'+head+'<div class="back-q">'+rich(front)+'</div><div class="back-t">'+rich(back)+'</div>'+(cur.ref?'<span class="ref">'+esc(cur.ref)+'</span>':'')+'<span class="hint" style="bottom:28px">Tap to see the question</span></div></div>';
   st.querySelector('.card').onclick=reveal;
   renderSync(); if(typ) setTimeout(()=>{ try{ $('#typeIn').focus({preventScroll:true}); }catch(e){} },0);
 }

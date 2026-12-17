@@ -4,6 +4,17 @@
  'use strict';
  var LABEL={cards:'Flashcards',sum:'Lessons',prac:'Practice'};
  var NAME={acc:'Accounting',eco:'Economics',math:'Math',eng:'English',zh:'Chinese'};
+ var TAG={acc:['ACC','#3f9b7c'],eco:['ECO','#b9801c'],math:['MATH','#3f7fc0'],eng:['ENG','#8b6fc0'],zh:['ZH','#c2566b']};
+ /* Flashcards and Lessons show a way back to Lessons and the three modes; each tab opens its own address, so the menu highlight follows. */
+ function head(key,h1){
+  var header=h1&&h1.parentNode;if(!header||!TAG[key]||header.querySelector('.course-crumb'))return;
+  var n=document.createElement('div'),a=document.createElement('a'),t=document.createElement('span');
+  n.className='course-crumb';a.href='pages/hub.html';a.textContent='← Courses';
+  t.className='course-tag';t.textContent=TAG[key][0];t.style.setProperty('--sc',TAG[key][1]);
+  n.appendChild(a);n.appendChild(document.createTextNode('/'));n.appendChild(t);header.insertBefore(n,header.firstChild);
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(e){
+   if(e.isTrusted&&b.dataset.tab!==window.StudyMode.tab)location.href=location.pathname+'?tab='+b.dataset.tab;});});
+ }
  function pick(search){var t=new URLSearchParams(search).get('tab');return Object.prototype.hasOwnProperty.call(LABEL,t)?t:'cards';}
  function apply(){
   var tab=pick(location.search),btn=document.querySelector('.tabs button[data-tab="'+tab+'"]');
@@ -16,6 +27,7 @@
   if(sub)sub.textContent=LABEL[tab];
   document.title=(NAME[key]||document.title)+' · '+LABEL[tab]+' — Study OS';
   window.StudyMode={tab:tab};
+  if(tab!=='prac')head(key,h1);
  }
  if(typeof module==='object'&&module.exports)module.exports={pick:pick,LABEL:LABEL,NAME:NAME};
  else if(typeof document!=='undefined')apply();
