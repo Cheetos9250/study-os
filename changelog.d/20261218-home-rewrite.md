@@ -1,0 +1,1 @@
+- Home rebuilt like the mock: nearest exam leads the page, one Today · N list (classes, plan, tasks), round check circles, a Later list for future tasks.
