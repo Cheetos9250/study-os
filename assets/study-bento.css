@@ -353,3 +353,32 @@ html body #tab-prac #qBody:has(>.qcard+.cells){display:grid!important;grid-templ
 /* course summary: as wide as practice */
 html body .wrap:has(>#tab-sum:not([hidden])){max-width:1180px}
 }
+/* ---- Motion (owner, 17 Dec 2026: "make the motion great"). Only transform/opacity, only when the device allows motion. ----
+   Keep entrance animations off lists that re-render with innerHTML (Today plan, tasks, subjects): they would replay on every sync. */
+@property --p{syntax:'<percentage>';inherits:true;initial-value:0%}
+@media(prefers-reduced-motion:no-preference){
+:root{--m-out:cubic-bezier(.16,1,.3,1);--m-spring:cubic-bezier(.34,1.5,.5,1)}
+/* press: sink fast, spring back */
+a,button,.card,.sb,.subj{transition:background-color .15s,color .15s,transform .4s var(--m-spring),scale .35s var(--m-spring)}
+button:active,.acts a:active,a.sb:active,.subj:active,a.bt:active{transform:scale(.95);transition-duration:.08s}
+@media(hover:hover){a.bt:hover{scale:1.025}}
+/* Today: tiles pop in one after another, the goal ring fills up */
+.bento>.bt{animation:m-tile .55s var(--m-out) backwards}
+.bento>.bt:nth-child(2){animation-delay:.05s}.bento>.bt:nth-child(3){animation-delay:.1s}.bento>.bt:nth-child(4){animation-delay:.15s}.bento>.bt:nth-child(5){animation-delay:.2s}
+.bt-ring{animation:m-ring 1s .25s var(--m-out) backwards}
+.bar i{transition:width .6s var(--m-out)}
+/* flashcards: the next card is dealt in and flips with a spring; the leaving face stays drawn until the flip ends */
+body .stage .card:has(>.face){transition:transform .6s cubic-bezier(.3,1.25,.4,1);animation:m-deal .42s var(--m-out) backwards}
+body .stage .card:not(.flipped)>.face.back,body .stage .card.flipped>.face:not(.back){transition:visibility 0s linear .6s}
+/* answers: right pops, wrong shakes (done well before the 900ms auto-next), the explanation rises */
+.opt.right{animation:m-pop .5s var(--m-out)}
+.opt.wrong{animation:m-shake .42s ease-out}
+.qcard .explain{animation:m-up .4s .1s var(--m-out) backwards}
+dialog[open]{animation:m-up .35s var(--m-out) backwards}
+}
+@keyframes m-tile{from{opacity:0;scale:.92}}
+@keyframes m-ring{from{--p:0%}}
+@keyframes m-deal{from{opacity:0;translate:0 18px;scale:.95}}
+@keyframes m-pop{35%{scale:1.035}}
+@keyframes m-shake{20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:2px}}
+@keyframes m-up{from{opacity:0;translate:0 12px}}
