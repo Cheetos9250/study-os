@@ -392,3 +392,59 @@ dialog[open]{animation:m-up .35s var(--m-out) backwards}
 .exam .n{border-radius:6px!important;font-weight:600!important}
 button,select,input,.acts a,.chip{font-weight:600}
 #cover:not([style*="url"]),.subj .cv:not(.has){background:var(--panel)!important}
+
+/* ---- two-pane layout (scripts/study-pro.js, 18 Dec 2026). html.pro is set only at >=1100px. ---- */
+html.pro body > :is(.page,.container){position:relative;box-sizing:border-box;max-width:none!important;width:auto!important;margin:0!important;padding:28px 334px 48px 32px!important;min-height:100vh;display:block}
+html.pro .pro-side{position:absolute;top:0;right:0;bottom:0;width:302px;box-sizing:border-box;padding:76px 20px 32px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-content:start}
+html.pro .pro-side > h2{margin:18px 0 0!important;font-size:14px!important;color:var(--muted);letter-spacing:0}
+html.pro .pro-side > h2::before{display:none}
+html.pro .pro-side .grid{display:grid;grid-template-columns:1fr!important;gap:10px}
+html.pro .pro-side .grid > *{grid-column:auto!important}
+html.pro .page h1,html.pro .container h1{font-size:30px!important;line-height:44px!important;margin-top:0!important}
+html.pro main,html.pro .page,html.pro .container{min-width:0}
+/* Today */
+html.pro .bento{display:block;margin-top:18px}
+html.pro .bento .bt-hero{min-height:0}
+html.pro section.top{grid-template-columns:1fr!important}
+html.pro .pro-side .pomo{margin:0}
+html.pro .pro-side .bt{flex-direction:row;align-items:center;justify-content:space-between;min-height:48px;padding:6px 2px;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0}
+html.pro .pro-side .pomo + .bt{margin-top:4px}
+html.pro .pro-side .bt + .bt{margin-top:-12px}
+html.pro .pro-side .bt small{font-size:15px;font-weight:500}
+html.pro .pro-side .bt b{font-size:17px;letter-spacing:0}
+html.pro .pro-side .bt b i{font-size:14px}
+html.pro .pro-side .bt-ring{width:44px;height:44px;align-self:center}
+html.pro .pro-side .bt-ring span{width:34px;height:34px;font-size:11px}
+/* Grades */
+html.pro .pro-side .gpa{display:grid;gap:8px;margin:0}
+html.pro .pro-side .btns{display:grid;gap:8px}
+/* Practice and Flashcards: subjects as one list */
+html.pro main #courses.grid{grid-template-columns:1fr!important}
+html.pro main #courses.grid > *{grid-column:auto!important}
+/* Formulas */
+html.pro .pro-side input[type=search]{width:100%;box-sizing:border-box;min-height:44px}
+html.pro #out details.pro-on > summary{background:var(--panel-2);border-radius:6px}
+html.pro .pro-detail{position:sticky;top:20px}
+html.pro .pro-detail h3{margin:12px 0;font-size:20px}
+html.pro .pro-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;line-height:1.6}
+.pro-link{display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none;font-weight:500;font-size:15px}
+/* grade badges keep their meaning */
+.letter[data-g=A]{background:rgba(52,168,110,.18)!important;color:#1f8a57!important}
+.letter[data-g=B]{background:rgba(59,130,246,.18)!important;color:#2563c9!important}
+.letter[data-g=C]{background:rgba(217,160,30,.2)!important;color:#8a6208!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .letter[data-g=A]{color:#4ed39a!important}:root:not([data-theme="light"]) .letter[data-g=B]{color:#8fbdf0!important}:root:not([data-theme="light"]) .letter[data-g=C]{color:#e3b04b!important}}
+:root[data-theme="dark"] .letter[data-g=A]{color:#4ed39a!important}:root[data-theme="dark"] .letter[data-g=B]{color:#8fbdf0!important}:root[data-theme="dark"] .letter[data-g=C]{color:#e3b04b!important}
+html.pro .pro-side > *{flex:none}
+html.pro .pro-side .pomo{padding:12px!important;min-width:0;width:auto!important}
+html.pro .pro-side .pomo .tabs{display:flex;width:100%;box-sizing:border-box}
+html.pro .pro-side .pomo .tab{flex:1 1 auto;min-width:0;padding:0 4px!important;font-size:12px!important;white-space:nowrap}
+html.pro .pro-side .pomo .clock{font-size:64px!important;line-height:1.1!important;padding:14px 0!important;font-weight:500!important}
+html.pro .pro-side .pomo .pmeta{display:grid!important;gap:6px}
+html.pro .pro-side .pomo select{width:100%;min-width:0}
+html.pro .pro-detail{color:var(--muted);font-size:14px}
+html.pro .pro-detail h3{color:var(--text)}
+html.pro .pro-detail pre{color:var(--text)}
+.letter:not([data-g]){background:var(--panel-2)!important;color:var(--muted)!important}
+html:root:root:root:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"],html:root:root:root:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"] span{color:var(--text)!important;-webkit-text-fill-color:var(--text)}
+html.pro .pro-side input[type=search]{height:44px!important;flex:none!important}
+html:root:root:root:not(.sn-collapsed) #studyNav [aria-current="page"] svg.sn-ic{color:var(--text)!important;stroke:var(--text)!important}

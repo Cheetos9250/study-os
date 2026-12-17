@@ -1,0 +1,1 @@
+- New look, step 2: on wide screens (iPad landscape, computer) the main pages have a side panel on the right (timer and stats on Home, exams on Calendar, the chosen formula on Formulas). Math with no questions says so instead of showing Start quiz.
