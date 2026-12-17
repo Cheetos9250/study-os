@@ -25,9 +25,9 @@ function build(){
   ['goal','due','streak','today'].forEach(function(n){var t=document.createElement(n==='goal'?'div':'a');t.className='bt bt-'+n;t.id='bt-'+n;grid.appendChild(t);});
   hero.hidden=true;}
  var d=data();
- var gl=document.getElementById('bt-goal');gl.innerHTML='<small>Today\'s goal</small><span class="bt-row"><button type="button" class="bt-set" aria-label="Daily goal: '+d.g+' questions. Change">Goal '+d.g+'</button>'+ring(d.done,d.g)+'</span>';
+ var gl=document.getElementById('bt-goal');gl.innerHTML='<small>Goal</small><span class="bt-row"><button type="button" class="bt-set" aria-label="Daily goal: '+d.g+' questions. Change">'+d.done+'/'+d.g+'</button>'+ring(d.done,d.g)+'</span>';
  gl.querySelector('.bt-set').onclick=function(){var b=document.getElementById('qGoalSet');if(b){b.click();build();}};
- var du=document.getElementById('bt-due');var rv=document.querySelector('.sb.sb-rev');du.href=rv?rv.getAttribute('href'):'study/practice.html';du.innerHTML='<small>Review due</small><b>'+d.due+'</b>';
+ var du=document.getElementById('bt-due');var rv=document.querySelector('.sb.sb-rev');du.href=rv?rv.getAttribute('href'):'study/practice.html';du.innerHTML='<small>Review due</small><b>'+d.due+' →</b>';
  var st=document.getElementById('bt-streak');st.href='pages/stats.html';st.innerHTML='<small>Streak</small><b>'+d.streak+'<i> '+(d.streak===1?'day':'days')+'</i></b>';
  var td=document.getElementById('bt-today');td.href='pages/stats.html';td.innerHTML='<small>Answered today</small><b>'+d.done+'</b>';
 }
