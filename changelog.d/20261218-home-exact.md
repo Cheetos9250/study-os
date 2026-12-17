@@ -1,0 +1,1 @@
+- Home and every wide page: search sits level with the title, no stray dot at the top right, no exam list in the side panel, grey Start button, nav rows 44px apart; plan rows open on click; Show done appears only when a task is done.

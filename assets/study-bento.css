@@ -806,3 +806,18 @@ body:has(#examsH) #laterH{font-size:13px!important;font-weight:500!important;col
 body:has(#examsH) #taskForm{padding-left:30px!important}
 body:has(#examsH) #taskLists .xdel{opacity:.35}
 body:has(#examsH) .show-done{position:static!important;justify-content:flex-end;margin-top:6px}
+
+/* ---- Home, exact pass (owner, 18 Dec 2026) ---- */
+@media(min-width:900px){html:not(.sn-collapsed) .sn-r-more{display:none!important}}
+html.pro .pro-side{padding-top:34px}
+html.pro body:has(#examsH) .pro-side > :is(#examsH,#exams){display:none!important}
+html.pro body:has(#examsH) .pro-side .pomo .clock{display:block;width:100%;text-align:center}
+html.pro body:has(#examsH) .pro-side .pomo #pStart{background:var(--panel-2)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:none!important;min-height:44px}
+html.pro body:has(#examsH) .pro-side .pomo #pReset{min-height:44px;min-width:44px}
+html.pro body:has(#examsH) .pro-side .pomo .tabs{justify-content:flex-start}
+body:has(#examsH) #planBox li{cursor:pointer}
+body:has(#examsH) #planBox li .acts{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body:has(#examsH) #planBox li{position:relative}
+html:not(.sn-collapsed) #studyNav .sn-brand .sn-bt,html:not(.sn-collapsed) #studyNav .sn-brand b{font-family:inherit!important;font-weight:600!important;letter-spacing:0!important}
+@media(min-width:900px){html.pro:not(.sn-collapsed) #snRight{display:none!important}
+html:not(.sn-collapsed) #studyNav .sn-tab{min-height:40px!important;margin-bottom:4px!important}}
