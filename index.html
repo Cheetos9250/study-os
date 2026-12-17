@@ -260,9 +260,9 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <div class="tx-card" id="quickWords" hidden></div>
 <div class="tx-card" id="studyTime"></div>
 
-<!-- Exams list hidden on Today (owner principle, 1 Dec 2026): the big card shows the next exam; all exams are in Calendar -->
-<h2 hidden>Exams <a class="sec-link" href="pages/calendar.html">Edit →</a></h2>
-<div class="exams" id="exams" hidden></div>
+<!-- Upcoming exams (owner, 18 Dec 2026): replaces the big exam card; on wide screens scripts/study-pro.js moves it into the side panel -->
+<h2 id="examsH">Upcoming exams <a class="sec-link" href="pages/calendar.html">Edit →</a></h2>
+<div class="exams" id="exams"></div>
 
 <h2>Tasks</h2>
 <section class="box" aria-label="Tasks">
@@ -455,12 +455,12 @@ function renderPlan(){
   const n=qd.reduce((s,y)=>s+y.n,0);if(n)plan.tasks.unshift({id:'quiz-review',kind:'quiz',course:qd[0].x.key,title:'Review '+n+' question'+(n>1?'s':'')+' due',detail:qd.map(y=>y.x.name+' '+y.n).join(' · ')+' · missed or due again today',top:qd[0].x});}
  /* Language OS daily goal as a plan task: it ticks itself once the goal is met */
  const wg=window.StudyWordNest&&StudyWordNest.read();
- if(wg&&wg.started)plan.tasks.push({id:'wordnest-goal',kind:'words',title:'Review vocabulary (Language OS)',detail:wg.done+' / '+wg.goal+' words today'+(wg.met?' · goal met, ticked automatically':' · ticks itself at the goal'),auto:wg.met,lang:wg.dueZh>wg.dueEn?'zh':'en'});
+ if(wg&&wg.started)plan.tasks.push({id:'wordnest-goal',kind:'words',title:'Review vocabulary',detail:'Language OS · '+wg.done+' / '+wg.goal+' words'+(wg.met?' · goal met':''),auto:wg.met,lang:wg.dueZh>wg.dueEn?'zh':'en'});
  $('#today').textContent=DAYS[dowOf(plan.today)]+', '+p.d+' '+MO[p.m];
  if(!Object.keys(summaries).length){$('#planBox').innerHTML='<p class="empty">'+(loadFailed?'Could not load subjects. Refresh to retry.':'Loading…')+'</p>';return;}
  $('#planBox').innerHTML=plan.tasks.length?'<ul class="plan">'+plan.tasks.map((t,i)=>{
   const c=t.course?course(t.course):null,done=t.kind==='chapter'?t.done:!!(doneToday[t.id]||t.auto);let acts='';
-  if(t.kind==='words')acts='<a class="main" href="language-os/?lang='+t.lang+'">Open Language OS</a>';
+  if(t.kind==='words')acts='<a class="main" href="language-os/?lang='+t.lang+'">'+wg.due+' due ↗</a>';
   if(t.kind==='quiz')acts='<a class="main" href="'+link(t.top,'prac')+'&review=1">Start review</a>';
   else if(t.kind==='review'){const best=LIVE().map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
   else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="study/pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');

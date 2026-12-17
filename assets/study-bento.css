@@ -554,3 +554,47 @@ html.cardpage body .stage .card>.face.back{justify-content:safe center!important
 html.cardpage body .stage .card>.face.back .hint{display:none}
 html.pro.cardpage body .pro-side :is(#cats .chip,.controls .chip){font-weight:500!important}
 html.pro.cardpage body .pro-side #cats .chip[aria-pressed=true]{font-weight:600!important}
+
+/* ---- Home, second pass: match the approved mock (owner, 18 Dec 2026) ---- */
+html.pro.pro-hasfind .sn-r-find{display:none!important}
+.pro-find{display:flex!important;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:44px;box-sizing:border-box;padding:0 12px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel)!important;color:var(--muted)!important;font:400 14px var(--ui)!important;cursor:pointer;text-align:left;box-shadow:none!important}
+.pro-find i{font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+body:has(#examsH) :is(#bento .bt-hero,#chips,#wordGoal,#subjects .subj:is(.s-voc,.s-zh)){display:none!important}
+body:has(#examsH) main:not(:has(#subjects .subj:not(.s-voc):not(.s-zh))) :is(#subjects,h2:has(+ #subjects)){display:none!important}
+body:has(#examsH) #continue:not([hidden]){display:flex!important;align-items:center;gap:16px;width:auto!important;max-width:none!important;box-sizing:border-box;padding:12px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;grid-column:1/-1}
+body:has(#examsH) #continue .cd{display:none!important}
+body:has(#examsH) #continue .ct{min-width:0;flex:1}
+body:has(#examsH) #continue .ct .q{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset!important}
+body:has(#examsH) #continue::after{content:"Continue →";flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:6px;background:var(--a10);color:var(--a10-ink);font-size:14px;font-weight:600}
+body:has(#examsH) #classes .cls{display:flex!important;align-items:center;gap:12px;width:100%!important;max-width:none!important;box-sizing:border-box;min-height:44px;padding:8px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body:has(#examsH) #classes{display:block!important}
+body:has(#examsH) #classes .cls b{order:3;margin-left:auto;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+body:has(#examsH) #classes .cls .jersey{order:0;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:11px!important;font-weight:600;color:var(--sc,var(--text))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
+body:has(#examsH) .t-acc{--sc:#3f9b7c}body:has(#examsH) .t-eco{--sc:#b9801c}body:has(#examsH) .t-math{--sc:#3f7fc0}body:has(#examsH) .t-eng{--sc:#8b6fc0}body:has(#examsH) .t-zh{--sc:#c2566b}
+body:has(#examsH) section.box[aria-label=Tasks]{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;position:relative}
+body:has(#examsH) #taskForm{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
+body:has(#examsH) #taskForm #tTitle{flex:1 1 180px;min-width:0;border-color:transparent!important;background:transparent!important}
+body:has(#examsH) #taskForm #tTitle:focus{border-color:var(--line)!important}
+body:has(#examsH) #taskForm:not(:focus-within):has(#tTitle:placeholder-shown) :is(#tDate,#tPri,#tRep,.primary){display:none!important}
+body:has(#examsH) #tasks .empty{display:none}
+body:has(#examsH) section.box[aria-label=Tasks] > .toolbar:last-child{margin:0!important}
+body:has(#examsH) .show-done{position:absolute;right:0;top:-42px;font-size:12px!important;color:var(--muted)!important;border:0!important;background:none!important;min-height:36px;display:flex;align-items:center;gap:6px}
+body:has(#examsH) .show-done input{width:14px!important;height:14px!important}
+body:has(#examsH) #exams{display:block!important;margin:0 0 8px}
+body:has(#examsH) #exams .exam{display:flex!important;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:10px;padding:9px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body:has(#examsH) #exams .exam .jersey{display:none}
+body:has(#examsH) #exams .exam .n{font:500 13px var(--ui)!important;color:var(--muted)!important;min-width:0!important;white-space:nowrap}
+body:has(#examsH) #exams .exam .n small{display:inline!important;font-size:12px!important;margin:0 0 0 3px!important}
+body:has(#examsH) #exams .exam p b{font-weight:500}
+body:has(#examsH) #exams .exam .when{font-size:12px}
+body:has(#examsH) #exams .empty{padding:6px 0;text-align:left;font-size:13px}
+html.pro #examsH{margin:14px 0 0!important;font-size:13px!important;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+body:has(#examsH) :is(#subjects,h2:has(+ #subjects)){display:none!important}
+body:has(#examsH) main,body:has(#examsH) main section.top{display:block!important}
+body:has(#examsH) main :is(#classes,section.top,section.top > *,#planBox,section.box[aria-label=Tasks]){max-width:none!important;width:auto!important}
+body:has(#examsH) #planBox{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+body:has(#examsH) #planBox .plan li{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:10px 0!important}
+body:has(#examsH) #planBox .plan li p{font-weight:400!important}
+@media(min-width:1100px){html.pro body:has(#examsH) .pro-side{box-sizing:border-box;max-height:100vh;max-height:100dvh;overflow-y:auto}}
+html.pro body:has(#examsH){padding-top:0!important}html.pro body:has(#examsH) > .page{margin-top:0!important}
+html.pro body:has(#examsH) .pro-side > .pro-find{order:-4}html.pro body:has(#examsH) .pro-side > :is(#bt-goal,#bt-due,#bt-streak,#bt-today){order:-3}html.pro body:has(#examsH) .pro-side > :is(#examsH,#exams){order:-2}
