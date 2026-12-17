@@ -147,7 +147,7 @@ Rules:
 - **Tiles** (`.sb`, `.box`, `.subj`, `.exam`, `.pomo`, `.card`): `--panel` fill, 22px corners, no shadow.
 - **Navigation** (`scripts/study-nav.js`): white sidebar with a hairline on the right; bottom tab bar on narrow screens. Tabs: Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Stats, Back up/Restore, AI tutor and other tools left the menu on 1 Dec 2026; their pages still open by link.
 - **Flashcard and quiz cards**: 1px line, 22px corners.
-- **Tap feedback**: buttons and tiles scale to 0.97 on press; 0.15s colour transitions; all motion off under `prefers-reduced-motion`.
+- **Motion** (17 Dec 2026, block "Motion" at the end of `study-bento.css`): buttons and tiles sink on press and spring back, Today tiles pop in and the goal ring fills, flashcards deal in and flip with a spring, a right answer pops and a wrong one shakes, dialogs rise in. No entrance animations on lists that re-render with `innerHTML` (they would replay on every sync). All of it is off under `prefers-reduced-motion`.
 
 ## Hidden on purpose (owner, 1 Dec 2026)
 
