@@ -23,7 +23,7 @@ test('Excel page: steps, quiz ids and storage stay in step with the validator',(
   assert.doesNotMatch(s,/fetch\(/,'no network use');
   assert.doesNotMatch(s,/[฀-๿]/,'UI stays English');
 });
-test('Excel is linked from Practice and Lessons',()=>{
-  assert.match(R('study/practice.html'),/href="subjects\/excel\.html"/);
-  assert.match(R('pages/hub.html'),/href="subjects\/excel\.html"/);
+test('Excel is not linked from Practice or Lessons (removed 18 Dec 2026)',()=>{
+  assert.doesNotMatch(R('study/practice.html'),/href="subjects\/excel\.html/);
+  assert.doesNotMatch(R('pages/hub.html'),/href="subjects\/excel\.html/);
 });

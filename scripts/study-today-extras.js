@@ -1,7 +1,7 @@
 /* Today extras (TASKS 32–36, 18 Nov 2026), loaded only by index.html:
    - Study time this week per subject, from the Pomodoro log (studyos.pomolog.v1 bySub);
    - "What did you finish?" after a 25-minute Pomodoro, kept as pomolog `logs` {day: [{t, s, n}]} (backed up, validated);
-   - Formulas drawer: your pinned formulas (studyos.notes.v1 "<course>:pins") plus a built-in Excel and accounting sheet;
+   - Formulas drawer: your pinned formulas (studyos.notes.v1 "<course>:pins") plus a built-in accounting sheet;
    - Quick words: 5 random English words from data/cards.json to flip during a break;
    - Keyboard shortcuts: Space start/pause, N new task, F formulas, W words, ? help.
    Pure helpers are exported for tests. */
@@ -27,10 +27,8 @@
  function pickWords(rows,n,seed){const list=(rows||[]).filter(r=>r&&r.Subject==='English Vocab'&&r.Status==='Verified'&&r.Front&&r.Back);let s=seed||Date.now()%2147483647||1;
   const rnd=()=>{s=(s*48271)%2147483647;return s/2147483647;};const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a.slice(0,n||5).map(r=>({w:r.Front,m:String(r.Back).split('\n')[0]}));}
- const EXCEL=[['VLOOKUP','=VLOOKUP(value, table, col_index, FALSE) — exact match, looks right only'],['XLOOKUP','=XLOOKUP(value, lookup_range, return_range, "Not found")'],['INDEX + MATCH','=INDEX(return_range, MATCH(value, lookup_range, 0))'],
-  ['SUMIFS','=SUMIFS(sum_range, criteria_range1, criteria1, …)'],['COUNTIFS','=COUNTIFS(range1, criteria1, …)'],['IF','=IF(test, value_if_true, value_if_false)'],['Absolute reference','$A$1 fixed · A$1 row fixed · $A1 column fixed (F4 cycles)']];
  const ACC=[['Accounting equation','Assets = Liabilities + Equity'],['Normal balances','Assets, Expenses, Drawings: Debit · Liabilities, Equity, Revenue: Credit'],['COGS (periodic)','Beginning inventory + Net purchases − Ending inventory'],['Gross profit','Net sales − Cost of goods sold'],['Net realizable value','Accounts receivable − Allowance for doubtful accounts'],['Interest on a note','Principal × rate × time (days/360)']];
- if(typeof document==='undefined')return {weekDays,weekTime,addLog,nextDate,pickWords,EXCEL,ACC,dayKey};
+ if(typeof document==='undefined')return {weekDays,weekTime,addLog,nextDate,pickWords,ACC,dayKey};
 
  const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function readJ(k){try{const o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
@@ -71,7 +69,7 @@
   const dl=list=>'<dl>'+list.map(([t,b])=>'<dt>'+esc(t)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>';
   d.innerHTML='<h2><span>Formulas</span><button type="button" class="x" aria-label="Close formulas">×</button></h2>'
    +(pins.length?pins.map(([k,l])=>'<h3>📌 '+esc(NAMES[k])+'</h3>'+dl(l.map(x=>{const i=x.indexOf('::');return i>0?[x.slice(0,i).trim(),x.slice(i+2).trim()]:['',x];}))).join(''):'<p class="sub" style="font-size:13px">Your own pinned formulas show here. Add them on <a href="study/practice.html">Practice → Pinned formulas</a>.</p>')
-   +'<h3>Accounting basics</h3>'+dl(ACC)+'<h3>Excel</h3>'+dl(EXCEL)+'<p style="font-size:13px;margin-top:14px"><a href="study/practice.html">Edit your pinned formulas →</a></p>';
+   +'<h3>Accounting basics</h3>'+dl(ACC)+'<p style="font-size:13px;margin-top:14px"><a href="study/practice.html">Edit your pinned formulas →</a></p>';
   d.querySelector('.x').onclick=()=>toggleDrawer(false);d.hidden=false;d.querySelector('.x').focus();}
  /* ---------- quick words ---------- */
  let rows=null;
@@ -96,5 +94,5 @@
   renderTime();renderLog();document.addEventListener('keydown',keys);
   addEventListener('studycloud:applied',()=>{renderTime();renderLog();});document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderTime();renderLog();}});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
- return {weekDays,weekTime,addLog,nextDate,pickWords,EXCEL,ACC,dayKey,sessionDone,breakStarted,toggleDrawer,showWords};
+ return {weekDays,weekTime,addLog,nextDate,pickWords,ACC,dayKey,sessionDone,breakStarted,toggleDrawer,showWords};
 });
