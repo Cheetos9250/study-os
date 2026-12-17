@@ -197,7 +197,7 @@ function render(){
  const due={};for(const c of T.COURSES)due[c.key]=window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0;
  $('#courses').innerHTML=LIVE.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
   return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'"><h3>'+ICON[c.key]+esc(c.name)+'</h3>'+(s?'<div class="big">'+a+'<small>/ '+q+' done</small></div><p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':'No answers yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p>':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p>')
-   +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':'<a class="main" href="'+link(c,'prac')+'">Start quiz</a>')+'</div></div>';}).join('')+'';
+   +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':s&&!q?'<span class="status">No questions yet</span>':'<a class="main" href="'+link(c,'prac')+'">Start quiz</a>')+'</div></div>';}).join('')+'';
  const weak=T.weakSpots(sum,8);
  /* nothing active (every course finished): no empty headings or "Loading…" (owner, 3 Dec 2026) */
  $('#quizH').hidden=!LIVE.length;
