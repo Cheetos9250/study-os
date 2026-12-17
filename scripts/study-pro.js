@@ -12,8 +12,8 @@ var PAGES={
  'index.html':function(){return ['#bt-goal','#bt-due','#bt-streak','#bt-today','#examsH','#exams','.pomo'].map($);},
  'practice.html':function(){return withHead('main > section.grid:not(#courses)');},
  'flashcards.html':function(){return withHead('#langs');},
- 'calendar.html':function(){var h=[].filter.call(document.querySelectorAll('h2'),function(x){return /^\s*Exam/.test(x.textContent);})[0],b=h&&h.nextElementSibling;return b?[h,b]:[];},
- 'grades.html':function(){return ['#gpa','main .btns'].map($);},
+ 'calendar.html':function(){return ['#addClassTop','#exH','#exBox','#dueH','#dueBox'].map($);},
+ 'grades.html':null,
  'formulas.html':function(){return ['.fbar input'].map($);},
  'archive.html':function(){return [];}
 };
@@ -21,7 +21,7 @@ var PAGES={
    Not je-drill or cycle: their journal tables need the full width. */
 ['hub.html','mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
-var pick=PAGES[file];
+var pick=PAGES[file],NOSIDE=file==='grades.html';
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
 var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
@@ -50,6 +50,7 @@ function runnerOff(){
  FAB.forEach(function(id){var b=document.getElementById(id);if(b)document.body.appendChild(b);});
 }
 function on(){
+ if(NOSIDE){document.documentElement.classList.add('pro','pro-noside');return;}
  var r=root();if(!r||(runner&&!document.getElementById('qBody')))return;
  if(!side){side=document.createElement('aside');side.className='pro-side';side.setAttribute('aria-label','Side panel');}
  if(!side.parentNode){r.appendChild(side);document.documentElement.classList.add('pro');
@@ -71,10 +72,11 @@ function on(){
 function off(){
  if(runner)runnerOff();
  moved.forEach(function(m){if(m[1].parentNode){m[1].parentNode.insertBefore(m[0],m[1]);m[1].remove();}});moved=[];
- if(side)side.remove();document.documentElement.classList.remove('pro','pro-hasfind');
+ if(side)side.remove();document.documentElement.classList.remove('pro','pro-hasfind','pro-noside');
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
+ if(NOSIDE){apply();if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);return;}
  if(cards)document.documentElement.classList.add('cardpage');
  var h1=CRUMB[file]!==undefined&&$('h1');
  if(h1&&!$('.course-crumb')){var n=document.createElement('div');n.className='course-crumb';
