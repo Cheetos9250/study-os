@@ -27,7 +27,7 @@
  /* Line icons, 24px grid, 1.8 stroke. */
  var ICONS={
   user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
-  formula:'<path d="M17 4.5H8l5 7.5-5 7.5h9"/>',
+  formula:'<path d="M10.5 4.5c-2.6-.6-3.3.7-3.7 2.8L4.6 17.8c-.3 1.6-1 2.2-2.1 1.9M4 10h6M13.5 11l7 9M20.5 11l-7 9"/>',
   archive:'<rect x="3.5" y="4.5" width="17" height="4" rx="1"/><path d="M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4"/>',
   today:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   cards:'<rect x="3.5" y="6.5" width="13" height="14" rx="2"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v12"/>',
@@ -231,7 +231,7 @@
   var nav=document.createElement('nav');nav.id='studyNav';nav.setAttribute('aria-label','Main');
   var h='<a class="sn-brand" href="index.html" aria-label="Study OS home"><img class="sn-logo" src="assets/favicon.svg" alt=""><span class="sn-bt">Study</span><b>OS</b></a><button type="button" class="sn-fold" aria-pressed="false"></button><button type="button" class="sn-find" aria-label="Search (press /)">'+svg('search')+'<span>Search</span><kbd>/</kbd></button><div class="sn-tabs">';
   var FOCUS=!!(window.StudyTheme&&window.StudyTheme.focus&&window.StudyTheme.focus());
-  TABS.forEach(function(t){if(FOCUS&&t.id==='cards'&&active!=='cards')return;h+='<a class="sn-tab" data-sn="'+t.id+'" href="'+t.href+'"'+(t.id===active?' aria-current="page"':'')+' title="'+esc(t.label)+'">'+svg(t.icon)+'<span>'+esc(t.label)+'</span></a>';});
+  TABS.forEach(function(t){h+='<a class="sn-tab" data-sn="'+t.id+'" href="'+t.href+'"'+(t.id===active?' aria-current="page"':'')+' title="'+esc(t.label)+'">'+svg(t.icon)+'<span>'+esc(t.label)+'</span></a>';});
   h+='<button type="button" class="sn-more" aria-expanded="false" aria-controls="snFoot">'+svg('more')+'<span>More</span></button></div>';
   h+='<div class="sn-foot" id="snFoot"><button type="button" class="sn-find-m">'+svg('search')+'<span>Search</span></button><button type="button" class="sn-theme"></button>'+((course||window.StudyCloud)?'<button type="button" class="sn-sync">'+svg('sync')+'<span>Cloud sync</span></button>':'');
   /* More tools toggle removed (owner, 1 Dec 2026): Grades and Calendar show directly */
@@ -319,6 +319,8 @@
   if(sy)sy.onclick=function(){if(!course&&window.StudyCloud){nav.classList.remove('sn-open');window.StudyCloud.open();return;}var on=document.documentElement.classList.toggle('show-sync');nav.classList.remove('sn-open');var bar=document.querySelector('.cloud-sync-bar');if(on&&bar&&bar.scrollIntoView)bar.scrollIntoView({block:'center'});};
   var fo=nav.querySelector('.sn-focus');if(fo)fo.onclick=function(){window.StudyTheme.setFocus(!window.StudyTheme.focus());location.reload();};
   var tb=nav.querySelector('.sn-theme'),T=window.StudyTheme;
+  /* a tap or click must not leave a focus ring behind; the keyboard keeps it */
+  tb.addEventListener('click',function(e){if(e.detail)tb.blur();});
   function paint(){if(!T){tb.hidden=true;return;}var m=T.mode();tb.innerHTML=svg(m)+'<span>'+esc(T.LABEL[m])+'</span>';tb.setAttribute('aria-label',T.LABEL[m]+' (tap to change)');}
   tb.onclick=function(){if(T){T.cycle();paint();}};paint();
   var fb=nav.querySelector('.sn-fold');
@@ -361,7 +363,7 @@
  if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=15',navSrc).href:'scripts/study-cloud.js?v=15';document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  /* Two-pane layout on wide screens (scripts/study-pro.js): moves page parts into a side panel, stores nothing. */
- if(!window.StudyPro){var pr=document.createElement('script');pr.src=navSrc?new URL('study-pro.js?v=3',navSrc).href:'scripts/study-pro.js?v=3';document.head.appendChild(pr);}
+ if(!window.StudyPro){var pr=document.createElement('script');pr.src=navSrc?new URL('study-pro.js?v=4',navSrc).href:'scripts/study-pro.js?v=4';document.head.appendChild(pr);}
  window.StudyNav={TABS:TABS,active:active,timesUp:timesUp,search:openSearch};
  if(document.body)pomo();else document.addEventListener('DOMContentLoaded',pomo);
  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);

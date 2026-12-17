@@ -9,7 +9,7 @@ function $(s){return document.querySelector(s);}
 function withHead(sel){var e=$(sel),h=e&&e.previousElementSibling;return e?(h&&h.tagName==='H2'?[h,e]:[e]):[];}
 function link(href,label){var a=document.createElement('a');a.className='pro-link';a.href=href;a.textContent=label;return a;}
 var PAGES={
- 'index.html':function(){return ['.pomo','#bt-goal','#bt-due','#bt-streak','#bt-today'].map($);},
+ 'index.html':function(){return ['#bt-goal','#bt-due','#bt-streak','#bt-today','#examsH','#exams','.pomo'].map($);},
  'practice.html':function(){return withHead('main > section.grid:not(#courses)');},
  'flashcards.html':function(){return withHead('#langs');},
  'calendar.html':function(){var h=[].filter.call(document.querySelectorAll('h2'),function(x){return /^\s*Exam/.test(x.textContent);})[0],b=h&&h.nextElementSibling;return b?[h,b]:[];},
@@ -53,7 +53,13 @@ function on(){
    side.appendChild(link('pages/progress-backup.html','Back up Study OS data'));side.appendChild(link('pages/stats.html','All-time stats'));}
   if(file==='formulas.html'&&!detail){detail=document.createElement('div');detail.className='pro-detail';detail.setAttribute('aria-live','polite');detail.textContent='Tap a formula to see it here.';}
  }
- if(runner){runnerOn();return;}
+ /* search is a field at the top of the panel (opens the same search as Ctrl K) */
+ if(!side.querySelector('.pro-find')){var q=document.createElement('button');q.type='button';q.className='pro-find';
+  q.innerHTML='<span>Search…</span><i>Ctrl K</i>';
+  q.onclick=function(){var b=document.querySelector('#studyNav .sn-find');if(b)b.click();};
+  side.insertBefore(q,side.firstChild);}
+ document.documentElement.classList.add('pro-hasfind');
+ if(runner){runnerOn();if(side.firstChild!==side.querySelector('.pro-find'))side.insertBefore(side.querySelector('.pro-find'),side.firstChild);return;}
  pick().forEach(function(e){if(!e||side.contains(e))return;
   var mark=document.createComment('pro');e.parentNode.insertBefore(mark,e);moved.push([e,mark]);side.appendChild(e);});
  if(detail&&!side.contains(detail))side.appendChild(detail);
@@ -61,7 +67,7 @@ function on(){
 function off(){
  if(runner)runnerOff();
  moved.forEach(function(m){if(m[1].parentNode){m[1].parentNode.insertBefore(m[0],m[1]);m[1].remove();}});moved=[];
- if(side)side.remove();document.documentElement.classList.remove('pro');
+ if(side)side.remove();document.documentElement.classList.remove('pro','pro-hasfind');
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
