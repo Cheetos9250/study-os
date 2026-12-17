@@ -787,3 +787,22 @@ body .page .pro-side .pc.strip .acts{position:absolute!important;inset:0;margin:
 body .page .pro-side .pc.strip .acts a{display:none!important}
 body .page .pro-side .pc.strip .acts a.main{display:block!important;position:absolute;inset:0;font-size:0!important;background:none!important;border:0!important;min-height:0!important}
 body .page .pro-side .pc.strip .acts a.main::after{content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted)}
+/* ---- Home rewritten like the mock: exam banner, one Today list, circles, Later (owner, 18 Dec 2026) ---- */
+body:has(#examsH) #continue.eb-mode::after{content:"Practice →"}
+body:has(#examsH) #continue .ct{display:flex!important;flex-direction:row!important;align-items:baseline;gap:12px;flex-wrap:wrap}
+body:has(#examsH) #continue .ct .eb{font-size:14px;color:var(--muted)}
+body:has(#examsH) #tasks .left,body:has(#examsH) #tasks .pri:not(.High),body:has(#examsH) #tasksLater .pri{display:none!important}
+body:has(#examsH) #tasks .left.late{display:inline!important;color:#ff7a70!important}
+body:has(#examsH) #tasksLater .left{font-size:13px;color:var(--muted)!important}
+body:has(#examsH) #tasks .pri.High{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid #7a2e2a;border-radius:4px;color:#ff7a70;background:none}
+body:has(#examsH) #tasks .row,body:has(#examsH) #tasksLater .row{min-height:48px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;display:flex;align-items:center;gap:12px;font-size:14px}
+body:has(#examsH) #tasks .row .t,body:has(#examsH) #tasksLater .row .t{flex:0 1 auto;font-size:14px!important;font-weight:400!important}
+body:has(#examsH) #tasks .row .meta,body:has(#examsH) #tasksLater .row .meta{display:flex;align-items:center;gap:8px}
+body:has(#examsH) #tasksLater .row .meta{margin-left:auto}
+body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:18px!important;height:18px!important;min-height:0!important;min-width:0!important;margin:0 4px 0 0;border:1.5px solid var(--muted)!important;border-radius:50%!important;background:none!important;box-shadow:none!important;cursor:pointer;position:relative}
+body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]:checked{background:var(--a10)!important;border-color:var(--a10)!important}
+body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid var(--a10-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+body:has(#examsH) #laterH{font-size:13px!important;font-weight:500!important;color:var(--muted)!important;margin:28px 0 4px!important}
+body:has(#examsH) #taskForm{padding-left:30px!important}
+body:has(#examsH) #taskLists .xdel{opacity:.35}
+body:has(#examsH) .show-done{position:static!important;justify-content:flex-end;margin-top:6px}
