@@ -753,3 +753,12 @@ body:has(#examsH) #classes .cls::before{content:"";flex:none;width:7px;height:7p
 body:has(#examsH) #classes .cls > span:not(.jersey){display:none!important}
 body:has(#examsH) #classes .cls b{order:3;margin-left:auto;font-weight:400!important;font-size:12px!important;color:var(--muted)}
 body:has(#examsH) #classes .cls{font-size:14px!important;font-weight:400!important}
+/* ---- Home side panel: same type size as the list, like the mock (owner, 18 Dec 2026) ---- */
+html.pro body:has(#examsH) .pro-side :is(#bt-goal,#bt-due,#bt-streak,#bt-today){font-size:14px!important}
+html.pro body:has(#examsH) .pro-side :is(#bt-goal,#bt-due,#bt-streak,#bt-today) :is(small,b,button,i){font-size:14px!important}
+html.pro body:has(#examsH) .pro-side :is(#bt-goal,#bt-due,#bt-streak,#bt-today) small{color:var(--muted)!important;font-weight:400!important}
+html.pro body:has(#examsH) .pro-side #exams .empty,html.pro body:has(#examsH) .pro-side #exams p{font-size:13px!important;color:var(--muted)}
+html.pro body:has(#examsH) .pro-side .pomo .clock{font-size:52px!important}
+html.pro body:has(#examsH) #planBox li,html.pro body:has(#examsH) #classes .cls{min-height:48px}
+html.pro body:has(#examsH) #taskForm input{font-size:14px!important}
+html.pro body:has(#examsH) .show-done{font-size:13px!important}
