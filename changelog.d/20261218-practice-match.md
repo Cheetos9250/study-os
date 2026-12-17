@@ -1,0 +1,1 @@
+- Practice: subject rows show a count with a thin bar and a Start button, English row added, and the side list is "Drills and exam prep".

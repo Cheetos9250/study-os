@@ -762,3 +762,28 @@ html.pro body:has(#examsH) .pro-side .pomo .clock{font-size:52px!important}
 html.pro body:has(#examsH) #planBox li,html.pro body:has(#examsH) #classes .cls{min-height:48px}
 html.pro body:has(#examsH) #taskForm input{font-size:14px!important}
 html.pro body:has(#examsH) .show-done{font-size:13px!important}
+
+/* ---- Practice rows like the mock: tag, name + line, count with a thin bar, Start (owner, 18 Dec 2026) ---- */
+body .page #courses .pc{gap:16px!important;align-items:center!important;min-height:68px}
+body .page #courses .pc .nm{flex:1 1 auto;min-width:0}
+body .page #courses .pc .nm h3{flex:none!important;font-size:15px!important;font-weight:500!important}
+body .page #courses .pc .nm p{margin-top:2px!important;color:var(--muted)!important}
+body .page #courses .pc .pg{width:112px;flex:none}
+body .page #courses .pc .pg .big{justify-content:flex-end;color:var(--muted)}
+body .page #courses .pc .pg .big b{color:var(--text);font-weight:600}
+body .page #courses .pc .bar{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+body .page #courses .pc .bar i{display:block;height:100%;background:var(--muted)}
+body .page #courses .pc .acts a,body .page #courses .pc .acts .status{min-width:92px;justify-content:center;text-align:center}
+body .page #courses .pc .acts a.main{background:var(--panel-2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body .page #quizH{font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
+
+body .page #courses .pc .acts .status.off{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:6px;color:var(--muted);opacity:.5;font-size:13px}
+body .page #moreH{font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
+body .page .pro-side .pc.strip{position:relative;display:block!important;padding:10px 24px 10px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;min-height:0}
+body .page .pro-side .pc.strip h3{display:flex!important;gap:0!important;font-size:14px!important;font-weight:500!important;margin:0!important}
+body .page .pro-side .pc.strip h3 .jersey{display:none!important}
+body .page .pro-side .pc.strip p{color:var(--muted)!important;font-size:12.5px!important;margin:2px 0 0!important}
+body .page .pro-side .pc.strip .acts{position:absolute!important;inset:0;margin:0!important}
+body .page .pro-side .pc.strip .acts a{display:none!important}
+body .page .pro-side .pc.strip .acts a.main{display:block!important;position:absolute;inset:0;font-size:0!important;background:none!important;border:0!important;min-height:0!important}
+body .page .pro-side .pc.strip .acts a.main::after{content:"›";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--muted)}
