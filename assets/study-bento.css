@@ -598,3 +598,40 @@ body:has(#examsH) #planBox .plan li p{font-weight:400!important}
 @media(min-width:1100px){html.pro body:has(#examsH) .pro-side{box-sizing:border-box;max-height:100vh;max-height:100dvh;overflow-y:auto}}
 html.pro body:has(#examsH){padding-top:0!important}html.pro body:has(#examsH) > .page{margin-top:0!important}
 html.pro body:has(#examsH) .pro-side > .pro-find{order:-4}html.pro body:has(#examsH) .pro-side > :is(#bt-goal,#bt-due,#bt-streak,#bt-today){order:-3}html.pro body:has(#examsH) .pro-side > :is(#examsH,#exams){order:-2}
+
+/* ---- Main pages as flat rows, like the approved mock (owner, 18 Dec 2026) ---- */
+body .t-acc{--sc:#3f9b7c}body .t-eco{--sc:#b9801c}body .t-math{--sc:#3f7fc0}body .t-eng{--sc:#8b6fc0}body .t-zh{--sc:#c2566b}
+body section.lead-panel:not([hidden]):not(#_){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 0 16px!important;margin:0 0 14px!important;min-height:0!important}
+body section.lead-panel .bub:not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body section.lead-panel .bub b{font-size:15px!important;font-weight:600!important;line-height:1.35!important}
+body section.lead-panel .bub span{font-size:13px!important;font-weight:400!important}
+body section.lead-panel .bub::before,body section.lead-panel .bub::after{display:none!important}
+body .page :is(main,#courses,#langs,section.grid):has(.pc):not(#_),body .container #view:has(.card.subj):not(#_){display:block!important}
+body .page main section.grid,body .page #courses,body .page .pro-side section.grid,body .container #view{display:block!important}
+body .page .pc:not([hidden]):not(#_),body .container #view a.card.subj:not(#_){display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:6px 14px!important;width:auto!important;max-width:none!important;min-height:56px!important;box-sizing:border-box;margin:0!important;padding:10px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+body .page .pc h3,body .container #view a.card.subj h3{display:flex!important;align-items:center;gap:12px;flex:1 1 160px;margin:0!important;font-size:14.5px!important;font-weight:500!important}
+body .page .pc .jersey,body .container #view a.card.subj .jersey,body:has(#courses) .pc .jersey{min-width:42px!important;box-sizing:border-box;text-align:center;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:10.5px!important;font-weight:600!important;color:var(--sc,var(--muted))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
+body .page .pc .big{display:flex;align-items:baseline;gap:5px;font-size:14px!important;font-weight:500!important;margin:0!important}
+body .page .pc .big small{font-size:12px!important}
+body .page .pc p{margin:0!important;font-size:12.5px!important;font-weight:400!important}
+body .page .pc .acts{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0 0 0 auto!important}
+body .page .pc .acts a{min-height:36px!important;font-size:13px!important;font-weight:500!important}
+body .page .pro-side .pc h3{flex:1 1 100%}
+body .page .pro-side .pc .acts{margin:0 0 0 54px!important}
+body .container #view a.card.subj p{margin:0!important;font-size:12.5px!important;font-weight:400!important}
+body .container #view a.card.subj .st{display:flex;gap:12px;margin:0!important}
+body .container #view a.card.subj .bar{display:none}
+body .container #view a.card.subj .go{margin-left:auto!important;min-height:36px;display:flex!important;align-items:center;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:6px!important;color:var(--text)!important;font-size:13px!important;font-weight:500!important}
+body .page #courses details.course:not(#_){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;margin:0!important;padding:4px 0!important}
+body .page #courses details.course summary.course-head{padding:10px 0!important;background:none!important}
+body .page #courses details.course summary h3{font-size:14.5px!important;font-weight:500!important}
+body .page #courses details.course .res-score .big{font-size:15px!important}
+body .page:has(#tabs.tf) #out section.panel:not(#_){border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 0!important;margin:0 0 6px!important}
+body .page:has(#tabs.tf) #out section.panel h2{font-size:12px!important;font-weight:600!important;color:var(--muted)!important;margin:6px 0!important}
+body .page:has(#tabs.tf) #out details.f{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+body .page:has(#tabs.tf) #out details.f.pro-on{background:var(--panel-2)!important;border-radius:6px!important}
+body .page:has(#tabs.tf) #out details.f summary{font-size:14px!important;font-weight:400!important}
+body .container #view a.card.subj .nums{display:flex;gap:14px;margin:0!important}body .container #view a.card.subj .nums b{font-size:14px!important;font-weight:500!important}body .container #view a.card.subj .bar{display:none!important}
+html.pro body > main:not(.wrap){position:relative;box-sizing:border-box;max-width:none!important;width:auto!important;margin:0!important;padding:28px 334px 48px 32px!important;min-height:100vh;display:block}
+html.pro.pro-hasfind body{padding-top:0!important}
+html.pro.pro-hasfind body > :is(.page,.container,main:not(.wrap)){margin-top:0!important}
