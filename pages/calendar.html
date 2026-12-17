@@ -318,7 +318,7 @@ function renderDue(){
  $('#dueBox').innerHTML=list.length?list.map(t=>'<div class="due-row"><span>'+esc(t.title)+'</span><small>'+(t.date===today?'Today':shortDay(t.date))+'</small></div>').join(''):'<p class="empty" style="padding:4px 0">Nothing due.</p>';
 }
 $('#addClassTop').onclick=()=>{$('#ttDet').open=true;$('#addClass').click();};
-function render(){renderDue();$('#ttDet').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
+function render(){renderDue();$('#ttDet').hidden=$('#addClassTop').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
 render();
 document.addEventListener('classroomauto',()=>render());
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(render);
