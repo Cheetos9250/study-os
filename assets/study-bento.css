@@ -512,3 +512,45 @@ html.pro.runner .pro-tools > #swBox{position:static!important;display:flex!impor
 html.pro.runner .pro-tools > #swBox > button{flex:1;min-height:44px;margin:0;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:none!important}
 html.pro.runner .pro-tools > #swBox > button[hidden]{display:none}
 @media(max-width:1099.98px){html.runner #swBox{position:absolute!important;top:calc(10px + env(safe-area-inset-top))!important;right:72px!important}}
+
+/* ---- Course page: Flashcards + Lessons header, flashcard template (owner approved, 18 Dec 2026). ---- */
+.stage .card .left-n,.stage .card .back-q,.stage .card .h-key{display:none}
+html:is([data-mode=cards],[data-mode=sum]) body main.wrap > header{display:block!important;text-align:left!important}
+html:is([data-mode=cards],[data-mode=sum]) body main.wrap > header > span{display:none!important}
+.course-crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.course-crumb a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.course-tag{font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;color:var(--sc);background:color-mix(in srgb,var(--sc) 15%,transparent)}
+html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs{display:flex!important;gap:4px!important;border:0!important;margin:0 0 14px!important;padding:0!important;background:none!important;box-shadow:none!important}
+html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button:not([hidden]){display:inline-flex!important;align-items:center;min-height:40px;padding:0 12px!important;margin:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;font-weight:500}
+html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button[aria-selected=true]{background:var(--panel-2)!important;color:var(--text)!important}
+html.cardpage body .stage .card>.face{border:1px solid var(--line)!important;border-radius:8px!important;padding-top:48px!important}
+html.cardpage body .stage .card .cat-tag{top:12px;left:16px}
+html.cardpage body .stage .card .left-n{display:block;position:absolute;top:12px;right:16px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+html.cardpage body .stage .card .back-q{display:block;font-size:18px;font-weight:600;line-height:1.45;width:100%;max-width:34em;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+@media(hover:hover) and (pointer:fine){html.cardpage body .stage .card .h-touch{display:none}html.cardpage body .stage .card .h-key{display:inline}}
+html.cardpage body #showBtn:not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:10px;width:210px!important;max-width:100%;min-height:44px;margin:16px auto 0!important;padding:0 16px!important;border-radius:6px!important;background:var(--a10)!important;color:var(--a10-ink)!important;border:1px solid var(--a10)!important}
+html.cardpage body:has(#rate4:not([hidden])) #showBtn{display:none!important}
+@media(hover:hover) and (pointer:fine){html.cardpage body #showBtn::after{content:"Space";font-size:11px;font-weight:500;padding:2px 6px;border:1px solid currentColor;border-radius:4px;opacity:.75}}
+html.cardpage body #rate4.rate4 .btn[data-r]:not(#_){background:transparent!important;color:var(--text)!important;border:1px solid color-mix(in srgb,var(--rc) 60%,transparent)!important;border-radius:6px!important;box-shadow:none!important}
+html.cardpage body #rate4.rate4 .btn[data-r]:hover:not(#_){background:color-mix(in srgb,var(--rc) 10%,transparent)!important}
+html.cardpage #rate4 .r1{--rc:#e0613f}html.cardpage #rate4 .r2{--rc:#c98a12}html.cardpage #rate4 .r3{--rc:#3f9b7c}html.cardpage #rate4 .r4{--rc:#3f8fd0}
+html.cardpage body #rate4.rate4 .btn.sug:not(#_){box-shadow:0 0 0 2px var(--rc)!important}
+html.pro.cardpage body{padding-right:0!important}
+html.pro.cardpage body > main.wrap{position:relative;box-sizing:border-box;max-width:none!important;width:auto!important;margin:0!important;padding:20px 334px 48px 32px!important;min-height:100vh}
+html.pro.cardpage .pro-side{gap:8px}
+html.pro.cardpage .pro-side #srsCounts{display:grid!important;gap:0!important;margin:0 0 12px!important}
+html.pro.cardpage .pro-side #srsCounts::before,html.pro.cardpage .pro-side #cats::before{font-size:13px;font-weight:600;color:var(--muted);padding:4px 0}
+html.pro.cardpage .pro-side #srsCounts::before{content:"Today"}
+html.pro.cardpage .pro-side #srsCounts span{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:38px;border-bottom:1px solid var(--line);font-weight:400;color:var(--text);text-transform:capitalize}
+html.pro.cardpage .pro-side #srsCounts b{font-size:15px;margin:0}
+html.pro.cardpage .pro-side #srsCounts .n b{color:#3f8fd0}
+html.pro.cardpage .pro-side .controls{display:grid!important;gap:8px;margin:0 0 12px!important}
+html.pro.cardpage .pro-side #cats{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:2px!important;overflow:visible!important}
+html.pro.cardpage .pro-side #cats::before{content:"Chapters"}
+html.pro.cardpage .pro-side #cats .chip{display:flex!important;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:40px;box-sizing:border-box;text-align:left;white-space:normal;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important;padding:6px 10px!important}
+html.pro.cardpage .pro-side #cats .chip[aria-pressed=true]{background:var(--panel-2)!important;font-weight:600}
+html.cardpage body .stage .card .back-t{text-wrap:balance}
+html.cardpage body .stage .card>.face.back{justify-content:safe center!important;padding-bottom:36px!important}
+html.cardpage body .stage .card>.face.back .hint{display:none}
+html.pro.cardpage body .pro-side :is(#cats .chip,.controls .chip){font-weight:500!important}
+html.pro.cardpage body .pro-side #cats .chip[aria-pressed=true]{font-weight:600!important}

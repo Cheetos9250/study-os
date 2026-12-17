@@ -1,0 +1,1 @@
+- Flashcards pages have a new look: a way back to Courses, Lessons / Flashcards / Practice tabs, cards left on the card, the answer under the question, and on wide screens the counts and chapters in a side panel.

@@ -19,7 +19,10 @@ var PAGES={
 };
 var pick=PAGES[file];
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
-function root(){return $('body > .page, body > .container, html.runner body > main.wrap');}
+/* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
+var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
+if(cards)pick=function(){return ['#srsCounts','#tab-cards > .controls','#cats'].map($);};
+function root(){return $('body > .page, body > .container, html.runner body > main.wrap, html.cardpage body > main.wrap');}
 /* Practice question page (acc, eco, math with ?tab=prac): score, tools and the question numbers go in the side panel.
    The engine re-renders #qBody on every answer, so the new pieces replace the old ones each time. */
 var runner=/^(acc|eco|math)\.html$/.test(file)&&/[?&]tab=prac\b/.test(location.search)&&!/[?&]cram=1\b/.test(location.search),tools=null,FAB=['calcBtn','qnBtn','swBox'];
@@ -62,6 +65,7 @@ function off(){
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
+ if(cards)document.documentElement.classList.add('cardpage');
  if(runner){runnerStart();}else if(!pick)return;
  apply();
  if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
