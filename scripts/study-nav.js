@@ -5,16 +5,16 @@
  if(typeof document==='undefined'||document.getElementById('studyNav'))return;
  var TABS=[
   {id:'today',href:'index.html',icon:'home',label:'Home'},
-  {id:'cards',href:'study/flashcards.html',icon:'cards',label:'Flashcards'},
   {id:'practice',href:'study/practice.html',icon:'practice',label:'Practice'},
-  {id:'lessons',href:'pages/hub.html',icon:'lessons',label:'Lessons'}
+  {id:'lessons',href:'pages/hub.html',icon:'lessons',label:'Lessons'},
+  {id:'cards',href:'study/flashcards.html',icon:'cards',label:'Flashcards'}
  ];
  var MORE=[
+  {href:'pages/calendar.html',label:'Calendar',icon:'calendar'},
   {href:'pages/grades.html',label:'Grades',icon:'grades'},
   /* Stats left the menu (owner, 1 Dec 2026): Today shows the key numbers; page still opens by link */
   /* owner, 1 Dec 2026: fewer tools. Calendar moved here (exams are edited there); Formulas, Desk display,
      Share with Gemini and Feedback left the menu (pages still open by link). */
-  {href:'pages/calendar.html',label:'Calendar',icon:'calendar'},
   {href:'study/formulas.html',label:'Formulas',icon:'formula'},
   {href:'pages/archive.html',label:'Archive',icon:'archive'},
   /* Back up / Restore left the menu (owner, 1 Dec 2026): pages stay, cloud sync covers it */
@@ -153,6 +153,33 @@
  +'#studyNav .sn-find{display:none}#studyNav .sn-find kbd{margin-left:auto;font:700 11px var(--ui,inherit);border:1.5px solid currentColor;border-radius:4px;padding:0 5px;opacity:.6}'
  +'@media(min-width:900px){#studyNav .sn-xt{display:flex;align-items:center;gap:10px;min-height:40px}#studyNav .sn-xt .sn-ic{transition:transform .15s}#studyNav .sn-xt[aria-expanded="true"] .sn-ic{transform:rotate(90deg)}#studyNav:not(.sn-xopen) .sn-foot .sn-x{display:none}}'
  +'@media(min-width:900px){#studyNav .sn-find{display:flex;margin:0 0 10px;padding:0 12px;min-height:42px;border:2px solid var(--sn-line)!important;border-radius:6px;color:var(--sn-mute);font-size:14px;font-weight:700}#studyNav .sn-find:hover{color:var(--sn-fg);background:var(--sn-hi)}#studyNav .sn-foot .sn-find-m{display:none}html.sn-collapsed #studyNav .sn-find{display:none}}'
+ /* Sidebar look (owner approved the prototype, 18 Dec 2026): flat panel, hairline, grey current item,
+    Workspace group under the main tabs, Account and theme at the bottom. Colours come from study-bento.css. */
+ +'@media(min-width:900px){'
+ +' html:root:root:root #studyNav{--sn-bg:var(--panel);--sn-fg:var(--text);--sn-mute:var(--text);--sn-line:var(--line);--sn-hi:var(--panel-2);--sn-pill:var(--panel-2);--sn-pill-ink:var(--text);font-family:var(--ui)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav{border-right:1px solid var(--line)!important}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav::before,html:root:root:root:not(.sn-collapsed) #studyNav::after{border-right:1px solid var(--line)!important}'
+ +' html:not(.sn-collapsed) #studyNav .sn-brand{display:flex!important;align-items:center;gap:10px;font:600 16px var(--ui,system-ui);padding:0 0 0 8px;margin:0 48px 14px 0;min-height:44px!important}'
+ +' html:not(.sn-collapsed) #studyNav .sn-brand b{color:inherit;font-weight:600;margin:0}'
+ +' html:not(.sn-collapsed) #studyNav .sn-brand .sn-bt{margin-right:-6px}'
+ +' #studyNav .sn-brand .sn-logo{width:28px;height:28px;border-radius:7px;flex:none}'
+ +' html:not(.sn-collapsed) #studyNav .sn-fold{width:36px;background:transparent;border-radius:6px;color:var(--muted)}'
+ +' html:not(.sn-collapsed) #studyNav .sn-find{display:none}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav :is(.sn-tab,.sn-foot a){border-radius:8px!important;font-size:15px;font-weight:500;color:var(--text);gap:10px;border:0!important}'
+ +' html:not(.sn-collapsed) #studyNav :is(.sn-tab,.sn-foot a) .sn-ic{width:20px;height:20px;color:var(--muted)}'
+ +' html:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"] .sn-ic,html:not(.sn-collapsed) #studyNav .sn-foot a[aria-current="page"] .sn-ic{color:var(--text)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav .sn-foot a[aria-current="page"]{background:var(--panel-2)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav .sn-foot{margin-top:clamp(4px,1.5dvh,16px);border-top:0!important;padding:0;gap:0}'
+ +' html:not(.sn-collapsed) #studyNav .sn-foot::before{content:"WORKSPACE";display:block;padding:0 12px 4px;font:600 11px var(--ui,system-ui);letter-spacing:.08em;color:var(--muted)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav .sn-foot .sn-theme{position:absolute;right:12px;bottom:max(8px,env(safe-area-inset-bottom));width:44px;min-height:44px;padding:0;justify-content:center;color:var(--muted);border-radius:8px}'
+ +' html:not(.sn-collapsed) #studyNav .sn-foot .sn-theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+ +' html:root:root:root:not(.sn-collapsed) #studyAcct{left:12px;top:auto;bottom:max(8px,env(safe-area-inset-bottom));width:148px;height:44px;border-radius:8px;border:0!important;background:transparent;box-shadow:none;display:flex;align-items:center;gap:10px;padding:0 8px;justify-content:flex-start;color:var(--text)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyAcct:hover{background:var(--panel-2)}'
+ +' html:not(.sn-collapsed) #studyAcct::after{content:"Account";font:500 15px var(--ui,system-ui)}'
+ +' html:not(.sn-collapsed) #studyAcct img,html:not(.sn-collapsed) #studyAcct b,html:not(.sn-collapsed) #studyAcct svg{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px}'
+ +' html:not(.sn-collapsed) #studyAcct svg{box-sizing:border-box;padding:4px;background:var(--panel-2)}'
+ +' html:root:root:root:not(.sn-collapsed) #studyNav .sn-tabs{margin-top:0}'
+ +'}'
  +'@media print{#studyNav{display:none}html.sn-on body{padding:0!important}}';
  /* Red popup when a Pomodoro ends (Today calls it, other pages call it from the nav countdown). */
  function timesUp(mins){
@@ -202,13 +229,13 @@
   if(course&&typeof URLSearchParams==='function'&&new URLSearchParams(location.search).get('sync')==='1')document.documentElement.classList.add('show-sync');
   var st=document.createElement('style');st.id='studyNavCss';st.textContent=css+SHEETCSS;document.head.appendChild(st);
   var nav=document.createElement('nav');nav.id='studyNav';nav.setAttribute('aria-label','Main');
-  var h='<a class="sn-brand" href="index.html" aria-label="Study OS home"><span class="sn-bt">Study</span><b>OS</b></a><button type="button" class="sn-fold" aria-pressed="false"></button><button type="button" class="sn-find" aria-label="Search (press /)">'+svg('search')+'<span>Search</span><kbd>/</kbd></button><div class="sn-tabs">';
+  var h='<a class="sn-brand" href="index.html" aria-label="Study OS home"><img class="sn-logo" src="assets/favicon.svg" alt=""><span class="sn-bt">Study</span><b>OS</b></a><button type="button" class="sn-fold" aria-pressed="false"></button><button type="button" class="sn-find" aria-label="Search (press /)">'+svg('search')+'<span>Search</span><kbd>/</kbd></button><div class="sn-tabs">';
   var FOCUS=!!(window.StudyTheme&&window.StudyTheme.focus&&window.StudyTheme.focus());
   TABS.forEach(function(t){if(FOCUS&&t.id==='cards'&&active!=='cards')return;h+='<a class="sn-tab" data-sn="'+t.id+'" href="'+t.href+'"'+(t.id===active?' aria-current="page"':'')+' title="'+esc(t.label)+'">'+svg(t.icon)+'<span>'+esc(t.label)+'</span></a>';});
   h+='<button type="button" class="sn-more" aria-expanded="false" aria-controls="snFoot">'+svg('more')+'<span>More</span></button></div>';
   h+='<div class="sn-foot" id="snFoot"><button type="button" class="sn-find-m">'+svg('search')+'<span>Search</span></button><button type="button" class="sn-theme"></button>'+((course||window.StudyCloud)?'<button type="button" class="sn-sync">'+svg('sync')+'<span>Cloud sync</span></button>':'');
   /* More tools toggle removed (owner, 1 Dec 2026): Grades and Calendar show directly */
-  MORE.forEach(function(m){h+='<a href="'+m.href+'" title="'+esc(m.label)+'">'+svg(m.icon)+'<span>'+esc(m.label)+'</span></a>';});
+  MORE.forEach(function(m){h+='<a href="'+m.href+'"'+(m.href.split('/').pop()===file?' aria-current="page"':'')+' title="'+esc(m.label)+'">'+svg(m.icon)+'<span>'+esc(m.label)+'</span></a>';});
   h+='</div>';
   nav.innerHTML=h;document.body.appendChild(nav);/* web fonts dropped (1 Dec 2026): Bento uses the device's own font */document.documentElement.classList.add('sn-on');
   var xt=nav.querySelector('.sn-xt');

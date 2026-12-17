@@ -1,30 +1,30 @@
 ---
 name: Study OS
-description: A calm Bento study dashboard in pastel white, with one pink accent, in light and dark.
+description: A quiet study app with Raycast colours, Linear-sharp corners and one coral accent, in light and dark.
 colors:
-  ground: "#ffffff"
-  tile: "#f5f7fb"
-  tile-2: "#eaeef6"
+  ground: "#f6f6f7"
+  tile: "#ffffff"
+  tile-2: "#ececef"
   text: "#1c1f2b"
   muted: "#6b7084"
   line: "#e3e8f1"
   line-soft: "#eceff5"
   line-strong: "#d5dbe7"
-  accent-pink: "#d6246e"
-  accent-pink-text: "#c0267a"
-  accent-pink-soft: "#fde4f0"
+  accent: "#d93a40"
+  accent-text: "#c12f35"
+  accent-soft: "#fde8e8"
   blue: "#3b82f6"
   blue-soft: "#e0efff"
   link: "#2f6fd6"
   focus: "#3b82f6"
-  night-ground: "#0f1117"
-  night-tile: "#181b24"
-  night-tile-2: "#212532"
+  night-ground: "#101012"
+  night-tile: "#1a1a1e"
+  night-tile-2: "#27272d"
   night-text: "#eef0f6"
   night-muted: "#a1a6b8"
   night-line: "#272b38"
-  night-accent-pink: "#f9a8d4"
-  night-accent-pink-soft: "#3a1d2e"
+  night-accent: "#ff6363"
+  night-accent-soft: "#33191b"
   night-blue: "#93c5fd"
   night-blue-soft: "#1b2a40"
 typography:
@@ -48,8 +48,8 @@ typography:
     fontWeight: 700
     letterSpacing: "-0.02em"
 rounded:
-  tile: "22px"
-  control: "12px"
+  tile: "8px"
+  control: "6px"
   pill: "99px"
 spacing:
   gap: "12px"
@@ -64,11 +64,11 @@ components:
     rounded: "{rounded.tile}"
     padding: "{spacing.tile-pad}"
   tile-hero:
-    background: "linear-gradient(140deg, {colors.blue-soft}, {colors.accent-pink-soft})"
+    background: "linear-gradient(140deg, {colors.blue-soft}, {colors.accent-soft})"
     rounded: "{rounded.tile}"
     padding: "{spacing.hero-pad}"
   button-main:
-    backgroundColor: "{colors.accent-pink}"
+    backgroundColor: "{colors.accent}"
     textColor: "#ffffff"
     rounded: "{rounded.pill}"
     height: "44px"
@@ -83,7 +83,7 @@ components:
 
 # Design System: Study OS
 
-Updated 1 Dec 2026. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
+Updated 18 Dec 2026. **The owner approved a new look on 18 Dec 2026: Raycast colours (matte ground, coral accent), 6-8px corners, hairlines, no gradients, and a flat sidebar with a Workspace group. Where a line below still says Bento, pink or 22px, this paragraph wins.** The file is still called `study-bento.css`. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
 
 History: Study OS used an "ink manga" look (until 22 Nov 2026) and then an "e-ink desk display" look (22 Nov – 30 Nov 2026). On 1 Dec 2026 the owner chose "D · Bento pastel white" (#285, #286) and then asked for it to be as clean as possible (#287–#293). The old ink/e-ink rules in this file are gone; git history has them.
 
@@ -96,7 +96,7 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 - White ground, soft blue-grey tiles, 22px corners, 1px hairlines (`--line`). No shadows (the clean pass removes them everywhere).
 - Language OS has its own layout on the same tokens (owner, 10 Dec 2026: "same style, not the same layout").
 - **Language OS uses a blue accent** instead (owner, 10 Dec 2026), set at the top of `language-os/wordnest-bento.css`.
-- **One pink accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use soft blue (`--blue-soft`).
+- **One coral accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use neutral grey (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
 - Light and dark: dark follows the system unless the theme menu sets `data-theme`. Theme choices are Auto / Dark / Light. **Warm paper was removed** (#293): a saved `warm` reads as Auto (`scripts/study-theme.js`).
 - No cover image, no subject covers, no mascot, no keyboard hints, no hatching or halftone (#287, #288, #290). Saved cover/card images stay in storage; they are only hidden.
@@ -111,15 +111,15 @@ Tokens are CSS custom properties on `:root` in `study-bento.css`; the frontmatte
 | `--panel`, `--panel-2` | tiles; recessed areas and empty bars |
 | `--text`, `--muted` | text; labels and secondary text |
 | `--line`, `--line-strong` | hairlines; chart axes |
-| `--a10`, `--acc`, `--acc-t`, `--acc-soft` | pink main action; pink text on white (bold/large only); soft pink fill |
+| `--a10`, `--acc`, `--acc-t`, `--acc-soft` | coral main action; coral text; soft coral fill |
 | `--blue`, `--blue-soft` | second tone; selected states |
-| `--hero-g` | blue → pink gradient for the Today hero tile |
+| `--hero-g` | flat panel colour for the Today hero tile |
 | `--focus` | 3px focus outline |
 
 Rules:
 - Pink is for one main action per screen, progress and the "next" number. Do not use it for decoration.
 - Do not hard-code colours in page CSS; use the tokens so dark mode works.
-- `--acc-t` (darker pink) is the only pink allowed as text on white.
+- `--acc-t` (darker coral) is the only coral allowed as text on light backgrounds.
 
 ## Typography
 
@@ -142,10 +142,10 @@ Rules:
 
 ## Components
 
-- **Main button**: pink pill, 44px tall (`.bt-go`, `.primary`, `#qnext`).
+- **Main button**: coral, 6px corners, 44px tall (`.bt-go`, `.primary`, `#qnext`).
 - **Other buttons**: 1px hairline, 12px corners, bold label; selected = soft blue fill.
 - **Tiles** (`.sb`, `.box`, `.subj`, `.exam`, `.pomo`, `.card`): `--panel` fill, 22px corners, no shadow.
-- **Navigation** (`scripts/study-nav.js`): white sidebar with a hairline on the right; bottom tab bar on narrow screens. Tabs: Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Stats, Back up/Restore, AI tutor and other tools left the menu on 1 Dec 2026; their pages still open by link.
+- **Navigation** (`scripts/study-nav.js`): flat sidebar with a hairline on the right; bottom tab bar on narrow screens. Tabs: Home, Practice, Lessons, Flashcards; Workspace (More on phones): Grades, Calendar, Formulas, Archive. Stats, Back up/Restore, AI tutor and other tools left the menu on 1 Dec 2026; their pages still open by link.
 - **Flashcard and quiz cards**: 1px line, 22px corners.
 - **Motion** (17 Dec 2026, block "Motion" at the end of `study-bento.css`): buttons and tiles sink on press and spring back, Today tiles pop in and the goal ring fills, flashcards deal in and flip with a spring, a right answer pops and a wrong one shakes, dialogs rise in. No entrance animations on lists that re-render with `innerHTML` (they would replay on every sync). All of it is off under `prefers-reduced-motion`.
 
@@ -163,7 +163,7 @@ These are hidden with CSS or removed from the menu; the data and pages stay:
 
 Do:
 - Use the tokens; check light and dark.
-- Keep one main (pink) action per screen.
+- Keep one main (coral) action per screen.
 - Hide before you add. Use plain words.
 - Keep tap targets at least 44px on touch screens.
 
