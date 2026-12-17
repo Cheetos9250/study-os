@@ -660,7 +660,9 @@ function renderPracticeGoal(){
 }
 function renderAll(){settings=T.loadSettings(read(T.SETTINGS_KEY));renderBackupNudge();renderContinue();renderPracticeGoal();renderWordGoal();renderChips();renderClasses();renderPlan();renderExams();renderTasks();renderSubjects();updateToday();}
 /* Today · N counts the rows of the one list the page shows (classes, plan, tasks due) */
-function updateToday(){const n=document.querySelectorAll('#classes a.cls,#planBox li:not(.done),#tasks .row:not(.done)').length;$('#todayH').textContent=n?'Today · '+n:'Today';}
+function updateToday(){const n=document.querySelectorAll('#classes a.cls,#planBox li:not(.done),#tasks .row:not(.done)').length;$('#todayH').textContent=n?'Today · '+n:'Today';const sd=document.querySelector('.show-done');if(sd)sd.style.display=(st.tasks.some(t=>t.done)||$('#fDone').checked)?'':'none';}
+/* a plan row opens its main action, like the mock rows (the action itself stays for keyboards) */
+$('#planBox').addEventListener('click',e=>{if(e.target.closest('a,input,button,label'))return;const a=e.target.closest('li')&&e.target.closest('li').querySelector('.acts a.main');if(a)location.href=a.href;});
 renderAll();
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{loadFailed++;}))).then(()=>{compute();renderAll();});
 Promise.all(T.LANGS.map(l=>fetch(l.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{langData[l.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{compute();renderSubjects();});
