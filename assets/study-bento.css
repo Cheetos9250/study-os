@@ -739,3 +739,17 @@ body:has(#examsH) #continue .ct .q,body:has(#examsH) #continue .ct .k,body:has(#
 body:has(#examsH) section[aria-label="Tasks"]{position:relative}
 body:has(#examsH) .show-done{top:auto!important;bottom:0}
 body:has(#examsH) html.pro .pmeta,html.pro body:has(#examsH) .pomo .pmeta{display:none!important}
+/* ---- Home rows exactly like the mock (owner, 18 Dec 2026) ---- */
+html.pro body:has(#examsH) .pro-side .pomo .pmeta{display:none!important}
+body:has(#examsH) #planBox li p{display:none!important}
+body:has(#examsH) #planBox li .acts a:not(.main){display:none!important}
+body:has(#examsH) #planBox li .acts a{min-height:32px!important;padding:0 10px!important;font-size:12px!important;border:0!important;background:none!important;color:var(--muted)!important;box-shadow:none!important}
+body:has(#examsH) #planBox li h3{display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:14px!important;font-weight:400!important}
+body:has(#examsH) #planBox li h3 .tag{order:2;font-size:11px!important;font-weight:400!important;padding:1px 7px!important;border:1px solid var(--line)!important;border-radius:4px!important;background:none!important;color:var(--muted)!important;box-shadow:none!important}
+body:has(#examsH) #planBox li{align-items:center!important;min-height:52px}
+body:has(#examsH) #classes .cls{align-items:center;min-height:52px;gap:14px}
+body:has(#examsH) #classes .cls .jersey{display:none!important}
+body:has(#examsH) #classes .cls::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--muted);margin:0 11px 0 12px}
+body:has(#examsH) #classes .cls > span:not(.jersey){display:none!important}
+body:has(#examsH) #classes .cls b{order:3;margin-left:auto;font-weight:400!important;font-size:12px!important;color:var(--muted)}
+body:has(#examsH) #classes .cls{font-size:14px!important;font-weight:400!important}
