@@ -30,7 +30,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 
 ## Design principle (owner, 1 Dec 2026, every app)
 
-Easy to use, clean, easy on the eyes, friendly. Bento pastel-white look (`assets/study-bento.css`): white ground, soft tiles, 22px corners, hairlines, the device font, one pink accent; light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
+Easy to use, clean, easy on the eyes, friendly. Look (owner approved, 18 Dec 2026): Raycast colours with Linear-sharp corners in `assets/study-bento.css`: matte ground, hairlines, 6-8px corners, the device font, one coral accent for the main action; light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
 
 ## Work queue
 
@@ -61,9 +61,9 @@ assets/ scripts/ data/ language-os/ tests/ workers/ experiments/ docs/ changelog
 Read the matching section of **`docs/agents-reference.md`** before you change a page, a storage key or sync. It has the full page table, every localStorage key, the sync/Worker status and the open items.
 
 - Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `eng` `zh` `excel` `je-drill` `cycle` `accounting-textbook` (redirect) (.html) · `language-os/` Language OS (was WordNest; the folder moved from `vocabloom/` on 10 Dec 2026, `vocabloom/index.html` only redirects; storage keys keep the `vocabloom` name on purpose, never rename them).
-- Menu (1 Dec 2026): Today, Flashcards, Practice, Lessons; More: Grades, Calendar, Formulas, Archive. Other pages open by link only.
+- Menu (18 Dec 2026): Home, Practice, Lessons, Flashcards; Workspace (More on phones): Calendar, Grades, Formulas, Archive. Other pages open by link only.
 - Course pages `subjects/acc|eco|math|eng|zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
-- Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (Bento look, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).
+- Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (site theme, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).
 - Every localStorage key that holds progress is in `scripts/study-progress-backup.js` `KEYS` (rule 2). Key list with meanings: `docs/agents-reference.md`.
 - Workers (`workers/`, `experiments/prod-progress-cas/`) are live services: deploy only through their workflows and only after the owner says yes (rule 5).
 - Notion is retired (15 Nov 2026): do not re-add Notion loading.
