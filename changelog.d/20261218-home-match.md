@@ -1,0 +1,1 @@
+- Home: one-line Continue row, no separate Tasks heading, timer without the subject and sound pickers.
