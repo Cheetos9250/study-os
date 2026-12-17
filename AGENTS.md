@@ -71,7 +71,7 @@ Read the matching section of **`docs/agents-reference.md`** before you change a 
 ## Tests
 
 ```
-node --test tests/*.test.cjs language-os/tests/*.test.cjs   # main suite (~310 tests)
+node --test tests/*.test.cjs language-os/tests/*.test.cjs   # main suite (~800 tests)
 node tests/study-basic-browser.cjs                        # Playwright, Chromium + WebKit (CI)
 node tests/study-course-storage-browser.cjs
 node tests/auto-sync-browser.cjs
