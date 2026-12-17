@@ -1,0 +1,1 @@
+- New look, step 3: the practice question page. Score, calculator, notes, timer, scratchpad and the question numbers are in the right panel; answers show ✓ Correct and ✕ Your answer. Keys A–D answer, ← → move between questions.

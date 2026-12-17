@@ -19,26 +19,50 @@ var PAGES={
 };
 var pick=PAGES[file];
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
-function root(){return $('body > .page, body > .container');}
+function root(){return $('body > .page, body > .container, html.runner body > main.wrap');}
+/* Practice question page (acc, eco, math with ?tab=prac): score, tools and the question numbers go in the side panel.
+   The engine re-renders #qBody on every answer, so the new pieces replace the old ones each time. */
+var runner=/^(acc|eco|math)\.html$/.test(file)&&/[?&]tab=prac\b/.test(location.search)&&!/[?&]cram=1\b/.test(location.search),tools=null,FAB=['calcBtn','qnBtn','swBox'];
+function runnerOn(){
+ var box=document.getElementById('qBody');
+ if(!tools){tools=document.createElement('div');tools.className='pro-tools';}
+ function take(sel,into){var fresh=box.querySelector(sel);if(!fresh)return;
+  [].forEach.call(side.querySelectorAll(sel),function(o){o.remove();});(into||side).appendChild(fresh);}
+ if(box.querySelector('.score'))[].forEach.call(side.querySelectorAll('.score,.cells,#qscr'),function(o){o.remove();});
+ take('.score');
+ if(tools.parentNode!==side)side.appendChild(tools);
+ take('#qscr',tools);
+ FAB.forEach(function(id){var b=document.getElementById(id);if(b&&b.parentNode!==tools)tools.appendChild(b);});
+ take('.cells');
+ var sc=side.querySelector('.score');if(sc&&side.firstChild!==sc)side.insertBefore(sc,side.firstChild);
+}
+function runnerOff(){
+ var box=document.getElementById('qBody');if(!side||!box)return;
+ var sc=side.querySelector('.score'),ce=side.querySelector('.cells'),sb=side.querySelector('#qscr'),nx=box.querySelector('#qnext');
+ if(sc)box.insertBefore(sc,box.firstChild);if(ce)box.appendChild(ce);if(sb&&nx)nx.parentNode.insertBefore(sb,nx);
+ FAB.forEach(function(id){var b=document.getElementById(id);if(b)document.body.appendChild(b);});
+}
 function on(){
- var r=root();if(!r)return;
+ var r=root();if(!r||(runner&&!document.getElementById('qBody')))return;
  if(!side){side=document.createElement('aside');side.className='pro-side';side.setAttribute('aria-label','Side panel');}
  if(!side.parentNode){r.appendChild(side);document.documentElement.classList.add('pro');
   if(file==='archive.html'&&!side.firstChild){var h=document.createElement('h2');h.textContent='Data and backup';side.appendChild(h);
    side.appendChild(link('pages/progress-backup.html','Back up Study OS data'));side.appendChild(link('pages/stats.html','All-time stats'));}
   if(file==='formulas.html'&&!detail){detail=document.createElement('div');detail.className='pro-detail';detail.setAttribute('aria-live','polite');detail.textContent='Tap a formula to see it here.';}
  }
+ if(runner){runnerOn();return;}
  pick().forEach(function(e){if(!e||side.contains(e))return;
   var mark=document.createComment('pro');e.parentNode.insertBefore(mark,e);moved.push([e,mark]);side.appendChild(e);});
  if(detail&&!side.contains(detail))side.appendChild(detail);
 }
 function off(){
+ if(runner)runnerOff();
  moved.forEach(function(m){if(m[1].parentNode){m[1].parentNode.insertBefore(m[0],m[1]);m[1].remove();}});moved=[];
  if(side)side.remove();document.documentElement.classList.remove('pro');
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
- if(!pick)return;
+ if(runner){runnerStart();}else if(!pick)return;
  apply();
  if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);
  /* some parts are built by later scripts (Today's tiles): pick them up when they appear */
@@ -52,6 +76,27 @@ function start(){
   detail.textContent='';
   var h=document.createElement('h3');h.textContent=s.textContent;detail.appendChild(h);
   var pre=s.parentNode.querySelector('pre');if(pre)detail.appendChild(pre.cloneNode(true));
+ });
+}
+function runnerStart(){
+ document.documentElement.classList.add('runner');
+ var h=$('main.wrap > header');
+ if(h&&!h.querySelector('.pro-back')){var a=link('study/practice.html','← Practice');a.className='pro-back';h.insertBefore(a,h.firstChild);}
+ /* the calculator and notes buttons are created on <body> by their own scripts */
+ new MutationObserver(function(){if(mq.matches&&side&&side.parentNode)FAB.forEach(function(id){var b=document.getElementById(id);if(b&&b.parentNode===document.body)tools.appendChild(b);});}).observe(document.body,{childList:true});
+ /* keys: A-D answer, left/right arrows move between questions */
+ document.addEventListener('keydown',function(e){
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  var calc=document.getElementById('calc');
+  /* only when nothing else has focus or is open: a stray A must never record an answer */
+  if(t&&t!==document.body&&t!==document.documentElement&&!(t.closest&&t.closest('#qBody .qcard')))return;
+  if((calc&&!calc.hidden)||document.documentElement.classList.contains('qn-open')||$('dialog[open],#snSheet,#snAlert'))return;
+  var b=null,i='abcd'.indexOf(String(e.key).toLowerCase());
+  if(e.key==='ArrowRight')b=document.getElementById('qnext');
+  else if(e.key==='ArrowLeft')b=document.getElementById('qprev');
+  else if(i>=0&&e.key.length===1)b=document.querySelectorAll('#qBody .qcard .opts .opt')[i];
+  if(b&&!b.disabled){e.preventDefault();b.click();}
  });
 }
 window.StudyPro={apply:apply};

@@ -273,7 +273,7 @@ function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):nu
 const CRAM=/[?&]cram=1\b/.test(location.search);
 /* "Report a problem" (28 Nov 2026): every answered question links to pages/feedback.html with its id and text filled in,
    so a wrong answer key or explanation (e.g. in Drive inbox questions) can be sent as a GitHub issue. Sends nothing by itself. */
-function reportLink(q){ const m='Problem with a '+D.key+' question\nQuestion id: '+q.id+' (chapter '+q.cat+')\n'+String(q.q||'').replace(/\*\*/g,'').slice(0,400)+'\n\nWhat is wrong: '; return '<a class="report" style="display:inline-flex;align-items:center;min-height:44px;font-size:.85em;opacity:.8;color:inherit" href="pages/feedback.html?from='+encodeURIComponent(D.key+'-prac')+'&msg='+encodeURIComponent(m)+'">Report a problem with this question</a>'; }
+function reportLink(q){ const m='Problem with a '+D.key+' question\nQuestion id: '+q.id+' (chapter '+q.cat+')\n'+String(q.q||'').replace(/\*\*/g,'').slice(0,400)+'\n\nWhat is wrong: '; return '<a class="report" style="display:inline-flex;align-items:center;min-height:44px;font-size:.85em;opacity:.8;color:inherit" href="pages/feedback.html?from='+encodeURIComponent(D.key+'-prac')+'&msg='+encodeURIComponent(m)+'" aria-label="Report a problem with this question">Report issue</a>'; }
 function cramList(){
   const rv=store.rv||{};
   return QS.filter(q=>!q.open&&!q.gen&&(!qcats.size||qcats.has(q.cat))&&store.ans[q.id]!==undefined&&(store.ans[q.id]!==q.right||(Array.isArray(rv[q.id])&&rv[q.id][0]===0)))
