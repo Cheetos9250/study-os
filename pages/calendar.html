@@ -152,13 +152,13 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 </section>
 </details>
 <button type="button" class="go" id="addClassTop">+ Add class</button>
-<h2 id="exH">Exams</h2>
+<h2 id="exH">Exams <button type="button" class="plus" id="exPlus" aria-label="Add exam">+</button></h2>
 <section class="box" id="exBox" aria-label="Exam schedule">
  <div id="examList"></div>
  <div class="btns" style="margin-top:12px"><button type="button" class="add" id="addExam">+ Add exam</button><button type="button" class="add" id="pasteExams">Import from link</button><button type="button" class="add" id="icsExams">Add to iPad Calendar</button><button type="button" class="add" id="resetExams" style="color:var(--red)">Reset</button></div>
  <p class="status" id="saveStatus" role="status"></p>
 </section>
-<h2 id="dueH">Tasks due</h2>
+<h2 id="dueH">Tasks due <a class="plus" href="index.html#tTitle" aria-label="Add task on Home">+</a></h2>
 <section class="box" id="dueBox" aria-label="Tasks due"></section>
 </main>
 </div>
@@ -303,11 +303,11 @@ function renderWk(){
  const t0=Date.parse(today+'T00:00:00Z'),mon=t0-((new Date(t0).getUTCDay()+6)%7)*864e5+wkOff*6048e5;
  const days=[0,1,2,3,4,5,6].map(i=>isoUTC(new Date(mon+i*864e5)));
  const min=t=>+t.slice(0,2)*60+ +t.slice(3,5),cls=days.map(d=>T.classesOn(settings.timetable,d).filter(x=>!x.skip));
- const all=cls.flat(),h0=Math.min(8,...all.map(x=>Math.floor(min(x.start)/60))),h1=Math.max(17,...all.map(x=>Math.ceil(min(x.end)/60))),H=44;
- let h='<div class="wk-top"><b>'+shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y+'</b><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button></span></div><div class="wk-grid"><i></i>';
+ const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),h1=Math.max(17,...all.map(x=>Math.ceil(min(x.end)/60))),H=60,nowM=new Date().getHours()*60+new Date().getMinutes(),mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
+ let h='<div class="wk-top"><b>'+title+'</b><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button></span></div><div class="wk-grid"><i></i>';
  days.forEach((d,i)=>{h+='<div class="wk-h'+(d===today?' on':'')+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'<b>'+parts(d).d+'</b>'+itemsOn(d).filter(x=>x.k==='e'||x.k==='t').map(x=>'<small class="k-'+x.k+'" title="'+esc(x.text)+'">'+esc(x.text)+'</small>').join('')+'</div>';});
  h+='<div class="wk-ax" style="height:'+(h1-h0)*H+'px">'+Array.from({length:h1-h0},(_,i)=>'<i style="top:'+i*H+'px">'+String(h0+i).padStart(2,'0')+':00</i>').join('')+'</div>';
- cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="height:'+(h1-h0)*H+'px">'+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" style="top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
+ cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" style="top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
  $('#wk').innerHTML=h+'</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#calViews [data-view],#wk [data-view]');if(b){view=b.dataset.view;renderWk();}});
@@ -317,6 +317,7 @@ function renderDue(){
   .concat(classroomTasks().filter(t=>t.due).slice(0,2).map(t=>({title:t.title,date:t.due.slice(0,10)})));
  $('#dueBox').innerHTML=list.length?list.map(t=>'<div class="due-row"><span>'+esc(t.title)+'</span><small>'+(t.date===today?'Today':shortDay(t.date))+'</small></div>').join(''):'<p class="empty" style="padding:4px 0">Nothing due.</p>';
 }
+$('#exPlus').onclick=()=>$('#addExam').click();
 $('#addClassTop').onclick=()=>{$('#ttDet').open=true;$('#addClass').click();};
 function render(){renderDue();$('#ttDet').hidden=$('#addClassTop').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
 render();
