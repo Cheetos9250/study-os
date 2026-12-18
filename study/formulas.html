@@ -59,7 +59,7 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </main>
 </div>
 <script src="scripts/study-formula-calc.js?v=1"></script>
-<script src="scripts/study-nav.js?v=23"></script>
+<script src="scripts/study-nav.js?v=24"></script>
 <script>
 (function(){
 'use strict';
@@ -74,7 +74,9 @@ window.fxExtras=function(d){
   P.vars.forEach(function(v){var l=el('label',null,v),i=el('input');i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label',v);ins[v]=i;l.appendChild(i);c.appendChild(l);});
   var res=el('div','res'),lab=el('span',null,P.label),num=el('b',null,'–');res.appendChild(lab);res.appendChild(num);c.appendChild(res);
   function upd(){var vals={},all=true;P.vars.forEach(function(v){var t=ins[v].value.replace(/,/g,'').trim(),n=t===''?NaN:Number(t);if(!isFinite(n))all=false;vals[v]=n;});
-   var r=all?Calc.evaluate(P,vals):NaN;num.textContent=isFinite(r)?String(Math.round(r*10000)/10000):'–';}
+   var r=all?Calc.evaluate(P,vals):NaN;num.textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4}):'–';}
+  /* 40000 reads as 40,000 once you leave the field */
+  c.addEventListener('focusout',function(e){var i=e.target,t=i.value.replace(/,/g,'').trim();if(i.tagName==='INPUT'&&t!==''&&isFinite(Number(t))){var d=t.split('.');i.value=Number(d[0]).toLocaleString('en-US')+(d.length>1?'.'+d[1]:'');}});
   c.addEventListener('input',upd);box.appendChild(c);}
  if(d.dataset.id){var b=el('button','del','Delete this formula');b.type='button';b.onclick=function(){if(!confirm('Delete this formula?'))return;var m=load();m[course]=(m[course]||[]).filter(function(i){return i.id!==d.dataset.id;});if(save(m)){render();var dt=document.querySelector('.pro-detail');if(dt)dt.textContent='Tap a formula to see it here.';}};box.appendChild(b);}
  return box.childNodes.length?box:null;};

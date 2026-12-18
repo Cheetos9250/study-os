@@ -287,8 +287,8 @@
   [].forEach.call(nav.querySelectorAll('.sn-find,.sn-find-m'),function(b){b.onclick=function(){nav.classList.remove('sn-open');openSearch();};});
   /* Account button top left, like GitHub (owner, 3 Dec 2026): Google picture or first letter; opens the account sheet
      (sign out, approve a computer). The old Cloud sync menu item is hidden. */
-  (function(){
-   if(!window.StudyCloud&&!course)return;
+  function snAcct(){
+   if(document.getElementById('studyAcct')||(!window.StudyCloud&&!course))return;
    var cs=document.createElement('style');cs.textContent='#studyNav .sn-sync{display:none!important}'
     +'#studyAcct{position:fixed;z-index:91;top:calc(env(safe-area-inset-top) + 12px);left:16px;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(128,128,128,.25);background:var(--panel,#f5f7fb);color:var(--text,#1c1f2b);display:grid;place-items:center;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}'
     +'#studyAcct img{width:100%;height:100%;object-fit:cover}#studyAcct b{font:700 17px var(--ui,system-ui)}#studyAcct svg{width:22px;height:22px}'
@@ -322,7 +322,9 @@
    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
    document.body.appendChild(ab);face();setTimeout(face,1500);
    if(window.StudyCloud&&StudyCloud.onStatus)StudyCloud.onStatus(face);
-  })();
+  }
+  /* pages that only load study-cloud.js for its pop-ups (Formulas, Stats…) get the Account button once it has loaded */
+  window.StudyNavAcct=snAcct;snAcct();
   var sy=nav.querySelector('.sn-sync');
   if(sy)sy.onclick=function(){if(!course&&window.StudyCloud){nav.classList.remove('sn-open');window.StudyCloud.open();return;}var on=document.documentElement.classList.toggle('show-sync');nav.classList.remove('sn-open');var bar=document.querySelector('.cloud-sync-bar');if(on&&bar&&bar.scrollIntoView)bar.scrollIntoView({block:'center'});};
   var fo=nav.querySelector('.sn-focus');if(fo)fo.onclick=function(){window.StudyTheme.setFocus(!window.StudyTheme.focus());location.reload();};
@@ -368,7 +370,7 @@
  if(!window.StudyUsage){var us=document.createElement('script');us.src=navSrc?new URL('study-usage.js?v=3',navSrc).href:'scripts/study-usage.js?v=1';document.head.appendChild(us);}
  /* Storage-full warning (scripts/study-storage.js): measures saved-data size only, reads no study data. */
  /* sign-in popups on every page (owner, 30 Nov 2026): pages without sync load study-cloud.js for its popups only */
- if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=17',navSrc).href:'scripts/study-cloud.js?v=17';document.head.appendChild(cl);}
+ if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=17',navSrc).href:'scripts/study-cloud.js?v=17';cl.onload=function(){if(window.StudyNavAcct)window.StudyNavAcct();};document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  /* Two-pane layout on wide screens (scripts/study-pro.js): moves page parts into a side panel, stores nothing. */
  if(!window.StudyPro){var pr=document.createElement('script');pr.src=navSrc?new URL('study-pro.js?v=10',navSrc).href:'scripts/study-pro.js?v=10';document.head.appendChild(pr);}
