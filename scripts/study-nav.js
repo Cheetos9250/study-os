@@ -237,7 +237,15 @@
   /* More tools toggle removed (owner, 1 Dec 2026): Grades and Calendar show directly */
   MORE.forEach(function(m){h+='<a href="'+m.href+'"'+(m.href.split('/').pop()===file?' aria-current="page"':'')+' title="'+esc(m.label)+'">'+svg(m.icon)+'<span>'+esc(m.label)+'</span></a>';});
   h+='</div>';
-  nav.innerHTML=h;document.body.appendChild(nav);/* web fonts dropped (1 Dec 2026): Bento uses the device's own font */document.documentElement.classList.add('sn-on');
+  nav.innerHTML=h;document.body.appendChild(nav);
+  /* app switcher (owner, 18 Dec 2026): on a wide screen the Study OS name opens a small menu with the other app in this site */
+  (function(){var br=nav.querySelector('.sn-brand');if(!br)return;var m=document.createElement('div');m.className='sn-swm';m.setAttribute('role','menu');m.hidden=true;
+   m.innerHTML='<a role="menuitem" href="index.html" aria-current="true">Study OS</a><a role="menuitem" href="language-os/">Language OS</a>';nav.appendChild(m);
+   br.setAttribute('aria-haspopup','menu');br.setAttribute('aria-expanded','false');
+   function close(){m.hidden=true;br.setAttribute('aria-expanded','false');}
+   br.addEventListener('click',function(e){if(!matchMedia('(min-width:900px)').matches||document.documentElement.classList.contains('sn-collapsed'))return;e.preventDefault();m.hidden=!m.hidden;br.setAttribute('aria-expanded',String(!m.hidden));if(!m.hidden)m.querySelector('a').focus();});
+   document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)&&!br.contains(e.target))close();});
+   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){close();br.focus();}});})();/* web fonts dropped (1 Dec 2026): Bento uses the device's own font */document.documentElement.classList.add('sn-on');
   var xt=nav.querySelector('.sn-xt');
   if(xt){var cur=[].some.call(nav.querySelectorAll('.sn-x'),function(a){return (a.getAttribute('href')||'').split('?')[0].toLowerCase()===file;});
    function setX(o){nav.classList.toggle('sn-xopen',o);xt.setAttribute('aria-expanded',String(o));}
