@@ -1,0 +1,1 @@
+- Sync: Apple Pencil drawings (scratchpad) now sync between devices as their own subject; needs the updated Worker.

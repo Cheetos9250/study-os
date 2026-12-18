@@ -7,7 +7,7 @@
  * Requires a new SQLite-backed Durable Object namespace and a NEW independent
  * secret. Merely committing this file must NEVER activate or deploy it.
  */
-const SUBJECTS=['acc','eco','math','eng','zh','today','home','extra'];
+const SUBJECTS=['acc','eco','math','eng','zh','today','home','extra','scratch'];
 const SUBJECT_SET=new Set(SUBJECTS);
 const MAX_BYTES=350_000;
 // 'home' carries the Today cover, icon and card images (data URLs), so it gets more room.
@@ -31,6 +31,9 @@ const initialHome=()=>({home:{},grades:{}});
 const initialExtra=()=>({excel:{},pdfsets:{},textbook:{}});
 const extraValidator=x=>record(x)&&record(x.excel)&&record(x.pdfsets)&&record(x.textbook)&&Object.keys(x).every(k=>k==='excel'||k==='pdfsets'||k==='textbook');
 const homeValidator=x=>record(x)&&record(x.home)&&record(x.grades)&&Object.keys(x).every(k=>k==='home'||k==='grades');
+// 'scratch' holds studyos.scratch.v1 (Apple Pencil strokes per question): {scratch:{<course:id>: strokes}}, up to the larger limit.
+const initialScratch=()=>({scratch:{}});
+const scratchValidator=x=>record(x)&&record(x.scratch)&&Object.keys(x).every(k=>k==='scratch');
 const todayValidator=x=>record(x)&&record(x.today)&&Object.keys(x).every(k=>k==='today');
 const courseValidator=x=>record(x)&&record(x.study)&&record(x.study.ans)&&
  record(x.study.ats)&&(x.study.known===undefined||Array.isArray(x.study.known))&&
@@ -220,9 +223,9 @@ export class ProductionProgressDO {
   if(kind==='classroom')return this.classroom(request);
   if(kind==='image')return this.image(request);
   if(kind==='pair')return this.pair(request);
-  const initial=kind==='today'?initialToday:kind==='home'?initialHome:kind==='extra'?initialExtra:initialCourse;
-  const validator=kind==='today'?todayValidator:kind==='home'?homeValidator:kind==='extra'?extraValidator:courseValidator;
-  const max=kind==='home'||kind==='extra'?MAX_HOME_BYTES:MAX_BYTES;
+  const initial=kind==='today'?initialToday:kind==='home'?initialHome:kind==='extra'?initialExtra:kind==='scratch'?initialScratch:initialCourse;
+  const validator=kind==='today'?todayValidator:kind==='home'?homeValidator:kind==='extra'?extraValidator:kind==='scratch'?scratchValidator:courseValidator;
+  const max=kind==='home'||kind==='extra'||kind==='scratch'?MAX_HOME_BYTES:MAX_BYTES;
   if(request.method==='GET'){
    const stored=this.ctx.storage.kv.get('record')??{revision:0,value:initial()};
    return json(stored.value,200,stored.revision);
@@ -378,7 +381,7 @@ export default {
   const id=env.PROD_PROGRESS_DO.idFromName('vocabloom:production-progress:v1:'+m[1]);
   const stub=env.PROD_PROGRESS_DO.get(id);
   // Tell the object which schema applies; the client cannot choose it (it follows the URL subject).
-  const inner=new Request(request);inner.headers.set('X-Progress-Subject',m[1]==='today'||m[1]==='home'||m[1]==='extra'?m[1]:'course');
+  const inner=new Request(request);inner.headers.set('X-Progress-Subject',m[1]==='today'||m[1]==='home'||m[1]==='extra'||m[1]==='scratch'?m[1]:'course');
   return cors(await stub.fetch(inner));
  }
 };
