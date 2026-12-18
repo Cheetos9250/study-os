@@ -852,3 +852,15 @@ html:is(:not(.sn-ready),:has(#examsH):not(.home-data)) body:has(> .page){visibil
 html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:48px;height:48px;margin:-40px 0 0 -24px;background:url(favicon.svg) center/contain no-repeat;border-radius:12px;opacity:0;z-index:9999;animation:snLoad 10s linear forwards,snPulse 2s ease-in-out infinite}
 html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::after{content:"";position:fixed;left:50%;top:50%;width:80px;height:2px;margin:30px 0 0 -40px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a10,#ff5f57) 50%,transparent) no-repeat;background-size:40% 100%;background-color:var(--line,#2a2a2e);opacity:0;z-index:9999;animation:snLoad 10s linear forwards,snBar 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::before,html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::after{animation:snLoad 10s linear forwards}}
+
+/* ---- Home last pass + app switcher (owner, 18 Dec 2026) ---- */
+@media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-brand::after{content:"";width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 2px}
+#studyNav .sn-swm{position:absolute;top:56px;left:12px;z-index:60;min-width:200px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2,#1c1c20);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#studyNav .sn-swm[hidden]{display:none}
+#studyNav .sn-swm a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:6px;color:var(--text);font:500 14px var(--ui,system-ui);text-decoration:none}
+#studyNav .sn-swm a:hover,#studyNav .sn-swm a:focus-visible{background:var(--panel);outline:0}
+#studyNav .sn-swm a[aria-current]{color:var(--muted)}}
+@media(max-width:899px){#studyNav .sn-swm{display:none!important}}
+:root[data-theme=dark],:root:not([data-theme=light]){--a10-ink:#ffffff}
+body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]{border-radius:4px!important}
+body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]:checked::after{left:4px;top:1px}

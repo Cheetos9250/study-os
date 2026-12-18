@@ -608,7 +608,7 @@ function renderContinue(){
  const ex=upcoming(),mine=ex.find(e=>e.course===L.course),ne=mine||ex[0];
  el.href=StudyLast.path(L.href);el.hidden=false;
  el.setAttribute('aria-label','Continue: '+L.title+(L.sub?', '+L.sub:'')+(ne?'. '+ne.title+(ne.d===0?' is today':' in '+ne.d+' day'+(ne.d===1?'':'s')):''));
- el.innerHTML='<span class="ct"><span class="k">Continue</span><b>'+esc(L.title)+'</b>'+(L.sub?'<span class="q">'+esc(L.sub)+'</span>':'')+'<span class="w">'+esc(ago(L.t))+' →</span></span>'
+ el.innerHTML='<span class="ct"><span class="k">Continue</span><b>'+esc(L.title)+'</b>'+(L.sub?'<span class="q">'+esc(L.sub.length>=110&&!/…$/.test(L.sub)?L.sub+'…':L.sub)+'</span>':'')+'<span class="w">'+esc(ago(L.t))+' →</span></span>'
   +(ne?'<span class="cd'+(ne.d<=3?' hot':'')+'" aria-hidden="true"><span class="n">'+(ne.d===0?'Today':ne.d)+'</span><span class="l">'+(ne.d===0?'':ne.d===1?'day to ':'days to ')+esc(ne.title)+'</span></span>':'');
 }
 /* ---------- Language OS daily goal: answers today vs the Language OS goal, and words due (EN + 中文) ---------- */
