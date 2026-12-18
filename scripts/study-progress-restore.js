@@ -202,6 +202,14 @@
           if (!object(gi) || !Number.isFinite(Number(gi.weight)) || (gi.got !== null && gi.got !== undefined && !Number.isFinite(Number(gi.got))))
             throw new Error("Invalid grades data");
       }
+    } else if (key === "studyos.formulas.v1") {
+      if (!object(value)) throw new Error("Invalid formulas data");
+      for (var fk of Object.keys(value)) {
+        if (!/^[a-z]{2,8}$/.test(fk) || !Array.isArray(value[fk]) || value[fk].length > 300) throw new Error("Invalid formulas data");
+        for (var fi of value[fk])
+          if (!object(fi) || typeof fi.id !== "string" || typeof fi.title !== "string" || typeof fi.formula !== "string" || fi.title.length > 120 || fi.formula.length > 600)
+            throw new Error("Invalid formulas data");
+      }
     } else if (key === "vocabloom_mvp_v1") {
       if (!object(value.progress) || !object(value.days) ||
           !Array.isArray(value.custom) || !object(value.settings))

@@ -53,25 +53,41 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 <div class="page">
 <h1>Formulas</h1>
 <main>
-<div class="fbar"><div class="tf" id="tabs" role="group" aria-label="Subject"></div><input id="q" type="search" placeholder="Search a formula…" aria-label="Search formulas"></div>
+<div class="fbar"><div class="tf" id="tabs" role="group" aria-label="Subject"></div><button type="button" id="addF" class="addf">+ Add formula</button><input id="q" type="search" placeholder="Search a formula…" aria-label="Search formulas"></div>
+<form id="addForm" class="addform" hidden><label>Name<input id="afName" maxlength="60" autocomplete="off" placeholder="Profit"></label><label>Formula<input id="afFx" maxlength="200" autocomplete="off" placeholder="Profit = Revenue − Costs"></label><p class="hint">Write it as Result = A − B × C and a Try it calculator appears.</p><div class="row"><button type="submit" class="primary">Save</button><button type="button" id="afCancel">Cancel</button></div></form>
 <div id="out"><p class="note">Loading…</p></div>
 </main>
 </div>
+<script src="scripts/study-formula-calc.js?v=1"></script>
 <script src="scripts/study-nav.js?v=23"></script>
 <script>
 (function(){
 'use strict';
-var DATA=null,course='acc';
+var DATA=null,course='acc',KEY='studyos.formulas.v1',Calc=window.StudyFormulaCalc;
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}}
+function save(m){try{localStorage.setItem(KEY,JSON.stringify(m));return true;}catch(e){alert('Could not save (storage full).');return false;}}
+function mine(){var a=load()[course];return Array.isArray(a)?a.filter(function(i){return i&&typeof i.title==='string'&&typeof i.formula==='string';}).map(function(i){return {ch:'mine',title:i.title,formula:i.formula,ref:'Added by you',id:i.id,custom:true};}):[];}
+/* Try it: one input per quantity, result updates as you type. Also used by study-pro.js for the side panel. */
+window.fxExtras=function(d){
+ var box=el('div','fxx'),pre=d.querySelector('pre'),line=pre?pre.textContent.split('\n')[0]:'',P=Calc&&Calc.parse(line);
+ if(P){var c=el('div','calc');c.appendChild(el('h4',null,'Try it'));var ins={};
+  P.vars.forEach(function(v){var l=el('label',null,v),i=el('input');i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label',v);ins[v]=i;l.appendChild(i);c.appendChild(l);});
+  var res=el('div','res'),lab=el('span',null,P.label),num=el('b',null,'–');res.appendChild(lab);res.appendChild(num);c.appendChild(res);
+  function upd(){var vals={},all=true;P.vars.forEach(function(v){var t=ins[v].value.replace(/,/g,'').trim(),n=t===''?NaN:Number(t);if(!isFinite(n))all=false;vals[v]=n;});
+   var r=all?Calc.evaluate(P,vals):NaN;num.textContent=isFinite(r)?String(Math.round(r*10000)/10000):'–';}
+  c.addEventListener('input',upd);box.appendChild(c);}
+ if(d.dataset.id){var b=el('button','del','Delete this formula');b.type='button';b.onclick=function(){if(!confirm('Delete this formula?'))return;var m=load();m[course]=(m[course]||[]).filter(function(i){return i.id!==d.dataset.id;});if(save(m)){render();var dt=document.querySelector('.pro-detail');if(dt)dt.textContent='Tap a formula to see it here.';}};box.appendChild(b);}
+ return box.childNodes.length?box:null;};
 var tabs=document.getElementById('tabs'),out=document.getElementById('out'),q=document.getElementById('q');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function render(){
  out.textContent='';if(!DATA)return;
- var C=DATA.courses[course],term=q.value.trim().toLowerCase(),empty=[],shown=0;
+ var C0=DATA.courses[course],my=mine(),C={cats:my.length?C0.cats.concat([['mine','My formulas']]):C0.cats,items:C0.items.concat(my)},term=q.value.trim().toLowerCase(),empty=[],shown=0;
  C.cats.forEach(function(cat){
   var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
   var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary');sm.appendChild(el('span','ft',i.title));sm.appendChild(el('span','fx',i.formula.split('\n')[0]));d.appendChild(sm);d.dataset.ref=i.ref||'';d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
+  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary');sm.appendChild(el('span','ft',i.title));sm.appendChild(el('span','fx',i.formula.split('\n')[0]));d.appendChild(sm);d.dataset.ref=i.ref||'';if(i.custom)d.dataset.id=i.id;d.addEventListener('toggle',function(){if(d.open&&!d.querySelector('.fxx')&&!document.documentElement.classList.contains('pro')){var x=window.fxExtras(d);if(x)d.appendChild(x);}});d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));
@@ -82,6 +98,12 @@ fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j)
  q.placeholder='Search '+Object.keys(j.courses).reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
 }).catch(function(){out.textContent='Could not load formulas.';});
 q.addEventListener('input',render);
+var af=document.getElementById('addForm'),afN=document.getElementById('afName'),afF=document.getElementById('afFx');
+document.getElementById('addF').onclick=function(){af.hidden=!af.hidden;if(!af.hidden)afN.focus();};
+document.getElementById('afCancel').onclick=function(){af.hidden=true;af.reset();};
+af.onsubmit=function(e){e.preventDefault();var t=afN.value.trim(),f=afF.value.trim();if(!t||!f){(t?afF:afN).focus();return;}
+ var m=load();(m[course]=Array.isArray(m[course])?m[course]:[]).push({id:'m'+Date.now().toString(36),title:t,formula:f});
+ if(save(m)){af.reset();af.hidden=true;q.value='';render();}};
 })();
 </script>
 </body>

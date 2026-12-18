@@ -99,6 +99,7 @@ function start(){
   var pre=s.parentNode.querySelector('pre'),ln=pre?pre.textContent.split('\n'):[];
   if(ln.length){var bx=document.createElement('pre');bx.textContent=ln[0];detail.appendChild(bx);
    ln.slice(1).forEach(function(x){var pp=document.createElement('p');pp.textContent=x;detail.appendChild(pp);});}
+  var xx=window.fxExtras&&window.fxExtras(s.parentNode);if(xx)detail.appendChild(xx);
  });
 }
 function runnerStart(){
