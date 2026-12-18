@@ -363,7 +363,7 @@
  if(!window.StudyCloud&&!document.querySelector('script[src*="study-cloud.js"]')){window.STUDY_CLOUD_POPUP_ONLY=true;var cl=document.createElement('script');cl.src=navSrc?new URL('study-cloud.js?v=15',navSrc).href:'scripts/study-cloud.js?v=15';document.head.appendChild(cl);}
  if(!window.StudyStorage){var sg=document.createElement('script');sg.src=navSrc?new URL('study-storage.js?v=1',navSrc).href:'scripts/study-storage.js?v=1';document.head.appendChild(sg);}
  /* Two-pane layout on wide screens (scripts/study-pro.js): moves page parts into a side panel, stores nothing. */
- if(!window.StudyPro){var pr=document.createElement('script');pr.src=navSrc?new URL('study-pro.js?v=6',navSrc).href:'scripts/study-pro.js?v=6';document.head.appendChild(pr);}
+ if(!window.StudyPro){var pr=document.createElement('script');pr.src=navSrc?new URL('study-pro.js?v=7',navSrc).href:'scripts/study-pro.js?v=7';document.head.appendChild(pr);}
  window.StudyNav={TABS:TABS,active:active,timesUp:timesUp,search:openSearch};
  if(document.body)pomo();else document.addEventListener('DOMContentLoaded',pomo);
  if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);

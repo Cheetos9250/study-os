@@ -60,7 +60,7 @@ function on(){
  }
  /* search is a field at the top of the panel (opens the same search as Ctrl K) */
  if(!side.querySelector('.pro-find')){var q=document.createElement('button');q.type='button';q.className='pro-find';
-  q.innerHTML='<span>Search…</span><i>Ctrl K</i>';
+  q.innerHTML='<span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px;margin-right:8px"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Search…</span><i>Ctrl K</i>';
   q.onclick=function(){var b=document.querySelector('#studyNav .sn-find');if(b)b.click();};
   side.insertBefore(q,side.firstChild);}
  document.documentElement.classList.add('pro-hasfind');
