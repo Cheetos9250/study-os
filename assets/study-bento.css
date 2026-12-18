@@ -890,3 +890,7 @@ html.pro body:has(#wk) .wk-tools{position:absolute;top:-62px;right:0;display:fle
 .wk-top .wk-add{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
 html.pro body:has(#wk) .pro-side details.past-ex > summary,html.pro body:has(#wk) #dueBox .empty,html.pro body:has(#wk) #exBox .empty{font-size:13px!important;color:var(--muted)!important}
 html.pro body:has(#wk) #exBox .btns button:is(#pasteExams,#icsExams)::before{content:"↗ "}
+
+body #ttDet > summary .s-closed{display:inline}body #ttDet > summary .s-open{display:none}
+body #ttDet[open] > summary .s-closed{display:none}body #ttDet[open] > summary .s-open{display:inline}
+body #ttDet.show-sum:not([open]) > summary{display:flex}

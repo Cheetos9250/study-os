@@ -142,7 +142,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
  <div class="cal" id="cal"></div>
  <div class="dayList" id="dayList"></div>
 </section>
-<details class="tt-edit" id="ttDet"><summary>Close timetable editor</summary>
+<details class="tt-edit" id="ttDet"><summary><span class="s-open">Close timetable editor</span><span class="s-closed">Edit timetable</span></summary>
 <h2 id="ttH">Timetable</h2>
 <section class="box" id="ttBox" aria-label="Weekly timetable">
  <div class="week" id="week"></div>
@@ -299,7 +299,7 @@ const PAL=['#2dd4bf','#a78bfa','#f472b6','#60a5fa','#fbbf24','#34d399'];
 function openEditor(){const d=$('#ttDet');d.open=true;d.scrollIntoView({block:'nearest'});}
 function renderWk(){
  $('#wk').hidden=view!=='week';$('#monthBox').hidden=view!=='month';
- document.querySelectorAll('#calViews button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#calViews').hidden=view==='week';
+ document.querySelectorAll('#calViews button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#calViews').hidden=view==='week';$('#ttDet').classList.toggle('show-sum',view==='month');
  if(view!=='week')return;
  const t0=Date.parse(today+'T00:00:00Z'),mon=t0-((new Date(t0).getUTCDay()+6)%7)*864e5+wkOff*6048e5;
  const days=[0,1,2,3,4,5,6].map(i=>isoUTC(new Date(mon+i*864e5)));
