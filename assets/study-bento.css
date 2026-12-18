@@ -959,3 +959,5 @@ html.pro .pro-side #q{padding-left:38px;background:url("data:image/svg+xml,%3Csv
 body:not(#_) #tabs button{font-weight:400!important;color:var(--muted)!important}
 body:not(#_) #tabs button[aria-pressed=true]{font-weight:600!important;color:var(--text)!important}
 html.pro body:not(#_) .fbar .addf{position:absolute;top:30px;right:334px;margin:0}
+/* thin dark scrollbars like a native app (Chrome/Edge/Firefox; Safari ignores it) */
+html,body,*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}

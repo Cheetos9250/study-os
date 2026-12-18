@@ -94,7 +94,13 @@ function render(){
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));
  else if(empty.length)out.appendChild(el('p','none','No formula found in: '+empty.join(' · ')));
+ autoPick(0);
 }
+/* wide screens: the side panel always shows a formula, so Try it is there from the first moment */
+function autoPick(n){var H=document.documentElement;
+ if(!H.classList.contains('pro')){if(n<8)setTimeout(function(){autoPick(n+1);},250);return;}
+ if(q.value.trim()||document.querySelector('#out details.pro-on'))return;
+ var f=out.querySelector('summary');if(f)f.click();}
 fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j){
  DATA=j;Object.keys(j.courses).forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
  q.placeholder='Search '+Object.keys(j.courses).reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
