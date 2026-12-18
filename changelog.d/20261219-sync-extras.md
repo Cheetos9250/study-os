@@ -1,0 +1,1 @@
+- Sync: your own formulas, the HSK exam date and Desk events now sync between devices (inside the home document, no Worker change).

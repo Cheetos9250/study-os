@@ -25,7 +25,7 @@ test('home document carries them as _pomolog/_jedrill; studyos.home.v1 never get
  assert.deepEqual(C.splitHome({tasks:[1],_pomolog:{days:{}},_jedrill:{days:{},tpl:{}}}),{home:{tasks:[1]},pomolog:{days:{}},jedrill:{days:{},tpl:{}}});
  const s=read('scripts/study-cloud.js');
  assert.match(s,/hx\._pomolog = mpo/);assert.match(s,/hx\._jedrill = mjd/);
- assert.match(s,/ls\.get\(POMOK\) !== praw \|\| ls\.get\(JDK\) !== jraw\) return 'retry'/);
+ assert.match(s,/ls\.get\(POMOK\) !== praw \|\| ls\.get\(JDK\) !== jraw \|\|/);
  assert.match(s,/mergeHome\(hb && hb\.home \? bs\.home : null, splitHome\(lh\)\.home, rs\.home\)/);
  /* only sent when this device or the server has the data, so an empty device never creates them */
  assert.match(s,/if \(praw \|\| rs\.pomolog\)/);assert.match(s,/if \(jraw \|\| rs\.jedrill\)/);

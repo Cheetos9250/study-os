@@ -41,7 +41,7 @@
  const now=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
  const nice=day=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
  function save(exam){
-  try{localStorage.setItem(KEY,JSON.stringify({exam}));}catch{toast('Could not save the test date');}
+  try{localStorage.setItem(KEY,JSON.stringify({exam}));window.StudyCloud&&StudyCloud.dirty&&StudyCloud.dirty();}catch{toast('Could not save the test date');}
  }
  function chosen(){
   try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&DATES.includes(v.exam))return v.exam;}catch{}
