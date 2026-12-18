@@ -843,10 +843,12 @@ html.pro body:has(#examsH) .pro-side > #examsH{margin-top:22px}
 html.pro body:has(#examsH) .pro-side #exams .empty a{color:var(--muted);font-size:13px;text-decoration:none}
 .pro-find span{display:inline-flex;align-items:center}
 html.pro body:has(#examsH) .pro-side > #examsH{display:flex!important;justify-content:space-between;align-items:baseline}
-/* ---- Loading (owner, 18 Dec 2026): do not show the half-built page; a small ring until the menu is ready, and show anyway after 3 s ---- */
+/* ---- Loading (owner, 18 Dec 2026): no half-built page. After 150 ms the Study OS icon and a thin coral bar show until the menu is ready; the page shows anyway after 3 s. Quicker loads show nothing. ---- */
 @keyframes snReveal{to{visibility:visible}}
-@keyframes snSpin{to{transform:rotate(360deg)}}
+@keyframes snLoad{0%,5%{opacity:0}8%,99%{opacity:1}100%{opacity:0}}
+@keyframes snPulse{50%{transform:scale(.92);opacity:.7}}
+@keyframes snBar{from{background-position:-60% 0}to{background-position:160% 0}}
 html:not(.sn-on) body:has(> .page){visibility:hidden;animation:snReveal 0s 3s forwards}
-html:not(.sn-on):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid var(--line);border-top-color:var(--a10,#ff5f57);border-radius:50%;animation:snSpin .8s linear infinite,snHide 0s 3s forwards;z-index:9999}
-@keyframes snHide{to{opacity:0}}
-@media(prefers-reduced-motion:reduce){html:not(.sn-on):has(body > .page)::before{animation:snHide 0s 3s forwards}}
+html:not(.sn-on):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:48px;height:48px;margin:-40px 0 0 -24px;background:url(favicon.svg) center/contain no-repeat;border-radius:12px;opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snPulse 2s ease-in-out infinite}
+html:not(.sn-on):has(body > .page)::after{content:"";position:fixed;left:50%;top:50%;width:80px;height:2px;margin:30px 0 0 -40px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a10,#ff5f57) 50%,transparent) no-repeat;background-size:40% 100%;background-color:var(--line,#2a2a2e);opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snBar 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html:not(.sn-on):has(body > .page)::before,html:not(.sn-on):has(body > .page)::after{animation:snLoad 3s linear forwards}}
