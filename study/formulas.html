@@ -57,7 +57,7 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 <div id="out"><p class="note">Loading…</p></div>
 </main>
 </div>
-<script src="scripts/study-nav.js?v=22"></script>
+<script src="scripts/study-nav.js?v=23"></script>
 <script>
 (function(){
 'use strict';
@@ -71,7 +71,7 @@ function render(){
   var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
   var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary',null,i.title);d.appendChild(sm);d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
+  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary');sm.appendChild(el('span','ft',i.title));sm.appendChild(el('span','fx',i.formula.split('\n')[0]));d.appendChild(sm);d.dataset.ref=i.ref||'';d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
  });
  if(!shown)out.appendChild(el('p','note','No formulas match.'));
@@ -79,7 +79,7 @@ function render(){
 }
 fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j){
  DATA=j;Object.keys(j.courses).forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
- render();
+ q.placeholder='Search '+Object.keys(j.courses).reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
 }).catch(function(){out.textContent='Could not load formulas.';});
 q.addEventListener('input',render);
 })();
