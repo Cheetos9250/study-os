@@ -171,7 +171,7 @@ details.course>summary h3{flex:1;margin:0}
 <script src="scripts/study-grades.js?v=3"></script>
 <script src="scripts/study-today.js?v=3"></script>
 <script src="scripts/study-cloud.js?v=15"></script>
-<script src="scripts/study-nav.js?v=22"></script>
+<script src="scripts/study-nav.js?v=23"></script>
 <script>
 (function(){
 'use strict';
@@ -187,7 +187,7 @@ const OPEN=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.course')){d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id);}},true);
 function render(){
  $('#courses').innerHTML=st.courses.length?st.courses.map(c=>{
-  return '<details class="course" data-id="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary class="course-head"><h3>'+esc(c.name)+'</h3><span class="hint">'+c.credits+' cr</span>'
+  return '<details class="course" data-id="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary class="course-head"><div class="g-name"><h3>'+tagHtml(c)+esc(shortName(c.name))+'</h3><small class="g-sub"></small></div><span class="hint">'+c.credits+' cr</span>'
    +'<span class="res-score"></span></summary>'
    +'<table class="items"><thead><tr><th>Item</th><th class="w">Weight %</th><th>Score</th><th>Out of</th><th></th></tr></thead><tbody>'
    +c.items.map(it=>'<tr data-item="'+esc(it.id)+'"><td><input data-f="name" value="'+esc(it.name)+'" maxlength="40" aria-label="Item name"></td><td><input class="n" data-f="weight" inputmode="decimal" value="'+it.weight+'" aria-label="Weight"></td><td><input class="n" data-f="got" inputmode="decimal" value="'+(it.got==null?'':it.got)+'" placeholder="–" aria-label="Score"></td><td><input class="n" data-f="max" inputmode="decimal" value="'+it.max+'" aria-label="Out of"></td><td><button type="button" class="x" data-del-item aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>').join('')
@@ -198,6 +198,17 @@ function render(){
   paint();
 }
 /* Results only: inputs are never rebuilt while typing, so focus and the iPad keyboard stay put. */
+const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa']};
+function tagHtml(c){const t=TAGS[courseKey(c.name)];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
+/* the badge and credits column already say "(curved)" / "(0 credits)": drop them from the shown name only */
+function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
+/* the letter counts open items as 0 (owner rule), so say what the rest must score for the next letter */
+function paceHint(c,r){
+ if(r.curved||!(r.remaining>0))return '';
+ const n=r.needs.find(x=>x.need>0&&x.need<=100);if(!n)return '';
+ const f=G.finalNeeds(c),m=f&&f.needs.find(x=>x.letter===n.letter);
+ return m&&m.pct>0&&m.pct<=100?'Need '+fmt(Math.ceil(m.score*10-1e-6)/10)+' / '+fmt(f.item.max)+' on '+f.item.name+' for '+n.letter:'Need '+fmt(n.need)+'% on the rest for '+n.letter;
+}
 function paint(){
  const sum=G.gpa(st.courses);
  {let say,sub,btn;
@@ -209,7 +220,8 @@ function paint(){
   $('#lead').innerHTML='<div class="bub"><b>'+say+'</b><span>'+sub+'</span></div>'+btn;$('#addCourse').hidden=!st.courses.length;}
  $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>GPA so far</span></div><div class="chip"><b>'+sum.credits+'</b><span>credits counted</span></div>';
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
-  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small></span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'');
+  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
+  el.querySelector('.g-sub').textContent=paceHint(c,r);
   el.querySelector('.res-more').innerHTML=(r.weightTotal!==100?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
    +finalHtml(c)+weakHtml(c);}

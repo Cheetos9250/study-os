@@ -708,27 +708,26 @@ html.pro .pro-side #exBox details.past-ex{border:0!important;background:none!imp
 html.pro .pro-side #exBox details.past-ex > summary{color:var(--muted);font-size:12px;min-height:36px;display:flex;align-items:center}
 .due-row{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:40px;border-bottom:1px solid var(--line);font-size:14px}
 .due-row small{color:var(--muted);font-size:12px;white-space:nowrap}
-html.pro-noside body > .page{position:relative;box-sizing:border-box;max-width:none!important;width:auto!important;margin:0!important;padding:28px 32px 48px!important;min-height:100vh}
-html.pro-noside body:has(#gpa) #lead{display:none!important}
-html.pro-noside body:has(#gpa) .page > .btns,html.pro-noside body:has(#gpa) main .btns{position:absolute;top:30px;right:32px;display:flex!important;flex-direction:row-reverse;gap:8px;margin:0!important}
-html.pro-noside body:has(#gpa) .btns button{min-height:40px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;font:500 13px var(--ui)!important;box-shadow:none!important}
-html.pro-noside body:has(#gpa) .btns #addCourse{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
-html.pro-noside #gpa{display:flex!important;flex-wrap:wrap;gap:4px 22px!important;margin:0 0 18px!important;padding:0!important}
-html.pro-noside #gpa .chip{display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important}
-html.pro-noside #gpa .chip b{font-size:14px!important;font-weight:600!important}
-html.pro-noside #gpa .chip span{font-size:13px!important;color:var(--muted)}
-html.pro-noside .g-head{display:grid;grid-template-columns:minmax(0,1fr) 70px 120px 64px 24px;gap:8px;padding:8px 0;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
-html.pro-noside .g-head span:nth-child(n+2){text-align:right}
-html.pro-noside #courses details.course > summary.course-head{display:grid!important;grid-template-columns:minmax(0,1fr) 70px 120px 64px 24px;align-items:center;gap:8px;min-height:56px;list-style:none}
-html.pro-noside #courses details.course > summary::-webkit-details-marker{display:none}
-html.pro-noside #courses details.course > summary::after{content:"›";color:var(--muted);text-align:center;font-size:16px}
-html.pro-noside #courses details.course[open] > summary::after{content:"⌄"}
-html.pro-noside #courses summary .hint{text-align:right;font-size:13px}
-html.pro-noside #courses summary .res-score{display:contents}
-html.pro-noside #courses summary .res-score .big{text-align:right;font-size:14px!important;font-weight:500!important}
-html.pro-noside #courses summary .res-score .big small{font-size:12px!important}
-html.pro-noside #courses summary .letter{grid-column:4;justify-self:end;min-width:46px;box-sizing:border-box;text-align:center;font-size:12px!important;font-weight:600!important;padding:4px 0!important;border-radius:6px!important;border:0!important}
-@media(max-width:820px){html.pro-noside .g-head{display:none}html.pro-noside body:has(#gpa) .btns{position:static}}
+html.pro-grades body:has(#gpa) #lead{display:none!important}
+html.pro-grades body:has(#gpa) .page > .btns,html.pro-grades body:has(#gpa) main .btns{position:absolute;top:30px;right:32px;display:flex!important;flex-direction:row-reverse;gap:8px;margin:0!important}
+html.pro-grades body:has(#gpa) .btns button{min-height:40px!important;padding:0 14px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;font:500 13px var(--ui)!important;box-shadow:none!important}
+html.pro-grades body:has(#gpa) .btns #addCourse{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
+html.pro-grades #gpa{display:flex!important;flex-wrap:wrap;gap:4px 22px!important;margin:0 0 18px!important;padding:0!important}
+html.pro-grades #gpa .chip{display:flex;align-items:baseline;gap:6px;flex-direction:row-reverse;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+html.pro-grades #gpa .chip b{font-size:14px!important;font-weight:600!important}
+html.pro-grades #gpa .chip span{font-size:13px!important;color:var(--muted)}
+html.pro-grades .g-head{display:grid;grid-template-columns:minmax(0,1fr) 70px 120px 64px 24px;gap:8px;padding:8px 0;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+html.pro-grades .g-head span:nth-child(n+2){text-align:right}
+html.pro-grades #courses details.course > summary.course-head{display:grid!important;grid-template-columns:minmax(0,1fr) 70px 120px 64px 24px;align-items:center;gap:8px;min-height:56px;list-style:none}
+html.pro-grades #courses details.course > summary::-webkit-details-marker{display:none}
+html.pro-grades #courses details.course > summary::after{content:"›";color:var(--muted);text-align:center;font-size:16px}
+html.pro-grades #courses details.course[open] > summary::after{content:"⌄"}
+html.pro-grades #courses summary .hint{text-align:right;font-size:13px}
+html.pro-grades #courses summary .res-score{display:contents}
+html.pro-grades #courses summary .res-score .big{text-align:right;font-size:14px!important;font-weight:500!important}
+html.pro-grades #courses summary .res-score .big small{font-size:12px!important}
+html.pro-grades #courses summary .letter{grid-column:4;justify-self:end;min-width:46px;box-sizing:border-box;text-align:center;font-size:12px!important;font-weight:600!important;padding:4px 0!important;border-radius:6px!important;border:0!important}
+@media(max-width:820px){html.pro-grades .g-head{display:none}html.pro-grades body:has(#gpa) .btns{position:static}}
 /* ---- Home like the mock: one-line Continue, one Today list, quiet timer (owner, 18 Dec 2026) ---- */
 body:has(#examsH) #continue .k,body:has(#examsH) #continue .q,body:has(#examsH) #continue .w{display:none!important}
 body:has(#examsH) #continue .ct b{font-size:15px!important}
@@ -896,3 +895,15 @@ body #ttDet[open] > summary .s-closed{display:none}body #ttDet[open] > summary .
 body #ttDet.show-sum:not([open]) > summary{display:flex}
 
 .wk-ev.t-acc{border-left-color:#34d399!important}.wk-ev.t-eco{border-left-color:#fbbf24!important}.wk-ev.t-math{border-left-color:#60a5fa!important}.wk-ev.t-eng{border-left-color:#a78bfa!important}.wk-ev.t-zh{border-left-color:#f472b6!important}
+
+/* Grades (18 Dec 2026): side panel with the term summary, flat badge column, progress bar, course tags */
+html.pro-grades body:has(#gpa) .page > .btns,html.pro-grades body:has(#gpa) main .btns{right:334px}
+html.pro-grades .pro-side #gpa{display:grid!important;gap:0;margin:0!important}
+html.pro-grades .pro-side #gpa .chip{justify-content:space-between;padding:12px 0!important;border-bottom:1px solid var(--line)!important}
+html.pro-grades .pro-side #gpa .chip b{font-size:17px!important}
+.letter[data-g=S]{background:rgba(45,212,191,.14)!important;color:#2dd4bf!important}
+.letter.nog{background:none!important;color:var(--muted)!important;font-weight:400!important}
+.g-name{min-width:0}.g-name h3{display:flex;align-items:center;gap:8px;min-width:0}.g-sub{display:block;margin-top:2px;font-size:12px;color:var(--muted)}.g-sub:empty{display:none}
+.g-bar{display:block;width:80px;height:3px;border-radius:2px;background:var(--line);margin:5px 0 0 auto;overflow:hidden}.g-bar u{display:block;height:100%;background:var(--a10);text-decoration:none}
+html.pro-grades #courses summary .letter{grid-column:4}
+html.pro-grades #courses details.course > summary::after{grid-column:5}
