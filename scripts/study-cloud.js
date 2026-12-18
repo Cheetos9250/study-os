@@ -359,7 +359,7 @@
             after = function () {
               if (ls.get(SCRATCHK) !== sraw) return 'retry';
               var ch = false;
-              if (J(sl) !== J(sm)) { if (Object.keys(sm).length) ls.set(SCRATCHK, J(sm)); else { try { localStorage.removeItem(SCRATCHK); } catch (e) {} } ch = true; }
+              if (J(sl) !== J(sm)) { ls.set(SCRATCHK, J(sm)); ch = true; }
               ls.set(SBASEK, J(sm));
               return ch;
             };
