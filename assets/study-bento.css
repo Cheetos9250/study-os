@@ -907,3 +907,6 @@ html.pro-grades .pro-side #gpa .chip b{font-size:17px!important}
 .g-bar{display:block;width:80px;height:3px;border-radius:2px;background:var(--line);margin:5px 0 0 auto;overflow:hidden}.g-bar u{display:block;height:100%;background:var(--a10);text-decoration:none}
 html.pro-grades #courses summary .letter{grid-column:4}
 html.pro-grades #courses details.course > summary::after{grid-column:5}
+/* Grades phone: no bar, no box around the "—" placeholder */
+.g-bar{display:none}html.pro-grades .g-bar{display:block}
+.letter.nog{border:0!important}
