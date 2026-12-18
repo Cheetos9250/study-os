@@ -961,3 +961,27 @@ body:not(#_) #tabs button[aria-pressed=true]{font-weight:600!important;color:var
 html.pro body:not(#_) .fbar .addf{position:absolute;top:30px;right:334px;margin:0}
 /* thin dark scrollbars like a native app (Chrome/Edge/Firefox; Safari ignores it) */
 html,body,*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+/* ---- Lessons (owner approved mock, 19 Dec 2026): one course row = name + chapters, progress, button; first course open with 3 chapters ---- */
+body .container #view a.card.subj .hs-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+body .container #view a.card.subj .hs-t small{font-size:12.5px;font-weight:400;color:var(--muted)}
+body .container #view a.card.subj .prog{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:96px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+body .container #view a.card.subj .prog b{color:var(--text);font-weight:600}
+body .container #view a.card.subj .prog .bar{display:block!important;width:96px;height:3px}
+body .container #view .chlist{margin:0 0 4px 54px;border-bottom:1px solid var(--line);padding-bottom:8px}
+body .container #view .chlist a{display:flex;align-items:center;gap:14px;min-height:38px;padding:0 4px;font-size:13.5px;color:var(--text);text-decoration:none;border-radius:6px}
+body .container #view .chlist a:hover{background:var(--panel-2)}
+body .container #view .chlist a span{width:22px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
+body .container #view .chlist a i{margin-left:auto;color:var(--muted);font-style:normal}
+body .container #view .chlist a.more{color:var(--muted);font-size:12.5px;min-height:34px;padding-left:40px}
+body .container #view .chlist a.more:hover{color:var(--text)}
+#hubSide [hidden],#hubSide[hidden]{display:none!important}
+#hubSide h2{font-size:12px;font-weight:600;color:var(--muted);margin:18px 0 6px}
+#hubSide h2:first-child{margin-top:4px}
+#hubSide .hs-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+#hubSide .hs-row .hs-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;font-size:14px;font-weight:500}
+#hubSide .hs-row small{font-size:12.5px;font-weight:400;color:var(--muted)}
+#hubSide .hs-row i{color:var(--muted);font-style:normal}
+#hubSide .hs-row .jersey{min-width:34px;text-align:center;border-radius:4px;padding:3px 6px;font-size:10.5px;font-weight:600;color:var(--sc,var(--muted));background:color-mix(in srgb,var(--sc,#888) 16%,transparent)}
+html:not(.pro) #hubSide{margin-top:28px}
+#secTitle[hidden]{display:none!important}
