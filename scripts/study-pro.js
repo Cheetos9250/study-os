@@ -15,11 +15,12 @@ var PAGES={
  'calendar.html':function(){return ['#exH','#exBox','#dueH','#dueBox'].map($);},
  'grades.html':function(){return ['#gpa'].map($);},
  'formulas.html':function(){return ['.fbar input'].map($);},
+ 'hub.html':function(){return [$('#hubSide')];},
  'archive.html':function(){return [];}
 };
 /* pages with nothing to move: the panel holds the search field, so every page has the same frame.
    Not je-drill or cycle: their journal tables need the full width. */
-['hub.html','mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
+['mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
 var pick=PAGES[file];
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
