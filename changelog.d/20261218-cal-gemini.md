@@ -1,0 +1,1 @@
+- Calendar: class blocks have a coloured left edge and tint (a colour from the name when the course is unknown), a now line with a dot that also shows after 17:00, Week/Month, Today and + Add class sit in the title row, clicking a class opens the timetable editor, side text is smaller.

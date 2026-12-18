@@ -871,14 +871,22 @@ body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=check
 .wk-top > b{font-size:13px;font-weight:500;color:var(--text)}
 body #ttDet > summary{border:0!important;background:none!important;min-height:36px;padding:0!important;font-size:12px;font-weight:500}
 body #ttDet{margin-top:8px}
-html.pro body:has(#wk) .pro-side{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:0 8px;align-content:start}
-html.pro body:has(#wk) .pro-side > *{grid-column:1/-1}
-html.pro body:has(#wk) .pro-side > .pro-find{grid-column:1;min-height:44px;padding:0!important;justify-content:center}
-html.pro body:has(#wk) .pro-side > .pro-find > span{font-size:0}
-html.pro body:has(#wk) .pro-side > .pro-find > span svg{margin:0!important;font-size:14px}
-html.pro body:has(#wk) .pro-side > .pro-find > i{display:none}
-html.pro body:has(#wk) .pro-side > #addClassTop{grid-column:2;width:auto;margin:0}
 html.pro body:has(#wk) .pro-side :is(#exH,#dueH){display:flex!important;align-items:center;justify-content:space-between}
 html.pro body:has(#wk) .pro-side .plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0!important;background:none!important;color:var(--muted)!important;font-size:18px;font-weight:400;text-decoration:none;cursor:pointer;padding:0!important}
 html.pro body:has(#wk) .pro-side #exBox .btns #addExam{display:none}
 .plus{display:none}
+
+/* ---- Calendar, Gemini review 2: colours, now dot, buttons in the title row, quiet side text (owner, 18 Dec 2026) ---- */
+.wk-ev{border-left-width:3px!important;background:color-mix(in srgb,var(--sc,var(--muted)) 10%,var(--panel-2))!important;cursor:pointer}
+.wk-now::before{content:"";position:absolute;left:-4px;top:-4.5px;width:8px;height:8px;border-radius:50%;background:#ff6363}
+.wk-add{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
+body #ttDet:not([open]) > summary{display:none}
+body #ttDet[open] > summary{display:flex}
+html.pro body:has(#wk) main{position:relative}
+html.pro body:has(#wk) .wk-top{min-height:0;margin-bottom:6px}
+html.pro body:has(#wk) .wk-tools{position:absolute;top:-62px;right:0;display:flex;gap:12px;align-items:center}
+.wk-tools{display:flex;gap:12px;align-items:center}
+.wk-tools > span{display:flex;gap:6px;align-items:center}
+.wk-top .wk-add{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
+html.pro body:has(#wk) .pro-side details.past-ex > summary,html.pro body:has(#wk) #dueBox .empty,html.pro body:has(#wk) #exBox .empty{font-size:13px!important;color:var(--muted)!important}
+html.pro body:has(#wk) #exBox .btns button:is(#pasteExams,#icsExams)::before{content:"↗ "}
