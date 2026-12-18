@@ -848,7 +848,7 @@ html.pro body:has(#examsH) .pro-side > #examsH{display:flex!important;justify-co
 @keyframes snLoad{0%,5%{opacity:0}8%,99%{opacity:1}100%{opacity:0}}
 @keyframes snPulse{50%{transform:scale(.92);opacity:.7}}
 @keyframes snBar{from{background-position:-60% 0}to{background-position:160% 0}}
-html:not(.sn-on) body:has(> .page){visibility:hidden;animation:snReveal 0s 3s forwards}
-html:not(.sn-on):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:48px;height:48px;margin:-40px 0 0 -24px;background:url(favicon.svg) center/contain no-repeat;border-radius:12px;opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snPulse 2s ease-in-out infinite}
-html:not(.sn-on):has(body > .page)::after{content:"";position:fixed;left:50%;top:50%;width:80px;height:2px;margin:30px 0 0 -40px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a10,#ff5f57) 50%,transparent) no-repeat;background-size:40% 100%;background-color:var(--line,#2a2a2e);opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snBar 1.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){html:not(.sn-on):has(body > .page)::before,html:not(.sn-on):has(body > .page)::after{animation:snLoad 3s linear forwards}}
+html:is(:not(.sn-ready),:has(#examsH):not(.home-data)) body:has(> .page){visibility:hidden;animation:snReveal 0s 3s forwards}
+html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:48px;height:48px;margin:-40px 0 0 -24px;background:url(favicon.svg) center/contain no-repeat;border-radius:12px;opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snPulse 2s ease-in-out infinite}
+html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::after{content:"";position:fixed;left:50%;top:50%;width:80px;height:2px;margin:30px 0 0 -40px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a10,#ff5f57) 50%,transparent) no-repeat;background-size:40% 100%;background-color:var(--line,#2a2a2e);opacity:0;z-index:9999;animation:snLoad 3s linear forwards,snBar 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::before,html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::after{animation:snLoad 3s linear forwards}}
