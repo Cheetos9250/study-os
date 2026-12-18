@@ -864,3 +864,21 @@ html:is(:not(.sn-ready),:has(#examsH):not(.home-data)):has(body > .page)::after{
 :root[data-theme=dark],:root:not([data-theme=light]){--a10-ink:#ffffff}
 body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]{border-radius:4px!important}
 body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]:checked::after{left:4px;top:1px}
+
+/* ---- Calendar like the mock: taller hours, now line, header, side row (owner, 18 Dec 2026) ---- */
+.wk-col{background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px var(--H,44px))}
+.wk-now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid #ff6363;z-index:2}
+.wk-top > b{font-size:13px;font-weight:500;color:var(--text)}
+body #ttDet > summary{border:0!important;background:none!important;min-height:36px;padding:0!important;font-size:12px;font-weight:500}
+body #ttDet{margin-top:8px}
+html.pro body:has(#wk) .pro-side{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:0 8px;align-content:start}
+html.pro body:has(#wk) .pro-side > *{grid-column:1/-1}
+html.pro body:has(#wk) .pro-side > .pro-find{grid-column:1;min-height:44px;padding:0!important;justify-content:center}
+html.pro body:has(#wk) .pro-side > .pro-find > span{font-size:0}
+html.pro body:has(#wk) .pro-side > .pro-find > span svg{margin:0!important;font-size:14px}
+html.pro body:has(#wk) .pro-side > .pro-find > i{display:none}
+html.pro body:has(#wk) .pro-side > #addClassTop{grid-column:2;width:auto;margin:0}
+html.pro body:has(#wk) .pro-side :is(#exH,#dueH){display:flex!important;align-items:center;justify-content:space-between}
+html.pro body:has(#wk) .pro-side .plus{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0!important;background:none!important;color:var(--muted)!important;font-size:18px;font-weight:400;text-decoration:none;cursor:pointer;padding:0!important}
+html.pro body:has(#wk) .pro-side #exBox .btns #addExam{display:none}
+.plus{display:none}
