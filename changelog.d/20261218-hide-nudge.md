@@ -1,0 +1,1 @@
+- Home: the backup reminder is hidden (owner choice). The Backup page and its data are unchanged.

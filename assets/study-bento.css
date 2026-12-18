@@ -821,3 +821,5 @@ body:has(#examsH) #planBox li{position:relative}
 html:not(.sn-collapsed) #studyNav .sn-brand .sn-bt,html:not(.sn-collapsed) #studyNav .sn-brand b{font-family:inherit!important;font-weight:600!important;letter-spacing:0!important}
 @media(min-width:900px){html.pro:not(.sn-collapsed) #snRight{display:none!important}
 html:not(.sn-collapsed) #studyNav .sn-tab{min-height:40px!important;margin-bottom:4px!important}}
+/* owner, 18 Dec 2026: no backup reminder on Home */
+body:has(#examsH) #backupNudge{display:none!important}
