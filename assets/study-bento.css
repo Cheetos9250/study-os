@@ -884,7 +884,7 @@ body #ttDet:not([open]) > summary{display:none}
 body #ttDet[open] > summary{display:flex}
 html.pro body:has(#wk) main{position:relative}
 html.pro body:has(#wk) .wk-top{min-height:0;margin-bottom:6px}
-html.pro body:has(#wk) .wk-tools{position:absolute;top:-62px;right:0;display:flex;gap:12px;align-items:center}
+html.pro body:has(#wk) .wk-tools{position:absolute;top:var(--wk-top,-62px);right:0;display:flex;gap:12px;align-items:center}
 .wk-tools{display:flex;gap:12px;align-items:center}
 .wk-tools > span{display:flex;gap:6px;align-items:center}
 .wk-top .wk-add{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600!important}
@@ -894,3 +894,5 @@ html.pro body:has(#wk) #exBox .btns button:is(#pasteExams,#icsExams)::before{con
 body #ttDet > summary .s-closed{display:inline}body #ttDet > summary .s-open{display:none}
 body #ttDet[open] > summary .s-closed{display:none}body #ttDet[open] > summary .s-open{display:inline}
 body #ttDet.show-sum:not([open]) > summary{display:flex}
+
+.wk-ev.t-acc{border-left-color:#34d399!important}.wk-ev.t-eco{border-left-color:#fbbf24!important}.wk-ev.t-math{border-left-color:#60a5fa!important}.wk-ev.t-eng{border-left-color:#a78bfa!important}.wk-ev.t-zh{border-left-color:#f472b6!important}
