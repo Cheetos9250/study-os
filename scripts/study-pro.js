@@ -12,7 +12,7 @@ var PAGES={
  'index.html':function(){return ['#bt-goal','#bt-due','#bt-streak','#bt-today','#examsH','#exams','.pomo'].map($);},
  'practice.html':function(){return withHead('main > section.grid:not(#courses)');},
  'flashcards.html':function(){return withHead('#langs');},
- 'calendar.html':function(){return ['#addClassTop','#exH','#exBox','#dueH','#dueBox'].map($);},
+ 'calendar.html':function(){return ['#exH','#exBox','#dueH','#dueBox'].map($);},
  'grades.html':null,
  'formulas.html':function(){return ['.fbar input'].map($);},
  'archive.html':function(){return [];}

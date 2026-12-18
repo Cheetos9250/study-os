@@ -142,7 +142,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
  <div class="cal" id="cal"></div>
  <div class="dayList" id="dayList"></div>
 </section>
-<details class="tt-edit" id="ttDet"><summary>Edit timetable</summary>
+<details class="tt-edit" id="ttDet"><summary>Close timetable editor</summary>
 <h2 id="ttH">Timetable</h2>
 <section class="box" id="ttBox" aria-label="Weekly timetable">
  <div class="week" id="week"></div>
@@ -151,7 +151,6 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
  <p class="status" id="ttStatus" role="status"></p>
 </section>
 </details>
-<button type="button" class="go" id="addClassTop">+ Add class</button>
 <h2 id="exH">Exams <button type="button" class="plus" id="exPlus" aria-label="Add exam">+</button></h2>
 <section class="box" id="exBox" aria-label="Exam schedule">
  <div id="examList"></div>
@@ -296,6 +295,8 @@ function renderLead(){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(b){const t=document.getElementById(b.dataset.go);if(t)t.click();}});
 /* Week view (owner, 18 Dec 2026): classes on an hour grid, exams and tasks under each day. The view is not saved. */
 let view=innerWidth>=820?'week':'month',wkOff=0;
+const PAL=['#2dd4bf','#a78bfa','#f472b6','#60a5fa','#fbbf24','#34d399'];
+function openEditor(){const d=$('#ttDet');d.open=true;d.scrollIntoView({block:'nearest'});}
 function renderWk(){
  $('#wk').hidden=view!=='week';$('#monthBox').hidden=view!=='month';
  document.querySelectorAll('#calViews button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#calViews').hidden=view==='week';
@@ -303,11 +304,11 @@ function renderWk(){
  const t0=Date.parse(today+'T00:00:00Z'),mon=t0-((new Date(t0).getUTCDay()+6)%7)*864e5+wkOff*6048e5;
  const days=[0,1,2,3,4,5,6].map(i=>isoUTC(new Date(mon+i*864e5)));
  const min=t=>+t.slice(0,2)*60+ +t.slice(3,5),cls=days.map(d=>T.classesOn(settings.timetable,d).filter(x=>!x.skip));
- const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),h1=Math.max(17,...all.map(x=>Math.ceil(min(x.end)/60))),H=60,nowM=new Date().getHours()*60+new Date().getMinutes(),mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
- let h='<div class="wk-top"><b>'+title+'</b><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button></span></div><div class="wk-grid"><i></i>';
+ const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),nowM=new Date().getHours()*60+new Date().getMinutes(),h1=Math.max(17,...all.map(x=>Math.ceil(min(x.end)/60)),days.includes(today)?Math.min(24,Math.ceil((nowM+1)/60)):0),H=60,mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
+ let h='<div class="wk-top"><b>'+title+'</b><div class="wk-tools"><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button>'+(settings.timetable.length?'<button type="button" class="wk-add" data-addclass>+ Add class</button>':'')+'</span></div></div><div class="wk-grid"><i></i>';
  days.forEach((d,i)=>{h+='<div class="wk-h'+(d===today?' on':'')+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'<b>'+parts(d).d+'</b>'+itemsOn(d).filter(x=>x.k==='e'||x.k==='t').map(x=>'<small class="k-'+x.k+'" title="'+esc(x.text)+'">'+esc(x.text)+'</small>').join('')+'</div>';});
  h+='<div class="wk-ax" style="height:'+(h1-h0)*H+'px">'+Array.from({length:h1-h0},(_,i)=>'<i style="top:'+i*H+'px">'+String(h0+i).padStart(2,'0')+':00</i>').join('')+'</div>';
- cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" style="top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
+ cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" data-edit tabindex="0" style="'+(x.course?'':'--sc:'+PAL[[...x.name].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length]+';')+'top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
  $('#wk').innerHTML=h+'</div>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#calViews [data-view],#wk [data-view]');if(b){view=b.dataset.view;renderWk();}});
@@ -318,8 +319,9 @@ function renderDue(){
  $('#dueBox').innerHTML=list.length?list.map(t=>'<div class="due-row"><span>'+esc(t.title)+'</span><small>'+(t.date===today?'Today':shortDay(t.date))+'</small></div>').join(''):'<p class="empty" style="padding:4px 0">Nothing due.</p>';
 }
 $('#exPlus').onclick=()=>$('#addExam').click();
-$('#addClassTop').onclick=()=>{$('#ttDet').open=true;$('#addClass').click();};
-function render(){renderDue();$('#ttDet').hidden=$('#addClassTop').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
+$('#wk').addEventListener('click',e=>{if(e.target.closest('[data-addclass]')){openEditor();$('#addClass').click();}else if(e.target.closest('[data-edit]'))openEditor();});
+$('#wk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-edit]'))openEditor();});
+function render(){renderDue();$('#ttDet').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
 render();
 document.addEventListener('classroomauto',()=>render());
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(render);
