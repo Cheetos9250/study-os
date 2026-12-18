@@ -94,8 +94,11 @@ function start(){
   var cur=$('#out details.pro-on');if(cur)cur.classList.remove('pro-on');
   s.parentNode.classList.add('pro-on');
   detail.textContent='';
-  var h=document.createElement('h3');h.textContent=s.textContent;detail.appendChild(h);
-  var pre=s.parentNode.querySelector('pre');if(pre)detail.appendChild(pre.cloneNode(true));
+  var t=s.querySelector('.ft'),h=document.createElement('h3');h.textContent=t?t.textContent:s.textContent;detail.appendChild(h);
+  var ref=s.parentNode.dataset.ref;if(ref){var rf=document.createElement('div');rf.className='pro-ref';rf.textContent=ref;detail.appendChild(rf);}
+  var pre=s.parentNode.querySelector('pre'),ln=pre?pre.textContent.split('\n'):[];
+  if(ln.length){var bx=document.createElement('pre');bx.textContent=ln[0];detail.appendChild(bx);
+   ln.slice(1).forEach(function(x){var pp=document.createElement('p');pp.textContent=x;detail.appendChild(pp);});}
  });
 }
 function runnerStart(){
