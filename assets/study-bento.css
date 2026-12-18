@@ -843,3 +843,10 @@ html.pro body:has(#examsH) .pro-side > #examsH{margin-top:22px}
 html.pro body:has(#examsH) .pro-side #exams .empty a{color:var(--muted);font-size:13px;text-decoration:none}
 .pro-find span{display:inline-flex;align-items:center}
 html.pro body:has(#examsH) .pro-side > #examsH{display:flex!important;justify-content:space-between;align-items:baseline}
+/* ---- Loading (owner, 18 Dec 2026): do not show the half-built page; a small ring until the menu is ready, and show anyway after 3 s ---- */
+@keyframes snReveal{to{visibility:visible}}
+@keyframes snSpin{to{transform:rotate(360deg)}}
+html:not(.sn-on) body:has(> .page){visibility:hidden;animation:snReveal 0s 3s forwards}
+html:not(.sn-on):has(body > .page)::before{content:"";position:fixed;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid var(--line);border-top-color:var(--a10,#ff5f57);border-radius:50%;animation:snSpin .8s linear infinite,snHide 0s 3s forwards;z-index:9999}
+@keyframes snHide{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){html:not(.sn-on):has(body > .page)::before{animation:snHide 0s 3s forwards}}
