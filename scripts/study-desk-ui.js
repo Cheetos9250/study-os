@@ -20,7 +20,7 @@
   var editing = null, lastMin = '', lastDay = '', refreshing = false, autoTimer = null, wl = null, status = '';
   try { var sp = +sessionStorage.getItem('studyos.desk.page'); if (sp >= 0) page = sp; } catch (e) {}
 
-  function saveState() { wr(D.KEY, JSON.stringify(S)); }
+  function saveState() { wr(D.KEY, JSON.stringify(S)); try { if (window.StudyCloud && window.StudyCloud.dirty) window.StudyCloud.dirty(); } catch (e) {} }
   function saveCache() { wr(CK, JSON.stringify(cache)); }
 
   /* ---------- icons ---------- */

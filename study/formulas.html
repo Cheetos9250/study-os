@@ -65,7 +65,7 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 'use strict';
 var DATA=null,course='acc',KEY='studyos.formulas.v1',Calc=window.StudyFormulaCalc;
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}}
-function save(m){try{localStorage.setItem(KEY,JSON.stringify(m));return true;}catch(e){alert('Could not save (storage full).');return false;}}
+function save(m){try{localStorage.setItem(KEY,JSON.stringify(m));if(window.StudyCloud&&StudyCloud.dirty)StudyCloud.dirty();return true;}catch(e){alert('Could not save (storage full).');return false;}}
 function mine(){var a=load()[course];return Array.isArray(a)?a.filter(function(i){return i&&typeof i.title==='string'&&typeof i.formula==='string';}).map(function(i){return {ch:'mine',title:i.title,formula:i.formula,ref:'Added by you',id:i.id,custom:true};}):[];}
 /* Try it: one input per quantity, result updates as you type. Also used by study-pro.js for the side panel. */
 window.fxExtras=function(d){

@@ -13,7 +13,7 @@
       BASEK = 'study-sync-today-base-v1', LASTK = 'study-sync-last-v1', TODAYK = 'studyos.today.v1', NOTESK = 'studyos.notes.v1',
       MAXB = 340000, HOMEK = 'studyos.home.v1', GRADESK = 'studyos.grades.v1', HBASEK = 'study-sync-home-base-v1', MAXH = 1850000,
       EXCELK = 'studyos.excel.v1', PDFK = 'studyos.pdfsets.v1', TBK = 'studyos.accounting.textbook.progress.v1', EBASEK = 'study-sync-extra-base-v1',
-      POMOK = 'studyos.pomolog.v1', JDK = 'studyos.jedrill.v1';
+      POMOK = 'studyos.pomolog.v1', JDK = 'studyos.jedrill.v1', FORMK = 'studyos.formulas.v1', HSKK = 'studyos.hskplan.v1', DESKK = 'studyos.desk.v1';
   var J = function (v) { return JSON.stringify(v === undefined ? null : v); };
   var obj = function (v) { return !!v && typeof v === 'object' && !Array.isArray(v); };
 
@@ -176,6 +176,27 @@
     return out;
   }
 
+  /* Own formulas, the HSK exam date and the Desk's own events (19 Dec 2026) also ride in the 'home' document
+     (home._formulas / home._hskplan / home._desk = {events}); the Worker keeps any field in home, so no redeploy.
+     Everything is merged item by item against the last synced copy, like tasks. Desk city, pages and options stay per device. */
+  function mergeFormulas(base, local, remote) {
+    var b = obj(base) ? base : null, l = obj(local) ? local : {}, r = obj(remote) ? remote : {}, out = {};
+    Object.keys(l).concat(Object.keys(r)).forEach(function (k) {
+      if (k in out) return;
+      var bk = b && Array.isArray(b[k]) ? byId(b[k]) : null;
+      out[k] = values(merge3map(bk, byId(Array.isArray(l[k]) ? l[k] : []), byId(Array.isArray(r[k]) ? r[k] : [])));
+    });
+    return out;
+  }
+  function mergeDeskEvents(base, local, remote) {
+    return values(merge3map(Array.isArray(base) ? byId(base) : null, byId(local), byId(remote))).slice(0, 300);
+  }
+  function splitExtra(h) {
+    var out = {}, x = obj(h) ? h : {};
+    Object.keys(x).forEach(function (k) { if (k !== '_formulas' && k !== '_hskplan' && k !== '_desk') out[k] = x[k]; });
+    return { rest: out, formulas: obj(x._formulas) ? x._formulas : null, hsk: obj(x._hskplan) ? x._hskplan : null, desk: obj(x._desk) ? x._desk : null };
+  }
+
   /* home document → {home without the extra fields, pomolog, jedrill} */
   function splitHome(h) {
     var out = {}, x = obj(h) ? h : {};
@@ -184,7 +205,7 @@
   }
 
   /* ---------- browser part ---------- */
-  if (typeof window === 'undefined') { module.exports = { mergeCourse: mergeCourse, mergeToday: mergeToday, merge3map: merge3map, mergeNotes: mergeNotes, mergeHome: mergeHome, mergeGrades: mergeGrades, mergeExcel: mergeExcel, mergePdfSets: mergePdfSets, mergeTextbook: mergeTextbook, mergePomolog: mergePomolog, mergeJEDrill: mergeJEDrill, splitHome: splitHome }; return; }
+  if (typeof window === 'undefined') { module.exports = { mergeCourse: mergeCourse, mergeToday: mergeToday, merge3map: merge3map, mergeNotes: mergeNotes, mergeHome: mergeHome, mergeGrades: mergeGrades, mergeExcel: mergeExcel, mergePdfSets: mergePdfSets, mergeTextbook: mergeTextbook, mergePomolog: mergePomolog, mergeFormulas: mergeFormulas, mergeDeskEvents: mergeDeskEvents, splitExtra: splitExtra, mergeJEDrill: mergeJEDrill, splitHome: splitHome }; return; }
   var T = root.StudyToday;
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -345,27 +366,39 @@
               return ch;
             };
           } else if (s.id === 'home') {
-            var hraw = ls.get(HOMEK), graw = ls.get(GRADESK), praw = ls.get(POMOK), jraw = ls.get(JDK), lh = {}, lg = {}, lp = {}, lj = {}, hb = null;
+            var hraw = ls.get(HOMEK), graw = ls.get(GRADESK), praw = ls.get(POMOK), jraw = ls.get(JDK), fraw = ls.get(FORMK), kraw = ls.get(HSKK), draw = ls.get(DESKK), lh = {}, lg = {}, lp = {}, lj = {}, lf = {}, lk = {}, ld = {}, hb = null;
             try { var ph = JSON.parse(hraw || '{}'); if (obj(ph)) lh = ph; } catch (e) {}
             try { var pg = JSON.parse(graw || '{}'); if (obj(pg)) lg = pg; } catch (e) {}
             try { var pp = JSON.parse(praw || '{}'); if (obj(pp)) lp = pp; } catch (e) {}
             try { var pj = JSON.parse(jraw || '{}'); if (obj(pj)) lj = pj; } catch (e) {}
+            try { var pf = JSON.parse(fraw || '{}'); if (obj(pf)) lf = pf; } catch (e) {}
+            try { var pk = JSON.parse(kraw || '{}'); if (obj(pk)) lk = pk; } catch (e) {}
+            try { var pd = JSON.parse(draw || '{}'); if (obj(pd)) ld = pd; } catch (e) {}
             try { hb = JSON.parse(ls.get(HBASEK) || 'null'); } catch (e) {}
-            var bs = splitHome(hb && hb.home), rs = splitHome(remote.home);
+            var bx = splitExtra(hb && hb.home), rx = splitExtra(remote.home);
+            var bs = splitHome(bx.rest), rs = splitHome(rx.rest);
             var mh = mergeHome(hb && hb.home ? bs.home : null, splitHome(lh).home, rs.home);
             var mg = mergeGrades(hb && obj(hb.grades) ? hb.grades : null, lg, obj(remote.grades) ? remote.grades : {});
             var mpo = mergePomolog(bs.pomolog, lp, rs.pomolog), mjd = mergeJEDrill(bs.jedrill, lj, rs.jedrill);
+            var mf = mergeFormulas(bx.formulas, lf, rx.formulas), mk = merge3map(bx.hsk, lk, rx.hsk || {}),
+                mde = mergeDeskEvents(bx.desk && bx.desk.events, Array.isArray(ld.events) ? ld.events : [], rx.desk && Array.isArray(rx.desk.events) ? rx.desk.events : []);
             var hx = Object.assign({}, mh);
+            if (fraw || rx.formulas) hx._formulas = mf;
+            if (kraw || rx.hsk) hx._hskplan = mk;
+            if ((ld.events && ld.events.length) || (rx.desk && rx.desk.events && rx.desk.events.length) || (bx.desk && bx.desk.events && bx.desk.events.length)) hx._desk = { events: mde };
             if (praw || rs.pomolog) hx._pomolog = mpo;
             if (jraw || rs.jedrill) hx._jedrill = mjd;
             body = { home: hx, grades: mg };
             if (new TextEncoder().encode(J(body)).length > MAXH) throw Error('cover and card images are too big to sync (over 1.8 MB); use an image link for big GIFs');
             after = function () {
-              if (ls.get(HOMEK) !== hraw || ls.get(GRADESK) !== graw || ls.get(POMOK) !== praw || ls.get(JDK) !== jraw) return 'retry';
+              if (ls.get(HOMEK) !== hraw || ls.get(GRADESK) !== graw || ls.get(POMOK) !== praw || ls.get(JDK) !== jraw || ls.get(FORMK) !== fraw || ls.get(HSKK) !== kraw || ls.get(DESKK) !== draw) return 'retry';
               var ch = false;
               if (J(lh) !== J(mh)) { ls.set(HOMEK, J(mh)); ch = true; }
               if (hx._pomolog && J(lp) !== J(mpo)) { ls.set(POMOK, J(mpo)); ch = true; }
               if (hx._jedrill && J(lj) !== J(mjd)) { ls.set(JDK, J(mjd)); ch = true; }
+              if (hx._formulas && J(lf) !== J(mf)) { ls.set(FORMK, J(mf)); ch = true; }
+              if (hx._hskplan && J(lk) !== J(mk)) { ls.set(HSKK, J(mk)); ch = true; }
+              if (hx._desk && J(ld.events || []) !== J(mde)) { ls.set(DESKK, J(Object.assign({}, ld, { events: mde }))); ch = true; }
               if (J(lg) !== J(mg) && (graw || Object.keys(mg).length)) { ls.set(GRADESK, J(mg)); ch = true; }
               ls.set(HBASEK, J(body));
               return ch;
