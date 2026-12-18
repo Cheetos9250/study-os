@@ -2,7 +2,7 @@
    Drawn with Apple Pencil, finger or mouse. Saved per question in localStorage `studyos.scratch.v1`:
      { "<course>:<question id>": [ stroke, ... ] }   stroke = [width, x0, y0, x1, y1, ...]
    Coordinates are on a fixed 1000 x 400 board, so strokes scale with the screen. Ink colour follows the theme when drawn,
-   it is not stored. Backed up and restored with the other progress keys; not cloud-synced.
+   it is not stored. Backed up and restored with the other progress keys; cloud-synced since 19 Dec 2026 (subject `scratch`).
    Pure helpers (clean, load, save) work without a DOM so they can be tested. */
 (function (root) {
   'use strict';
@@ -33,7 +33,7 @@
     if (list.length) all[id] = list; else delete all[id];
     var keys = Object.keys(all); if (keys.length > MAXQ) return false;
     var text = JSON.stringify(all); if (text.length > MAXBYTES) return false;
-    try { if (keys.length) store.setItem(KEY, text); else store.removeItem(KEY); return true; } catch (e) { return false; }
+    try { if (keys.length) store.setItem(KEY, text); else store.removeItem(KEY); try { if (root.StudyCloud && root.StudyCloud.dirty) root.StudyCloud.dirty(); } catch (e) {} return true; } catch (e) { return false; }
   }
   var api = { KEY: KEY, W: W, H: H, clean: clean, load: load, save: save, MAXSTROKES: MAXSTROKES, MAXNUMS: MAXNUMS, MAXQ: MAXQ };
   if (typeof document === 'undefined') { if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StudyScratch = api; return; }

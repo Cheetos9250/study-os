@@ -13,7 +13,7 @@
       BASEK = 'study-sync-today-base-v1', LASTK = 'study-sync-last-v1', TODAYK = 'studyos.today.v1', NOTESK = 'studyos.notes.v1',
       MAXB = 340000, HOMEK = 'studyos.home.v1', GRADESK = 'studyos.grades.v1', HBASEK = 'study-sync-home-base-v1', MAXH = 1850000,
       EXCELK = 'studyos.excel.v1', PDFK = 'studyos.pdfsets.v1', TBK = 'studyos.accounting.textbook.progress.v1', EBASEK = 'study-sync-extra-base-v1',
-      POMOK = 'studyos.pomolog.v1', JDK = 'studyos.jedrill.v1', FORMK = 'studyos.formulas.v1', HSKK = 'studyos.hskplan.v1', DESKK = 'studyos.desk.v1';
+      POMOK = 'studyos.pomolog.v1', JDK = 'studyos.jedrill.v1', FORMK = 'studyos.formulas.v1', HSKK = 'studyos.hskplan.v1', DESKK = 'studyos.desk.v1', SCRATCHK = 'studyos.scratch.v1', SBASEK = 'study-sync-scratch-base-v1';
   var J = function (v) { return JSON.stringify(v === undefined ? null : v); };
   var obj = function (v) { return !!v && typeof v === 'object' && !Array.isArray(v); };
 
@@ -318,6 +318,7 @@
     var list = [{ id: 'today' }];
     (T ? T.COURSES.concat(T.LANGS) : []).forEach(function (c) { if (c.key && c.mark) list.push({ id: c.key, mark: c.mark }); });
     list.push({ id: 'home' });                                                // last: a server without it (404) is skipped
+    list.push({ id: 'scratch' });                                             // Apple Pencil drawings (404 until the Worker has the subject)
     list.push({ id: 'extra' });                                               // Excel, PDF sets, textbook answers (404 until the Worker is redeployed)
     return list;
   }
@@ -340,14 +341,29 @@
       if (++attempt > 6) throw Error('data kept changing; try again');
       return fetch(url, { headers: hdr, cache: 'no-store' }).then(function (r) {
         if (r.status === 401) { var e = Error('wrong sync key'); e.auth = true; throw e; }
-        if (r.status === 404 && (s.id === 'home' || s.id === 'extra')) return false; // Worker not updated yet: skip this subject
+        if (r.status === 404 && (s.id === 'home' || s.id === 'extra' || s.id === 'scratch')) return false; // Worker not updated yet: skip this subject
         if (!r.ok) throw Error('read failed (HTTP ' + r.status + ')');
         var rev = r.headers.get('X-Sync-Revision') || '';
         if (!/^"[0-9]+"$/.test(rev)) throw Error('server sent no revision; nothing was written');
         return r.json().then(function (remote) {
           if (!obj(remote)) throw Error('server data is invalid');
           var cur, body, after;
-          if (s.id === 'extra') {
+          if (s.id === 'scratch') {
+            /* Pencil strokes per question: three-way merge by question id (the newer edit on this device wins a clash) */
+            var sraw = ls.get(SCRATCHK), sl = {}, sb = null;
+            try { var ps = JSON.parse(sraw || '{}'); if (obj(ps)) sl = ps; } catch (e) {}
+            try { sb = JSON.parse(ls.get(SBASEK) || 'null'); } catch (e) {}
+            var sm = merge3map(obj(sb) ? sb : null, sl, obj(remote.scratch) ? remote.scratch : {});
+            body = { scratch: sm };
+            if (new TextEncoder().encode(J(body)).length > MAXH) throw Error('Pencil drawings are over 1.8 MB, too large to sync');
+            after = function () {
+              if (ls.get(SCRATCHK) !== sraw) return 'retry';
+              var ch = false;
+              if (J(sl) !== J(sm)) { if (Object.keys(sm).length) ls.set(SCRATCHK, J(sm)); else { try { localStorage.removeItem(SCRATCHK); } catch (e) {} } ch = true; }
+              ls.set(SBASEK, J(sm));
+              return ch;
+            };
+          } else if (s.id === 'extra') {
             var raws = [EXCELK, PDFK, TBK].map(function (k) { return ls.get(k); }), lv = raws.map(function (x) { try { var p = JSON.parse(x || '{}'); return obj(p) ? p : {}; } catch (e) { return {}; } }), eb = null;
             try { eb = JSON.parse(ls.get(EBASEK) || 'null'); } catch (e) {}
             eb = obj(eb) ? eb : {};
