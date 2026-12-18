@@ -910,3 +910,6 @@ html.pro-grades #courses details.course > summary::after{grid-column:5}
 /* Grades phone: no bar, no box around the "—" placeholder */
 .g-bar{display:none}html.pro-grades .g-bar{display:block}
 .letter.nog{border:0!important}
+/* Grades bar takes the colour of its grade badge */
+.g-bar u{background:#a1a1aa}
+.g-bar[data-g=A] u{background:#34d399}.g-bar[data-g=S] u{background:#2dd4bf}.g-bar[data-g=B] u{background:#60a5fa}.g-bar[data-g=C] u{background:#fbbf24}.g-bar[data-g=D] u{background:#fb923c}.g-bar[data-g=F] u{background:#f87171}

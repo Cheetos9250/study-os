@@ -198,17 +198,20 @@ function render(){
   paint();
 }
 /* Results only: inputs are never rebuilt while typing, so focus and the iPad keyboard stay put. */
-const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa']};
-function tagHtml(c){const t=TAGS[courseKey(c.name)];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
+const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa'],eng:['ENG','#a78bfa'],zh:['ZH','#f472b6'],xls:['XLS','#2dd4bf']};
+function tagHtml(c){const t=TAGS[courseKey(c.name)]||['GEN','#94a3b8'];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
 /* the badge and credits column already say "(curved)" / "(0 credits)": drop them from the shown name only */
 function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
 /* the letter counts open items as 0 (owner rule), so say what the rest must score for the next letter */
 function paceHint(c,r){
- if(r.curved||!(r.remaining>0))return '';
+ if(r.curved||!(r.remaining>0)||!c.credits)return '';
  const n=r.needs.find(x=>x.need>0&&x.need<=100);if(!n)return '';
  const f=G.finalNeeds(c),m=f&&f.needs.find(x=>x.letter===n.letter);
- return m&&m.pct>0&&m.pct<=100?'Need '+fmt(Math.ceil(m.score*10-1e-6)/10)+' / '+fmt(f.item.max)+' on '+f.item.name+' for '+n.letter:'Need '+fmt(n.need)+'% on the rest for '+n.letter;
+ return m&&m.pct>0&&m.pct<=100?'Need '+Math.ceil(m.pct-1e-6)+'% on '+f.item.name+' for '+n.letter:'Need '+Math.ceil(n.need-1e-6)+'% on the rest for '+n.letter;
 }
+/* pace: the same GPA, but each course graded on the points checked so far (the owner's letter counts open items as 0) */
+function paceChip(){let pts=0,cr=0;for(const c of st.courses){const r=G.result(c);if(r.curved||!c.credits||r.pctSoFar==null)continue;const l=G.letterFor(r.pctSoFar,c.scale);if(!(l in G.POINTS))continue;pts+=G.POINTS[l]*c.credits;cr+=c.credits;}
+ return cr?'<div class="chip"><b>'+(pts/cr).toFixed(2)+'</b><span>Pace GPA</span></div>':'';}
 function paint(){
  const sum=G.gpa(st.courses);
  {let say,sub,btn;
@@ -218,9 +221,9 @@ function paint(){
    else{say=sum.credits?'GPA so far '+sum.gpa.toFixed(2):'Enter your scores';sub=sum.credits?'Across '+sum.credits+' credits':'Fill in each graded item as you get it back';}
    btn='<button type="button" class="go" data-empty-add>+ Add course</button>';}
   $('#lead').innerHTML='<div class="bub"><b>'+say+'</b><span>'+sub+'</span></div>'+btn;$('#addCourse').hidden=!st.courses.length;}
- $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>GPA so far</span></div><div class="chip"><b>'+sum.credits+'</b><span>credits counted</span></div>';
+ $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>GPA so far</span></div><div class="chip"><b>'+sum.credits+'</b><span>Credits counted</span></div>'+paceChip();
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
-  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
+  el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar" data-g="'+(r.curved||!r.letter?'':String(r.letter).charAt(0))+'"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
   el.querySelector('.g-sub').textContent=paceHint(c,r);
   el.querySelector('.res-more').innerHTML=(r.weightTotal!==100?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
@@ -235,7 +238,7 @@ function finalHtml(c){
 }
 /* ---------- weakest chapter on the practice pages (course data loaded only for matching courses) ---------- */
 const T=window.StudyToday,WEAK={},LOADING={};
-function courseKey(name){const n=String(name).toLowerCase();return /account|บัญชี/.test(n)?'acc':/econ|เศรษฐ/.test(n)?'eco':/math|คณิต/.test(n)?'math':'';}
+function courseKey(name){const n=String(name).toLowerCase();return /spreadsheet|excel/.test(n)?'xls':/english|อังกฤษ/.test(n)?'eng':/chinese|จีน/.test(n)?'zh':/account|บัญชี/.test(n)?'acc':/econ|เศรษฐ/.test(n)?'eco':/math|คณิต/.test(n)?'math':'';}
 function weakest(key){
  const C=T&&T.COURSES.find(x=>x.key===key);if(!C)return null;
  if(WEAK[key]!==undefined)return WEAK[key];
