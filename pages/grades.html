@@ -189,7 +189,7 @@ function render(){
  $('#courses').innerHTML=st.courses.length?st.courses.map(c=>{
   return '<details class="course" data-id="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary class="course-head"><div class="g-name"><h3>'+tagHtml(c)+esc(shortName(c.name))+'</h3><small class="g-sub"></small></div><span class="hint">'+c.credits+' cr</span>'
    +'<span class="res-score"></span></summary>'
-   +'<table class="items"><thead><tr><th>Item</th><th class="w">Weight %</th><th>Score</th><th>Out of</th><th></th></tr></thead><tbody>'
+   +'<table class="items"><thead><tr><th>Item</th><th class="w">Weight (%)</th><th>Score</th><th>Out of</th><th></th></tr></thead><tbody>'
    +c.items.map(it=>'<tr data-item="'+esc(it.id)+'"><td><input data-f="name" value="'+esc(it.name)+'" maxlength="40" aria-label="Item name"></td><td><input class="n" data-f="weight" inputmode="decimal" value="'+it.weight+'" aria-label="Weight"></td><td><input class="n" data-f="got" inputmode="decimal" value="'+(it.got==null?'':it.got)+'" placeholder="–" aria-label="Score"></td><td><input class="n" data-f="max" inputmode="decimal" value="'+it.max+'" aria-label="Out of"></td><td><button type="button" class="x" data-del-item aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>').join('')
    +'</tbody></table>'
    +'<div class="res-more"></div>'
