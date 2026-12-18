@@ -13,7 +13,7 @@ var PAGES={
  'practice.html':function(){return withHead('main > section.grid:not(#courses)');},
  'flashcards.html':function(){return withHead('#langs');},
  'calendar.html':function(){return ['#exH','#exBox','#dueH','#dueBox'].map($);},
- 'grades.html':null,
+ 'grades.html':function(){return ['#gpa'].map($);},
  'formulas.html':function(){return ['.fbar input'].map($);},
  'archive.html':function(){return [];}
 };
@@ -21,7 +21,7 @@ var PAGES={
    Not je-drill or cycle: their journal tables need the full width. */
 ['hub.html','mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
-var pick=PAGES[file],NOSIDE=file==='grades.html';
+var pick=PAGES[file];
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
 var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
@@ -50,12 +50,12 @@ function runnerOff(){
  FAB.forEach(function(id){var b=document.getElementById(id);if(b)document.body.appendChild(b);});
 }
 function on(){
- if(NOSIDE){document.documentElement.classList.add('pro','pro-noside');return;}
  var r=root();if(!r||(runner&&!document.getElementById('qBody')))return;
  if(!side){side=document.createElement('aside');side.className='pro-side';side.setAttribute('aria-label','Side panel');}
  if(!side.parentNode){r.appendChild(side);document.documentElement.classList.add('pro');
   if(file==='archive.html'&&!side.firstChild){var h=document.createElement('h2');h.textContent='Data and backup';side.appendChild(h);
    side.appendChild(link('pages/progress-backup.html','Back up Study OS data'));side.appendChild(link('pages/stats.html','All-time stats'));}
+  if(file==='grades.html'){document.documentElement.classList.add('pro-grades');var g=document.createElement('h2');g.textContent='Term summary';side.appendChild(g);}
   if(file==='formulas.html'&&!detail){detail=document.createElement('div');detail.className='pro-detail';detail.setAttribute('aria-live','polite');detail.textContent='Tap a formula to see it here.';}
  }
  /* search is a field at the top of the panel (opens the same search as Ctrl K) */
@@ -72,11 +72,10 @@ function on(){
 function off(){
  if(runner)runnerOff();
  moved.forEach(function(m){if(m[1].parentNode){m[1].parentNode.insertBefore(m[0],m[1]);m[1].remove();}});moved=[];
- if(side)side.remove();document.documentElement.classList.remove('pro','pro-hasfind','pro-noside');
+ if(side)side.remove();document.documentElement.classList.remove('pro','pro-hasfind','pro-grades');
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
- if(NOSIDE){apply();if(mq.addEventListener)mq.addEventListener('change',apply);else mq.addListener(apply);return;}
  if(cards)document.documentElement.classList.add('cardpage');
  var h1=CRUMB[file]!==undefined&&$('h1');
  if(h1&&!$('.course-crumb')){var n=document.createElement('div');n.className='course-crumb';
