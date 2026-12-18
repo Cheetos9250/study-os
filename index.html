@@ -469,13 +469,13 @@ function renderPlan(){
   else if(c&&t.kind==='weak')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>';
   else if(c&&t.kind==='final')acts=(FOCUS?'':'<a href="'+link(c,'sum')+'">Summaries</a>')+'<a class="main" href="'+link(c,'prac',(t.cats||[]).join(','))+'">Practice</a><a href="study/mock.html?course='+c.key+'">Mock exam</a>';
   else if(c)acts='<a class="main" href="'+link(c,'prac')+'">Practice</a>';
-  return '<li class="'+(done?'done':'')+(t.kind==='chapter'?' stack':'')+'"><input type="checkbox" data-i="'+i+'" id="p'+i+'"'+(done?' checked':'')+(t.auto?' disabled':'')+' aria-label="Done: '+esc(t.title)+'"><div><h3>'+(c&&t.kind!=='quiz'?'<span class="tag t-'+c.key+'">'+esc(c.name)+'</span>':'')+esc(t.title)+'</h3>'+(sub(t)?'<p>'+esc(sub(t))+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';}).join('')+'</ul>'
+  return '<li class="'+(done?'done':'')+(t.kind==='chapter'?' stack':'')+(t.kind==='words'?' words':'')+'"><input type="checkbox" data-i="'+i+'" id="p'+i+'"'+(done?' checked':'')+(t.auto?' disabled':'')+' aria-label="Done: '+esc(t.title)+'"><div><h3>'+(c&&t.kind!=='quiz'?'<span class="tag t-'+c.key+'">'+esc(c.name)+'</span>':'')+esc(t.title)+'</h3>'+(sub(t)?'<p>'+esc(sub(t))+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';}).join('')+'</ul>'
   :'<p class="empty">Nothing planned. Free time? Go to Practice.</p>';
  $('#planBox').querySelectorAll('input[type=checkbox]').forEach(b=>b.onchange=()=>{settings=T.markChapter(settings,plan.tasks[+b.dataset.i],b.checked,Date.now());saveSettings();renderAll();});
 }
 function renderExams(){
  const up=upcoming();
- $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p></div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty">No upcoming exams.</p>';
+ $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p></div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty"><a href="pages/calendar.html">+ Add exam date →</a></p>';
 }
 let limit=8;
 function renderTasks(){
