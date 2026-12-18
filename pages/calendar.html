@@ -297,6 +297,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 let view=innerWidth>=820?'week':'month',wkOff=0;
 const PAL=['#2dd4bf','#a78bfa','#f472b6','#60a5fa','#fbbf24','#34d399'];
 function openEditor(){const d=$('#ttDet');d.open=true;d.scrollIntoView({block:'nearest'});}
+/* put the view buttons level with the page title (the title height differs between screens) */
+function alignTools(){const t=$('.wk-tools'),h=document.querySelector('h1'),m=$('main');if(!t||!h||!m)return;const hr=h.getBoundingClientRect(),mr=m.getBoundingClientRect();t.style.setProperty('--wk-top',Math.round(hr.top+hr.height/2-mr.top-t.offsetHeight/2)+'px');}
+addEventListener('resize',alignTools);
 function renderWk(){
  $('#wk').hidden=view!=='week';$('#monthBox').hidden=view!=='month';
  document.querySelectorAll('#calViews button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#calViews').hidden=view==='week';$('#ttDet').classList.toggle('show-sum',view==='month');
@@ -309,7 +312,7 @@ function renderWk(){
  days.forEach((d,i)=>{h+='<div class="wk-h'+(d===today?' on':'')+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'<b>'+parts(d).d+'</b>'+itemsOn(d).filter(x=>x.k==='e'||x.k==='t').map(x=>'<small class="k-'+x.k+'" title="'+esc(x.text)+'">'+esc(x.text)+'</small>').join('')+'</div>';});
  h+='<div class="wk-ax" style="height:'+(h1-h0)*H+'px">'+Array.from({length:h1-h0},(_,i)=>'<i style="top:'+i*H+'px">'+String(h0+i).padStart(2,'0')+':00</i>').join('')+'</div>';
  cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" data-edit tabindex="0" style="'+(x.course?'':'--sc:'+PAL[[...x.name].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length]+';')+'top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
- $('#wk').innerHTML=h+'</div>';
+ $('#wk').innerHTML=h+'</div>';alignTools();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#calViews [data-view],#wk [data-view]');if(b){view=b.dataset.view;renderWk();}});
 $('#wk').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b){wkOff=+b.dataset.wk?wkOff+ +b.dataset.wk:0;renderWk();}});
