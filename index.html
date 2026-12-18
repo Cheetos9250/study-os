@@ -664,7 +664,7 @@ function updateToday(){const n=document.querySelectorAll('#classes a.cls,#planBo
 /* a plan row opens its main action, like the mock rows (the action itself stays for keyboards) */
 $('#planBox').addEventListener('click',e=>{if(e.target.closest('a,input,button,label'))return;const a=e.target.closest('li')&&e.target.closest('li').querySelector('.acts a.main');if(a)location.href=a.href;});
 renderAll();
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{loadFailed++;}))).then(()=>{compute();renderAll();});
+Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{loadFailed++;}))).then(()=>{compute();renderAll();document.documentElement.classList.add('home-data');});
 Promise.all(T.LANGS.map(l=>fetch(l.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{langData[l.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{compute();renderSubjects();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){compute();renderAll();}});
 /* a sync that changed nothing must not rebuild the list under the finger (owner: a new task could not be deleted at once) */

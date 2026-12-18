@@ -121,5 +121,7 @@ function runnerStart(){
  });
 }
 window.StudyPro={apply:apply};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+/* the loading screen (study-bento.css) stays until the layout is built, so the old layout never shows */
+function ready(){document.documentElement.classList.add('sn-ready');}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){start();ready();});else{start();ready();}
 })();
