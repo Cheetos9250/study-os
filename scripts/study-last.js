@@ -4,7 +4,7 @@
 (function(root){
  'use strict';
  var KEY='studyos.last.v1',SAFE=/^[a-z0-9-]+\.html(\?[A-Za-z0-9_.~%&=+-]*)?$/;
- function strip(t,n){return String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim().slice(0,n);}
+ function strip(t,n){var s=String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s;}
  function mark(o){
   if(!o||!SAFE.test(String(o.href||'')))return false;
   var v={href:o.href,title:strip(o.title,80),sub:strip(o.sub,110),course:strip(o.course,12),t:Date.now()};

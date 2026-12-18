@@ -1,0 +1,1 @@
+- Continue line: a cut question now ends with an ellipsis instead of stopping mid-word.
