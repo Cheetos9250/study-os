@@ -1098,3 +1098,11 @@ body .container #view .chlist a.more::after{vertical-align:2px;margin-left:2px}
 body:not(#_) details.tbl summary{border:0!important;outline-offset:2px}
 body:not(#_) details.tbl summary::after{content:"⌄";margin-left:8px}
 body:not(#_) details.tbl[open] summary::after{content:"⌃"}
+
+/* All-size UX pass (23 Dec 2026): one scrolling line of chapter chips below the side-panel width, no extra frame lines */
+@media(max-width:1099.98px){body:not(#_) :is(#cats,#sumCats){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+body:not(#_) :is(#cats,#sumCats) .chip{flex:none}}
+@media(max-width:560px){body:not(#_) .fbar #tabs{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none}body:not(#_) .fbar #tabs button{flex:none;white-space:nowrap}}
+body:not(#_) details#how{border:1px solid var(--line)!important;border-radius:6px!important}
+body:not(#_) details.tbl{border:0!important}
+body:not(#_):has(#ibUrl,#msg) .panel .row{border-bottom:0!important}
