@@ -1,0 +1,1 @@
+- Gemini size and light-mode review: no filled coral block on the phone tab bar, More and Practice stay lit on their sub-pages, calculator only when a PDF is open and beside the score on phones, readable light-mode badges and calendar lines, tidier phone formulas, flashcard settings, mock exam, grades and practice rows.
