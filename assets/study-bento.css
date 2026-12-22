@@ -1112,7 +1112,8 @@ body:not(#_):has(#ibUrl,#msg) .panel .row{border-bottom:0!important}
 body:has(#workArea[hidden]) #calcBtn:not(#_):not(#_){display:none!important}
 /* phone quiz: calculator and notes sit beside the score, not on the question numbers */
 @media(max-width:560px){html.runner body:not(#_) :is(#calcBtn,#qnBtn){position:absolute!important;top:calc(env(safe-area-inset-top) + 82px)!important;bottom:auto!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
-html.runner body:not(#_) #calcBtn{right:16px!important}html.runner body:not(#_) #qnBtn{right:68px!important}}
+html.runner body:not(#_) #calcBtn{right:16px!important}html.runner body:not(#_) #qnBtn{right:68px!important}
+html.runner body:not(#_) #qBody .score:not(#_){padding-right:112px!important;min-height:44px}}
 /* phone formulas: tabs fade, search on its own row, formula under its name */
 @media(max-width:560px){body:not(#_) .fbar #tabs{padding-right:24px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
 body:not(#_) .fbar #q{flex:1 1 100%}
