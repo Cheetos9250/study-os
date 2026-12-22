@@ -1029,3 +1029,9 @@ html.runner body .cells .cell.cur:not(#_){border-color:color-mix(in srgb,var(--t
 html.pro.runner .pro-side .cells.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
 html.runner #qBody .qkeys .kc{font-family:var(--ui)!important;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--text) 65%,transparent)}
 @media(hover:hover){html.runner #qBody #qnext::after{opacity:1;font-weight:600}}
+
+/* Flag button on the quiz page (saved in the course's study-* key as store.flag) */
+.qmeta .qflag{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.qmeta .qflag:hover{color:var(--text);background:var(--panel)}
+.qmeta .qflag[aria-pressed="true"]{color:var(--accent)}
+.qmeta .qflag[aria-pressed="true"] svg{fill:currentColor}
