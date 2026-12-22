@@ -38,7 +38,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=33">
+<link rel="stylesheet" href="assets/study-bento.css?v=36">
 </head>
 <body>
 <div class="page">
@@ -77,7 +77,7 @@ async function paint(){
     +by[id].slice(0,60).map(m=>'<div class="mn-q"><p><b>'+rich(m.q[1])+'</b></p><p class="mn-bad">✗ You chose: '+rich(m.q[2][m.a])+'</p><p class="mn-ok">✓ '+rich(m.q[2][m.q[3]])+'</p>'+(m.q[4]?'<p class="muted">'+rich(m.q[4])+'</p>':'')
      +'<div class="mk-row" style="margin-top:6px"><a class="b" href="'+c.page+'?tab=prac&q='+m.i+'">Redo</a></div></div>').join('')
     +(by[id].length>60?'<p class="muted">'+(by[id].length-60)+' more · use Redo all.</p>':'')+'</details>').join('')
-    :'<p class="muted" style="margin:0">Nothing wrong right now. 🎉</p>')
+    :'<p class="muted" style="margin:0"><span style="color:var(--ok,#34d399)">✓</span> Nothing wrong right now.</p>')
    +'</section>';}
  if(sub==='all'||sub==='acc'){const w=J.weak(read(J.KEY),5);
   h+='<section class="panel"><h2>Journal entries <span class="muted">· JE Drill</span></h2>'+(w.length?w.map(t=>'<div class="mn-q"><p><b>'+esc(t.title)+'</b> <span class="muted">· '+t.right+' of '+t.tries+' right</span></p><a class="b" href="subjects/je-drill.html?t='+esc(t.id)+'">Practise</a></div>').join(''):'<div class="mk-row"><span class="muted">No weak entry types yet.</span><a class="b" href="subjects/je-drill.html">Start a drill</a></div>')+'</section>';}

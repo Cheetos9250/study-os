@@ -55,7 +55,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=33">
+<link rel="stylesheet" href="assets/study-bento.css?v=36">
 </head>
 <body>
 <div class="page">
@@ -97,7 +97,7 @@ function paint(){
  const ch=J.CHAPTERS.find(c=>c[0]===cur.ch);
  $('#app').innerHTML='<section class="panel"><div class="jd-meta"><span class="jd-tag">'+esc(ch?ch[1]:'Ch'+cur.ch)+'</span>'+(shown||scored?'<span>'+esc(cur.title)+'</span>':'')+(only?'<span>· practising one type</span>':'')+'</div>'
   +'<p class="jd-q">'+esc(cur.text)+'</p><div id="jeBox" class="je" role="group" aria-label="Journal entry"></div><div id="jdOut" aria-live="polite"></div>'
-  +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b main" id="jdNext">Next drill</button></div></section>';
+  +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b" id="jdNext">Next drill</button></div></section>';
  ctl=E.mount($('#jeBox'),{answer:cur.je,rows:[],minRows:5,btnClass:'b',onAllCorrect:next});
  $('#jeBox').addEventListener('click',e=>{if(!e.target.closest('[data-check]'))return;const r=E.check(ctl.rows(),cur.je);if(!r.entered)return;
   if(!scored&&!shown)score(r.all);out(r.all?'<p class="jd-res ok">✓ Correct. Tap Next drill for a new one.</p>':'<p class="jd-res">Not yet. Fix the marked lines and check again, or tap Show answer.</p>');});

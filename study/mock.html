@@ -50,7 +50,7 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=33">
+<link rel="stylesheet" href="assets/study-bento.css?v=36">
 </head>
 <body>
 <div class="page">
@@ -114,7 +114,7 @@ async function setup(pref){
  const D=await load(c.key),ex=exam(c.key),cats=(pref&&pref.cats)||(ex&&ex.cats.length?ex.cats:D.cats.map(x=>x[0])).filter(id=>D.cats.some(x=>x[0]===id));
  const sel=new Set(cats);
  const count=id=>D.quiz.filter(q=>q[0]===id).length;
- $('#app').innerHTML=(c.key==='acc'?'<section class="panel" id="gpanel"><h2 style="margin:0 0 6px;font-size:20px">Final 1201101 · exam-guide mock</h2><p class="muted">50 questions, 3 hours · Part A 20, B 10, C 10, D 10.</p><div class="mk-row" style="margin-top:10px"><button type="button" class="b main" id="gstart">Start guide mock</button></div><p class="muted" id="gmsg" role="status"></p></section>':'')+'<section class="panel"><label class="f" for="course">Subject</label><select id="course">'+COURSES.map(x=>'<option value="'+x.key+'"'+(x.key===c.key?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'
+ $('#app').innerHTML=(c.key==='acc'?'<section class="panel" id="gpanel"><h2 style="margin:0 0 6px;font-size:20px">Final 1201101 · exam-guide mock</h2><p class="muted">50 questions, 3 hours · Part A 20, B 10, C 10, D 10.</p><div class="mk-row" style="margin-top:10px"><button type="button" class="b" id="gstart">Start guide mock</button></div><p class="muted" id="gmsg" role="status"></p></section>':'')+'<section class="panel"><label class="f" for="course">Subject</label><select id="course">'+COURSES.map(x=>'<option value="'+x.key+'"'+(x.key===c.key?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'
   +(ex?'<p class="muted">'+esc(ex.title)+' '+(ex.d===0?'is today':'in '+ex.d+' day'+(ex.d>1?'s':''))+'. Chapters below follow its scope in Calendar.</p>':'')
   +'<label class="f" id="chL">Chapters</label><div class="chips" role="group" aria-labelledby="chL">'+D.cats.map(x=>'<button type="button" class="chip" data-c="'+esc(x[0])+'" aria-pressed="'+sel.has(x[0])+'">'+esc(x[1])+' ('+count(x[0])+')</button>').join('')+'</div>'
   +'<div class="mk-row" style="margin-top:6px"><div><label class="f" for="n">Questions</label><select id="n">'+[10,20,30,40,60].map(v=>'<option'+(v===20?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
