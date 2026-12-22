@@ -10,6 +10,22 @@
  var mode=read();apply(mode);
  /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
  try{var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}catch(e){}
+ /* loading screen (owner, 22 Dec 2026): the app logo and a small ring until the page has loaded, so the window is never an empty dark box.
+    It shows only after 150 ms (fast loads see nothing), never blocks clicks, and goes away at 'load' or after 7 s at the latest. */
+ try{if(window.top===window.self){
+  var dk=mode==='dark'||(mode==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var st=document.createElement('style');
+  st.textContent='#studySplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--bg,'+(dk?'#0f1117':'#f6f6f6')+');pointer-events:none;opacity:0;animation:ssIn .2s .15s forwards;transition:opacity .25s}#studySplash.off{opacity:0!important;animation:none}#studySplash img{width:64px;height:64px;border-radius:14px}#studySplash i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(128,128,128,.3);border-top-color:#f46e58;animation:ssSpin .8s linear infinite}@keyframes ssIn{to{opacity:1}}@keyframes ssSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#studySplash i{animation:none;border-color:#f46e58}}@media print{#studySplash{display:none}}';
+  document.head.appendChild(st);
+  var sp=document.createElement('div');sp.id='studySplash';sp.setAttribute('role','status');sp.setAttribute('aria-label','Loading');
+  var me=document.currentScript,ic=me&&me.src?new URL('../assets/apple-touch-icon.png',me.src).href:'assets/apple-touch-icon.png';
+  sp.innerHTML='<img src="'+ic+'" alt=""><i></i>';
+  root.appendChild(sp);
+  var gone=false,hide=function(){if(gone)return;gone=true;sp.classList.add('off');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},300);};
+  if(document.readyState==='complete')hide();else addEventListener('load',hide);
+  addEventListener('pageshow',function(e){if(e.persisted)hide();});
+  setTimeout(hide,7000);
+ }}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
  if(collapsed)root.classList.add('sn-collapsed');
