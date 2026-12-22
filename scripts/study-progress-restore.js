@@ -32,6 +32,7 @@
       // mock exams save answers without a known list, so a missing one is fine
       if ((value.known !== undefined && !Array.isArray(value.known)) || !object(value.ans))
         throw new Error("Invalid quiz-history structure: " + key);
+      if (value.flag !== undefined && !object(value.flag)) throw new Error("Invalid quiz-history structure: " + key);
     } else if (key.endsWith("-srs")) {
       if (!object(value.s) || !object(value.m))
         throw new Error("Invalid spaced-repetition data: " + key);

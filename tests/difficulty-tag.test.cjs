@@ -5,7 +5,7 @@ test('difficulty tag is the question\'s own fixed level, shown before answering,
   assert.match(s,/function diffTag\(q\)/);
   assert.match(s,/StudyQDiff\.level\(q\)/);
   assert.match(s,/\['Hard','#e5484d'\]/);
-  assert.match(s,/diffTag\(q\)\+'<\/div>'/);
+  assert.match(s,/diffTag\(q\)\+'<button class=\"qflag/);
   const body=s.slice(s.indexOf('function diffTag'),s.indexOf('function diffTag')+900);
   assert.doesNotMatch(body,/store\.ans|store\.rv/,'does not follow my answers any more');
   assert.doesNotMatch(body,/localStorage|sessionStorage|save\(\)/);
