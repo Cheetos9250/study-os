@@ -11,7 +11,7 @@
  /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
  try{var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}catch(e){}
  /* loading screen (owner, 22 Dec 2026): the app logo and a small ring until the page has loaded, so the window is never an empty dark box.
-    It shows only after 150 ms (fast loads see nothing), never blocks clicks, and goes away at 'load' or after 7 s at the latest. */
+    It shows only after 150 ms (fast loads see nothing), never blocks clicks, and goes away when the page is finished (loaded, sidebar and side panel placed) or after 8 s at the latest. */
  try{if(window.top===window.self){
   var dk=mode==='dark'||(mode==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
   var st=document.createElement('style');
@@ -22,9 +22,17 @@
   sp.innerHTML='<img src="'+ic+'" alt=""><i></i>';
   root.appendChild(sp);
   var gone=false,hide=function(){if(gone)return;gone=true;sp.classList.add('off');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},300);};
-  if(document.readyState==='complete')hide();else addEventListener('load',hide);
+  /* leave only when the page is really finished: loaded, sidebar built (sn-ready) and, on a wide screen, the side panel placed (pro); else the old layout shows for a moment */
+  var navAt=0,tick=setInterval(function(){
+   if(document.readyState!=='complete')return;
+   var needNav=!!document.querySelector('script[src*="study-nav.js"]'),nav=!needNav||root.classList.contains('sn-ready');
+   if(!nav)return;
+   if(!navAt)navAt=Date.now();
+   var wide=window.matchMedia&&matchMedia('(min-width:1100px)').matches;
+   if(!needNav||!wide||root.classList.contains('pro')||(Date.now()-navAt>1500&&!root.classList.contains('runner'))){clearInterval(tick);hide();}
+  },80);
   addEventListener('pageshow',function(e){if(e.persisted)hide();});
-  setTimeout(hide,7000);
+  setTimeout(function(){clearInterval(tick);hide();},8000);
  }}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
