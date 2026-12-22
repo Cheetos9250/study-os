@@ -194,6 +194,8 @@ function render(){
  for(const c of T.COURSES)if(data[c.key]){sum[c.key]=T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now);if(LIVE.includes(c))sumLive[c.key]=sum[c.key];}
  const ne0=nextExam(now),wideKey=ne0?ne0.course:'';
  const due={};for(const c of T.COURSES)due[c.key]=window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0;
+ /* a course without quiz questions has nothing to review (old answers point at questions that no longer exist) */
+ for(const c of T.COURSES){const s=sum[c.key];if(s&&!Object.values(s.per).some(x=>x.quiz))due[c.key]=0;}
  $('#courses').innerHTML=T.COURSES.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
   return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'">'+ICON[c.key]+'<div class="nm"><h3>'+esc(c.name)+'</h3>'+(s?'<p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':q?'No answers yet':'No quiz questions yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p></div>'+(q?'<div class="pg"><div class="big"><b>'+a+'</b><small>/ '+q+'</small></div><span class="bar" aria-hidden="true"><i style="width:'+(q?Math.min(100,Math.round(a/q*100)):0)+'%"></i></span></div>':'')+'':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p></div>')
    +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':s&&!q?'<span class="status off">Start →</span>':'<a class="main" href="'+link(c,'prac')+'">Start →</a>')+'</div></div>';}).join('')+'<div class="pc" data-s="eng">'+'<span class="jersey sm t-eng" aria-hidden="true">ENG</span><div class="nm"><h3>English</h3><p class="small">Words and games in Language OS</p></div><div class="acts"><a class="main" href="language-os/?lang=en">Open ↗</a></div></div>';
@@ -204,7 +206,7 @@ function render(){
  const rvc=LIVE.slice().sort((a,b)=>due[b.key]-due[a.key])[0];
  if(rvc&&due[rvc.key]){lead('Review '+due[rvc.key]+' '+esc(rvc.name)+' question'+(due[rvc.key]>1?'s':''),'Missed or due again today · spaced repetition',link(rvc,'prac')+'&review=1','Start review');}
  else if(wk&&(!nc||wk.course===nc.key)){const c=T.COURSES.find(x=>x.key===wk.course);lead('Fix '+esc(wk.label),Math.round(wk.acc*100)+'% correct so far'+(ne&&nc&&nc.key===c.key?' · '+esc(ne.title)+' '+inDays(ne.d):''),link(c,'prac',wk.cat),'Practise '+c.name);}
- else if(nc)lead('Warm up: '+esc(nc.name)+' quiz',esc(ne.title)+' '+inDays(ne.d),link(nc,'prac'),'Start '+nc.name+' quiz');
+ else if(nc&&sum[nc.key]&&Object.values(sum[nc.key].per).some(x=>x.quiz))lead('Warm up: '+esc(nc.name)+' quiz',esc(ne.title)+' '+inDays(ne.d),link(nc,'prac'),'Start '+nc.name+' quiz');
  else lead('Take a '+esc(T.COURSES[0].name)+' quiz','Pick up where you left off',link(T.COURSES[0],'prac'),'Start quiz');
  $('#weak').innerHTML=weak.length?'<ul class="weak">'+weak.map(w=>{const c=T.COURSES.find(x=>x.key===w.course),D=data[w.course],cat=[w.cat];
   return '<li><span><b>'+esc(w.courseName)+'</b> · '+esc(w.label)+' <span class="badge">'+Math.round(w.acc*100)+'%</span></span><span class="acts"><a class="main" href="'+link(c,'prac',cat?cat[0]:'')+'">Practice</a></span></li>';}).join('')+'</ul>'
