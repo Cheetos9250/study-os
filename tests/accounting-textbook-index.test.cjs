@@ -44,6 +44,6 @@ test('study links open the textbook in My PDF sets; answers keep their own names
   assert.match(html,/data\/accounting-textbook-index\.json/);
   assert.match(html,/studyos\.accounting\.textbook\.progress\.v1/);
   assert.match(home,/href="study\/pdf-sets\.html\?book=1"/);
-  assert.match(home,/403 written exercises \(Quick Study, Exercises &amp; Problems, Ch 1–9\)/);
+  assert.match(home,/403 written exercises · Ch 1–9/);
   assert.doesNotMatch(html,/localStorage\.clear\(/);
 });

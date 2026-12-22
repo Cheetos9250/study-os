@@ -985,3 +985,8 @@ body .container #view .chlist a.more:hover{color:var(--text)}
 #hubSide .hs-row .jersey{min-width:34px;text-align:center;border-radius:4px;padding:3px 6px;font-size:10.5px;font-weight:600;color:var(--sc,var(--muted));background:color-mix(in srgb,var(--sc,#888) 16%,transparent)}
 html:not(.pro) #hubSide{margin-top:28px}
 #secTitle[hidden]{display:none!important}
+
+/* Practice subject filter = the Formulas tab strip (owner approved mock, 22 Dec 2026) */
+body:not(#_) #pf button{font-weight:400!important;color:var(--muted)!important;background:var(--panel)!important}
+body:not(#_) #pf button[aria-pressed=true]{font-weight:600!important;color:var(--text)!important;background:var(--panel-2)!important}
+@media(max-width:520px){.pf{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto}body:not(#_) #pf button{font-size:14px!important;padding:6px 10px!important;white-space:nowrap}}
