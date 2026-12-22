@@ -1055,3 +1055,15 @@ body .container #view .chlist a.more::after{content:" ⌄";font-size:13px}
 body .page .pc.wide>*{max-width:none!important}
 body .page .pro-side .pc.strip .big{margin:4px 0 0!important;justify-content:flex-start}
 .page #ar:has(.ar-empty){display:block}
+
+/* Gemini full audit (22 Dec 2026): one coral primary per view, matte cards, 6px corners on utility pages */
+body:not(#_):has(#download,#restore) .panel{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important}
+body:not(#_) :is(#download,#restore,button.b.main,button.b.primary,a.b.main,a.b.primary,.ps-btn.ps-primary):not(:disabled){background:var(--a10)!important;color:var(--a10-ink)!important;border:1px solid var(--a10)!important;border-radius:6px!important}
+body:not(#_) :is(#download,#restore,#compareAgain,button.b.main,button.b.primary,.ps-btn.ps-primary):disabled{background:var(--panel)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:6px!important;opacity:1!important}
+body:not(#_) #compareAgain:not(:disabled),body:not(#_) :is(button,a).b:not(.main):not(.primary),body:not(#_) .ps-btn:not(.ps-primary){background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:6px!important}
+body:not(#_) .file-label{border-radius:6px!important;background:var(--panel-2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+body:not(#_) main a[href*="progress"]:not(.b),body:not(#_) main > a:first-child{text-decoration:none}
+body:not(#_) .srs .n{color:var(--text)!important}
+body:not(#_) :is(.tgl,.srs button,.row .chip,.read-aloud,#ra){border-radius:6px!important}
+body:not(#_) #app .chip[aria-pressed="true"]{background:var(--a10-soft)!important;color:var(--text)!important;border-color:var(--a10)!important}
+body:not(#_) #use td:nth-child(2),body:not(#_) #use td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
