@@ -990,3 +990,8 @@ html:not(.pro) #hubSide{margin-top:28px}
 body:not(#_) #pf button{font-weight:400!important;color:var(--muted)!important;background:var(--panel)!important}
 body:not(#_) #pf button[aria-pressed=true]{font-weight:600!important;color:var(--text)!important;background:var(--panel-2)!important}
 @media(max-width:520px){.pf{display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto}body:not(#_) #pf button{font-size:14px!important;padding:6px 10px!important;white-space:nowrap}}
+/* Practice rows (22 Dec 2026): progress fill in the course colour like Grades; slim course tag like Grades */
+body:not(#_) .page #courses .pc .bar i{background:var(--sc,var(--muted))!important;height:100%!important;display:block}
+body:not(#_) .page #courses .pc .bar{border:0!important;padding:0!important;height:4px!important}
+#courses .pc[data-s=acc]{--sc:#34d399}#courses .pc[data-s=eco]{--sc:#fbbf24}#courses .pc[data-s=math]{--sc:#60a5fa}#courses .pc[data-s=eng]{--sc:#a78bfa}
+body:not(#_) .page .pc .jersey{height:auto!important;min-height:0!important;display:inline-block!important;line-height:1.3!important;padding:2px 7px!important;font-size:11px!important;min-width:46px!important;text-align:center}
