@@ -42,6 +42,7 @@ function runnerOn(){
  take('#qscr',tools);
  FAB.forEach(function(id){var b=document.getElementById(id);if(b&&b.parentNode!==tools)tools.appendChild(b);});
  take('.cells');
+ var cc=side.querySelector('.cells');if(cc&&!cc.__f){cc.__f=1;var upd=function(){cc.classList.toggle('more',cc.scrollHeight-cc.scrollTop-cc.clientHeight>4);};cc.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);setTimeout(upd,300);}
  var sc=side.querySelector('.score');if(sc&&side.firstChild!==sc)side.insertBefore(sc,side.firstChild);
 }
 function runnerOff(){
