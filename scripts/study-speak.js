@@ -20,7 +20,7 @@
  function voiceFor(l){const vs=S.getVoices?S.getVoices():[];return vs.find(v=>v.lang===l)||vs.find(v=>v.lang&&v.lang.slice(0,2)===l.slice(0,2))||null;}
  function next(){if(!on)return;const t=queue.shift();if(!t){stop();return;}const u=new SpeechSynthesisUtterance(t),l=lang(t),v=voiceFor(l);u.lang=l;if(v)u.voice=v;u.rate=1;u.onend=next;u.onerror=()=>{if(on)next();};S.speak(u);}
  function stop(){on=false;queue=[];try{S.cancel();}catch(e){}paint();}
- function paint(){if(btn){btn.textContent=on?'■ Stop reading':'🔊 Read aloud';btn.setAttribute('aria-pressed',String(on));}}
+ function paint(){if(btn){btn.textContent=on?'■ Stop reading':'Read aloud';btn.setAttribute('aria-pressed',String(on));}}
  function start(){const body=document.getElementById('sumBody');if(!body)return;
   queue=[...body.querySelectorAll('.sec')].flatMap(sec=>{const h=sec.querySelector('h2'),rest=sec.cloneNode(true);const hh=rest.querySelector('h2');if(hh)hh.remove();
    return chunks((h?h.textContent+'. ':'')+rest.textContent.replace(/\s*\n\s*/g,'. '));});
