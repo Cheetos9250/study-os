@@ -1106,3 +1106,37 @@ body:not(#_) :is(#cats,#sumCats) .chip{flex:none}}
 body:not(#_) details#how{border:1px solid var(--line)!important;border-radius:6px!important}
 body:not(#_) details.tbl{border:0!important}
 body:not(#_):has(#ibUrl,#msg) .panel .row{border-bottom:0!important}
+
+/* Gemini size and light-mode review, 23 Dec 2026 */
+/* calculator only when a PDF is open */
+body:has(#workArea[hidden]) #calcBtn:not(#_):not(#_){display:none!important}
+/* phone quiz: calculator and notes sit beside the score, not on the question numbers */
+@media(max-width:560px){html.runner body:not(#_) :is(#calcBtn,#qnBtn){position:absolute!important;top:calc(env(safe-area-inset-top) + 82px)!important;bottom:auto!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+html.runner body:not(#_) #calcBtn{right:16px!important}html.runner body:not(#_) #qnBtn{right:68px!important}}
+/* phone formulas: tabs fade, search on its own row, formula under its name */
+@media(max-width:560px){body:not(#_) .fbar #tabs{padding-right:24px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
+body:not(#_) .fbar #q{flex:1 1 100%}
+body:not(#_) #out details.f>summary{flex-wrap:wrap}
+body:not(#_) #out details.f>summary .ft{flex:1 1 calc(100% - 40px);min-width:0}
+body:not(#_) #out details.f:not([open])>summary .fx{order:3;flex:1 1 100%;max-width:100%;text-align:left;margin:0}
+/* phone flashcard settings: one scrolling row */
+body:not(#_) #tab-cards>.controls{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important}
+body:not(#_) #tab-cards>.controls>*{flex:none}}
+/* mock exam below 1280px: your own mock first, so Start is on the first screen */
+@media screen and (max-width:1279.98px){.page #app:has(>#gpanel){display:flex;flex-direction:column}.page #app>#gpanel{order:2}}
+/* bottom tab bar: no filled block */
+@media(max-width:899.98px){html #studyNav .sn-tab[aria-current="page"]:not(#_),html #studyNav .sn-more.on:not(#_){background:transparent!important;border-color:transparent!important;color:var(--text)!important;-webkit-text-fill-color:var(--text);font-weight:700}
+html #studyNav .sn-tab[aria-current="page"]:not(#_) svg,html #studyNav .sn-more.on:not(#_) svg{color:var(--text)!important;stroke:currentColor}}
+/* Pomodoro Start is never the second coral button */
+body:has(#examsH) .pomo #pStart:not(#_){background:var(--panel-2)!important;color:var(--text)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+@media(max-width:1099.98px){
+/* grades empty state is a card here too */
+body:has(#gpa):not(:has(#courses details)) #lead:not(#_){display:flex!important;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:36px 20px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--panel)!important}
+body:has(#gpa):not(:has(#courses details)) #gpa{display:none!important}
+/* practice: one button per drill row, as on the wide side panel */
+body:has(#pf) .pc.strip[data-sub] .acts a:not(.main){display:none!important}}
+/* light mode: readable subject badges and calendar lines */
+:root[data-theme="light"] body .t-acc:not(#_){--sc:#047857}:root[data-theme="light"] body .t-eco:not(#_){--sc:#92400e}:root[data-theme="light"] body .t-math:not(#_){--sc:#1d4ed8}:root[data-theme="light"] body .t-eng:not(#_){--sc:#6d28d9}:root[data-theme="light"] body .t-zh:not(#_){--sc:#be185d}
+:root[data-theme="light"] .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) body .t-acc:not(#_){--sc:#047857}:root:not([data-theme="dark"]) body .t-eco:not(#_){--sc:#92400e}:root:not([data-theme="dark"]) body .t-math:not(#_){--sc:#1d4ed8}:root:not([data-theme="dark"]) body .t-eng:not(#_){--sc:#6d28d9}:root:not([data-theme="dark"]) body .t-zh:not(#_){--sc:#be185d}
+:root:not([data-theme="dark"]) .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}}

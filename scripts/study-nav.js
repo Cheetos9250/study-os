@@ -23,7 +23,7 @@
  // Course pages show one mode (?tab=cards|sum|prac); highlight the matching section.
  var mode=(typeof URLSearchParams==='function'?new URLSearchParams(location.search).get('tab'):'')||'cards';
  var course=/^(acc|eco|math|eng|zh)\.html$/.test(file)?({cards:'cards',sum:'lessons',prac:'practice'}[mode]||'cards'):'';
- var active=course||{'':'today','index.html':'today','flashcards.html':'cards','practice.html':'practice','accounting-textbook.html':'practice','pdf-sets.html':'practice','mock.html':'practice','hub.html':'lessons','calendar.html':'calendar','today.html':'calendar','grades.html':'','classroom.html':'today'}[file]||'';
+ var active=course||{'':'today','index.html':'today','flashcards.html':'cards','practice.html':'practice','accounting-textbook.html':'practice','pdf-sets.html':'practice','mock.html':'practice','hub.html':'lessons','calendar.html':'calendar','today.html':'calendar','je-drill.html':'practice','cycle.html':'practice','mistakes.html':'practice','grades.html':'','classroom.html':'today'}[file]||'';
  /* Line icons, 24px grid, 1.8 stroke. */
  var ICONS={
   user:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.2-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
@@ -279,6 +279,7 @@
    list.forEach(function(a){a.addEventListener('click',function(e){if(document.documentElement.classList.contains('sn-collapsed')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey)e.preventDefault();});
     a.addEventListener('keydown',function(e){if(e.key==='Enter'&&document.documentElement.classList.contains('sn-collapsed')){e.preventDefault();location.href=a.href;}});});})();
   var more=nav.querySelector('.sn-more');
+  if(!nav.querySelector('.sn-tab[aria-current="page"]'))more.classList.add('on');
   (function(){var r=document.createElement('div');r.className='sn-right';r.id='snRight';r.innerHTML='<button type="button" class="sn-r-find" aria-label="Search">'+svg('search')+'</button><button type="button" class="sn-r-more" aria-label="More" aria-expanded="false" aria-controls="snFoot">'+svg('more')+'</button>';document.body.appendChild(r);
    r.querySelector('.sn-r-find').onclick=function(){nav.classList.remove('sn-open');openSearch();};
    var rm=r.querySelector('.sn-r-more');rm.onclick=function(e){e.stopPropagation();var o=nav.classList.toggle('sn-open');rm.setAttribute('aria-expanded',o?'true':'false');};})();
