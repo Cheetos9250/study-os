@@ -117,9 +117,10 @@ function runnerStart(){
   /* only when nothing else has focus or is open: a stray A must never record an answer */
   if(t&&t!==document.body&&t!==document.documentElement&&!(t.closest&&t.closest('#qBody .qcard')))return;
   if((calc&&!calc.hidden)||document.documentElement.classList.contains('qn-open')||$('dialog[open],#snSheet,#snAlert'))return;
-  var b=null,i='abcd'.indexOf(String(e.key).toLowerCase());
+  var b=null,k=String(e.key).toLowerCase(),i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);
   if(e.key==='ArrowRight')b=document.getElementById('qnext');
   else if(e.key==='ArrowLeft')b=document.getElementById('qprev');
+  else if(e.key==='Enter'&&document.querySelector('#qBody .opt.right,#qBody .opt.wrong'))b=document.getElementById('qnext');
   else if(i>=0&&e.key.length===1)b=document.querySelectorAll('#qBody .qcard .opts .opt')[i];
   if(b&&!b.disabled){e.preventDefault();b.click();}
  });
