@@ -137,7 +137,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=34">
+<link rel="stylesheet" href="assets/study-bento.css?v=35">
 </head>
 <body>
 <div class="page">
@@ -195,7 +195,7 @@ function render(){
  const ne0=nextExam(now),wideKey=ne0?ne0.course:'';
  const due={};for(const c of T.COURSES)due[c.key]=window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0;
  $('#courses').innerHTML=T.COURSES.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
-  return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'">'+ICON[c.key]+'<div class="nm"><h3>'+esc(c.name)+'</h3>'+(s?'<p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':'No answers yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p></div><div class="pg"><div class="big"><b>'+a+'</b><small>/ '+q+'</small></div><span class="bar" aria-hidden="true"><i style="width:'+(q?Math.min(100,Math.round(a/q*100)):0)+'%"></i></span></div>':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p></div>')
+  return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'">'+ICON[c.key]+'<div class="nm"><h3>'+esc(c.name)+'</h3>'+(s?'<p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':q?'No answers yet':'No quiz questions yet')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p></div>'+(q?'<div class="pg"><div class="big"><b>'+a+'</b><small>/ '+q+'</small></div><span class="bar" aria-hidden="true"><i style="width:'+(q?Math.min(100,Math.round(a/q*100)):0)+'%"></i></span></div>':'')+'':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p></div>')
    +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':s&&!q?'<span class="status off">Start →</span>':'<a class="main" href="'+link(c,'prac')+'">Start →</a>')+'</div></div>';}).join('')+'<div class="pc" data-s="eng">'+'<span class="jersey sm t-eng" aria-hidden="true">ENG</span><div class="nm"><h3>English</h3><p class="small">Words and games in Language OS</p></div><div class="acts"><a class="main" href="language-os/?lang=en">Open ↗</a></div></div>';
  const weak=T.weakSpots(sumLive,8);
  /* nothing active (every course finished): no empty headings or "Loading…" (owner, 3 Dec 2026) */
