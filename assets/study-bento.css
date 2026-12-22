@@ -1023,3 +1023,9 @@ html.pro.runner .pro-side .score{margin-bottom:12px}
 html.runner .cells .cell.ok{background:color-mix(in srgb,var(--q-ok) 18%,transparent)!important}
 html.runner .cells .cell.no{background:color-mix(in srgb,var(--q-no) 12%,transparent)!important}
 html.pro.sn-on body:not(#_){padding-bottom:0!important}
+
+/* Quiz page review 2 (Gemini via Drive, 22 Dec 2026): current-number ring softer, fade when the grid scrolls, clearer arrows */
+html.runner body .cells .cell.cur:not(#_){border-color:color-mix(in srgb,var(--text) 85%,transparent)!important;outline:1px solid var(--bg);outline-offset:1px}
+html.pro.runner .pro-side .cells.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+html.runner #qBody .qkeys .kc{font-family:var(--ui)!important;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--text) 65%,transparent)}
+@media(hover:hover){html.runner #qBody #qnext::after{opacity:1;font-weight:600}}
