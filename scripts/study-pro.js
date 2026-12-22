@@ -23,6 +23,9 @@ var PAGES={
 ['mock.html','mistakes.html','pdf-sets.html','stats.html','classroom.html','gemini.html','feedback.html','progress-backup.html','progress-restore.html'].forEach(function(f){PAGES[f]=function(){return [];};});
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
 var pick=PAGES[file];
+/* Lessons (summary) mode of a course page: the chapter filter goes in the side panel. */
+var sum=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&/[?&]tab=sum\b/.test(location.search);
+if(sum)pick=function(){return [$('#sumCats')];};
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
 var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
@@ -78,7 +81,7 @@ function off(){
 }
 function apply(){if(mq.matches&&!document.documentElement.classList.contains('sn-insheet'))on();else off();}
 function start(){
- if(cards)document.documentElement.classList.add('cardpage');
+ if(cards||sum)document.documentElement.classList.add('cardpage');
  var h1=CRUMB[file]!==undefined&&$('h1');
  if(h1&&!$('.course-crumb')){var n=document.createElement('div');n.className='course-crumb';
   var a=link('study/practice.html','← Practice');a.className='';n.appendChild(a);

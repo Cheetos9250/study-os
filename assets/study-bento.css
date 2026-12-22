@@ -1067,3 +1067,17 @@ body:not(#_) .srs .n{color:var(--text)!important}
 body:not(#_) :is(.tgl,.srs button,.row .chip,.read-aloud,#ra){border-radius:6px!important}
 body:not(#_) #app .chip[aria-pressed="true"]{background:var(--a10-soft)!important;color:var(--text)!important;border-color:var(--a10)!important}
 body:not(#_) #use td:nth-child(2),body:not(#_) #use td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+
+/* Gemini audit round 2 (22 Dec 2026) */
+html.pro-grades body:has(#gpa):not(:has(#courses details)) #lead{display:flex!important;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:36px 20px!important;margin-top:16px!important;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--panel)!important}
+body:not(#_) #exams .exam:not(:first-child) .n{background:var(--panel-2)!important;color:var(--muted)!important}
+body:not(#_) #ar:has(.ar-empty){display:block!important}
+body:not(#_) #readAloud{border-radius:6px!important}
+body:not(#_):has(#saveCid) main p a{color:var(--text)!important;text-decoration-color:var(--line-strong)}
+html.runner body .cells .cell.cur:not(#_){outline:2px solid var(--bg);outline-offset:-3px}
+html.pro.runner .pro-side .cells.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
+html.cardpage body .pro-side #sumCats{margin:0!important;gap:6px}
+html.cardpage body .pro-side #sumCats{flex-direction:column!important;align-items:stretch!important;gap:2px}
+html.cardpage body .pro-side #sumCats .chip:not(#_){display:flex;justify-content:space-between;align-items:center;width:100%;border-color:transparent!important;font-weight:500!important}
+html.cardpage body .pro-side #sumCats .chip[aria-pressed="true"]:not(#_){background:var(--panel-2)!important;color:var(--text)!important}
+html.pro-grades body #lead:not(#_) *{text-align:center!important}
