@@ -1017,5 +1017,9 @@ html.runner #qBody .qtext{font-size:20px!important;line-height:1.5!important;mar
 html.runner #qBody .opt{font-variant-numeric:tabular-nums}
 html.runner #qBody .opt:not(:disabled):hover{border-color:var(--muted)!important}
 .score .count.acc{display:block;margin-top:2px}
-@media(hover:hover) and (min-width:1100px){html.runner #qBody > .qcard::after{content:"Press A–D or 1–4 to answer · ← → to move · Enter for next";display:block;margin-top:14px;font-size:12px;color:var(--muted);opacity:.8}}
+.qkeys{display:none}
+@media(hover:hover) and (min-width:1100px){html.runner #qBody .qkeys{display:block;margin:16px 0 0;text-align:center;font-size:12px;color:var(--muted)}html.runner #qBody .qkeys .kc{font:500 11px ui-monospace,Menlo,Consolas,monospace;padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--muted)}}
+html.pro.runner .pro-side .score{margin-bottom:12px}
+html.runner .cells .cell.ok{background:color-mix(in srgb,var(--q-ok) 18%,transparent)!important}
+html.runner .cells .cell.no{background:color-mix(in srgb,var(--q-no) 12%,transparent)!important}
 html.pro.sn-on body:not(#_){padding-bottom:0!important}
