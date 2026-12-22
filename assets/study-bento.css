@@ -1035,3 +1035,23 @@ html.runner #qBody .qkeys .kc{font-family:var(--ui)!important;font-size:12px;fon
 .qmeta .qflag:hover{color:var(--text);background:var(--panel)}
 .qmeta .qflag[aria-pressed="true"]{color:var(--accent)}
 .qmeta .qflag[aria-pressed="true"] svg{fill:currentColor}
+
+/* Gemini review 3 (22 Dec 2026): Flashcards rows aligned, zero counts muted, Lessons links clearer, Archive empty state and side rows */
+body .page .pc .big{margin-left:auto!important;font-variant-numeric:tabular-nums}
+body .page .pc h3{flex:1 1 160px!important}
+body .page .pc .big:not(.due){color:var(--muted)!important}
+body .page .pc .big:not(.due) b{color:var(--muted)!important}
+body .page .pro-side .pc.strip .acts a.main::after{content:"↗"!important}
+body .container #view .chlist a i{color:var(--muted);opacity:1;font-size:16px}
+body .container #view .chlist a.more{color:#a1a1aa;min-height:34px}
+body .container #view .chlist a.more::after{content:" ⌄";font-size:13px}
+.ar-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:center;color:var(--muted)}
+.ar-empty b{color:var(--text);font-weight:600;font-size:15px}
+.ar-empty span{font-size:13px}
+.pro-side .pro-link:has(small){display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pro-side .pro-link span{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.pro-side .pro-link small{font-size:12.5px;font-weight:400;color:var(--muted)}
+.pro-side .pro-link i{font-style:normal;color:var(--muted);align-self:center}
+body .page .pc.wide>*{max-width:none!important}
+body .page .pro-side .pc.strip .big{margin:4px 0 0!important;justify-content:flex-start}
+.page #ar:has(.ar-empty){display:block}

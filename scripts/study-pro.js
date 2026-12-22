@@ -7,7 +7,7 @@ if(window.StudyPro||!window.matchMedia)return;
 var file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
 function $(s){return document.querySelector(s);}
 function withHead(sel){var e=$(sel),h=e&&e.previousElementSibling;return e?(h&&h.tagName==='H2'?[h,e]:[e]):[];}
-function link(href,label){var a=document.createElement('a');a.className='pro-link';a.href=href;a.textContent=label;return a;}
+function link(href,label,sub){var a=document.createElement('a');a.className='pro-link';a.href=href;if(!sub){a.textContent=label;return a;}var t=document.createElement('span');t.textContent=label;var s=document.createElement('small');s.textContent=sub;t.appendChild(s);a.appendChild(t);var c=document.createElement('i');c.setAttribute('aria-hidden','true');c.textContent='›';a.appendChild(c);return a;}
 var PAGES={
  'index.html':function(){return ['#bt-goal','#bt-due','#bt-streak','#bt-today','#examsH','#exams','.pomo'].map($);},
  'practice.html':function(){return withHead('main > section.grid:not(#courses)');},
@@ -56,7 +56,7 @@ function on(){
  if(!side){side=document.createElement('aside');side.className='pro-side';side.setAttribute('aria-label','Side panel');}
  if(!side.parentNode){r.appendChild(side);document.documentElement.classList.add('pro');
   if(file==='archive.html'&&!side.firstChild){var h=document.createElement('h2');h.textContent='Data and backup';side.appendChild(h);
-   side.appendChild(link('pages/progress-backup.html','Back up Study OS data'));side.appendChild(link('pages/stats.html','All-time stats'));}
+   side.appendChild(link('pages/progress-backup.html','Back up Study OS data','Download a JSON snapshot'));side.appendChild(link('pages/stats.html','All-time stats','Lifetime questions, hours and streaks'));}
   if(file==='grades.html'){document.documentElement.classList.add('pro-grades');var g=document.createElement('h2');g.textContent='Term summary';side.appendChild(g);}
   if(file==='formulas.html'&&!detail){detail=document.createElement('div');detail.className='pro-detail';detail.setAttribute('aria-live','polite');detail.textContent='Tap a formula to see it here.';}
  }

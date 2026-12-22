@@ -95,7 +95,7 @@ button.danger{color:var(--red)}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=34">
+<link rel="stylesheet" href="assets/study-bento.css?v=35">
 </head>
 <body>
 <div class="container">
@@ -135,7 +135,7 @@ function subjects(now){
  const ne=settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0],nc=ne&&T.COURSES.find(x=>x.key===ne.course),box=$('#nextStep');
  if(nc&&summaries[nc.key]){const s=summaries[nc.key],ids=(ne.cats||[]).filter(x=>s.per[x]),first=ids[0]||Object.keys(s.per)[0],lab=x=>(s.per[x].label||x).replace(/^0?(\d+)\s*/,'Ch. $1 ');
   const done=Object.values(s.per).filter(p=>p.cards&&p.seen>=p.cards).length,tot=Object.keys(s.per).length;
-  box.hidden=false;box.innerHTML='<div class="bub"><b>Up next: '+esc(nc.name)+(first?' · '+esc(lab(first)):'')+'</b><span>'+done+' of '+tot+' chapters completed · '+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="'+(first?link(nc,foc?'prac':'sum',first):'#'+nc.key)+'">'+(foc?'Start practice':'Start lesson')+'</a>';}else box.hidden=true;
+  box.hidden=false;box.innerHTML='<div class="bub"><b>Up next: '+esc(nc.name)+(first?' · '+esc(lab(first)):'')+'</b><span>'+done+' of '+tot+' chapters completed · '+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="'+(first?link(nc,foc?'prac':'sum',first):'#'+nc.key)+'">'+(foc?'Practice '+(first&&/^Ch\. \d+/.test(lab(first))?esc(/^Ch\. \d+/.exec(lab(first))[0]):'now'):'Start lesson')+'</a>';}else box.hidden=true;
  const open=T.COURSES.filter(c=>!T.archived(now).has(c.key)),openKey=nc&&open.includes(nc)?nc.key:(open[0]||{}).key;
  const cards=open.map(c=>{
   const s=summaries[c.key];
