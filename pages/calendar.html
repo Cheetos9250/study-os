@@ -128,7 +128,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=37">
+<link rel="stylesheet" href="assets/study-bento.css?v=38">
 </head>
 <body>
 <div class="page">
@@ -307,7 +307,7 @@ function renderWk(){
  const t0=Date.parse(today+'T00:00:00Z'),mon=t0-((new Date(t0).getUTCDay()+6)%7)*864e5+wkOff*6048e5;
  const days=[0,1,2,3,4,5,6].map(i=>isoUTC(new Date(mon+i*864e5)));
  const min=t=>+t.slice(0,2)*60+ +t.slice(3,5),cls=days.map(d=>T.classesOn(settings.timetable,d).filter(x=>!x.skip));
- const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),nowM=new Date().getHours()*60+new Date().getMinutes(),h1=Math.max(17,...all.map(x=>Math.ceil(min(x.end)/60)),days.includes(today)?Math.min(24,Math.ceil((nowM+1)/60)):0),H=60,mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
+ const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),nowM=new Date().getHours()*60+new Date().getMinutes(),h1=Math.max(18,...all.map(x=>Math.ceil(min(x.end)/60)),days.includes(today)?Math.min(24,Math.ceil((nowM+1)/60)):0),H=60,mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
  let h='<div class="wk-top"><b>'+title+'</b><div class="wk-tools"><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button>'+(settings.timetable.length?'<button type="button" class="wk-add" data-addclass>+ Add class</button>':'')+'</span></div></div><div class="wk-grid"><i></i>';
  days.forEach((d,i)=>{h+='<div class="wk-h'+(d===today?' on':'')+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'<b>'+parts(d).d+'</b>'+itemsOn(d).filter(x=>x.k==='e'||x.k==='t').map(x=>'<small class="k-'+x.k+'" title="'+esc(x.text)+'">'+esc(x.text)+'</small>').join('')+'</div>';});
  h+='<div class="wk-ax" style="height:'+(h1-h0)*H+'px">'+Array.from({length:h1-h0},(_,i)=>'<i style="top:'+i*H+'px">'+String(h0+i).padStart(2,'0')+':00</i>').join('')+'</div>';

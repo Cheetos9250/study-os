@@ -1081,3 +1081,20 @@ html.cardpage body .pro-side #sumCats{flex-direction:column!important;align-item
 html.cardpage body .pro-side #sumCats .chip:not(#_){display:flex;justify-content:space-between;align-items:center;width:100%;border-color:transparent!important;font-weight:500!important}
 html.cardpage body .pro-side #sumCats .chip[aria-pressed="true"]:not(#_){background:var(--panel-2)!important;color:var(--text)!important}
 html.pro-grades body #lead:not(#_) *{text-align:center!important}
+
+/* Gemini audit round 3 (23 Dec 2026) */
+body:not(#_) .page .pro-side .pc h3{flex:1 1 100%!important}
+html.pro-grades body:not(:has(#courses details)) .g-head{display:none}
+body:not(#_):has(#saveCid) .note a{color:var(--text)!important;text-decoration-color:var(--line-strong)}
+html.pro.cardpage .pro-side #srsCounts .n b{color:var(--text)!important}
+html.pro body:has(.ps-btn) #calcBtn:not(#_){top:90px!important;bottom:auto!important;right:20px!important;width:261px!important;justify-content:center;opacity:1!important}
+body:not(#_) section.panel:has(> #subs){border:0!important;background:none!important;padding:0!important}
+body:not(#_) #readAloud::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(min-width:700px){body:not(#_) #jdOut:empty + .mk-row{margin:-48px 0 0 170px!important;min-height:44px;align-items:center}}
+@media(hover:hover) and (pointer:fine){body:not(#_) .plan li.stack .acts{margin-top:-4px!important}body:not(#_) .plan li.stack .acts a{min-height:28px!important}}
+body:not(#_) textarea#out{max-height:320px}
+body:not(#_) details.f summary{padding-right:12px!important}
+body .container #view .chlist a.more::after{vertical-align:2px;margin-left:2px}
+body:not(#_) details.tbl summary{border:0!important;outline-offset:2px}
+body:not(#_) details.tbl summary::after{content:"⌄";margin-left:8px}
+body:not(#_) details.tbl[open] summary::after{content:"⌃"}
