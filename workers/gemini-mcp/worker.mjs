@@ -184,9 +184,13 @@ export default {
   }
   if(request.method==='GET'||request.method==='DELETE')return json({error:'Method not allowed'},405,{Allow:'POST'});
   if(request.method!=='POST')return json({error:'Method not allowed'},405,{Allow:'POST'});
-  let body;try{body=JSON.parse(await request.text());}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}
+  const text=await request.text();
+  if(text.length>100000)return json({error:'Request too large'},413);
+  let body;try{body=JSON.parse(text);}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}
   const now=Date.now();
-  if(Array.isArray(body)){const out=(await Promise.all(body.map(x=>rpc(env,x,now)))).filter(Boolean);return out.length?json(out):new Response(null,{status:202});}
+  if(Array.isArray(body)){
+   if(body.length>10)return json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'At most 10 requests in one batch'}},400);
+   const out=(await Promise.all(body.map(x=>rpc(env,x,now)))).filter(Boolean);return out.length?json(out):new Response(null,{status:202});}
   const out=await rpc(env,body,now);
   return out?json(out):new Response(null,{status:202});
  }

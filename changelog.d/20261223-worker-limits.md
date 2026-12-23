@@ -1,0 +1,1 @@
+- The two Gemini Workers refuse oversized requests and batches of more than 10 calls.
