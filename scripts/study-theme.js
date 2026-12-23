@@ -9,7 +9,8 @@
  function apply(m){root.classList.toggle('warm',m==='warm');if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m==='warm'?'light':m);}
  var mode=read();apply(mode);
  /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
- try{var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}catch(e){}
+ /* not on subject pages: WebKit crashes while the transition runs into the Accounting quiz on landscape tablets (23 Dec 2026) */
+ try{if(!/\/subjects\//.test(location.pathname)){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}}catch(e){}
  /* loading screen (owner, 22 Dec 2026): the app logo and a small ring until the page has loaded, so the window is never an empty dark box.
     It shows only after 150 ms (fast loads see nothing), never blocks clicks, and goes away when the page is finished (loaded, sidebar and side panel placed) or after 8 s at the latest. */
  try{if(window.top===window.self){
