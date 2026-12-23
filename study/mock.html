@@ -155,7 +155,9 @@ async function run(){
 function save(D){
  const k='study-'+st.course;let o={};try{o=JSON.parse(read(k)||'{}')||{};}catch(e){}
  o.ans=o.ans&&typeof o.ans==='object'?o.ans:{};o.ats=o.ats&&typeof o.ats==='object'?o.ats:{};
- const t=Date.now();Object.keys(st.ans).forEach(i=>{o.ans[i]=st.ans[i];o.ats[i]=t;});
+ const t=Date.now();st.qs.forEach(x=>{const a=st.ans[x.i];if(a===undefined)return;
+  if(window.StudyReview)StudyReview.record(o,x.i,a===rowOf(D,x)[3],t); /* a missed question must come back in Review, even one answered before */
+  o.ans[x.i]=a;o.ats[x.i]=t;});
  try{localStorage.setItem(k,JSON.stringify(o));}catch(e){return false;}
  if(window.StudyCloud)StudyCloud.dirty();return true;
 }

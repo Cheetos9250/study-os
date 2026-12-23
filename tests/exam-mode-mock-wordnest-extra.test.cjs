@@ -46,7 +46,7 @@ test('mock exam: saves answers like practice (ans + ats), no new localStorage ke
  const m=read('study/mock.html');
  const keys=[...m.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(x=>x[1]);
  assert.deepEqual(keys,['k']);assert.match(m,/const k='study-'\+st\.course;/);
- assert.match(m,/o\.ans\[i\]=st\.ans\[i\];o\.ats\[i\]=t;/);
+ assert.match(m,/o\.ans\[x\.i\]=a;o\.ats\[x\.i\]=t;/);
  assert.match(m,/sessionStorage\.setItem\(RUN/);assert.match(m,/RUN='studyos\.mock\.v1'/);
  assert.match(read('study/practice.html'),/href="study\/mock\.html"/);
  assert.match(read('scripts/study-nav.js'),/'mock\.html':'practice'/);
