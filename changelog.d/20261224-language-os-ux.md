@@ -1,0 +1,3 @@
+- Language OS on iPad: the chosen language in the sidebar now stands out, the Chinese side has its Pinyin on/off button again, typing and speaking games sit in the middle of the screen, and messages no longer hide under the theme button.
+- Language OS on phones: filter chips are one sideways row, long words in the matching game are not cut in half.
+- Language OS Settings no longer says progress stays only in this browser.
