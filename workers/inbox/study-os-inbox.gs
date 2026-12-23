@@ -120,9 +120,9 @@ function build_() {
     f = it.next();
     if (f.getName() === CACHE_NAME || f.getLastUpdated().getTime() < cutoff) continue;
     files.push(f);
-    if (files.length >= MAX_FILES) break;
   }
   files.sort(function (a, b) { return b.getLastUpdated().getTime() - a.getLastUpdated().getTime(); });   // newest file first
+  files = files.slice(0, MAX_FILES);                                                                     // cut after sorting, so the newest are kept
   var rows = [], errors = [], seen = {};
   files.forEach(function (file) {
     var res;

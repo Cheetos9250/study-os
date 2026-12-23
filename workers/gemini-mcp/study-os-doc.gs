@@ -89,9 +89,11 @@ function gatherFiles() {
   var code = JSON.parse(props.getProperty('CODE_DOCS') || '{}');
   Object.keys(code).forEach(function (k) { ids.push(code[k]); });
   ids.filter(Boolean).forEach(function (id) {
-    var file = DriveApp.getFileById(id), inside = false, parents = file.getParents();
-    while (parents.hasNext()) if (parents.next().getId() === folder.getId()) inside = true;
-    if (!inside) file.moveTo(folder);
+    try { // a file deleted for good must not stop the 15-minute refresh
+      var file = DriveApp.getFileById(id), inside = false, parents = file.getParents();
+      while (parents.hasNext()) if (parents.next().getId() === folder.getId()) inside = true;
+      if (!inside) file.moveTo(folder);
+    } catch (e) { Logger.log('gatherFiles: ' + id + ': ' + e); }
   });
   return folder.getUrl();
 }
@@ -115,7 +117,7 @@ var CODE_REPO = 'cheetos9250/study-os';
 var CODE_PREFIX = 'Study OS code – ';
 var CODE_MAX = 100000; // characters per Doc: one setText of ~475,000 made the Docs service stop (24 Nov 2026)
 var CODE_GROUPS = [
-  ['pages', /^[^\/]+\.html$/],
+  ['pages', /^(?:(?:pages|study|subjects)\/)?[^\/]+\.html$/],
   ['scripts', /^scripts\/study-[^\/]+\.(js|cjs)$/],
   ['scripts (other)', /^scripts\/[^\/]+\.(js|cjs)$/],
   ['wordnest', /^(?:language-os|vocabloom)\/[^\/]+\.(html|js|css)$/],
@@ -161,12 +163,12 @@ function refreshCode() {
   var tree = JSON.parse(UrlFetchApp.fetch('https://api.github.com/repos/' + CODE_REPO + '/git/trees/main?recursive=1').getContentText());
   if (tree.sha && tree.sha === props.getProperty('CODE_SHA')) return; // nothing changed since the last copy
   var paths = tree.tree.filter(function (t) { return t.type === 'blob' && codeGroupOf(t.path); }).map(function (t) { return t.path; }).sort();
-  var texts = [];
+  var texts = [], failed = false;
   for (var i = 0; i < paths.length; i += 25) {
     var batch = paths.slice(i, i + 25).map(function (p) {
       return { url: 'https://raw.githubusercontent.com/' + CODE_REPO + '/main/' + p.split('/').map(encodeURIComponent).join('/'), muteHttpExceptions: true };
     });
-    UrlFetchApp.fetchAll(batch).forEach(function (r) { texts.push(r.getResponseCode() === 200 ? r.getContentText() : '(could not read this file: HTTP ' + r.getResponseCode() + ')'); });
+    UrlFetchApp.fetchAll(batch).forEach(function (r) { if (r.getResponseCode() !== 200) failed = true; texts.push(r.getResponseCode() === 200 ? r.getContentText() : '(could not read this file: HTTP ' + r.getResponseCode() + ')'); });
   }
   var written = {};
   var docs = JSON.parse(props.getProperty('CODE_DOCS') || '{}'), index = [], stamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm');
@@ -202,7 +204,7 @@ function refreshCode() {
   d.saveAndClose();
   props.setProperty('CODE_DOCS', JSON.stringify(docs));
   gatherFiles();
-  if (tree.sha) props.setProperty('CODE_SHA', tree.sha);
+  if (tree.sha && !failed) props.setProperty('CODE_SHA', tree.sha); // a file that could not be read is tried again next run
 }
 
 function stopCode() {
