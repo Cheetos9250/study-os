@@ -1,0 +1,3 @@
+- Search finds notes written after it was first opened.
+- A PDF is no longer left behind when storage is full, and My PDF sets reopens the same set after a cloud sync.
+- Backup pages say Language OS.

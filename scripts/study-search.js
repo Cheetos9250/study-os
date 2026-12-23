@@ -72,7 +72,7 @@
   return hits.slice(0,limit||40).map(h=>h[1]);
  }
  /* ---------- browser: load data once, then a dialog ---------- */
- let index=null,loading=null,noteCache={};
+ let index=null,loading=null,noteCache={},notesRaw='';
  function parseCourse(html){const m=/^const D = (\{.*\});\s*$/m.exec(String(html||''));if(!m)return null;try{return JSON.parse(m[1]);}catch(e){return null;}}
  const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
  const getT=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'');
@@ -123,6 +123,9 @@
     if(e.key==='Enter'&&document.activeElement&&document.activeElement.id==='ssQ'){const a=dlg.querySelector('#ssList a');if(a){e.preventDefault();location.href=a.href;}}});
    dlg.querySelector('#ssQ').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,120);});
   }
+  let now='';try{now=localStorage.getItem('studyos.notes.v1')||'';}catch(e){}
+  if(index&&now!==notesRaw){index=null;loading=null;}
+  notesRaw=now;
   prev=document.activeElement;dlg.hidden=false;
   const inp=dlg.querySelector('#ssQ');if(initial)inp.value=initial;inp.focus();
   if(!index){say('Loading…');load().then(run);}else run();
