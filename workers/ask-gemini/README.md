@@ -8,6 +8,7 @@ Claude can delegate writing, translation, brainstorming or code to Gemini, or as
 - The Gemini key (`GEMINI_API_KEY`) stays inside the Worker and is sent only in the `x-goog-api-key` header. Error messages strip it.
 - Clients authenticate with `CLAUDE_MCP_TOKEN` in the path (`/mcp/<token>`) or as a Bearer header. Change the GitHub secret and redeploy to revoke.
 - Cost: uses the owner's Google AI Studio key, so the free tier limits (requests per minute/day) apply.
+- Limits: a request over 2.4M characters is refused (413), and a batch may hold at most 10 calls (400).
 
 ## Deploy (owner)
 
