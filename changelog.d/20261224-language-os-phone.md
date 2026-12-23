@@ -1,0 +1,2 @@
+- Language OS on phones: the light/dark button sits in the top bar instead of covering the page, and the active tab looks like the one in the iPad sidebar.
+- Language OS: the menu no longer flashes extra items while the page loads.
