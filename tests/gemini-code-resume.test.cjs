@@ -38,3 +38,12 @@ test('after a repo change only changed Docs are written',()=>{
   r.state.writes.length=0;r.state.extra='x';r.state.clock=0;r.ctx.refreshCode();
   assert.deepEqual(r.state.writes,['Study OS code – index']);
 });
+
+test('the 15-minute refresh starts the copy once a day without the 04:00 trigger, until stopCode',()=>{
+  const r=run(),kick=()=>r.ctx.keepCodeCopy(r.ctx.PropertiesService.getScriptProperties());
+  kick();assert.equal(r.triggers.length,0,'nothing before the copy was ever set up');
+  r.props.CODE_DOCS='{}';kick();kick();
+  assert.deepEqual(r.triggers.map(t=>t.getHandlerFunction()),['resumeCode']);
+  r.triggers.length=0;kick();assert.equal(r.triggers.length,0,'once a day');
+  r.ctx.stopCode();delete r.props.CODE_KICK;kick();assert.equal(r.triggers.length,0,'off');
+});

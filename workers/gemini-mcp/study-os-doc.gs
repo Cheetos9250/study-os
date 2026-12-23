@@ -35,8 +35,20 @@ function setup() {
     '  Sheet: ' + SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getUrl());
 }
 
+/* The 15-minute refresh also starts the code copy once a day (and after a new version of this script), so it works even when
+   the 04:00 trigger is gone. "stopCode" turns it off. */
+function keepCodeCopy(props) {
+  if (!props.getProperty('CODE_DOCS') || props.getProperty('CODE_OFF')) return;
+  var now = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd') + ' ' + codeVersion();
+  if (props.getProperty('CODE_KICK') === now) return;
+  dropTriggers('resumeCode');
+  ScriptApp.newTrigger('resumeCode').timeBased().after(60 * 1000).create();
+  props.setProperty('CODE_KICK', now);
+}
+
 function refresh() {
   var props = PropertiesService.getScriptProperties();
+  try { keepCodeCopy(props); } catch (e) { Logger.log('keepCodeCopy: ' + e); } // never stops the live Doc
   var res = UrlFetchApp.fetch(SUMMARY_URL, {
     headers: { Authorization: 'Bearer ' + props.getProperty('STUDY_OS_TOKEN') },
     muteHttpExceptions: true
@@ -169,6 +181,7 @@ function setupCode() {
   var props = PropertiesService.getScriptProperties();
   props.deleteProperty('CODE_SHA');
   props.deleteProperty('CODE_DONE');
+  props.deleteProperty('CODE_OFF');
   refreshCode();
   var id = JSON.parse(props.getProperty('CODE_DOCS') || '{}')[CODE_PREFIX + 'index'];
   Logger.log(id ? 'Done. Index: ' + DocumentApp.openById(id).getUrl() : 'Still copying: it continues by itself in a minute.');
@@ -248,4 +261,5 @@ function refreshCode() {
 function stopCode() {
   dropTriggers('refreshCode');
   dropTriggers('resumeCode');
+  PropertiesService.getScriptProperties().setProperty('CODE_OFF', '1');
 }
