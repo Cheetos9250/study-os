@@ -1,0 +1,1 @@
+- Accounting quiz: opening it from another page no longer crashes the browser engine on landscape tablets (the page-change animation is now off on subject pages).
