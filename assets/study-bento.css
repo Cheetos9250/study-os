@@ -362,9 +362,9 @@ button:active,.acts a:active,a.sb:active,.subj:active,a.bt:active{transform:scal
 .bento>.bt:nth-child(2){animation-delay:.05s}.bento>.bt:nth-child(3){animation-delay:.1s}.bento>.bt:nth-child(4){animation-delay:.15s}.bento>.bt:nth-child(5){animation-delay:.2s}
 .bt-ring{animation:m-ring 1s .25s var(--m-out) backwards}
 .bar i{transition:width .6s var(--m-out)}
-/* flashcards: the next card is dealt in and flips with a spring; the leaving face stays drawn until the flip ends */
+/* flashcards: the next card is dealt in and flips with a spring; the faces swap when the card is edge-on (about 80ms in), so WebKit never draws one mirrored */
 body .stage .card:has(>.face){transition:transform .6s cubic-bezier(.3,1.25,.4,1);animation:m-deal .42s var(--m-out) backwards}
-body .stage .card:not(.flipped)>.face.back,body .stage .card.flipped>.face:not(.back){transition:visibility 0s linear .6s}
+body .stage .card>.face{transition:visibility 0s linear .08s}
 /* answers: right pops, wrong shakes (done well before the 900ms auto-next), the explanation rises */
 .opt.right{animation:m-pop .5s var(--m-out)}
 .opt.wrong{animation:m-shake .42s ease-out}
