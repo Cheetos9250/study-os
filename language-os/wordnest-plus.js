@@ -242,12 +242,18 @@
    +(LANG==='zh'?'<button type="button" class="wn-pyt" data-action="wn-pinyin" aria-pressed="'+!data.settings.hidePinyin+'" title="Show or hide pinyin in games and on card backs">拼音 '+(data.settings.hidePinyin?'off':'on')+'</button>':'');
   bar.prepend(box);
  }
+ /* phones: the theme button sits in the top bar, not floating over the content (study-theme.js adds it on DOMContentLoaded) */
+ const narrow=matchMedia('(max-width:760px)');
+ const placeTheme=()=>{const b=document.getElementById('studyThemeBtn');if(b&&bar)(narrow.matches?bar:document.body).appendChild(b);};
+ document.addEventListener('DOMContentLoaded',placeTheme);
+ narrow.addEventListener('change',placeTheme);
  /* ---------- styles ---------- */
  const css=document.createElement('style');
  css.textContent=''
   +'.wn-hswitch{display:flex;align-items:center;gap:4px}.wn-hswitch a,.wn-hswitch button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:900;font-size:13px;text-decoration:none}'
   +'.wn-hswitch a[aria-current=page]{background:var(--ink);color:var(--paper)}.wn-hswitch .wn-pyt[aria-pressed=false]{background:var(--panel-2)}'
   +'@media(max-width:560px){.topbar-date,#soundToggle{display:none}.mobile-logo{white-space:nowrap}.wn-hswitch a,.wn-hswitch button{padding:0 7px}.topbar-right{gap:8px}}'
+  +'@media(max-width:400px){.topbar{padding:0 12px!important}.mobile-logo{font-size:17px!important}.topbar .topbar-right{gap:4px}}'
   +'.wn-hide-py .zg-py:not(.peek){filter:blur(7px);cursor:pointer;user-select:none}.wn-hide-py .u-flip.back strong>b:first-child{filter:blur(7px)}'
   +'.wn-garden-row{display:flex;gap:18px;align-items:center}.wn-plant{flex:none;width:120px;height:112px}.wn-garden-text{flex:1;min-width:0}.wn-garden h3{margin:4px 0 2px;font-size:22px}'
   +'.wn-status{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}.wn-status b{font:700 22px var(--num,serif);margin-right:4px}'
