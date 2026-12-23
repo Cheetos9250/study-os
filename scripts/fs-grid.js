@@ -64,15 +64,17 @@
  function check(rows,ans){
   const typed=rows.map(r=>({label:r[0],amts:[num(r[1]),num(r[2])].filter(v=>v!==null&&v!==0).map(Math.abs)}));
   const totals=ans.rows.filter(r=>r.total),plain=ans.rows.filter(r=>!r.total);
-  const used=new Set();
+  const used=new Set(),spent=[];
   let tOk=0;const tMiss=[];
   for(const t of totals){
    const amt=t.amts[t.amts.length-1];
    const i=typed.findIndex((u,k)=>!used.has(k)&&u.amts.some(v=>close(v,amt))&&sameName(u.label,t.label));
-   if(i>=0){used.add(i);tOk++;}else tMiss.push(t.label);
+   if(i>=0){used.add(i);spent.push(amt);tOk++;}else tMiss.push(t.label);
   }
   const all=typed.flatMap(u=>u.amts);
-  const need=plain.flatMap(r=>r.amts),pool=all.slice();let lOk=0;
+  const need=plain.flatMap(r=>r.amts),pool=all.slice();
+  for(const v of spent){const k=pool.findIndex(x=>close(x,v));if(k>=0)pool.splice(k,1);} // an amount that counted as a total is not a plain line too
+  let lOk=0;
   for(const r of plain)for(const v of r.amts){let k=pool.findIndex(x=>close(x,v));
    /* a net line may be shown as its parts (58,400 and 3,150 for 55,250) */
    if(k<0&&r.also&&r.also.length>=2&&r.also.every(a=>pool.some(x=>close(x,a)))){lOk++;continue;}

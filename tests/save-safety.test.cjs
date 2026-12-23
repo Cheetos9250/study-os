@@ -26,3 +26,13 @@ test('a PDF is not left behind when the list cannot be saved, and a sync reload 
  assert.match(s,/if\(!save\(\)\) for\(const id of added\)\{ delete data\.sets\[id\]; idb\('del',id\)/);
  assert.match(s,/sessionStorage\.setItem\('studyos\.pdfsets\.open',cur\)/);
 });
+test('an amount typed only as a total does not also count as the equal plain line',()=>{
+ const F=require('../scripts/fs-grid.js'),a=F.parse('| X — Balance Sheet |  |\n|---|---|\n| Cash | 500 |\n| **Total assets** | **500** |');
+ const only=F.check([['Total assets','','500']],a);assert.equal(only.linesOk,0);assert.equal(only.totalsOk,1);
+ assert.equal(F.check([['Cash','500',''],['Total assets','','500']],a).all,true);
+});
+test('the Gemini code Doc lists pages inside folders and retries after a failed read',()=>{
+ const s=read('workers/gemini-mcp/study-os-doc.gs'),re=new RegExp(s.match(/\['pages', \/(.*)\/\],/)[1]);
+ for(const p of ['index.html','pages/grades.html','study/practice.html','subjects/acc.html'])assert.match(p,re);
+ assert.match(s,/if \(tree\.sha && !failed\)/);
+});

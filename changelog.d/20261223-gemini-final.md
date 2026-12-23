@@ -1,0 +1,3 @@
+- Statement check: an amount typed only as a total no longer counts as the matching line too.
+- Today tiles refresh after a cloud sync.
+- Apps Scripts (paste the new files into Google): the code Docs include pages in folders and retry failed reads; a deleted Doc no longer stops the refresh; the question inbox keeps the newest files.

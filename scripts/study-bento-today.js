@@ -32,6 +32,6 @@ function build(){
  var td=document.getElementById('bt-today');td.href='pages/stats.html';td.innerHTML='<small>Answered today</small><b>'+d.done+'</b>';
 }
 function start(){build();var hx=document.getElementById('heroExam');if(hx&&window.MutationObserver)new MutationObserver(function(){var d=document.getElementById('bt-goal');if(d)build();}).observe(document.getElementById('qGoal')||hx,{childList:true});
- window.addEventListener('storage',build);document.addEventListener('visibilitychange',function(){if(!document.hidden)build();});}
+ window.addEventListener('storage',build);window.addEventListener('studycloud:applied',function(){setTimeout(build,0);});document.addEventListener('visibilitychange',function(){if(!document.hidden)build();});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
