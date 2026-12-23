@@ -12,7 +12,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var rd = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-  var wr = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var wr = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { if (k !== CK) alert('Not saved: browser storage is full.'); } };
 
   var S = D.normalizeState(rd(D.KEY));
   var cache = (function () { try { var c = JSON.parse(rd(CK) || '{}'); return c && typeof c === 'object' ? c : {}; } catch (e) { return {}; } })();

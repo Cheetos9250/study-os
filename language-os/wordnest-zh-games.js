@@ -210,7 +210,6 @@ function revHTML(it,w,found,head){
   }
   const right=dir==='en'?enWords(w.en).map(t=>({t})):w.toks.map(x=>({t:x.hz,py:x.py}));
   if(w.img&&dir==='zh')return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right)};          // picture lesson: use all the words
-  if(w.img&&dir==='zh')return {w,opts:[],mode:'bank',dir,target:right.map(x=>x.t),tiles:shuffle(right)};          // picture lesson: use all the words
   const have=new Set(right.map(x=>x.t)),extra=[],ok=dir==='en'?()=>true:other(w.toks);
   const tok=o=>dir==='en'?enWords(o.en).map(t=>({t})):o.toks.map(k=>({t:k.hz,py:k.py}));
   for(const x of shuffle(pool.flatMap(tok)).concat(shuffle(others.flatMap(tok)))){if(extra.length>=3)break;if(!have.has(x.t)&&(dir==='en'||ok({hz:x.t,py:x.py}))){have.add(x.t);extra.push(x);}}
@@ -573,7 +572,7 @@ function revHTML(it,w,found,head){
   if(a==='zg-mic'){
    const w=G.items[G.i].w;G.heard='Listening… say the word now';paint();startMeter();
    hear('zh-CN').then(async alts=>{stopMeter();const ok=await saidIt(alts,w);if(G.mode==='speak'&&G.items[G.i]&&G.items[G.i].w===w&&G.answer===null){G.heard=alts[0]||'';settle(ok);paint();}})
-    .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone (Windows Sound settings) and try again.':String(e.message||e);paint();});
+    .catch(e=>{const quiet=!!(meter&&meter.end&&meter.peak<.1);stopMeter();G.heard=quiet?'The microphone heard no sound. Check the microphone in your device settings and try again.':String(e.message||e);paint();});
    return true;
   }
   if(a==='zg-pick'){if(G.answer===null){G.sel=Number(el.dataset.k);const it=G.items[G.i];if(it&&it.toZh)say(it.choices[G.sel].hz);else fxp('tap');paint();}return true;}

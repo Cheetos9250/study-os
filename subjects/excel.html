@@ -59,7 +59,7 @@ kbd,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em
 <link rel="stylesheet" href="assets/study-world.css?v=10">
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=42">
+<link rel="stylesheet" href="assets/study-bento.css?v=43">
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
 <body>
@@ -173,7 +173,7 @@ const QUIZ=[
 ];
 let st={done:{},ans:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){if(o.done&&typeof o.done==='object')st.done=o.done;if(o.ans&&typeof o.ans==='object')st.ans=o.ans;}}catch{}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));window.StudyCloud&&StudyCloud.dirty();}catch{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));window.StudyCloud&&StudyCloud.dirty();}catch{alert('Not saved: browser storage is full.');}}
 /* Cloud sync: tell it about changes; when another device's Excel/PDF/textbook data arrives, reload to show it (not while typing). */
 addEventListener('studycloud:applied',e=>{const d=e.detail||{};if(!(d.subjects||[]).includes('extra'))return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;location.reload();});
 
@@ -200,8 +200,8 @@ let tab=new URLSearchParams(location.search).get('tab');if(!tab)try{tab=sessionS
 if(['exam','quiz'].includes(tab))document.querySelector('[data-tab="'+tab+'"]').click();
 })();
 </script>
-<script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=17"></script>
-<script src="scripts/study-nav.js?v=25"></script>
+<script src="scripts/study-today.js?v=4"></script>
+<script src="scripts/study-cloud.js?v=18"></script>
+<script src="scripts/study-nav.js?v=26"></script>
 </body>
 </html>

@@ -329,11 +329,13 @@
     return { raw: J([rs, rf]), st: st, sr: sr,
       value: { study: { ans: st.ans || {}, ats: st.ats || {}, rst: st.rst || 0, known: st.known || [], rv: st.rv || {}, fsrs: st.fsrs || {} }, srs: { s: sr.s || {}, m: sr.m || { day: 0, newDone: 0 } } } };
   }
+  /* a failed write stops the sync before the merge base moves on, or the missing items would read as deleted next time */
+  function keep(k, v) { if (!ls.set(k, v)) throw Error('storage is full on this device'); }
   function writeCourse(s, cur, merged) {
     var st = Object.assign({}, cur.st, { ans: merged.study.ans, ats: merged.study.ats, rst: merged.study.rst, known: merged.study.known, rv: merged.study.rv, fsrs: merged.study.fsrs });
     var sr = Object.assign({}, cur.sr, { s: merged.srs.s, m: merged.srs.m });
-    if (J(cur.value.study) !== J(merged.study)) ls.set('study-' + s.id, J(st));
-    if (J(cur.value.srs) !== J(merged.srs) && (Object.keys(merged.srs.s).length || cur.sr.s)) ls.set(s.mark + '-srs', J(sr));
+    if (J(cur.value.study) !== J(merged.study)) keep('study-' + s.id, J(st));
+    if (J(cur.value.srs) !== J(merged.srs) && (Object.keys(merged.srs.s).length || cur.sr.s)) keep(s.mark + '-srs', J(sr));
   }
   function syncOne(s) {
     var url = api + '/progress/' + s.id, hdr = { 'X-Sync-Key': key(), 'Content-Type': 'application/json' }, attempt = 0;
@@ -359,8 +361,8 @@
             after = function () {
               if (ls.get(SCRATCHK) !== sraw) return 'retry';
               var ch = false;
-              if (J(sl) !== J(sm)) { ls.set(SCRATCHK, J(sm)); ch = true; }
-              ls.set(SBASEK, J(sm));
+              if (J(sl) !== J(sm)) { keep(SCRATCHK, J(sm)); ch = true; }
+              keep(SBASEK, J(sm));
               return ch;
             };
           } else if (s.id === 'extra') {
@@ -376,9 +378,9 @@
               if ([EXCELK, PDFK, TBK].some(function (k, i) { return ls.get(k) !== raws[i]; })) return 'retry';
               var ch = false;
               [[EXCELK, mx, 0], [PDFK, mp, 1], [TBK, mt, 2]].forEach(function (x) {
-                if (J(lv[x[2]]) !== J(x[1]) && (raws[x[2]] || Object.keys(x[1]).length)) { ls.set(x[0], J(x[1])); ch = true; }
+                if (J(lv[x[2]]) !== J(x[1]) && (raws[x[2]] || Object.keys(x[1]).length)) { keep(x[0], J(x[1])); ch = true; }
               });
-              ls.set(EBASEK, J(body));
+              keep(EBASEK, J(body));
               return ch;
             };
           } else if (s.id === 'home') {
@@ -409,14 +411,14 @@
             after = function () {
               if (ls.get(HOMEK) !== hraw || ls.get(GRADESK) !== graw || ls.get(POMOK) !== praw || ls.get(JDK) !== jraw || ls.get(FORMK) !== fraw || ls.get(HSKK) !== kraw || ls.get(DESKK) !== draw) return 'retry';
               var ch = false;
-              if (J(lh) !== J(mh)) { ls.set(HOMEK, J(mh)); ch = true; }
-              if (hx._pomolog && J(lp) !== J(mpo)) { ls.set(POMOK, J(mpo)); ch = true; }
-              if (hx._jedrill && J(lj) !== J(mjd)) { ls.set(JDK, J(mjd)); ch = true; }
-              if (hx._formulas && J(lf) !== J(mf)) { ls.set(FORMK, J(mf)); ch = true; }
-              if (hx._hskplan && J(lk) !== J(mk)) { ls.set(HSKK, J(mk)); ch = true; }
-              if (hx._desk && J(ld.events || []) !== J(mde)) { ls.set(DESKK, J(Object.assign({}, ld, { events: mde }))); ch = true; }
-              if (J(lg) !== J(mg) && (graw || Object.keys(mg).length)) { ls.set(GRADESK, J(mg)); ch = true; }
-              ls.set(HBASEK, J(body));
+              if (J(lh) !== J(mh)) { keep(HOMEK, J(mh)); ch = true; }
+              if (hx._pomolog && J(lp) !== J(mpo)) { keep(POMOK, J(mpo)); ch = true; }
+              if (hx._jedrill && J(lj) !== J(mjd)) { keep(JDK, J(mjd)); ch = true; }
+              if (hx._formulas && J(lf) !== J(mf)) { keep(FORMK, J(mf)); ch = true; }
+              if (hx._hskplan && J(lk) !== J(mk)) { keep(HSKK, J(mk)); ch = true; }
+              if (hx._desk && J(ld.events || []) !== J(mde)) { keep(DESKK, J(Object.assign({}, ld, { events: mde }))); ch = true; }
+              if (J(lg) !== J(mg) && (graw || Object.keys(mg).length)) { keep(GRADESK, J(mg)); ch = true; }
+              keep(HBASEK, J(body));
               return ch;
             };
           } else if (s.id === 'today') {
@@ -431,9 +433,9 @@
             after = function () {
               if (ls.get(TODAYK) !== raw || ls.get(NOTESK) !== nraw) return 'retry';
               var ch = false;
-              if (J(local) !== J(merged)) { ls.set(TODAYK, J(merged)); ch = true; }
-              if (J(lnotes) !== J(notes)) { ls.set(NOTESK, J(notes)); ch = true; }
-              ls.set(BASEK, J(body.today));
+              if (J(local) !== J(merged)) { keep(TODAYK, J(merged)); ch = true; }
+              if (J(lnotes) !== J(notes)) { keep(NOTESK, J(notes)); ch = true; }
+              keep(BASEK, J(body.today));
               return ch;
             };
           } else {

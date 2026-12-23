@@ -21,7 +21,7 @@ function render(){
  var list=open(read());el.hidden=!list.length;
  el.innerHTML=list.length?'<p class="cr-h">From Classroom · '+list.length+' to do</p>'+list.map(function(t){
   return '<div class="cr-row"><span class="cr-t"><b>'+esc(t.title)+'</b><small>'+esc(t.course||'Classroom')+' · '+esc(dueLabel(t.due))+'</small></span>'
-   +(t.url?'<a class="cr-go" href="'+esc(t.url)+'" target="_blank" rel="noopener">Open</a>':'')+'<button type="button" class="cr-x" data-hide="'+esc(t.id)+'" aria-label="Hide '+esc(t.title)+'">×</button></div>';}).join(''):'';
+   +(/^https?:\/\//i.test(t.url||'')?'<a class="cr-go" href="'+esc(t.url)+'" target="_blank" rel="noopener">Open</a>':'')+'<button type="button" class="cr-x" data-hide="'+esc(t.id)+'" aria-label="Hide '+esc(t.title)+'">×</button></div>';}).join(''):'';
  el.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-hide]');if(!b)return;var h=hidden();h.push(b.getAttribute('data-hide'));try{localStorage.setItem(HIDE,JSON.stringify(h.slice(-300)));}catch(x){}render();document.dispatchEvent(new Event('classroomauto'));};
 }
 window.StudyClassroomAuto={read:read,open:open};

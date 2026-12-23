@@ -37,6 +37,10 @@ const sod=t=>Math.floor((t+TZ)/DAY)*DAY-TZ;
 let srs={}, meta={day:0,newDone:0}, NEWLIM=20;
 try{ const r=JSON.parse(localStorage.getItem(D.markKey+'-srs')||'{}'); srs=r.s||{}; meta=r.m||meta; NEWLIM=r.lim||20; }catch(e){}
 const saveS=()=>{ progressWrites.write(D.markKey+'-srs',JSON.stringify({s:srs,m:meta,lim:NEWLIM})); window.__xs&&window.__xs.dirty(); };
+/* cloud sync brought newer progress: reload it into the page, or the next answer would overwrite it (or be refused) */
+window.addEventListener&&window.addEventListener('studycloud:applied',e=>{ if(!((e.detail||{}).subjects||[]).includes(D.key)||!progressWrites.adopt||!progressWrites.adopt()) return;
+  try{ store=Object.assign({known:[],ans:{}},JSON.parse(localStorage.getItem(KEY)||'{}')); const r=JSON.parse(localStorage.getItem(D.markKey+'-srs')||'{}'); srs=r.s||{}; meta=r.m||meta; NEWLIM=r.lim||NEWLIM; }catch(err){ return; }
+  window.StudyReview&&StudyReview.seed(store,QS,Date.now()); buildDeck(true); renderQ(); cardsRow(); renderSum(); if(!shown) renderCard(); });
 const chkDay=()=>{ const d=sod(Date.now()); if(meta.day!==d){ meta.day=d; meta.newDone=0; } };
 const CARDS = D.cards.filter(c=>!HIDE_CATS.includes(c[0])).map((c,i)=>({id:i,cat:c[0],f:c[1],b:c[2],ref:c[3]||'',mid:c[4],tp:c[5],tb:c[6],ans:c[7]}));
 let fcat=URL_CATS.length===1?URL_CATS[0]:'all', dirBack=false, cur=null, shown=false;
@@ -214,11 +218,13 @@ const TBP_KEY='studyos.accounting.textbook.progress.v1'; const tbReveal=new Set(
 function tbNotes(id){ try{ const p=JSON.parse(localStorage.getItem(TBP_KEY)||'{}'); return (p&&p[id]&&typeof p[id].notes==='string')?p[id].notes:''; }catch(e){ return ''; } }
 function tbJe(id){ try{ const p=JSON.parse(localStorage.getItem(TBP_KEY)||'{}'); return (p&&p[id]&&Array.isArray(p[id].je))?p[id].je:[]; }catch(e){ return []; } }
 function tbFs(id){ try{ const p=JSON.parse(localStorage.getItem(TBP_KEY)||'{}'); return (p&&p[id]&&Array.isArray(p[id].fs))?p[id].fs:[]; }catch(e){ return []; } }
-function tbSaveFs(id,rows){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; const cur=(p[id]||{}).fs||[]; if(JSON.stringify(cur)===JSON.stringify(rows)) return; const rec={...(p[id]||{}),updated:new Date().toISOString()}; if(rows.length) rec.fs=rows; else delete rec.fs; p[id]=rec; localStorage.setItem(TBP_KEY,JSON.stringify(p)); }catch(e){} }
+let tbWarned=false;
+function tbPut(p){ try{ localStorage.setItem(TBP_KEY,JSON.stringify(p)); window.StudyCloud&&StudyCloud.dirty&&StudyCloud.dirty(); }catch(e){ if(!tbWarned){ tbWarned=true; alert('Could not save your textbook answer: browser storage is full. Copy it before leaving.'); } } }
+function tbSaveFs(id,rows){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; const cur=(p[id]||{}).fs||[]; if(JSON.stringify(cur)===JSON.stringify(rows)) return; const rec={...(p[id]||{}),updated:new Date().toISOString()}; if(rows.length) rec.fs=rows; else delete rec.fs; p[id]=rec; tbPut(p); }catch(e){} }
 let fsCtl=null;
-function tbSaveJe(id,rows){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; const cur=(p[id]||{}).je||[]; if(JSON.stringify(cur)===JSON.stringify(rows)) return; const rec={...(p[id]||{}),updated:new Date().toISOString()}; if(rows.length) rec.je=rows; else delete rec.je; p[id]=rec; localStorage.setItem(TBP_KEY,JSON.stringify(p)); }catch(e){} }
+function tbSaveJe(id,rows){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; const cur=(p[id]||{}).je||[]; if(JSON.stringify(cur)===JSON.stringify(rows)) return; const rec={...(p[id]||{}),updated:new Date().toISOString()}; if(rows.length) rec.je=rows; else delete rec.je; p[id]=rec; tbPut(p); }catch(e){} }
 let jeCtl=null;
-function tbSave(id,text){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; if(String((p[id]||{}).notes||'')===text) return; p[id]={...(p[id]||{}),notes:text,updated:new Date().toISOString()}; localStorage.setItem(TBP_KEY,JSON.stringify(p)); }catch(e){} }
+function tbSave(id,text){ try{ const raw=localStorage.getItem(TBP_KEY); const p=raw?JSON.parse(raw):{}; if(!p||typeof p!=='object'||Array.isArray(p)) return; if(String((p[id]||{}).notes||'')===text) return; p[id]={...(p[id]||{}),notes:text,updated:new Date().toISOString()}; tbPut(p); }catch(e){} }
 (async()=>{ let added=0;
   for(const ch of (OPT.written||[])){ try{ const r=await fetch((OPT.writtenDir||'data/textbook-sos/ch')+ch+'.json',{cache:'no-cache'}); if(!r.ok) continue; const list=await r.json();
     for(const it of (Array.isArray(list)?list:[])){ if(!it||typeof it.id!=='string'||!it.prompt) continue; const id='tbw-'+it.id; if(QS.some(q=>q.id===id)) continue;

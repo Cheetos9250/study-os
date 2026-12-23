@@ -27,7 +27,7 @@ test('splitExtra takes the three fields out of the home document',()=>{
 test('the client sends and writes them back, and the pages mark changes for sync',()=>{
  const s=read('scripts/study-cloud.js');
  assert.match(s,/hx\._formulas = mf/);assert.match(s,/hx\._hskplan = mk/);assert.match(s,/hx\._desk = \{ events: mde \}/);
- assert.match(s,/ls\.set\(FORMK, J\(mf\)\)/);assert.match(s,/ls\.set\(HSKK, J\(mk\)\)/);assert.match(s,/ls\.set\(DESKK,/);
+ assert.match(s,/keep\(FORMK, J\(mf\)\)/);assert.match(s,/keep\(HSKK, J\(mk\)\)/);assert.match(s,/keep\(DESKK,/);
  assert.match(s,/ls\.get\(FORMK\) !== fraw/);
  assert.match(read('study/formulas.html'),/StudyCloud\.dirty/);assert.match(read('language-os/wordnest-plan.js'),/StudyCloud\.dirty/);assert.match(read('scripts/study-desk-ui.js'),/function saveState\(\) \{[^}]*dirty/);
 });

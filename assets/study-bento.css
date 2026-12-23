@@ -109,6 +109,7 @@ details{border-radius:var(--r)!important;border-style:dashed}
 .page *,.sb,.box,.cont,.wng,.pomo,.exam,.subj,.cls,.tx-card,.card,.hx,.bubble{box-shadow:none!important}
 h2::after,main>h2::after{display:none!important}
 kbd,.pomo .mascot,.avatar:not(.img),p.keys{display:none!important}
+li kbd{display:inline!important} /* Excel steps: the keys are the instruction */
 .cover-tools button{background:rgba(255,255,255,.75)!important;border:0!important;backdrop-filter:blur(6px);color:#1c1f2b!important;font-size:13px}
 .cont .k,.wng .k,.qg .k{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;color:var(--muted)!important}
 .cont .cd,.qg .qgo,.wng .wdue{border-left:0!important}

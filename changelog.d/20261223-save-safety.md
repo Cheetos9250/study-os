@@ -1,0 +1,4 @@
+- A full or failing browser store can no longer advance cloud sync's merge base, and textbook answers, JE Drill, Cycle, Excel and Desk now say when something was not saved.
+- Course pages take over progress brought by cloud sync instead of warning about a save conflict.
+- Ticking a task keeps earlier days' ticks (streak history).
+- Language OS keeps the new-card limit and queues its ratings for sync; Excel steps show their shortcut keys again.
