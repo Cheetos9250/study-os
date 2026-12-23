@@ -109,7 +109,7 @@
 
   function labelForKey(key) {
     if (key === "studyos.accounting.textbook.progress.v1") return "Accounting textbook answers";
-    if (key === "vocabloom_mvp_v1") return "VocaBloom learning history";
+    if (key === "vocabloom_mvp_v1") return "Language OS learning history";
     if (key === "studyos.home.v1") return "Home dashboard tasks and checklists";
     if (key === "studyos.today.v1") return "Exam schedule, plan ticks and timetable";
     if (key === "studyos.grades.v1") return "Grades and GPA";

@@ -21,3 +21,8 @@ test('sync never moves its merge base past a failed local write',()=>{
 test('Language OS keeps the new-card limit the course page saved',()=>{
  assert.match(read('language-os/study-integration.js'),/return \{\.\.\.o,s:o\.s&&/);
 });
+test('a PDF is not left behind when the list cannot be saved, and a sync reload reopens it',()=>{
+ const s=read('study/pdf-sets.html');
+ assert.match(s,/if\(!save\(\)\) for\(const id of added\)\{ delete data\.sets\[id\]; idb\('del',id\)/);
+ assert.match(s,/sessionStorage\.setItem\('studyos\.pdfsets\.open',cur\)/);
+});

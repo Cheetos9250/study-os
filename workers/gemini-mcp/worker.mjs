@@ -161,7 +161,7 @@ export default {
   // GET /summary (Bearer token only): the whole overview + schedule as Markdown, for the Google Apps Script that fills a Google Doc.
   if(isSummary){
    if(request.method!=='GET')return json({error:'Method not allowed'},405,{Allow:'GET'});
-   const now=Date.now(),n=Math.max(0,Math.min(20,Number(url.searchParams.get('wrong'))||10));
+   const now=Date.now(),n=Math.max(0,Math.min(20,Number(url.searchParams.get('wrong')??10)||0));
    try{const md=await callTool(env,'get_overview',{wrong_per_course:n},now)+'\n'+(await callTool(env,'get_schedule',{},now)).replace(/^# Schedule\n\n## Upcoming exams[\s\S]*?(?=## Classes)/,'');
     return new Response(md,{status:200,headers:{'Content-Type':'text/markdown; charset=utf-8','Cache-Control':'no-store'}});}
    catch(e){return json({error:'Could not read Study OS: '+e.message},502);}
