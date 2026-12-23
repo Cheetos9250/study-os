@@ -27,7 +27,7 @@ test('copies app code into Docs under the Google Docs size limit, with an index 
     assert.ok(index.text.includes('  '+f),f+' in index');
   assert.ok(list.some(d=>d.text.includes('===== FILE: scripts/study-review.js =====')));
   for(const f of files.filter(p=>/^(data|tests)\/|^\.claude\/|CHANGELOG\.md$/.test(p)))assert.ok(!index.text.includes('  '+f+'\n'),f+' left out');
-  assert.equal(props.CODE_SHA,'abc');
+  assert.match(props.CODE_SHA,/^abc:/);
 });
 test('skips the copy when the repo has not changed, and needs no Study OS token',()=>{
   const r=run('same');r.ctx.refreshCode();const n=r.fetched.length;r.ctx.refreshCode();

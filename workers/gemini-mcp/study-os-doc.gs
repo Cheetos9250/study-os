@@ -150,18 +150,47 @@ function codeParts(group, files) {
   return parts;
 }
 
+var CODE_BUDGET = 3.5 * 60 * 1000; // one Doc can take a minute to write and Google stops a run at 6 minutes
+
+function codeHash(s) {
+  var h = 0;
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+  return s.length + ':' + h;
+}
+
+/* changes when the copy rules or this code change, so a new version of the script rebuilds the Docs by itself */
+function codeVersion() {
+  return codeHash(String(CODE_GROUPS) + CODE_SKIP + CODE_MAX + String(codeParts) + String(refreshCode));
+}
+
 function setupCode() {
   stopCode();
   ScriptApp.newTrigger('refreshCode').timeBased().everyDays(1).atHour(4).create();
-  PropertiesService.getScriptProperties().deleteProperty('CODE_SHA');
+  var props = PropertiesService.getScriptProperties();
+  props.deleteProperty('CODE_SHA');
+  props.deleteProperty('CODE_DONE');
   refreshCode();
-  Logger.log('Done. Index: ' + DocumentApp.openById(JSON.parse(PropertiesService.getScriptProperties().getProperty('CODE_DOCS'))[CODE_PREFIX + 'index']).getUrl());
+  var id = JSON.parse(props.getProperty('CODE_DOCS') || '{}')[CODE_PREFIX + 'index'];
+  Logger.log(id ? 'Done. Index: ' + DocumentApp.openById(id).getUrl() : 'Still copying: it continues by itself in a minute.');
+}
+
+/* the one-time run that finishes a copy which did not fit in one run */
+function resumeCode() {
+  refreshCode();
+}
+
+function dropTriggers(name) {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === name) ScriptApp.deleteTrigger(t);
+  });
 }
 
 function refreshCode() {
-  var props = PropertiesService.getScriptProperties();
+  var props = PropertiesService.getScriptProperties(), start = Date.now();
+  dropTriggers('resumeCode');
   var tree = JSON.parse(UrlFetchApp.fetch('https://api.github.com/repos/' + CODE_REPO + '/git/trees/main?recursive=1').getContentText());
-  if (tree.sha && tree.sha === props.getProperty('CODE_SHA')) return; // nothing changed since the last copy
+  var key = tree.sha + ':' + codeVersion();
+  if (tree.sha && key === props.getProperty('CODE_SHA')) return; // neither the repo nor this script changed since the last copy
   var paths = tree.tree.filter(function (t) { return t.type === 'blob' && codeGroupOf(t.path); }).map(function (t) { return t.path; }).sort();
   var texts = [], failed = false;
   for (var i = 0; i < paths.length; i += 25) {
@@ -170,20 +199,29 @@ function refreshCode() {
     });
     UrlFetchApp.fetchAll(batch).forEach(function (r) { if (r.getResponseCode() !== 200) failed = true; texts.push(r.getResponseCode() === 200 ? r.getContentText() : '(could not read this file: HTTP ' + r.getResponseCode() + ')'); });
   }
-  var written = {};
+  var written = {}, done = JSON.parse(props.getProperty('CODE_DONE') || '{}'), wrote = 0, late = false;
   var docs = JSON.parse(props.getProperty('CODE_DOCS') || '{}'), index = [], stamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyy-MM-dd HH:mm');
   CODE_GROUPS.forEach(function (g) {
     var files = [];
     paths.forEach(function (p, k) { if (codeGroupOf(p) === g[0]) files.push({ path: p, text: texts[k] }); });
     codeParts(g[0], files).forEach(function (part) {
-      if (!docs[part.name]) { docs[part.name] = DocumentApp.create(part.name).getId(); props.setProperty('CODE_DOCS', JSON.stringify(docs)); } // saved at once, so a failed run leaves no untracked Doc
-      var d = DocumentApp.openById(docs[part.name]);
-      d.getBody().setText('Study OS source code: ' + part.name.slice(CODE_PREFIX.length) + ' (copied ' + stamp + ' Bangkok from github.com/' + CODE_REPO + ')' + part.text);
-      d.saveAndClose();
+      if (!docs[part.name]) { docs[part.name] = DocumentApp.create(part.name).getId(); delete done[part.name]; props.setProperty('CODE_DOCS', JSON.stringify(docs)); } // saved at once, so a failed run leaves no untracked Doc
+      var hash = codeHash(part.text);
+      if (done[part.name] !== hash) { // an unchanged Doc is not written again
+        if (wrote && Date.now() - start > CODE_BUDGET) late = true;
+        else {
+          var d = DocumentApp.openById(docs[part.name]);
+          d.getBody().setText('Study OS source code: ' + part.name.slice(CODE_PREFIX.length) + ' (copied ' + stamp + ' Bangkok from github.com/' + CODE_REPO + ')' + part.text);
+          d.saveAndClose();
+          done[part.name] = hash; wrote++;
+          props.setProperty('CODE_DONE', JSON.stringify(done)); // saved at once, so the next run goes on from here
+        }
+      }
       index.push(part.name + ':\n' + part.paths.map(function (p) { return '  ' + p; }).join('\n'));
       written[part.name] = true;
     });
   });
+  if (late) { ScriptApp.newTrigger('resumeCode').timeBased().after(60 * 1000).create(); return; }
   // Docs from an earlier layout (for example one big "pages" Doc) are moved to the Drive trash, so Gemini never reads old code
   Object.keys(docs).forEach(function (n) {
     if (n === CODE_PREFIX + 'index' || written[n]) return;
@@ -204,11 +242,10 @@ function refreshCode() {
   d.saveAndClose();
   props.setProperty('CODE_DOCS', JSON.stringify(docs));
   gatherFiles();
-  if (tree.sha && !failed) props.setProperty('CODE_SHA', tree.sha); // a file that could not be read is tried again next run
+  if (tree.sha && !failed) props.setProperty('CODE_SHA', key); // a file that could not be read is tried again next run
 }
 
 function stopCode() {
-  ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'refreshCode') ScriptApp.deleteTrigger(t);
-  });
+  dropTriggers('refreshCode');
+  dropTriggers('resumeCode');
 }

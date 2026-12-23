@@ -26,7 +26,7 @@ Custom MCP apps in the Gemini app are US + English only (Google Help, Nov 2026),
 
 ## Source code for Gemini (Google Docs)
 
-The same Apps Script can also copy the site's **source code** into Google Docs, once a day at 04:00 Bangkok (only when the repo changed). It reads the public GitHub repo, so it needs no token.
+The same Apps Script can also copy the site's **source code** into Google Docs, once a day at 04:00 Bangkok (only when the repo or the script changed; only changed Docs are written, and a long copy continues by itself). It reads the public GitHub repo, so it needs no token.
 
 1. Paste the latest `study-os-doc.gs` into the same Apps Script project (replace the old text) and save.
 2. Choose the function **setupCode** and press **Run** (allow external requests if asked).
