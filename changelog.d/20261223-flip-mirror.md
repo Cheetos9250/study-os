@@ -1,0 +1,1 @@
+- Flashcards: the answer no longer shows mirrored for a moment while the card flips on iPad/Safari.
