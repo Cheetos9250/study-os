@@ -55,7 +55,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=42">
+<link rel="stylesheet" href="assets/study-bento.css?v=43">
 </head>
 <body>
 <div class="page">
@@ -67,9 +67,9 @@ h2{font-size:20px;margin:0 0 8px}
 </div>
 <script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/study-je-drill.js?v=2"></script>
-<script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=17"></script>
-<script src="scripts/study-nav.js?v=25"></script>
+<script src="scripts/study-today.js?v=4"></script>
+<script src="scripts/study-cloud.js?v=18"></script>
+<script src="scripts/study-nav.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -81,7 +81,7 @@ const u=new URLSearchParams(location.search);
 let chs=(u.get('ch')||'').split(',').map(Number).filter(n=>J.CHAPTERS.some(c=>c[0]===n));
 let st=load(),cur=null,ctl=null,scored=false,shown=false,only=u.get('t')&&J.TEMPLATES.some(t=>t.id===u.get('t'))?u.get('t'):null;
 function load(){try{return J.normalize(JSON.parse(localStorage.getItem(J.KEY)||'{}'));}catch(e){return J.normalize({});}}
-function save(){try{localStorage.setItem(J.KEY,JSON.stringify(st));}catch(e){}if(window.StudyCloud)StudyCloud.dirty();}
+function save(){try{localStorage.setItem(J.KEY,JSON.stringify(st));if(window.StudyCloud)StudyCloud.dirty();}catch(e){alert('Score not saved: browser storage is full.');}}
 function score(ok){if(scored)return;scored=true;st=J.record(load(),cur.id,ok,dayKey(Date.now()));save();paintScore();}
 function chips(){
  $('#chs').innerHTML='<button type="button" class="chip" data-ch="" aria-pressed="'+(!chs.length&&!only)+'">All</button>'+J.CHAPTERS.map(([n,l])=>'<button type="button" class="chip" data-ch="'+n+'" aria-pressed="'+(chs.includes(n)&&!only)+'">'+esc(l)+'</button>').join('')+'<a class="chip" href="subjects/cycle.html" style="display:inline-flex;align-items:center;text-decoration:none">Full cycle →</a>';

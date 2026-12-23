@@ -34,6 +34,8 @@
     pending.set(key,value);const saved=attempt(key,value);notify();return saved;
    },
    retry(){for(const [key,value] of [...pending])attempt(key,value);notify();return pending.size===0;},
+   /* cloud sync in this tab rewrote the keys: accept them as the new starting point (never while a write is pending) */
+   adopt(){if(pending.size)return false;for(const key of allowed){try{expected.set(key,read(key));}catch{}}conflicts.clear();notify();return true;},
    hasPending(){return pending.size>0;},
    hasConflicts(){return conflicts.size>0;},
    snapshot(backup,origin,at){

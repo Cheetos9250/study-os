@@ -67,7 +67,7 @@ select option{color:#111}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=42">
+<link rel="stylesheet" href="assets/study-bento.css?v=43">
 </head>
 <body>
 <div class="page">
@@ -77,9 +77,9 @@ select option{color:#111}
 <script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/study-je-drill.js?v=2"></script>
 <script src="scripts/study-cycle.js?v=1"></script>
-<script src="scripts/study-today.js?v=3"></script>
-<script src="scripts/study-cloud.js?v=17"></script>
-<script src="scripts/study-nav.js?v=25"></script>
+<script src="scripts/study-today.js?v=4"></script>
+<script src="scripts/study-cloud.js?v=18"></script>
+<script src="scripts/study-nav.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -104,7 +104,7 @@ function start(seed){
 }
 function score(id,ok){
  if(d.scored[id])return;d.scored[id]=1;saveDraft();
- try{let st=J.normalize(JSON.parse(localStorage.getItem(J.KEY)||'{}'));st=J.record(st,id,ok,dayKey(Date.now()));localStorage.setItem(J.KEY,JSON.stringify(st));}catch(e){}
+ try{let st=J.normalize(JSON.parse(localStorage.getItem(J.KEY)||'{}'));st=J.record(st,id,ok,dayKey(Date.now()));localStorage.setItem(J.KEY,JSON.stringify(st));}catch(e){alert('Score not saved: browser storage is full.');}
  if(window.StudyCloud&&StudyCloud.dirty)StudyCloud.dirty();
 }
 const who=t=>t.sub?(t.sub[0]==='c'?p.cust:p.sup)[t.sub[1]].name:t.j==='CR'&&t.row.sales?'Cash sales':'';
