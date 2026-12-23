@@ -116,8 +116,12 @@ export default {
   const auth=(request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
   if(!safeEqual(m[1]||auth,env.CLAUDE_MCP_TOKEN))return json({error:'Unauthorized'},401);
   if(request.method!=='POST')return json({error:'Method not allowed'},405,{Allow:'POST'});
-  let body;try{body=JSON.parse(await request.text());}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}
-  if(Array.isArray(body)){const out=(await Promise.all(body.map(x=>rpc(env,x)))).filter(Boolean);return out.length?json(out):new Response(null,{status:202});}
+  const text=await request.text();
+  if(text.length>MAX_PROMPT*12)return json({error:'Request too large'},413);
+  let body;try{body=JSON.parse(text);}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}
+  if(Array.isArray(body)){
+   if(body.length>10)return json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'At most 10 requests in one batch'}},400);
+   const out=(await Promise.all(body.map(x=>rpc(env,x)))).filter(Boolean);return out.length?json(out):new Response(null,{status:202});}
   const out=await rpc(env,body);
   return out?json(out):new Response(null,{status:202});
  }
