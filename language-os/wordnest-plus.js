@@ -247,6 +247,9 @@
  const placeTheme=()=>{const b=document.getElementById('studyThemeBtn');if(b&&bar)(narrow.matches?bar:document.body).appendChild(b);};
  document.addEventListener('DOMContentLoaded',placeTheme);
  narrow.addEventListener('change',placeTheme);
+ /* a redraw puts a sideways chip row back at its start: bring the chosen chip into view */
+ const main=document.getElementById('mainContent');
+ if(main)new MutationObserver(()=>{for(const row of main.querySelectorAll('.u-cats,.u-tabs')){const on=row.querySelector('.on');if(on&&on.offsetLeft+on.offsetWidth>row.offsetLeft+row.clientWidth)row.scrollLeft=on.offsetLeft-row.offsetLeft-8;}}).observe(main,{childList:true});
  /* ---------- styles ---------- */
  const css=document.createElement('style');
  css.textContent=''

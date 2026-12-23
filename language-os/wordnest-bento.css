@@ -27,7 +27,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .sidebar .wn-back::after{content:"Study OS";font-size:17px}
 .wn-switch{background:var(--lo-hover);border-radius:999px;padding:4px;gap:4px!important}
 .wn-switch a{border:0!important;border-radius:999px!important}
-.wn-switch a[aria-current=page]{background:var(--bg)!important;color:var(--text)!important}
+.wn-switch a[aria-current=page]{background:var(--text)!important;color:var(--bg)!important}
 .sidebar-target{display:none!important} /* the goal ring on the home page shows it */
 .sidebar-settings{margin-top:6px}
 :is(.sidebar,.mobile-nav) [data-page=home]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5%22%2F%3E%3Cpath%20d%3D%22M5%209.5V20h5v-6h4v6h5V9.5%22%2F%3E%3C%2Fsvg%3E")}
@@ -112,7 +112,7 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 .lo-link{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .lo-bento .lo-hero{grid-row:span 2}
 @media(max-width:1000px){.lo-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.lo-bento .lo-hero{grid-row:auto}.path-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(min-width:761px){body.wn-en .topbar{display:none!important}.content{padding-top:28px!important}.topbar .wn-hswitch{display:none!important}}
+@media(min-width:761px){body.wn-en .topbar{display:none!important}.content{padding-top:28px!important}.topbar .wn-hswitch a{display:none!important}}
 @media(max-width:760px){
  .lo-bento{grid-auto-rows:minmax(104px,auto);gap:10px}
  .lo-side{grid-row:auto}
@@ -150,3 +150,13 @@ body .sidebar .nav-item.active:not(#x){border-color:#84d8ff!important;background
 
 /* the menu shows only once the language is known, so the extra items never flash */
 body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden}
+
+/* phones: filter chips and card tabs are one row that scrolls sideways, so the content starts on the first screen */
+@media(max-width:760px){
+ #mainContent :is(.u-cats,.u-tabs){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-block:8px!important;min-width:0}
+ #mainContent :is(.u-cats,.u-tabs)>button{flex:none}
+ #mainContent .stats-grid .stat-card{min-height:0!important;padding:8px!important}
+ #mainContent .stats-grid.mb24{margin-bottom:8px!important}
+}
+/* the theme button (bottom right) must not sit on a message */
+@media(min-width:761px){.toast-container{right:72px!important}}
