@@ -13,10 +13,11 @@
   {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',app:'language-os/?lang=en',mark:'eng-vocab-v1',name:'English'},
   {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',app:'language-os/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
  ]);
+ // Names as the registrar writes them (owner, 24 Dec 2026); `term` is the heading in Archive.
  const COURSES=Object.freeze([
-  {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Accounting',full:'ACC'},
-  {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',mark:'econ-flashcards-v1',name:'Economics',full:'ECO'},
-  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Math',full:'MATH'}
+  {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Foundations of Accounting',full:'ACC',term:'Year 1 · Term 1'},
+  {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',mark:'econ-flashcards-v1',name:'Principles of Economics',full:'ECO',term:'Year 1 · Term 1'},
+  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'}
  ]);
  // Scopes marked unconfirmed are assumptions until the learner edits them.
  const DEFAULT_EXAMS=Object.freeze([

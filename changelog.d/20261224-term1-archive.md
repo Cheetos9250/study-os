@@ -1,0 +1,1 @@
+- Subjects use the names the registrar uses (tags stay ACC, ECO, MATH, ENG). Finished subjects left Practice and are in Archive under "Year 1 · Term 1", with their review questions.

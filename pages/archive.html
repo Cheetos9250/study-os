@@ -26,6 +26,9 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 .ar a:active{background:var(--panel-2)}
 .ar .c{padding:16px 16px 4px!important}
 .why{opacity:.75;margin:4px 0 0}
+#ar h2{margin:24px 0 0;font-size:18px}
+.ar h3{display:flex;align-items:center;gap:10px}
+.ar .tg{flex:none;min-width:46px;text-align:center;font-size:12px;font-weight:600;padding:3px 7px;border-radius:4px;color:color-mix(in srgb,var(--sc) 60%,var(--text));background:color-mix(in srgb,var(--sc) 15%,transparent)}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=11">
 <script src="scripts/study-theme.js?v=12"></script>
@@ -38,17 +41,30 @@ body{margin:0;background:var(--bg);color:var(--text);line-height:1.55}
 <div class="container"><main>
 <h1>Archive</h1>
 <p class="why">Finished courses (final exam passed). Everything is kept; open them any time.</p>
-<div id="ar" class="ar"><p>Loading…</p></div>
+<div id="ar"><p>Loading…</p></div>
 </main></div>
-<script src="scripts/study-today.js?v=4"></script>
+<script src="scripts/study-review.js?v=3"></script>
+<script src="scripts/study-today.js?v=5"></script>
 <script src="scripts/study-cloud.js?v=18"></script>
-<script src="scripts/study-nav.js?v=30"></script>
+<script src="scripts/study-nav.js?v=31"></script>
 <script>
 (function(){'use strict';
 const T=window.StudyToday,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(c,tab)=>c.page+'?tab='+tab;
-const A=T.COURSES.filter(c=>T.archived().has(c.key));
-document.getElementById('ar').innerHTML=A.length?A.map(c=>'<div class="c"><h3 aria-level="2">'+esc(c.name)+'</h3><a href="'+link(c,'sum')+'">Summary</a><a href="'+link(c,'prac')+'">Practice</a><a href="pages/hub.html#'+c.key+'">Lessons</a></div>').join(''):'<div class="ar-empty"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg><b>No finished courses yet</b><span>Courses appear here after you pass the final exam.</span></div>';
+const SC={acc:'#34d399',eco:'#fbbf24',math:'#60a5fa',eng:'#a78bfa'};
+/* English for Communication 1 has no exam in the calendar: it is listed with the finished courses of its term; its words live in Language OS */
+const ENG={key:'eng',full:'ENG',name:'English for Communication 1',term:'Year 1 · Term 1'};
+const get=k=>{try{return localStorage.getItem(k);}catch{return null;}};
+const card=c=>{const due=c.page&&window.StudyReview?StudyReview.countRaw(get('study-'+c.key),Date.now()):0;
+ return '<div class="c"><h3><span class="tg" style="--sc:'+SC[c.key]+'">'+c.full+'</span>'+esc(c.name)+'</h3>'
+  +(c.page?'<a href="'+link(c,'sum')+'">Summary</a><a href="'+link(c,'prac')+'">Practice</a>'+(due?'<a href="'+link(c,'prac')+'&review=1">Review '+due+'</a>':'')+'<a href="pages/hub.html#'+c.key+'">Lessons</a>':'<a href="language-os/?lang=en">Words and games</a>')+'</div>';};
+function render(){
+const A=T.COURSES.filter(c=>T.archived().has(c.key));if(A.some(c=>c.term===ENG.term))A.push(ENG);
+const terms=[...new Set(A.map(c=>c.term))];
+document.getElementById('ar').innerHTML=A.length?terms.map(t=>'<h2>'+esc(t)+'</h2><div class="ar">'+A.filter(c=>c.term===t).map(card).join('')+'</div>').join(''):'<div class="ar-empty"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11h14V8M10 12h4"/></svg><b>No finished courses yet</b><span>Courses appear here after you pass the final exam.</span></div>';
+}
+render();
+addEventListener('studycloud:applied',render);
 })();
 </script>
 </body>

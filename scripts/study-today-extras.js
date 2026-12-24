@@ -12,7 +12,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(root){
  'use strict';
  const DAY=86400000,TZ=7*3600000,LOGKEY='studyos.pomolog.v1',NOTES='studyos.notes.v1';
- const NAMES={acc:'Accounting',eco:'Economics',math:'Math',excel:'Excel',eng:'English',zh:'Chinese'};
+ const NAMES={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',excel:'Excel',eng:'English',zh:'Chinese'};
  const dayKey=t=>new Date(Math.floor((t+TZ)/DAY)*DAY).toISOString().slice(0,10);
  function weekDays(now){const d=dayKey(now),dow=(new Date(d+'T00:00:00Z').getUTCDay()+6)%7,t0=Date.parse(d+'T00:00:00Z'),out=[];for(let i=dow;i>=0;i--)out.push(new Date(t0-i*DAY).toISOString().slice(0,10));return out;}
  /* minutes per subject this week (Monday → today), most first */

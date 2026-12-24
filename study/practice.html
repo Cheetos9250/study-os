@@ -105,10 +105,11 @@ h1{margin:8px 0 0}
 .small{font-size:12px;color:var(--muted);margin:8px 0 0}
 
 /* subject filter like the GitHub Inbox (owner, 3 Dec 2026) */
+.pf[hidden]{display:none!important}
 .pf{display:inline-flex;flex-wrap:wrap;margin:4px 0 14px;border:2px solid var(--line);border-radius:6px;overflow:hidden}
 .pf button{min-height:44px;padding:6px 12px;border:0;border-radius:6px;background:var(--panel);color:var(--muted);font:400 14px var(--ui);cursor:pointer}
 .pf button[aria-pressed=true]{background:var(--panel-2);color:var(--text);font-weight:600}
-[data-s].pf-off{display:none!important}
+body .page [data-s].pf-off:not(#_):not(#_){display:none!important}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=11">
 <style>
@@ -142,7 +143,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <body>
 <div class="page">
 <h1>Practice</h1>
-<div class="pf" id="pf" role="group" aria-label="Filter by subject"><button type="button" data-f="" aria-pressed="true">All</button><button type="button" data-f="acc" aria-pressed="false">Accounting</button><button type="button" data-f="eco" aria-pressed="false">Economics</button><button type="button" data-f="math" aria-pressed="false">Math</button><button type="button" data-f="eng" aria-pressed="false">English</button></div>
+<div class="pf" id="pf" role="group" aria-label="Filter by subject" hidden></div>
 <section class="lead-panel" id="lead" aria-label="Next step" hidden></section>
 <main>
 <section id="pinsPanel" aria-label="Pinned formulas"></section>
@@ -162,7 +163,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <h2 id="moreH">Drills and exam prep</h2>
 <section class="grid" aria-label="More practice">
  <div class="pc strip" data-s="acc eco math" data-sub="study/mistakes.html"><h3><span class="jersey sm t-eco" aria-hidden="true">FIX</span>Mistakes</h3><p class="small">Redo what you got wrong</p><div class="acts"><a class="main" href="study/mistakes.html">Open</a><a href="study/mistakes.html?course=acc">ACC</a><a href="study/mistakes.html?course=eco">ECO</a><a href="study/mistakes.html?course=math">MATH</a></div></div>
- <div class="pc strip" data-s="acc eco math" data-sub="study/mock.html"><h3><span class="jersey sm t-acc" aria-hidden="true">EXAM</span>Mock exam</h3><p class="small">Accounting, Economics, Math</p><div class="acts"><a class="main" href="study/mock.html">Start</a><a href="study/mock.html?course=acc">ACC</a><a href="study/mock.html?course=eco">ECO</a><a href="study/mock.html?course=math">MATH</a></div></div>
+ <div class="pc strip" data-s="acc eco math" data-sub="study/mock.html"><h3><span class="jersey sm t-acc" aria-hidden="true">EXAM</span>Mock exam</h3><p class="small">ACC, ECO, MATH</p><div class="acts"><a class="main" href="study/mock.html">Start</a><a href="study/mock.html?course=acc">ACC</a><a href="study/mock.html?course=eco">ECO</a><a href="study/mock.html?course=math">MATH</a></div></div>
  <div class="pc strip" data-s="acc"><h3><span class="jersey sm t-acc" aria-hidden="true">JE</span>Journal entry drill</h3><p class="small">Accounting</p><div class="acts"><a class="main" href="subjects/je-drill.html">Start</a><a href="subjects/cycle.html">Full cycle</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-eco" aria-hidden="true">PDF</span>My PDF sets</h3><p class="small">Worksheets and past papers</p><div class="acts"><a class="main" href="study/pdf-sets.html">Open</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-acc" aria-hidden="true">ACC</span>Accounting textbook</h3><p class="small">403 written exercises · Ch 1–9</p><div class="acts"><a class="main" href="study/pdf-sets.html?book=1">Open</a></div></div>
@@ -170,11 +171,11 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 </main>
 </div>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-today.js?v=4"></script>
+<script src="scripts/study-today.js?v=5"></script>
 <script src="scripts/study-cloud.js?v=18"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
-<script src="scripts/study-pins.js?v=3"></script>
-<script src="scripts/study-nav.js?v=30"></script>
+<script src="scripts/study-pins.js?v=4"></script>
+<script src="scripts/study-nav.js?v=31"></script>
 <script>
 (function(){
 'use strict';
@@ -190,15 +191,16 @@ function lead(say,sub,href,label){const el=$('#lead');if(!say){el.hidden=true;re
 function render(){
  const now=Date.now(),sum={};
  const LIVE=T.COURSES.filter(c=>!T.archived(now).has(c.key)),sumLive={};
- /* every course stays in the quiz list (finished ones too, owner 22 Dec 2026); the next step and weak chapters use only live courses */
+ /* finished courses are in Archive only (owner, 24 Dec 2026) */
  for(const c of T.COURSES)if(data[c.key]){sum[c.key]=T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now);if(LIVE.includes(c))sumLive[c.key]=sum[c.key];}
  const ne0=nextExam(now),wideKey=ne0?ne0.course:'';
  const due={};for(const c of T.COURSES)due[c.key]=window.StudyReview?StudyReview.countRaw(read('study-'+c.key),now):0;
  /* a course without quiz questions has nothing to review (old answers point at questions that no longer exist) */
  for(const c of T.COURSES){const s=sum[c.key];if(s&&!Object.values(s.per).some(x=>x.quiz))due[c.key]=0;}
- $('#courses').innerHTML=T.COURSES.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
+ drawFilter(LIVE);
+ $('#courses').innerHTML=LIVE.length?LIVE.map(c=>{const s=sum[c.key];let q=0,a=0,r=0;if(s)for(const x of Object.values(s.per)){q+=x.quiz;a+=x.answered;r+=x.correct;}
   return '<div class="pc'+(c.key===wideKey?' wide':'')+'" data-s="'+c.key+'">'+ICON[c.key]+'<div class="nm"><h3>'+esc(c.name)+'</h3>'+(s?'<p class="small">'+(a?'<b>'+Math.round(r/a*100)+'%</b> correct':q?'No answers yet':'No quiz questions yet')+(q?' · extra sets not counted':'')+(window.StudyReview&&StudyReview.oldRaw(read('study-'+c.key))?' · '+StudyReview.oldRaw(read('study-'+c.key))+' old':'')+'</p></div>'+(q?'<div class="pg"><div class="big"><b>'+a+'</b><small>/ '+q+'</small></div><span class="bar" aria-hidden="true"><i style="width:'+(q?Math.min(100,Math.round(a/q*100)):0)+'%"></i></span></div>':'')+'':'<p class="empty" style="padding:0">'+(failed.includes(c.key)?'Could not load':'Loading…')+'</p></div>')
-   +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':s&&!q?'<span class="status off">Start →</span>':'<a class="main" href="'+link(c,'prac')+'">Start →</a>')+'</div></div>';}).join('')+'<div class="pc" data-s="eng">'+'<span class="jersey sm t-eng" aria-hidden="true">ENG</span><div class="nm"><h3>English</h3><p class="small">Words and games in Language OS</p></div><div class="acts"><a class="main" href="language-os/?lang=en">Open ↗</a></div></div>';
+   +'<div class="acts">'+(due[c.key]?'<a class="main" href="'+link(c,'prac')+'&review=1">Review '+due[c.key]+'</a><a href="'+link(c,'prac')+'">Quiz</a>':s&&!q?'<span class="status off">Start →</span>':'<a class="main" href="'+link(c,'prac')+'">Start →</a>')+'</div></div>';}).join(''):'<div class="ar-empty"><b>No quizzes for this term yet</b><span>Finished subjects are in Archive.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a></div></div>';
  const weak=T.weakSpots(sumLive,8);
  /* nothing active (every course finished): no empty headings or "Loading…" (owner, 3 Dec 2026) */
  if(!Object.keys(sumLive).length){$('#weakH').hidden=$('#weak').hidden=true;if(!LIVE.length)lead('');return;}
@@ -214,14 +216,19 @@ function render(){
  $('#weakH').hidden=$('#weak').hidden=!weak.length;
 }
 /* filter: hides cards for other subjects; in Mock exam and Mistakes, Start opens that subject and the subject chips hide */
-let PF='';try{PF=localStorage.getItem('studyos.practice.filter.v1')||'';}catch(e){}
+let PFS='';try{PFS=localStorage.getItem('studyos.practice.filter.v1')||'';}catch(e){}
+/* one button per live course; a saved filter for a finished course is ignored, not erased */
+let LIVEK=[];
+function drawFilter(live){const k=live.map(c=>c.key).join();if(k===LIVEK.join()&&$('#pf').children.length)return;LIVEK=live.map(c=>c.key);const el=$('#pf');el.hidden=live.length<2;
+ el.innerHTML=[['','All']].concat(live.map(c=>[c.key,c.full])).map(([f,n])=>'<button type="button" data-f="'+f+'" aria-pressed="false">'+esc(n)+'</button>').join('');}
 function applyFilter(){
+ const PF=LIVEK.length>1&&LIVEK.includes(PFS)?PFS:'';
  document.querySelectorAll('#pf [data-f]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===PF)));
  document.querySelectorAll('[data-s]').forEach(el=>{el.classList.toggle('pf-off',!!PF&&!el.dataset.s.split(' ').includes(PF));
   if(el.dataset.sub){const m=el.querySelector('a.main');m.href=el.dataset.sub+(PF?'?course='+PF:'');el.querySelectorAll('.acts a:not(.main)').forEach(a=>a.hidden=!!PF);}});
  const q=document.querySelectorAll('#courses [data-s]:not(.pf-off)').length;$('#quizH').hidden=!q;
 }
-$('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PF=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PF);}catch(x){}applyFilter();};
+$('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PFS=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PFS);}catch(x){}applyFilter();};
 const _render=render;render=function(){_render();applyFilter();};
 render();
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{failed.push(c.key);}))).then(render);

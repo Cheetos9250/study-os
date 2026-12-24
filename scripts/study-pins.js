@@ -12,7 +12,7 @@
  if(root)root.StudyPins=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(root){
  'use strict';
- const KEY='studyos.notes.v1',MAX=20000,NAMES={acc:'Accounting',eco:'Economics',math:'Math'};
+ const KEY='studyos.notes.v1',MAX=20000,NAMES={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life'};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  /* "title :: body" lines; other non-empty lines are pins without a title. Lines starting with // are comments. */
  function parsePins(text){

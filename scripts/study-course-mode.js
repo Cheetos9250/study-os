@@ -3,7 +3,7 @@
 (function(){
  'use strict';
  var LABEL={cards:'Flashcards',sum:'Lessons',prac:'Practice'};
- var NAME={acc:'Accounting',eco:'Economics',math:'Math',eng:'English',zh:'Chinese'};
+ var NAME={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',eng:'English for Communication 1',zh:'Chinese'};
  var TAG={acc:['ACC','#3f9b7c'],eco:['ECO','#b9801c'],math:['MATH','#3f7fc0'],eng:['ENG','#8b6fc0'],zh:['ZH','#c2566b']};
  /* Flashcards and Lessons show a way back to Lessons and the three modes; each tab opens its own address, so the menu highlight follows. */
  function head(key,h1){

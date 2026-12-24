@@ -33,7 +33,7 @@ test('tools read live progress with GET only and the sync key never leaves the W
  const calls=[],e=env(calls);
  const ov=await (await post(W,e,{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_overview',arguments:{wrong_per_course:5}}})).json();
  const text=ov.result.content[0].text;
- assert.match(text,/## Accounting/);assert.match(text,/2 of \d+ practice questions answered, 50% right/);assert.match(text,/## Last practice/);
+ assert.match(text,/## Foundations of Accounting/);assert.match(text,/2 of \d+ practice questions answered, 50% right/);assert.match(text,/## Last practice/);
  assert.doesNotMatch(text,/What I want from you/);assert.ok(!text.includes(e.PROGRESS_SYNC_KEY));
  assert.ok(calls.length>0&&calls.every(c=>c.method==='GET'&&c.key===e.PROGRESS_SYNC_KEY));
  const wq=await (await post(W,e,{jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'get_wrong_questions',arguments:{course:'acc'}}})).json();
@@ -53,7 +53,7 @@ test('GET /summary returns Markdown with a Bearer token only',async()=>{
  const e=env([]),get=h=>W.fetch(new Request('https://x.workers.dev/summary?wrong=3',{headers:h}),e);
  assert.equal((await get({})).status,401);
  const r=await get({Authorization:'Bearer '+TOKEN});assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/markdown/);
- const t=await r.text();assert.match(t,/## Accounting/);assert.match(t,/## Classes on \d{4}-\d{2}-\d{2}/);
+ const t=await r.text();assert.match(t,/## Foundations of Accounting/);assert.match(t,/## Classes on \d{4}-\d{2}-\d{2}/);
  assert.equal((t.match(/## Upcoming exams/g)||[]).length,1);
  assert.equal((await W.fetch(new Request('https://x.workers.dev/summary/'+TOKEN),e)).status,404,'no token in the summary URL');
 });
