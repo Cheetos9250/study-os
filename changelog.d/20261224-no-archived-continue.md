@@ -1,0 +1,1 @@
+- Home no longer offers Continue for a subject that is already in Archive.
