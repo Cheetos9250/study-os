@@ -1,0 +1,2 @@
+- Language OS: about 13,480 more Chinese practice sentences from Tatoeba (CC BY, authors shown after each answer) in Sentences, Build and the path lessons, those with words you know first.
+- Fixed wrong pinyin on 20 "More words" cards (such as 弄, 提, 结果, 重点); progress is kept.

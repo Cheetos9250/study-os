@@ -11,3 +11,6 @@ official level; 表示 was missing and was added. About 90 extra words (older HS
 Update 13 Dec 2026: levels 1-3 now follow the 2026 HSK 3.0 revision (300 / 200 / 500 new words per level; cumulative 300 / 500 / 1000), read from the
 GoEast Mandarin "New HSK Vocabulary List Level 1~3 v1.0", which follows the New HSK Official Examination Outline (Dec 2025); the official outline PDF itself was not read.
 Level 4 in this file means "More words": words of the 2021 list or older lists that the 2026 levels 1-3 do not have (kept so cards and progress stay).
+
+Update 24 Dec 2026: 20 "More words" rows had the pinyin of a rare reading (弄 lòng, 提 dī, 结果 jiē guǒ …); they now have the usual one, found by comparing every card
+with the readings in Tatoeba's sentences. The English of those rows and of 背, 当, 强 and 朝 was corrected too.

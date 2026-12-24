@@ -195,19 +195,29 @@ function revHTML(it,w,found,head){
   });
  }
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it){G.mode=it.mode;G.board=it.board||null;}};          // the screens read G.mode, so it follows the question
- /* Sentences: the lines of stories.json and sentences.json (HSK 1–3). A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
+ /* Sentences: the lines of stories.json, sentences.json (HSK 1–3) and tatoeba.json. A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
  let SEN=null,RAW=null,SENN=0;
  function buildSentences(j){
   const py=new Map(words().map(w=>[w.hz,w.py])),HZ=/\p{Script=Han}/u,out=[];
   (j||[]).filter(st=>st.level<=3).forEach((st,a)=>st.lines.forEach((l,b)=>{
    const t=l[0].split(/ (?=[^\u0000-ɏ])/).map(x=>{const i=x.indexOf(':'),hz=i<0?x:x.slice(0,i);return{hz,py:i<0?(HZ.test(hz)?py.get(hz)||'':''):x.slice(i+1)};});
    const han=t.filter(x=>HZ.test(x.hz)),p=han.map(x=>x.py.trim()).join(' ');
-   if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,toks:han,mid:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence',alt:l[2]||[],img:l[3]||''});
+   if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,toks:han,mid:l[4]?'t'+l[4][0]:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence',alt:l[2]||[],img:l[3]||'',src:l[4]||null});
   }));
   return out;
  }
  function fetchSentences(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
-  return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=4').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;});}          // an empty list means the deck was not ready: try again next time
+  return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=4').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
+ /* Tatoeba sentences (24 Dec 2026; tatoeba.json, built by scripts/build-tatoeba.cjs): a big file, so it comes after the hand-written lines and nothing waits for it.
+    w.src = [Chinese id, its author, English id, its author] marks them: written by many people, so they are never the wrong choices next to a right one
+    (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too). */
+ let TT=false;
+ function moreSentences(get){if(TT)return;TT=true;
+  get('./tatoeba.json?v=1').then(j=>{RAW=RAW.concat({level:1,lines:j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])});SENN=words().length;SEN=buildSentences(RAW);},()=>{TT=false;});}
+ const few=a=>a.length>300?Array.from({length:200},()=>a[Math.floor(Math.random()*a.length)]):a;          // enough sentences to take extra tiles from
+ /* sentences for you: those with at most one word you have not studied come first, in a random order */
+ const easyFirst=list=>{const had=seen(),know=new Set(words().filter(w=>had[w.mid]||(w.also||[]).some(m=>had[m])).map(w=>w.hz)),odd=x=>Math.max(1,new Set(x.toks.filter(t=>!know.has(t.hz)).map(t=>t.hz)).size);
+  return shuffle(list).map(x=>[odd(x),x]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);};
  function loadSentences(mode){
   toast('Loading sentences…');
   fetchSentences().then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
@@ -216,7 +226,7 @@ function revHTML(it,w,found,head){
  const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
  function refreshSentences(){if(RAW&&words().length!==SENN){SENN=words().length;SEN=buildSentences(RAW);}}
  function bankItem(w,i,pool=[]){          // pool: sentences of met words, their words are offered first
-  const dir=['en','zh','gap','listen'][i%4],others=(SEN||[]).filter(x=>x!==w);
+  const way=['en','zh','gap','listen'][i%4],dir=w.src&&way==='zh'?'listen':way,others=few(SEN||[]).filter(x=>x!==w);pool=few(pool);
   const deckW=new Map(words().map(x=>[x.hz,x]));
   const other=right=>{const snd=new Set(right.map(t=>normPy(t.py))),sense=distinct();right.forEach(t=>{const c=deckW.get(t.hz);if(c)sense(meaning(c));});
    return x=>{if(snd.has(normPy(x.py)))return false;const c=deckW.get(x.hz);return !c||sense(meaning(c));};};
@@ -235,15 +245,16 @@ function revHTML(it,w,found,head){
  }
  /* "Select the correct translation" (HelloChinese style): a Chinese sentence and four English ones, or the other way round */
  function transItem(w,pool,toZh){
-  const mine=new Set(w.toks.map(t=>t.hz)),seen=new Set([w.en.toLowerCase(),w.hz]),opts=[w];
+  const plain=t=>t.toLowerCase().replace(/can't|cannot/g,'can not').replace(/n't/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/[^a-z0-9]+/g,' ').trim();          // I'm busy = I am busy
+  const mine=new Set(w.toks.map(t=>t.hz)),seen=new Set([plain(w.en),w.hz]),opts=[w];
   const near=x=>x.toks.filter(t=>mine.has(t.hz)).length+Math.random();          // look-alikes first, so every word has to be read
-  for(const x of pool.filter(x=>x!==w).map(x=>[near(x),x]).sort((p,q)=>q[0]-p[0]).map(p=>p[1])){if(opts.length>=4)break;if(seen.has(x.en.toLowerCase())||seen.has(x.hz))continue;seen.add(x.en.toLowerCase());seen.add(x.hz);opts.push(x);}
+  for(const x of pool.filter(x=>x!==w&&!x.src).map(x=>[near(x),x]).sort((p,q)=>q[0]-p[0]).map(p=>p[1])){if(opts.length>=4)break;if(seen.has(plain(x.en))||seen.has(x.hz))continue;seen.add(plain(x.en));seen.add(x.hz);opts.push(x);}
   return opts.length<4?null:{w,mode:'trans',toZh,choices:shuffle(opts),opts:[]};
  }
  /* "Complete the sentence": two or three words are blank, the rest of the sentence stays */
  function fillItem(w,pool){
   const n=w.toks.length>4?3:2,blanks=shuffle(w.toks.map((t,i)=>i)).slice(0,n).sort((a,b)=>a-b),target=blanks.map(i=>w.toks[i].hz),have=new Set(w.toks.map(t=>t.hz)),extra=[];
-  for(const x of shuffle(pool.flatMap(o=>o.toks)).concat(shuffle((SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
+  for(const x of shuffle(few(pool).flatMap(o=>o.toks)).concat(shuffle(few(SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
   return {w,opts:[],mode:'bank',dir:'fill',blanks,target,tiles:shuffle(extra.concat(blanks.map(i=>({t:w.toks[i].hz,py:w.toks[i].py}))))};
  }
  /* "Complete the translation" (owner, 13 Dec 2026): the Chinese sentence with its pinyin, the English one with one or two words missing, English word chips */
@@ -251,7 +262,7 @@ function revHTML(it,w,found,head){
   const toks=w.en.split(/\s+/),clean=x=>x.replace(/[^A-Za-z0-9']/g,'').toLowerCase(),ok=toks.map((x,i)=>i>0&&clean(x).length>=2?i:-1).filter(i=>i>0);
   if(toks.length<3||!ok.length)return null;
   const blanks=shuffle(ok).slice(0,ok.length>=3&&toks.length>=5?2:1).sort((a,b)=>a-b),target=blanks.map(i=>clean(toks[i])),have=new Set(toks.map(clean)),extra=[];
-  for(const x of shuffle([...pool,...(SEN||[])].flatMap(o=>enWords(o.en)))){if(extra.length>=2)break;if(x.length>=2&&!have.has(x)){have.add(x);extra.push({t:x});}}
+  for(const x of shuffle([...few(pool),...few(SEN||[])].flatMap(o=>enWords(o.en)))){if(extra.length>=2)break;if(x.length>=2&&!have.has(x)){have.add(x);extra.push({t:x});}}
   return {w,opts:[],mode:'bank',dir:'enfill',eng:toks,blanks,target,tiles:shuffle(extra.concat(target.map(x=>({t:x}))))};
  }
  function enFillHTML(it,w,found){
@@ -341,7 +352,8 @@ function revHTML(it,w,found,head){
   if(mode==='set')return;
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
-   G.items=shuffle(SEN).slice(0,ROUND).map((w,i)=>mode==='bank'?bankItem(w,i):({w,opts:[]}));syncMode();
+   const own=easyFirst(SEN.filter(x=>!x.src));          // every fourth Build question is "Write this in Chinese": hand-written lines only
+   G.items=easyFirst(SEN).filter(x=>mode!=='bank'||!own.slice(0,ROUND).includes(x)).slice(0,ROUND).map((w,i)=>mode==='bank'?bankItem(i%4===1&&own.length?own.shift():w,i):({w,opts:[]}));syncMode();
    if(!G.items.length){G.mode='';toast('No sentences yet');return;}
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);return;
   }
@@ -360,15 +372,15 @@ function revHTML(it,w,found,head){
    /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
    refreshSentences();
    if(G.mix&&SEN){const hz=new Set(G.items.map(x=>x.w.hz)),k=Math.floor(Math.random()*3);
-    if(!met)G.items=G.items.concat(shuffle(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));
+    if(!met)G.items=G.items.concat(easyFirst(SEN.filter(x=>x.toks.some(t=>hz.has(t.hz)))).slice(0,3).map((w,i)=>bankItem(w,k+i)));
     else{
      /* A path lesson (owner, 13 Dec 2026, like the big apps): meet a few words, read a sentence after every two, match them,
         hear each once more, then build sentences. Sentences use only met words, this lesson's first, pictured ones first; with few they repeat. */
-     const can=SEN.filter(x=>x.toks.every(t=>met.has(t.hz))),rankS=x=>(x.toks.some(t=>hz.has(t.hz))?0:100)+(x.img?0:10)+x.toks.length+Math.random()*2;
+     const can=SEN.filter(x=>x.toks.every(t=>met.has(t.hz))),rankS=x=>(x.toks.some(t=>hz.has(t.hz))?0:100)+(x.img?0:10)+(x.src?30:0)+x.toks.length+Math.random()*2;          // hand-written ones before Tatoeba's
      const line=can.map(x=>[rankS(x),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]),pick=k=>line[k%line.length];
      const ask=G.items,pool2=near.length<8?all:near,fresh=distinct(),five=ask.map(x=>x.w).filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
      const match=audio=>five.length>=4&&{w:five[0],opts:[],mode:'match',board:{audio,left:shuffle(five),right:shuffle(five),sel:null,done:{},wrong:{},flash:null}};
-     const read=(k,toZh)=>line.length&&transItem(pick(k),can,toZh),build=(k,dir)=>line.length&&bankItem(pick(k),dir,can);
+     const read=(k,toZh)=>line.length&&transItem(pick(k),can,toZh),own=line.filter(x=>!x.src),build=(k,dir)=>line.length&&bankItem(dir===1&&own.length?own[k%own.length]:pick(k),dir,can);
      const again=shuffle(ask).map(x=>({w:x.w,mode:'listen',opts:options(x.w,'hz',pool2)})),hear=read(2,false),extra=drills(met,hz),chat=extra.find(x=>x.chat),gram=extra.find(x=>!x.chat);
      if(hear)hear.hear=true;
      const enf=line.length&&enFillItem(pick(5),can),revs=ask.map(x=>x.w).filter(w=>pic(w.hz)).slice(0,2).map(w=>{const o=pictureOptions(w,pool2);return o&&{w,opts:o,mode:'revpic',pic:true,rev:true};}).filter(Boolean);
@@ -449,16 +461,19 @@ function revHTML(it,w,found,head){
  }
  /* after a sentence: every word with its pinyin and meaning (owner, 13 Dec 2026). The meaning is the flashcard's; a word that has no card is
     looked up in CC-CEDICT (data/cedict/, shared with the dictionary page) after painting. Nothing is stored. */
+ /* the card of a word in a sentence, unless the word is read another way there (只 zhī, not zhǐ): then its meaning is in this list, or in the dictionary */
+ const SECOND={'只 zhī':'measure word: animals, one of a pair','了 liǎo':'after 不 or 得: can or cannot do it','空 kòng':'free time','干 gàn':'to do, to work','得 děi':'must, to have to','得 dé':'to get','还 huán':'to give back','喂 wèi':'to feed','吧 bā':'bar','系 jì':'to fasten','长 zhǎng':'to grow, to look like','更 gēng':'to change, to renew','倒 dào':'to pour; on the contrary','调 tiáo':'to adjust','好 hào':'to like doing','的 dī':'taxi (in 打的)','种 zhòng':'to plant','打 dá':'dozen','行 háng':'line, trade','朝 zhāo':'morning, day','着 zháo':'after a verb: managed to','为 wéi':'to be, to become','发 fà':'hair','哪 na':'(ending, like 啊)','假 jià':'holiday, day off','数 shù':'several','背 bèi':'back; to learn by heart'};
+ const cardOf=(deckW,t)=>{const c=deckW.get(t.hz),two=SECOND[t.hz+' '+t.py];return c&&c.py===t.py?c:two?{en:two}:null;};
  function glossHTML(w){
   const deckW=new Map(words().map(x=>[x.hz,x]));
-  return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map(t=>{const c=deckW.get(t.hz);
+  return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map(t=>{const c=cardOf(deckW,t);
    return '<li><b lang="zh">'+esc(t.hz)+'</b><small>'+esc(t.py)+'</small><span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></li>';}).join('')+'</ul>';
  }
  /* the Chinese sentence of a question: point at a word (tap on an iPad) for its pinyin and English meaning; a click also says it */
  function hoverHTML(w){
   const deckW=new Map(words().map(x=>[x.hz,x]));let at=0,out='';
   for(const t of w.toks){
-   const i=w.hz.indexOf(t.hz,at);if(i<0)continue;const c=deckW.get(t.hz);
+   const i=w.hz.indexOf(t.hz,at);if(i<0)continue;const c=cardOf(deckW,t);
    out+=esc(w.hz.slice(at,i))+'<span class="zg-w" tabindex="0" data-action="zg-sayw" data-hz="'+esc(t.hz)+'">'+esc(t.hz)+'<span class="zg-tip" role="tooltip"><b>'+esc(t.hz)+'</b> '+esc(t.py)+' · <span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></span></span>';
    at=i+t.hz.length;
   }
@@ -501,9 +516,11 @@ function revHTML(it,w,found,head){
    shard(hz).then(s=>{el.textContent=pickSense(s[hz],el.dataset.py)||'–';},()=>{el.textContent='–';});
   });
  }
+ /* CC BY asks for the authors' names and a link */
+ const credit=w=>w.src?'<p class="zg-src"><a href="https://tatoeba.org/en/sentences/show/'+Number(w.src[0])+'" target="_blank" rel="noopener">Tatoeba</a>: '+esc(w.src[1])+(w.src[3]===w.src[1]?'':', English '+esc(w.src[3]))+' (<a href="https://creativecommons.org/licenses/by/2.0/fr/deed.en" target="_blank" rel="noopener">CC BY</a>)</p>':'';
  function feedback(w,ok,extra){
   const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'
+  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+credit(w)
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length||G.mix&&G.wrong.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
