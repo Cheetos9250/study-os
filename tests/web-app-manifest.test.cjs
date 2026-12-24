@@ -5,7 +5,7 @@ const pages=['index.html','study/flashcards.html','study/practice.html','pages/h
 test('Home Screen opens Study OS full screen, inside the site folder',()=>{
   const m=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
   assert.equal(m.display,'standalone');assert.equal(m.start_url,'./index.html');assert.equal(m.scope,'./');
-  for(const i of m.icons){const png=fs.readFileSync(path.join(root,i.src));const [w]=i.sizes.split('x').map(Number);
+  for(const i of m.icons){const png=fs.readFileSync(path.join(root,i.src.split('?')[0]));const [w]=i.sizes.split('x').map(Number);
     assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',i.src);assert.equal(png.readUInt32BE(16),w,i.src);}
 });
 test('every main page links the manifest and the iOS standalone meta',()=>{

@@ -1,0 +1,1 @@
+- Installed apps can pick up the current app icon by themselves: the app manifests now give each icon a version.
