@@ -105,8 +105,8 @@ details.ex summary{cursor:pointer;display:flex;justify-content:space-between;gap
 details.ex summary::-webkit-details-marker{display:none}
 details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 .warn{font:600 11px var(--mono);color:var(--med-t);background:var(--med);border-radius:6px;padding:1px 7px;margin-left:6px}
-.edit{display:grid;gap:10px;padding:6px 0 14px}
-.edit label{font-size:13px;color:var(--muted);display:grid;gap:4px}
+.edit{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:6px 0 14px}
+.edit label{font-size:13px;color:var(--muted);display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .edit input[type=text],.edit input[type=date],.edit select{font:15px var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px}
 .cchips{display:flex;flex-wrap:wrap;gap:8px}.cchips label{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -162,7 +162,7 @@ details.ex summary .when{color:var(--muted);font-size:13px;white-space:nowrap}
 </main>
 </div>
 <script src="scripts/study-ics.js?v=1"></script>
-<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script src="scripts/study-nav.js?v=32"></script>
@@ -229,8 +229,8 @@ function renderExams(){
   form.querySelector('[data-del]').onclick=()=>{if(!confirm('Delete this exam?'))return;settings.exams=settings.exams.filter(x=>x.id!==id);save();render();};
  });
 }
-function openExam(id){const d=[...document.querySelectorAll('details.ex')].find(x=>x.dataset.id===id);if(d)d.open=true;}
-$('#addExam').onclick=()=>{const id='exam-'+Date.now().toString(36);settings.exams.push({id,course:'acc',title:'New exam',date:T.dayKey(Date.now()+7*86400000),cats:[],confirmed:false});save();render();openExam(id);};
+function openExam(id){const d=[...document.querySelectorAll('details.ex')].find(x=>x.dataset.id===id);if(d)d.open=true;return d;}
+$('#addExam').onclick=()=>{const id='exam-'+Date.now().toString(36);settings.exams.push({id,course:(T.COURSES.find(c=>!T.archived().has(c.key))||T.COURSES[0]).key,title:'New exam',date:T.dayKey(Date.now()+7*86400000),cats:[],confirmed:false});save();render();openExam(id);};
 /* exams → .ics file: on iPad, Safari offers to add the events to the Calendar app */
 $('#icsExams').onclick=()=>{const txt=StudyIcs.build(settings.exams,Date.now(),T.dayKey(Date.now()));if(!/BEGIN:VEVENT/.test(txt)){alert('No upcoming exams to add.');return;}
  const url=URL.createObjectURL(new Blob([txt],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='study-os-exams.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);};
@@ -331,7 +331,7 @@ $('#wk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[d
 function render(){renderDue();$('#ttDet').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
 render();
 document.addEventListener('classroomauto',()=>render());
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(render);
+Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{render();const id=new URLSearchParams(location.search).get('exam');const d=id&&openExam(id);if(d)d.scrollIntoView();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){settings=T.loadSettings(read(T.SETTINGS_KEY));render();}});
 addEventListener('studycloud:applied',()=>{settings=T.loadSettings(read(T.SETTINGS_KEY));render();});
 })();

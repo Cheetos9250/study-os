@@ -124,6 +124,34 @@
    answer:{totals,custEnd,supEnd,arEnd,apEnd,arBeg,apBeg,income}};
  }
 
+ /* debit and credit lines of any transaction, also of one that belongs in a special journal */
+ function entry(t){
+  if(t.je)return t.je;const w=t.row,o=[],push=(a,d,c)=>{if(d||c)o.push(L(a,d,c));};
+  if(t.j==='S'){push('Accounts Receivable',w.ar);push('Sales',0,w.ar);}
+  if(t.j==='P'){push('Merchandise Inventory',w.inv);push('Office Supplies',w.sup);push('Accounts Payable',0,w.ap);}
+  if(t.j==='CR'){push('Cash',w.cash);push('Sales Discounts',w.sdisc);push('Accounts Receivable',0,w.ar);push('Sales',0,w.sales);push(w.acct,0,w.other);}
+  if(t.j==='CP'){push('Accounts Payable',w.ap);push(w.acct,w.other);push('Merchandise Inventory',0,w.inv);push('Cash',0,w.cash);}
+  push('Cost of Goods Sold',w.cogs);push('Merchandise Inventory',0,w.cogs);return o;
+ }
+ /* The same problem as a whole cycle, for the Excel workbook: every opening balance, trial balances, closing entries.
+    Balances are signed: debit +, credit −. The extra opening balances have their own random numbers, so make() and old seeds stay as they are. */
+ const TEMP=/^(Sales|Cost of Goods Sold)|Expense$/;
+ function full(p){
+  const r=rng(p.seed^0x5bd1e995),dep=p.adj[0].je[0].dr,lines=p.tx.map(entry);
+  const low=a=>{let b=0,m=0;lines.forEach(e=>{e.forEach(l=>{if(l.acct===a)b+=l.dr-l.cr;});m=Math.min(m,b);});return Math.ceil(-m/100)*100;}; // never overdrawn during the month
+  const open={'Cash':low('Cash')+amt(r,10000,25000,500),'Accounts Receivable':p.answer.arBeg,'Merchandise Inventory':low('Merchandise Inventory')+amt(r,3000,9000),
+   'Office Supplies':p.beg.supplies,'Prepaid Insurance':p.beg.insurance,'Equipment':dep*60,'Accumulated Depreciation':-dep*(3+Math.floor(r()*22)),'Accounts Payable':-p.answer.apBeg};
+  open['Owner Capital']=-r2(Object.values(open).reduce((n,v)=>n+v,0));
+  const post=(from,entries)=>{const o={...from};entries.forEach(e=>e.forEach(l=>{o[l.acct]=r2((o[l.acct]||0)+l.dr-l.cr);}));return o;};
+  const tb=post(open,lines),adjusted=post(tb,p.adj.map(x=>x.je)),temp=CHART.filter(a=>TEMP.test(a)&&adjusted[a]),ni=p.answer.income.ni,IS='Income Summary',flip=a=>L(a,Math.max(0,-adjusted[a]),Math.max(0,adjusted[a]));
+  const credits=temp.filter(a=>adjusted[a]<0),debits=temp.filter(a=>adjusted[a]>0),sum=a=>Math.abs(a.reduce((n,x)=>n+adjusted[x],0));
+  const closing=[
+   {text:'Close the revenue account (credit balance) to Income Summary.',je:credits.map(flip).concat(L(IS,0,sum(credits)))},
+   {text:'Close the accounts with debit balances (contra revenue, cost of goods sold, expenses) to Income Summary.',je:[L(IS,sum(debits))].concat(debits.map(flip))},
+   {text:'Close Income Summary to Owner Capital.',je:ni<0?[L('Owner Capital',-ni),L(IS,0,-ni)]:[L(IS,ni),L('Owner Capital',0,ni)]}];
+  return {open,lines,tb,adjusted,closing,post:post(adjusted,closing.map(x=>x.je))};
+ }
+
  /* a list of what each step should contain, for checking */
  const INCOME=[['sales','Sales'],['sret','Less: Sales returns and allowances'],['sdisc','Less: Sales discounts'],['netSales','Net sales'],
   ['cogs','Cost of goods sold'],['gp','Gross profit'],['opex','Total operating expenses'],['ni','Net income']];
@@ -155,5 +183,5 @@
  /* step 5: income statement. entry = {sales:…, …} */
  function checkIncome(p,entry){entry=entry||{};const res={};let ok=true;
   for(const [k] of INCOME){const v=num(entry[k]);res[k]=v!==null&&same(v,p.answer.income[k]);if(!res[k])ok=false;}return {res,ok};}
- return {rng,make,money,num,COLS,JOURNALS,CHART,OTHER,INCOME,checkJournals,checkRow,checkTotals,crossfoot,checkSub,checkIncome};
+ return {rng,make,entry,full,TEMP,money,num,COLS,JOURNALS,CHART,OTHER,INCOME,checkJournals,checkRow,checkTotals,crossfoot,checkSub,checkIncome};
 });

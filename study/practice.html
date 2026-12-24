@@ -164,14 +164,14 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 <section class="grid" aria-label="More practice">
  <div class="pc strip" data-s="acc eco math" data-sub="study/mistakes.html"><h3><span class="jersey sm t-eco" aria-hidden="true">FIX</span>Mistakes</h3><p class="small">Redo what you got wrong</p><div class="acts"><a class="main" href="study/mistakes.html">Open</a><a href="study/mistakes.html?course=acc">ACC</a><a href="study/mistakes.html?course=eco">ECO</a><a href="study/mistakes.html?course=math">MATH</a></div></div>
  <div class="pc strip" data-s="acc eco math" data-sub="study/mock.html"><h3><span class="jersey sm t-acc" aria-hidden="true">EXAM</span>Mock exam</h3><p class="small">Timed questions from any subject</p><div class="acts"><a class="main" href="study/mock.html">Start</a><a href="study/mock.html?course=acc">ACC</a><a href="study/mock.html?course=eco">ECO</a><a href="study/mock.html?course=math">MATH</a></div></div>
- <div class="pc strip" data-s="acc"><h3><span class="jersey sm t-acc" aria-hidden="true">JE</span>Journal entry drill</h3><p class="small">Accounting</p><div class="acts"><a class="main" href="subjects/je-drill.html">Start</a><a href="subjects/cycle.html">Full cycle</a></div></div>
+ <div class="pc strip" data-s="acc iacc"><h3><span class="jersey sm t-acc" aria-hidden="true">JE</span>Journal entry drill</h3><p class="small">Accounting</p><div class="acts"><a class="main" href="subjects/je-drill.html">Start</a><a href="subjects/cycle.html">Full cycle</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-eco" aria-hidden="true">PDF</span>My PDF sets</h3><p class="small">Worksheets and past papers</p><div class="acts"><a class="main" href="study/pdf-sets.html">Open</a></div></div>
  <div class="pc strip" hidden><h3><span class="jersey sm t-acc" aria-hidden="true">ACC</span>Accounting textbook</h3><p class="small">403 written exercises · Ch 1–9</p><div class="acts"><a class="main" href="study/pdf-sets.html?book=1">Open</a></div></div>
 </section>
 </main>
 </div>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
 <script src="scripts/study-pins.js?v=5"></script>
@@ -233,9 +233,10 @@ function applyFilter(){
 $('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PFS=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PFS);}catch(x){}applyFilter();};
 const _render=render;render=function(){_render();applyFilter();};
 render();
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{failed.push(c.key);}))).then(render);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
-addEventListener('studycloud:applied',()=>render());
+const pull=()=>T.loadLive(data).then(f=>{failed=f;render();});
+pull();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+addEventListener('studycloud:applied',pull);
 })();
 
 /* ---------- practice notebook (studyos.notes.v1, keys practice:<book>; backed up) ---------- */

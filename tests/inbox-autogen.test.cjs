@@ -37,7 +37,7 @@ test('every built-in chapter is one the inbox parser accepts',()=>{
 test('a daily run saves one parsed file per chapter, rotates on, rebuilds the cache, and sends the key only in the header',()=>{
   const w=world();const out=w.ctx.autogenNow();
   const files=w.list.filter(f=>f.name.endsWith('.md'));
-  assert.deepEqual(files.map(f=>f.name),['Accounting-2026-12-01-05-merchandising.md','Accounting-2026-12-01-06-inventory.md','Accounting-2026-12-01-07-ais.md']);
+  assert.deepEqual(files.map(f=>f.name),['Intermediate Accounting-2026-12-01-01-assets.md','Intermediate Accounting-2026-12-01-02-cash.md','Intermediate Accounting-2026-12-01-03-accounts-receivable.md']);
   assert.ok(!files[0].text.includes('```'),'code fence removed');
   assert.equal(w.ctx.parse(files[0].text,{}).rows.length,8);
   assert.equal(w.props.AUTOGEN_NEXT,'3');assert.ok(w.list.some(f=>f.name==='_inbox-cache.json'));
@@ -59,7 +59,7 @@ test('a bad answer is not saved; a busy Gemini is retried once; one failing chap
   assert.match(w.ctx.autogenNow()[0],/skipped, only 0/);assert.equal(w.list.length,0);
   w=world({props:{AUTOGEN_PER_DAY:'1',AUTOGEN_CHAPTERS:'Accounting/08 Cash'},reply:(p,n)=>n===1?503:md('Accounting','08 Cash',['a?','b?','c?','d?','e?'])});
   assert.match(w.ctx.autogenNow()[0],/saved 5/);assert.equal(w.calls.length,2);
-  w=world({props:{AUTOGEN_PER_DAY:'2'},reply:(p,n)=>n===1?400:md('Accounting','06 Inventory',['a?','b?','c?','d?','e?'])});
+  w=world({props:{AUTOGEN_PER_DAY:'2',AUTOGEN_CHAPTERS:'Accounting/05 Merchandising|Accounting/06 Inventory'},reply:(p,n)=>n===1?400:md('Accounting','06 Inventory',['a?','b?','c?','d?','e?'])});
   const out=w.ctx.autogenNow();assert.match(out[0],/HTTP 400/);assert.match(out[1],/saved 5/);
 });
 test('no key: autogenNow and setupAutogen stop with a clear message and make no trigger',()=>{

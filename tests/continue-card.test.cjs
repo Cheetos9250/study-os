@@ -15,7 +15,7 @@ test('course and textbook pages record the place; eco/math accept ?q= like acc',
  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){const s=read(f);
   assert.match(s,/<script src="scripts\/study-last\.js\?v=\d+"><\/script>/,f);
   assert.match(s,/StudyLast\.mark\(\{href:D\.key\+'\.html\?tab=prac&q='\+encodeURIComponent\(q\.id\)/,f);
-  assert.match(s,/qpos=0; if\(qJump\)\{ const ji=deck\.findIndex\(x=>String\(x\.id\)===qJump\); if\(ji>=0\) qpos=ji; \}/,f);}
+  assert.match(s,/qpos=0; if\(qJump\)\{ let ji=deck\.findIndex\(x=>String\(x\.id\)===qJump\);[\s\S]{0,420}if\(ji>=0\) qpos=ji; \}/,f);}
  assert.match(read('study/pdf-sets.html'),/StudyLast\.mark\(\{href:'pdf-sets\.html\?book=1&q='\+encodeURIComponent\(id\)/);
 });
 test('Today shows the Continue card with a countdown to the next exam (that subject first)',()=>{

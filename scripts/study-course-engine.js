@@ -11,7 +11,7 @@ const KEY = 'study-' + D.key;
 const progressWrites = window.StudyCourseStorage ? window.StudyCourseStorage.forCourse(D.key,D.markKey) : {write(key,value){try{localStorage.setItem(key,value);return true;}catch(e){alert('Progress could not be saved. Keep this page open and retry after freeing browser storage.');return false;}}};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const rich = s => { const h=esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>'); return window.StudyMatrix?StudyMatrix(h):h; };
 let store = {known:[], ans:{}};
 try{ const r = localStorage.getItem(KEY); if(r) store = Object.assign(store, JSON.parse(r)); }catch(e){}
 const save = () => { progressWrites.write(KEY,JSON.stringify(store)); window.__xs&&window.__xs.dirty(); };
@@ -275,7 +275,9 @@ function setsRow(){
 }
 function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):null, keepPos=qpos; /* keep: stay on the current question (background reloads and cloud sync) */ if(window.StudyReview&&StudyReview.seed(store,QS,Date.now()))save(); /* questions from data/quiz.json arrive later, so schedule earlier answers here */ dueSet=new Set(window.StudyReview?StudyReview.dueIds(store,reviewStart):[]); const wrong=q=>store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right, none=q=>store.ans[q.id]===undefined; const SM=setsOn()?StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)):null, okSet=SM?StudyQSets.allowed(SM,store,(qtopic||qguide)?'all':qset):null; deck=QS.filter(q=>typeOk(q)&&(!q.gen||qcats.has('g'))&&(!SM||q.open||q.gen||q.inbox||(!SM.hidden.has(String(q.id))&&okSet.has(String(q.id))))&&(!qtopic||topicOf(q)===qtopic)&&(!qguide||guideOf(q)===qguide)&&(!reviewOnly||dueSet.has(String(q.id)))&&(reviewOnly||(showOld?isOldQ(q):!isOldQ(q)))&&(!qcats.size||qcats.has(q.cat))&&(!(missedOnly||unansOnly)||(missedOnly&&wrong(q))||(unansOnly&&none(q))));
   if(shuffleOn){ for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; } }
-  qpos=0; if(qJump){ const ji=deck.findIndex(x=>String(x.id)===qJump); if(ji>=0) qpos=ji; }
+  qpos=0; if(qJump){ let ji=deck.findIndex(x=>String(x.id)===qJump);
+    if(ji<0){ const at=QS.findIndex(x=>String(x.id)===qJump); if(at>=0){ const before=new Set(QS.slice(0,at)); ji=deck.filter(x=>before.has(x)).length; deck.splice(ji,0,QS[at]); } } /* a link (search, Continue) opens its own question even when a filter hides it, e.g. already answered right */
+    if(ji>=0) qpos=ji; }
   else if(keepId!==null){ const ki=deck.findIndex(x=>String(x.id)===keepId); qpos=ki>=0?ki:Math.min(keepPos,Math.max(0,deck.length-1)); } }
 /* Cram Mode (?tab=prac&cram=1): one read-only page of the questions to fix before the exam — answered wrong now,
    or back in review box 0 — each with its right answer and explanation. Never changes answers. */
@@ -504,7 +506,7 @@ $('#syncBtn').onclick=syncNotion;
 loadStatic();
 
 /* ---------- extra cards from the Notion "Flashcards" table ---------- */
-const SUBJ={acc:'Accounting',math:'Math for Life',eco:'Economics',eng:'English Vocab',zh:'Chinese'}[D.key];
+const SUBJ={acc:'Accounting',math:'Math for Life',eco:'Economics',eng:'English Vocab',zh:'Chinese',iacc:'Intermediate Accounting',bmath:'Business Math'}[D.key];
 const EXT_DS='collection://7eb4091a-8830-43de-8185-cd26b65d5ce7', EXT_KEY=D.markKey+'-ext';
 let extN=0;
 function setExt(rows){

@@ -14,7 +14,9 @@
 
   /* PARSER-START */
   var SUBJECTS = { acc: 'Accounting', accounting: 'Accounting', eco: 'Economics', econ: 'Economics', economics: 'Economics',
-    math: 'Math for Life', 'math for life': 'Math for Life' };
+    math: 'Math for Life', 'math for life': 'Math for Life',
+    iacc: 'Intermediate Accounting', 'intermediate accounting': 'Intermediate Accounting', 'intermediate accounting 1': 'Intermediate Accounting',
+    bmath: 'Business Math', 'business math': 'Business Math', 'foundation mathematics for business': 'Business Math' };
   function subjectName(t) { return SUBJECTS[String(t || '').toLowerCase().replace(/\s+/g, ' ').trim()] || ''; }
   function norm(t) { return String(t || '').toLowerCase().replace(/\*\*/g, '').replace(/[^a-z0-9฀-๿]+/g, ' ').trim(); }
   function hash(t) {
@@ -71,10 +73,13 @@
   }
   /* chapter text from the file → the course's [id, label] pair; exact label, then name, then chapter number */
   function matchChapter(cats, text) {
-    var t = norm(text), n, i, lab, num;
+    var t = norm(text), n, i, lab, num, best;
     if (!t) return null;
     for (i = 0; i < cats.length; i++) if (norm(cats[i][1]) === t) return cats[i];
-    for (i = 0; i < cats.length; i++) { lab = norm(cats[i][1]).replace(/^(?:micro|macro) /, '').replace(/^\d+ /, ''); if (lab && (t.indexOf(lab) >= 0 || lab.indexOf(t) >= 0)) return cats[i]; }
+    best = null; /* the longest name in the text wins: "Intangible assets" is not the chapter "Assets" */
+    for (i = 0; i < cats.length; i++) { lab = norm(cats[i][1]).replace(/^(?:micro|macro) /, '').replace(/^\d+ /, ''); if (lab && t.indexOf(lab) >= 0 && (!best || lab.length > best[0])) best = [lab.length, cats[i]]; }
+    if (best) return best[1];
+    for (i = 0; i < cats.length; i++) { lab = norm(cats[i][1]).replace(/^(?:micro|macro) /, '').replace(/^\d+ /, ''); if (lab.indexOf(t) >= 0) return cats[i]; }
     num = /(?:^|[^0-9])0*(\d{1,3})(?:[^0-9]|$)/.exec(String(text));
     if (num) { n = Number(num[1]); for (i = 0; i < cats.length; i++) { var x = /(?:^|[^0-9])0*(\d{1,3})(?:[^0-9]|$)/.exec(cats[i][1]); if (x && Number(x[1]) === n) return cats[i]; } }
     return null;

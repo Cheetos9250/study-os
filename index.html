@@ -287,7 +287,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-today-extras.js?v=7"></script>
 <script src="scripts/study-last.js?v=3"></script>
 <script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
-<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
 <script src="scripts/study-nav.js?v=32"></script>
@@ -402,7 +402,7 @@ $('#pSound').value=soundPick();$('#pSound').onchange=()=>{const v=$('#pSound').v
  else if(s.endAt){logPomo(s.endAt,mins,psub);left=0;showClock();savePomo();}
  else if(Number.isFinite(s.left)&&s.left>=0&&s.left<=mins*60){left=s.left;showClock();if(left&&left<mins*60)$('#pStart').textContent='resume';}})();
 /* ---------- data ---------- */
-let data={},summaries={},langData={},langSum={},loadFailed=0,now=Date.now(),today=T.dayKey(now);
+let data={},summaries={},langData={},langSum={},loadFailed=0,loaded=false,now=Date.now(),today=T.dayKey(now);
 const link=(c,tab,cat)=>c.page+'?tab='+tab+(cat?'&cat='+encodeURIComponent(cat):'');
 function leftLabel(iso){const d=T.daysUntil(iso,now);return d<0?{t:(-d)+'d late',c:'late'}:d===0?{t:'Today',c:'today'}:{t:d+'d left',c:''};}
 const PRI={High:0,Medium:1,Low:2};
@@ -457,13 +457,14 @@ function renderPlan(){
  const wg=window.StudyWordNest&&StudyWordNest.read();
  if(wg&&wg.started)plan.tasks.push({id:'wordnest-goal',kind:'words',title:'Review vocabulary',detail:'Language OS · '+wg.done+' / '+wg.goal+' words'+(wg.met?' · goal met':''),auto:wg.met,lang:wg.dueZh>wg.dueEn?'zh':'en'});
  $('#today').textContent=DAYS[dowOf(plan.today)]+', '+p.d+' '+MO[p.m];
- if(!Object.keys(summaries).length){$('#planBox').innerHTML='<p class="empty">'+(loadFailed?'Could not load subjects. Refresh to retry.':'Loading…')+'</p>';return;}
+ if(!Object.keys(summaries).length&&(loadFailed||!loaded)){$('#planBox').innerHTML='<p class="empty">'+(loadFailed?'Could not load subjects. Refresh to retry.':'Loading…')+'</p>';return;}
  $('#planBox').innerHTML=plan.tasks.length?'<ul class="plan">'+plan.tasks.map((t,i)=>{
   const c=t.course?course(t.course):null,done=t.kind==='chapter'?t.done:!!(doneToday[t.id]||t.auto);let acts='';
   if(t.kind==='words')acts='<a class="main" href="language-os/?lang='+t.lang+'">'+wg.due+' due ↗</a>';
   if(t.kind==='quiz')acts='<a class="main" href="'+link(t.top,'prac')+'&review=1">Start review</a>';
   else if(t.kind==='review'){const best=LIVE().map(x=>({x,n:summaries[x.key]?summaries[x.key].reviewNow:0})).sort((a,b)=>b.n-a.n)[0];if(best&&best.n)acts='<a class="main" href="'+link(best.x,'cards')+'">Review '+esc(best.x.name)+' ('+best.n+')</a>';}
   else if(c&&t.kind==='chapter')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a><a href="'+link(c,'cards',t.cat)+'">Cards</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>'+(c.key==='acc'&&/^c[1-9]$/.test(t.cat)?'<a href="study/pdf-sets.html?book=1&ch='+t.cat.slice(1)+'">Textbook</a>':'');
+  else if(t.kind==='scope')acts='<a class="main" href="pages/calendar.html?exam='+encodeURIComponent(t.examId)+'">Choose</a>';
   else if(c&&t.kind==='missed')acts='<a class="main" href="'+link(c,'prac',t.cats.join(','))+'&missed=1">Redo missed</a>';
   else if(c&&t.kind==='weak')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>';
   else if(c&&t.kind==='final')acts=(FOCUS?'':'<a href="'+link(c,'sum')+'">Summaries</a>')+'<a class="main" href="'+link(c,'prac',(t.cats||[]).join(','))+'">Practice</a><a href="study/mock.html?course='+c.key+'">Mock exam</a>';
@@ -663,11 +664,12 @@ function updateToday(){const n=document.querySelectorAll('#classes a.cls,#planBo
 /* a plan row opens its main action, like the mock rows (the action itself stays for keyboards) */
 $('#planBox').addEventListener('click',e=>{if(e.target.closest('a,input,button,label'))return;const a=e.target.closest('li')&&e.target.closest('li').querySelector('.acts a.main');if(a)location.href=a.href;});
 renderAll();
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{loadFailed++;}))).then(()=>{compute();renderAll();document.documentElement.classList.add('home-data');});
+const pull=()=>T.loadLive(data).then(f=>{loadFailed=f.length;loaded=true;compute();renderAll();document.documentElement.classList.add('home-data');});
+pull();
 Promise.all(T.LANGS.map(l=>fetch(l.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{langData[l.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{compute();renderSubjects();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){compute();renderAll();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
 /* a sync that changed nothing must not rebuild the list under the finger (owner: a new task could not be deleted at once) */
-addEventListener('studycloud:applied',()=>{const nx=load();if(JSON.stringify(nx)===JSON.stringify(st))return;st=nx;st.tasks=Array.isArray(st.tasks)?st.tasks:[];st.covers=st.covers&&typeof st.covers==='object'&&!Array.isArray(st.covers)?st.covers:{};paintImages();compute();renderAll();});
+addEventListener('studycloud:applied',()=>{const nx=load();if(JSON.stringify(nx)===JSON.stringify(st)&&JSON.stringify(T.loadSettings(read(T.SETTINGS_KEY)))===JSON.stringify(settings))return;st=nx;st.tasks=Array.isArray(st.tasks)?st.tasks:[];st.covers=st.covers&&typeof st.covers==='object'&&!Array.isArray(st.covers)?st.covers:{};paintImages();pull();});
 paintImages();
 })();
 </script>

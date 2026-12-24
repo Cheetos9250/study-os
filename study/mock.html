@@ -59,7 +59,8 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
 <main id="app"><p class="muted">Loading…</p></main>
 </div>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-matrix.js?v=1"></script>
+<script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-nav.js?v=32"></script>
 <script>
@@ -69,7 +70,7 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
    sessionStorage studyos.mock.v1 keeps a running exam if the page reloads (this visit only, not backed up). */
 const T=window.StudyToday,$=s=>document.querySelector(s),RUN='studyos.mock.v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const rich=s=>{const h=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');return window.StudyMatrix?StudyMatrix(h):h;};
 const COURSES=T.COURSES,data={};
 let st=null,timer=null;
 function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
