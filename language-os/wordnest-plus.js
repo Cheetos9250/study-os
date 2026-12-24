@@ -289,7 +289,7 @@
    case 'wn-panic-pick':panicPick(+el.dataset.k);return;
    case 'wn-panic-exit':clearInterval(P.timer);ui.page='progress';render();return;
    case 'wn-weak':weakStart();return;
-   case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();el.setAttribute('aria-pressed',String(!data.settings.hidePinyin));el.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');render();return;
+   case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();{const b=document.querySelector('.wn-pyt')||el;/* the Read player has the same switch: the top bar shows the state */b.setAttribute('aria-pressed',String(!data.settings.hidePinyin));b.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');}render();return;
    case 'wn-compare':compare(el.dataset.lang,el.dataset.a,el.dataset.b);return;
    case 'wn-link':{const l=el.dataset.lang,on=el.getAttribute('aria-pressed')!=='true';setLink(linkKey(l,el.dataset.a),linkKey(l,el.dataset.b),on);compare(l,el.dataset.a,el.dataset.b);toast(on?'Linked':'Unlinked');render();return;}
    case 'wn-linkpick':linkPicker(el.dataset.lang,el.dataset.id);return;
