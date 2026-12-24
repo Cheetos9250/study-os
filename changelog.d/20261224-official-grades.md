@@ -1,0 +1,1 @@
+- Grades: a course can hold the final grade from the registrar; it replaces the worked-out letter and counts in the GPA. The import link finds saved courses by name too, and asks once.
