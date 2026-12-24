@@ -121,7 +121,7 @@ button.danger{color:var(--red)}
 const T=window.StudyToday,$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(key){try{return localStorage.getItem(key);}catch{return null;}}
-const settings=T.loadSettings(read(T.SETTINGS_KEY));
+let settings=T.loadSettings(read(T.SETTINGS_KEY));
 let data={},summaries={},errors=[];
 function compute(){const now=Date.now();summaries={};for(const c of T.COURSES){if(data[c.key])summaries[c.key]=T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now);}return now;}
 function link(c,tab,cat){return c.page+'?tab='+tab+(cat?'&cat='+encodeURIComponent(cat):'');}
@@ -150,7 +150,14 @@ function subjects(now){
  $('#hubLang').innerHTML=lang('en','EN','English')+lang('zh','ZH','Chinese');
  $('#hubRec').innerHTML=ex.map(id=>{const p=summaries[nc.key].per[id],m=/^0?(\d+)\s*(.*)$/.exec(p.label||id);return '<a class="hs-row" href="'+link(nc,'sum',id)+'"><span class="hs-t">'+esc(m?m[2]:p.label)+'<small>'+esc(nc.name)+' · Ch. '+(m?m[1]:id)+'</small></span><i aria-hidden="true">›</i></a>';}).join('');
  $('#hubRecH').hidden=$('#hubRec').hidden=!ex.length;$('#hubSide').hidden=false;
- $('#secTitle').hidden=!open.length;$('#view').className='grid3';$('#view').innerHTML=open.length?cards.join(''):'<div class="ar-empty"><b>Term finished</b><span>Your subjects are in Archive. Add a new exam date to bring one back here.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a><a href="pages/calendar.html">Add exam date</a></div></div>';
+ const rows=cards.concat(termClasses());$('#secTitle').hidden=!rows.length;$('#view').className='grid3';$('#view').innerHTML=rows.length?rows.join(''):'<div class="ar-empty"><b>Term finished</b><span>Your subjects are in Archive. Add a new exam date to bring one back here.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a><a href="pages/calendar.html">Add exam date</a></div></div>';
+}
+/* classes in the saved timetable that have no lessons on this site (owner, 24 Dec 2026): one row per class name, opens Calendar */
+function termClasses(){
+ const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],by=new Map();
+ for(const x of settings.timetable){if(x.skip||x.course)continue;by.set(x.name,(by.get(x.name)||[]).concat(DAY[x.day]+' '+x.start+'–'+x.end));}
+ return [...by].map(([name,times])=>{const tag=(name.match(/\b[A-Z0-9]/g)||[]).slice(0,3).join('')||name.slice(0,2);
+  return '<a class="card subj" href="pages/calendar.html" aria-label="Open '+esc(name)+' in Calendar"><h3><span class="jersey sm" aria-hidden="true">'+esc(tag)+'</span><span class="hs-t">'+esc(name)+'<small>'+esc(times.join(', '))+' · no lessons yet</small></span></h3><span class="go">Calendar →</span></a>';});
 }
 function chapters(c,now){
  const D=data[c.key],s=summaries[c.key];
@@ -184,6 +191,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.noteText;if(!k)return;clearTimeout(noteTimer);const v=e.target.value;noteTimer=setTimeout(()=>saveNote(k,v),400);});
 document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.noteText;if(k){clearTimeout(noteTimer);saveNote(k,e.target.value);}});
 function render(){
+ settings=T.loadSettings(read(T.SETTINGS_KEY));
  const now=compute(),key=(location.hash||'').slice(1),c=T.COURSES.find(x=>x.key===key);
  document.title=(c?c.name+' — ':'')+'Lessons — Study OS';
  c?chapters(c,now):subjects(now);
