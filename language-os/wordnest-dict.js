@@ -123,6 +123,8 @@
  const mine=list=>{const own=new Map(allWords().map(w=>[w.en.trim().toLowerCase(),w]));return list.map(w=>{const o=own.get(w.en.toLowerCase());return {w:o||w,row:w,own:!!o};});};
  const levelWords=()=>mine(bank.filter(w=>w.level===level));
  const bankRow=({w,row})=>'<div class="word-row"><div class="word-meta wb-meta"><h3>'+dictName(w)+(row.also.length?' <small>'+h(row.also.join(', '))+'</small>':'')+(level?'':' <small>'+row.level+'</small>')+'</h3><p><span lang="th">'+h(w.th)+'</span> · '+h(row.pos)+'</p></div><div class="word-trail"><button class="icon-small" data-action="speak" data-word="'+h(w.id)+'" aria-label="Listen to '+h(w.en)+'">♫</button></div></div>';
+ /* both word lists ask to be named wherever their words are listed */
+ const source=levels=>'<p class="wb-src">Words and levels: '+[levels.some(l=>l[0]!=='C')&&'The <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">CEFR-J Wordlist</a> Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies',levels.some(l=>l[0]==='C')&&'<a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2</a> (CC BY-SA 4.0)'].filter(Boolean).join('; ')+'. Thai by AI.</p>';
  function levelHTML(){
   if(!bank){
    if(failed)return '<p>Could not load the words. Check your connection and tap the level again.</p>';
@@ -131,7 +133,7 @@
   const list=levelWords(),more=list.length-ui.libraryLimit;
   return '<div class="wb-bar"><p>'+list.length.toLocaleString('en')+' words</p><button type="button" class="btn btn-primary" data-action="wb-match">Match 6 words</button></div>'
    +list.slice(0,ui.libraryLimit).map(bankRow).join('')+(more>0?'<button class="btn btn-outline" data-action="lib-more">Show more ('+more.toLocaleString('en')+')</button>':'')
-   +'<p class="wb-src">Words and levels: '+(level[0]==='C'?'<a href="https://github.com/openlanguageprofiles/olp-en-cefrj" target="_blank" rel="noopener">Octanove Vocabulary Profile C1/C2</a> (CC BY-SA 4.0)':'The <a href="http://www.cefr-j.org/download.html" target="_blank" rel="noopener">CEFR-J Wordlist</a> Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies')+'. Thai by AI.</p>';
+   +source([level]);
  }
  const baseRows=libraryRowsHTML,baseLibrary=libraryHTML;
  libraryRowsHTML=function(){
@@ -140,7 +142,7 @@
   if(!text||ui.libraryCategory!=='all'||ui.libraryFavorites)return add+baseRows();
   if(!bank&&!failed)loadBank().catch(()=>{failed=true;}).then(repaint);          // offline: the owner's words still answer
   const more=bank?mine(searchBank(text,bank,40)).filter(x=>!x.own).slice(0,20):[];
-  return add+(more.length&&!filteredWords().length?'':baseRows())+(more.length?'<h2 class="wb-more">More words</h2>'+more.map(bankRow).join(''):'');
+  return add+(more.length&&!filteredWords().length?'':baseRows())+(more.length?'<h2 class="wb-more">More words</h2>'+more.map(bankRow).join('')+source(more.map(x=>x.row.level)):'');
  };
  libraryHTML=function(){
   return baseLibrary().replace('<div class="word-list"','<div class="u-cats" role="group" aria-label="Level">'+LEVELS.map(l=>'<button type="button" class="'+(level===l?'on':'')+'" data-action="wb-level" data-v="'+l+'" aria-pressed="'+(level===l)+'">'+l+'</button>').join('')+'</div><div class="word-list"');

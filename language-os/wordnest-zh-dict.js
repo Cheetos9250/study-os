@@ -70,6 +70,8 @@
  }
  const mine=list=>list.length?'<h2>In your cards</h2>'+list.map(w=>'<div class="panel zd-entry"><div class="zd-head"><b lang="zh">'+esc(w.hz)+'</b>'+hear(w.hz)+'</div><p><strong>'+esc(w.py)+'</strong> '+esc(ZG.meaning(w))+'</p></div>').join(''):'';
  const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh"><button type="button" class="wn-dict" data-action="zd-ex" data-w="'+esc(w.hz)+'" aria-expanded="false" title="Example sentence">'+esc(w.hz)+'</button> <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
+ /* where the HSK 4-6 words come from: under their lists and under search results */
+ const SOURCE='Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI';
  async function levelList(){
   const box=document.getElementById('zdOut'),turn=++run;
   if(!box)return;
@@ -82,8 +84,8 @@
   if(!list.length){box.innerHTML='<p>Loading…</p>';return;}          // the deck is still on its way: render() runs again when it is in
   box.innerHTML='<div class="zd-bar"><p>'+list.length.toLocaleString('en')+' words</p><button type="button" class="btn btn-primary" data-action="zd-practise">Practise 10 words</button></div>'
    +list.slice(0,shown).map(row).join('')+(list.length>shown?'<button type="button" class="btn btn-outline zd-more" data-action="zd-more">Show more</button>':'')
-   +'<p class="zd-src">Tap a word for an example sentence. Examples: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (CC BY-SA 4.0).'
-   +(level>3?' Words that are not in your flashcards count toward the daily goal only. Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI':'')+'</p>';
+   +'<p class="zd-src">Tap a word for an example sentence.'
+   +(level>3?' Words that are not in your flashcards count toward the daily goal only. '+SOURCE+'':'')+'</p>';
  }
  async function search(){
   if(level)return levelList();
@@ -91,7 +93,7 @@
   if(!box)return;
   const q=query.trim();
   if(q&&!rows){try{await loadBank();}catch{}if(turn!==run||!box.isConnected)return;}          // offline: the cards still answer
-  const more=q?deckMatches(q,bank().map(x=>x.w).filter(w=>w.bank)):[],own=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50)),cards=own+(more.length?'<h2>HSK 4–6 words</h2>'+more.map(row).join(''):'');
+  const more=q?deckMatches(q,bank().map(x=>x.w).filter(w=>w.bank)):[],own=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50)),cards=own+(more.length?'<h2>HSK 4–6 words</h2>'+more.map(row).join('')+'<p class="zd-src">'+SOURCE+'</p>':'');
   const chars=[...q].filter(c=>HAN.test(c));
   if(!chars.length){box.innerHTML=cards||(q?'<p>No word found. Type Chinese characters to search the whole dictionary.</p>':'');return;}
   box.innerHTML='<p>Looking up…</p>';
@@ -109,7 +111,9 @@
   }catch{html='<p>Could not load the dictionary. Check your connection and try again.</p>';}
   if(turn===run&&box.isConnected)box.innerHTML=html+cards;          // a newer search wins
  }
+ const openEx='#zdOut [data-action="zd-ex"][aria-expanded="true"]';
  function paint(){
+  const open=[...document.querySelectorAll(openEx)].map(b=>b.dataset.w);          // the page is drawn again when the cards come in: keep the open examples open
   updateChrome();
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhdict'));
   const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Words';
@@ -117,7 +121,8 @@
    +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="学习, xuexi or study" aria-label="Search the Chinese dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
    +'<div class="u-cats" role="group" aria-label="Level">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="'+(level===n?'on':'')+'" data-action="zd-level" data-v="'+n+'" aria-pressed="'+(level===n)+'">HSK '+n+'</button>').join('')+'</div>'
    +'<div id="zdOut" aria-live="polite"></div>';
-  search();
+  const done=search();
+  if(open.length)done.then(()=>document.querySelectorAll('#zdOut [data-action="zd-ex"][aria-expanded="false"]').forEach(b=>{if(open.includes(b.dataset.w))handleAction(b);}));
  }
  const marks=()=>document.querySelectorAll('[data-action="zd-level"]').forEach(b=>{const on=+b.dataset.v===level;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  let timer;
@@ -149,7 +154,7 @@
   if(a==='zd-ex'){
    const row=el.closest('.word-row'),old=row.querySelector('.zd-ex');el.setAttribute('aria-expanded',!old);if(old){old.remove();return;}
    const box=document.createElement('div');box.className='zd-ex';box.innerHTML='<p>Loading…</p>';row.appendChild(box);
-   loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(x[1])+'<br>'+esc(x[2])+'</p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';});
+   loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(x[1])+'<br>'+esc(x[2])+'<br><small class="zd-src">Example: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</small></p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';});
    return;
   }
   if(a==='zd-open'){query=el.dataset.w;level=0;page('zhdict');return;}

@@ -41,6 +41,6 @@ test('both files load only when needed, are credited, and follow the rules of li
  assert.match(game,/'\.\/hsk-sentences\.json\?v=\d+':j=>j\.map\(r=>\[r\[0\],r\[1\],null,null,\[r\[2\]\]\]\)/);
  const credit=new Function('esc',game.match(/const credit=.*;/)[0]+';return credit;')(s=>s);
  assert.match(credit({src:['hsk1-0001']}),/hsk-sentences-audio.*CC BY-SA 4\.0/);assert.match(credit({src:[1,'a',2,'b']}),/tatoeba.*English b/i);assert.equal(credit({}),'');
- assert.equal(dict.split('zh-examples.json?v=').length,2);assert.match(dict,/Examples: <a href="https:\/\/github\.com\/no7z\/hsk-sentences-audio"/);
+ assert.equal(dict.split('zh-examples.json?v=').length,2);assert.match(dict,/zd-src">Example: <a href="https:\/\/github\.com\/no7z\/hsk-sentences-audio".*CC BY-SA 4\.0/);          // inside the example, so it shows from a search too
  assert.doesNotMatch(read('index.html')+fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8'),/zh-examples|hsk-sentences/);
 });
