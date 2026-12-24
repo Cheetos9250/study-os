@@ -25,8 +25,8 @@ test('GET /export returns all tables with my answers, Bearer only',async()=>{
  const {sheets}=await r.json();
  assert.deepEqual(Object.keys(sheets),['Summary','Questions','Notes','Tasks','Grades','Exams','Classes']);
  const Q=sheets.Questions;assert.equal(Q.length-1,bank.courses.acc.questions.length+bank.courses.eco.questions.length+bank.courses.math.questions.length);
- const row0=Q.find(x=>x[2]==='0'&&x[0]==='Accounting');assert.equal(row0[12],'A');assert.equal(row0[13],'Right');
- assert.equal(Q.find(x=>x[2]==='1'&&x[0]==='Accounting')[13],'Wrong');
+ const row0=Q.find(x=>x[2]==='0'&&x[0]==='Foundations of Accounting');assert.equal(row0[12],'A');assert.equal(row0[13],'Right');
+ assert.equal(Q.find(x=>x[2]==='1'&&x[0]==='Foundations of Accounting')[13],'Wrong');
  assert.equal(sheets.Notes[1][0],'acc:c5');assert.equal(sheets.Tasks[1][0],'Read ch 8');assert.equal(sheets.Grades[1][2],'Mid');
  assert.equal(sheets.Classes[1][3],'Economics');assert.ok(sheets.Exams.length>1);
 });

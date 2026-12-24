@@ -214,7 +214,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <link rel="stylesheet" href="assets/study-eink.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
 <link rel="stylesheet" href="assets/study-bento.css?v=48">
-<script src="scripts/study-theme.js?v=12"></script>
+<script src="scripts/study-theme.js?v=13"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
 <body>
@@ -603,7 +603,7 @@ function renderContinue(){
  const L=window.StudyLast&&StudyLast.get(),ex0=upcoming()[0];
  if(ex0){const c=course(ex0.course);el.className='cont eb-mode';el.hidden=false;el.href=c?link(c,'prac'):'study/practice.html';el.setAttribute('aria-label','Practice for '+ex0.title+(ex0.d===0?', today':', in '+ex0.d+' day'+(ex0.d===1?'':'s')));el.innerHTML='<span class="ct"><b>'+esc(ex0.title)+'</b><span class="eb">'+(ex0.d===0?'Today':ex0.d+(ex0.d===1?' day':' days'))+' · '+esc(shortDay(ex0.date))+'</span></span>';return;}
  el.className='cont';
- if(!L||Date.now()-L.t>21*864e5){el.hidden=true;return;}
+ if(!L||Date.now()-L.t>21*864e5||T.archived().has(L.course)){el.hidden=true;return;} /* finished subjects are opened from Archive (owner, 24 Dec 2026) */
  const ex=upcoming(),mine=ex.find(e=>e.course===L.course),ne=mine||ex[0];
  el.href=StudyLast.path(L.href);el.hidden=false;
  el.setAttribute('aria-label','Continue: '+L.title+(L.sub?', '+L.sub:'')+(ne?'. '+ne.title+(ne.d===0?' is today':' in '+ne.d+' day'+(ne.d===1?'':'s')):''));
