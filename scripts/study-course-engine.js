@@ -94,14 +94,16 @@ function renderCard(){
   const typ=TYPING&&cur.ans&&cur.ans.length; const front=typ?cur.tp:(dirBack?cur.b:cur.f), back=typ?cur.tb:(dirBack?cur.f:cur.b);
   checked=false; suggest=0; $('#typeBox').hidden=!typ; $('#typeRes').textContent=''; $('#typeRes').className=''; $('#typeIn').value=''; $('#typeIn').disabled=false; $('#typeGo').disabled=false; document.querySelectorAll('#rate4 .btn').forEach(b=>b.classList.remove('sug'));
   const head='<span class="cat-tag">'+esc(catLabel(cur.cat))+'</span><span class="left-n">'+(q.L.length+q.R.length+q.N.length)+' left</span>';
-  st.innerHTML='<div class="card" tabindex="0" role="button" aria-label="Card, tap to flip">'+
+  st.innerHTML='<div class="card" tabindex="0" role="button">'+
    '<div class="face">'+head+'<div class="front-t'+(String(front).length<=6?' big':'')+'">'+rich(front)+'</div><span class="hint"><span class="h-touch">Tap to see the answer</span><span class="h-key">Press Space or click to flip</span></span></div>'+
-   '<div class="face back">'+head+'<div class="back-q">'+rich(front)+'</div><div class="back-t">'+rich(back)+'</div>'+(cur.ref?'<span class="ref">'+esc(cur.ref)+'</span>':'')+'<span class="hint" style="bottom:28px">Tap to see the question</span></div></div>';
+   '<div class="face back" aria-hidden="true">'+head+'<div class="back-q">'+rich(front)+'</div><div class="back-t">'+rich(back)+'</div>'+(cur.ref?'<span class="ref">'+esc(cur.ref)+'</span>':'')+'<span class="hint" style="bottom:28px">Tap to see the question</span></div></div>';
   st.querySelector('.card').onclick=reveal;
   renderSync(); if(typ) setTimeout(()=>{ try{ $('#typeIn').focus({preventScroll:true}); }catch(e){} },0);
 }
+/* a screen reader hears only the side that is showing */
+function sides(c){const f=c.classList.contains('flipped');c.querySelector('.face').setAttribute('aria-hidden',f);c.querySelector('.back').setAttribute('aria-hidden',!f);}
 function reveal(){
-  if(!cur) return; const c=$('.card'); const f=c.classList.toggle('flipped');
+  if(!cur) return; const c=$('.card'); const f=c.classList.toggle('flipped'); sides(c);
   $('#showBtn').textContent=f?'Show question':'Show answer';
   if(!shown){ shown=true; const rt=$('#rate4'); rt.hidden=false; const base=srs[cur.mid]||null;
     rt.querySelectorAll('.btn').forEach(b=>{ b.querySelector('small').textContent=lbl(sched(base,+b.dataset.r)); }); }
@@ -124,7 +126,7 @@ function check(){
   suggest=ok?3:1; const r=$('#typeRes');
   r.className=ok?'okk':'nok'; r.textContent=ok?'✓ Correct · Enter again to continue ("Good")':'✗ Not quite · answer: '+cur.ans[0]+' · you typed: '+v+' · Enter again to continue ("Again")';
   $('#typeIn').disabled=true; $('#typeGo').disabled=true;
-  if(!shown) reveal(); else $('.card').classList.add('flipped');
+  if(!shown) reveal(); else{ $('.card').classList.add('flipped'); sides($('.card')); }
   document.querySelectorAll('#rate4 .btn').forEach(b=>b.classList.toggle('sug',+b.dataset.r===suggest));
   document.addEventListener('keydown',function once(ev){ if(ev.key==='Enter'&&checked&&suggest){ ev.preventDefault(); document.removeEventListener('keydown',once); rate(suggest); } else if(!checked) document.removeEventListener('keydown',once); });
 }

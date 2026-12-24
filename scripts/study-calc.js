@@ -110,7 +110,7 @@
   var mode=document.documentElement.getAttribute('data-mode');
   if(document.getElementById('calc')||(mode&&mode!=='prac'))return;
   var st=document.createElement('style');st.id='calcCss';st.textContent=CSS;document.head.appendChild(st);
-  btn=document.createElement('button');btn.type='button';btn.id='calcBtn';btn.setAttribute('aria-controls','calc');btn.setAttribute('aria-label','Calculator');btn.title='Calculator';btn.setAttribute('aria-expanded','false');btn.innerHTML=ICON+'<span>Calc</span>';
+  btn=document.createElement('button');btn.type='button';btn.id='calcBtn';btn.setAttribute('aria-controls','calc');btn.setAttribute('aria-label','Calc (calculator)');btn.title='Calculator';btn.setAttribute('aria-expanded','false');btn.innerHTML=ICON+'<span>Calc</span>';
   panel=document.createElement('div');panel.id='calc';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Calculator');
   panel.innerHTML='<div class="c-head"><b>Calculator</b><small>drag to move</small><button type="button" class="c-hb" aria-pressed="false">History</button><button type="button" class="c-x" aria-label="Close calculator">'+X+'</button></div>'
    +'<div class="c-scr"><div class="c-exp" aria-live="polite"></div><div class="c-res" role="status">0</div><div class="c-tape" aria-label="Recent results"></div></div>'

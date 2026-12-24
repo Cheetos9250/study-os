@@ -123,7 +123,7 @@
     ser.forEach(function (v, i) { bars += '<b' + (i === 0 ? ' class="now"' : '') + ' style="height:' + (Number.isFinite(v) ? Math.max(18, Math.round(v / mx * 100)) : 18) + '%"></b>'; });
     $('#pmCard').innerHTML = '<div class="where">' + ic('pin') + '<span>' + esc(S.city.name) + ' · PM2.5</span></div>' +
       '<div><span id="pmBadge">' + esc(lv.label) + '</span><div class="pmUnit" style="margin-top:calc(var(--u)*1.4)">µg/m³</div><div class="pmUnit">' + (pm && pm.value !== null ? 'Hour ' + nowIsoHour().slice(11) : '') + '</div></div>' +
-      '<div id="pmNum" class="num">' + (pm && Number.isFinite(pm.value) ? Math.round(pm.value) : '--') + '</div><div id="pmBars" aria-label="PM2.5 now and the next 12 hours">' + bars + '</div>';
+      '<div id="pmNum" class="num">' + (pm && Number.isFinite(pm.value) ? Math.round(pm.value) : '--') + '</div><div id="pmBars" role="img" aria-label="PM2.5 now and the next 12 hours">' + bars + '</div>';
     var up = agenda(60).items.filter(function (x) { return x.kind !== 'class'; }), html = '<div class="sech">Upcoming</div>', last = '', n = 0;
     up.some(function (x) {
       if (n >= 6) return true;

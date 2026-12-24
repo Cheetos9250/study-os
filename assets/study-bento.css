@@ -487,7 +487,7 @@ html.runner #qBody #qprev{background:transparent!important;border:1px solid var(
 html.runner #qBody #qnext{background:var(--a10)!important;color:var(--a10-ink)!important;border-color:var(--a10)!important;font-weight:600}
 @media(hover:hover){html.runner #qBody #qnext::after{content:" →";opacity:.6;margin-left:4px}}
 html.runner .cells{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(30px,1fr))!important;gap:5px!important;margin-top:16px}
-html.runner .cells .cell{min-width:0!important;width:auto!important;height:32px!important;min-height:32px!important;aspect-ratio:auto!important;box-sizing:border-box;padding:0!important;margin:0!important;border-radius:5px!important;border:1.5px solid var(--line)!important;background:var(--panel)!important;color:color-mix(in srgb,var(--muted) 70%,transparent)!important;font-size:12px!important;font-weight:500!important;box-shadow:none!important;outline:0}
+html.runner .cells .cell{min-width:0!important;width:auto!important;height:32px!important;min-height:32px!important;aspect-ratio:auto!important;box-sizing:border-box;padding:0!important;margin:0!important;border-radius:5px!important;border:1.5px solid var(--line)!important;background:var(--panel)!important;color:var(--muted)!important;font-size:12px!important;font-weight:500!important;box-shadow:none!important;outline:0}
 html.runner .cells .cell.ok{background:color-mix(in srgb,var(--q-ok) 13%,transparent)!important;color:var(--q-okt)!important}
 html.runner .cells .cell.no{background:color-mix(in srgb,var(--q-no) 15%,transparent)!important;color:var(--q-not)!important}
 html.runner .cells .cell.cur{border-color:var(--text)!important}
@@ -521,7 +521,7 @@ html:is([data-mode=cards],[data-mode=sum]) body main.wrap > header{display:block
 html:is([data-mode=cards],[data-mode=sum]) body main.wrap > header > span{display:none!important}
 .course-crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
 .course-crumb a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
-.course-tag{font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;color:var(--sc);background:color-mix(in srgb,var(--sc) 15%,transparent)}
+.course-tag{font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;color:color-mix(in srgb,var(--sc) 60%,var(--text));background:color-mix(in srgb,var(--sc) 15%,transparent)}
 html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs{display:flex!important;gap:4px!important;border:0!important;margin:0 0 14px!important;padding:0!important;background:none!important;box-shadow:none!important}
 html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button:not([hidden]){display:inline-flex!important;align-items:center;min-height:40px;padding:0 12px!important;margin:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;font-weight:500}
 html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button[aria-selected=true]{background:var(--panel-2)!important;color:var(--text)!important}
@@ -571,7 +571,7 @@ body:has(#examsH) #continue::after{content:"Continue →";flex:none;display:flex
 body:has(#examsH) #classes .cls{display:flex!important;align-items:center;gap:12px;width:100%!important;max-width:none!important;box-sizing:border-box;min-height:44px;padding:8px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 body:has(#examsH) #classes{display:block!important}
 body:has(#examsH) #classes .cls b{order:3;margin-left:auto;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-body:has(#examsH) #classes .cls .jersey{order:0;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:11px!important;font-weight:600;color:var(--sc,var(--text))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
+body:has(#examsH) #classes .cls .jersey{order:0;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:11px!important;font-weight:600;color:color-mix(in srgb,var(--sc,var(--text)) 60%,var(--text))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
 body:has(#examsH) .t-acc{--sc:#3f9b7c}body:has(#examsH) .t-eco{--sc:#b9801c}body:has(#examsH) .t-math{--sc:#3f7fc0}body:has(#examsH) .t-eng{--sc:#8b6fc0}body:has(#examsH) .t-zh{--sc:#c2566b}
 body:has(#examsH) section.box[aria-label=Tasks]{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;position:relative}
 body:has(#examsH) #taskForm{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
@@ -612,7 +612,7 @@ body .page :is(main,#courses,#langs,section.grid):has(.pc):not(#_),body .contain
 body .page main section.grid,body .page #courses,body .page .pro-side section.grid,body .container #view{display:block!important}
 body .page .pc:not([hidden]):not(#_),body .container #view a.card.subj:not(#_){display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:6px 14px!important;width:auto!important;max-width:none!important;min-height:56px!important;box-sizing:border-box;margin:0!important;padding:10px 0!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 body .page .pc h3,body .container #view a.card.subj h3{display:flex!important;align-items:center;gap:12px;flex:1 1 160px;margin:0!important;font-size:14.5px!important;font-weight:500!important}
-body .page .pc .jersey,body .container #view a.card.subj .jersey,body:has(#courses) .pc .jersey{min-width:42px!important;box-sizing:border-box;text-align:center;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:10.5px!important;font-weight:600!important;color:var(--sc,var(--muted))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
+body .page .pc .jersey,body .container #view a.card.subj .jersey,body:has(#courses) .pc .jersey{min-width:42px!important;box-sizing:border-box;text-align:center;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:10.5px!important;font-weight:600!important;color:color-mix(in srgb,var(--sc,var(--muted)) 60%,var(--text))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
 body .page .pc .big{display:flex;align-items:baseline;gap:5px;font-size:14px!important;font-weight:500!important;margin:0!important}
 body .page .pc .big small{font-size:12px!important}
 body .page .pc p{margin:0!important;font-size:12.5px!important;font-weight:400!important}
@@ -984,7 +984,7 @@ body .container #view .chlist a.more:hover{color:var(--text)}
 #hubSide .hs-row .hs-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;font-size:14px;font-weight:500}
 #hubSide .hs-row small{font-size:12.5px;font-weight:400;color:var(--muted)}
 #hubSide .hs-row i{color:var(--muted);font-style:normal}
-#hubSide .hs-row .jersey{min-width:34px;text-align:center;border-radius:4px;padding:3px 6px;font-size:10.5px;font-weight:600;color:var(--sc,var(--muted));background:color-mix(in srgb,var(--sc,#888) 16%,transparent)}
+#hubSide .hs-row .jersey{min-width:34px;text-align:center;border-radius:4px;padding:3px 6px;font-size:10.5px;font-weight:600;color:color-mix(in srgb,var(--sc,var(--muted)) 60%,var(--text));background:color-mix(in srgb,var(--sc,#888) 16%,transparent)}
 html:not(.pro) #hubSide{margin-top:28px}
 #secTitle[hidden]{display:none!important}
 
@@ -1198,3 +1198,13 @@ body:not(#_) details.mn-ch{border:0!important;border-top:1px solid var(--line)!i
 @media(hover:none) and (pointer:coarse){
  body:not(#_):not(#_) :is(.ch a,#jeBox .je-row :is(input,button),#cy :is(input,select,button)){min-height:44px!important}
  body:not(#_):not(#_) #jeBox .je-row button{min-width:36px}}
+
+/* ---- menu space before study-nav.js runs (24 Dec 2026): same values as its own rules; study-theme.js sets the classes in <head> ---- */
+@media(min-width:900px){html.sn-on body{padding-left:224px!important}
+ html.sn-on.sn-collapsed body{padding-left:0!important;padding-top:calc(88px + env(safe-area-inset-top))!important}}
+@media(max-width:899.98px){html.sn-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+/* parts that study-pro.js and study-course-mode.js move or add: kept out of the flow until they are in place */
+html.pro.cardpage:not(.sn-ready) :is(#srsCounts,#tab-cards > .controls,#cats,#sumCats){display:none!important}
+html.pro.runner:not(.sn-ready) body #tab-prac #qBody{display:block!important}
+html.pro.runner:not(.sn-ready) body #qBody > :is(.score,.cells,#qscr){display:none!important}
+body:not(#_):not(#_) #tab-cards .controls .chip[hidden],body:not(#_):not(#_) .pro-side .controls .chip[hidden]{display:none!important}
