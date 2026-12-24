@@ -77,7 +77,7 @@ function queues(cat){
   L.sort((a,b)=>srs[a.mid].due-srs[b.mid].due); R.sort((a,b)=>srs[a.mid].due-srs[b.mid].due);
   return {L,R,N:N.slice(0,Math.max(0,NEWLIM-meta.newDone))};
 }
-function cardsRow(){ chipRow($('#cats'), fcat, id=>{ fcat=id; $('#syncBtn').textContent='Save result to Notion'; $('#syncMsg').textContent=''; cardsRow(); renderCard(); }, id=>{ const q=queues(id); return q.L.length+q.R.length+q.N.length; }); }
+function cardsRow(){ chipRow($('#cats'), fcat, id=>{ fcat=id; $('#syncBtn').textContent='Save result to Notion'; $('#syncMsg').textContent=''; cardsRow(); renderCard(); }, id=>CARDS.filter(c=>id==='all'||c.cat===id).length); }
 function renderCard(){
   const q=queues(fcat); cur=q.L[0]||q.R[0]||q.N[0]||null; shown=false;
   $('#srsCounts').innerHTML='<span class="n"><b>'+q.N.length+'</b>new</span><span class="l"><b>'+q.L.length+'</b>learning</span><span class="d"><b>'+q.R.length+'</b>due</span>';
@@ -297,6 +297,15 @@ function renderCram(box){
   box.innerHTML=h;
 }
 const jpics=(q,when)=>(window.AccJournalPics?AccJournalPics.html(q.id,when):'')+(window.EcoAdasPics?EcoAdasPics.html(q.id,when):'');
+/* question numbers, one page of 30 at a time; every render opens the page of the current question */
+const CELLN=30;
+function cellsHtml(from){ const n=deck.length, to=Math.min(n,from+CELLN);
+  return (n>CELLN?'<div class="cells-nav"><button type="button" data-from="'+(from-CELLN)+'" aria-label="Earlier questions"'+(from>0?'':' disabled')+'>‹</button><span aria-live="polite">'+(from+1)+'–'+to+' of '+n+'</span><button type="button" data-from="'+to+'" aria-label="Later questions"'+(to<n?'':' disabled')+'>›</button></div>':'')
+    +deck.slice(from,to).map((x,k)=>{const i=from+k,a=store.ans[x.id],st=a===undefined||reviewFresh(x)?'':(a===x.right?'ok':'no'); return '<button type="button" class="cell'+(st?' '+st:'')+(i===qpos?' cur':'')+'" data-i="'+i+'" aria-label="Question '+(i+1)+(st==='ok'?', answered right':st==='no'?', answered wrong':', not answered')+'">'+(i+1)+'</button>'}).join(''); }
+function wireCells(el){ if(!el) return;
+  el.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{ qpos=+b.dataset.i; renderQ(); });
+  /* only the numbers are redrawn, so a half-written answer stays; the element may sit in the side panel (study-pro.js) */
+  el.querySelectorAll('.cells-nav button').forEach((b,k)=>b.onclick=()=>{ el.innerHTML=cellsHtml(+b.dataset.from); wireCells(el); const two=el.querySelectorAll('.cells-nav button'); (two[k].disabled?two[1-k]:two[k]).focus(); el.dispatchEvent(new Event('scroll')); }); }
 function renderQ(){
   (function(box){ box.innerHTML='';
     [['all','All'],...CATS].forEach(([id,l])=>{
@@ -319,7 +328,7 @@ function renderQ(){
   if(CRAM){ renderCram($('#qBody')); return; }
   const box=$('#qBody');
   const answered=QS.filter(q=>store.ans[q.id]!==undefined), correct=answered.filter(q=>store.ans[q.id]===q.right);
-  let h='<div class="score"><span class="big">'+correct.length+'/'+answered.length+'</span><span class="count">correct / answered ('+QS.length+' total)</span>'+(answered.length?'<span class="count acc">'+(Math.round(correct.length/answered.length*1000)/10)+'% accuracy</span>':'')+'</div>';
+  let h='<div class="score"><span class="big">'+correct.length+'/'+answered.length+'</span><span class="count">correct / answered</span>'+(answered.length?'<span class="count acc">'+(Math.round(correct.length/answered.length*1000)/10)+'% accuracy</span>':'')+'</div>';
   if(qStat&&qStatErr) h+='<div class="count" style="margin:-4px 0 10px;'+(qStatErr?'color:#b3261e':'')+'">'+esc(qStat)+'</div>';
   h+=setsRow()+(SLIM_ROWS?'':topicRow()+guideRow());
   if(OPT.written&&!SLIM_ROWS) h+='<div class="row" role="group" aria-label="Question type" style="margin-bottom:8px">'+[['all','All types'],['mcq','Multiple choice'],['written','Written']].map(([v,l])=>'<button class="chip qtype" type="button" data-qtype="'+v+'" aria-pressed="'+(qtype===v)+'">'+l+'<span class="n">'+QS.filter(q=>v==='all'||(v==='written'?!!q.open:!q.open)).length+'</span></button>').join('')+'</div>';
@@ -351,7 +360,7 @@ function renderQ(){
   const scrOn=!!window.StudyScratch&&!q.gen, scrId=D.key+':'+q.id;
   if(scrOn&&StudyScratch.isOpen()) h+='<div id="scrBox"></div>';
   h+='<div class="qnav"><button class="btn" id="qprev" type="button" '+(qpos===0?'disabled':'')+'>Previous</button>'+(scrOn?'<button class="btn" id="qscr" type="button" aria-pressed="'+StudyScratch.isOpen()+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5 3 8-3s6 2 10-6"/></svg> Scratchpad'+(StudyScratch.has(scrId)?' ✎':'')+'</button>':'')+'<button class="btn primary" id="qnext" type="button" '+(qpos===deck.length-1?'disabled':'')+'>Next</button></div><p class="qkeys" aria-hidden="true"><span class="kc">A</span>–<span class="kc">D</span> or <span class="kc">1</span>–<span class="kc">4</span> answer · <span class="kc">←</span> <span class="kc">→</span> move · <span class="kc">Enter</span> next · <span class="kc">F</span> flag</p></div>';
-  h+='<div class="cells">'+deck.map((x,i)=>{const a=store.ans[x.id],st=a===undefined||reviewFresh(x)?'':(a===x.right?'ok':'no'); return '<button type="button" class="cell'+(st?' '+st:'')+(i===qpos?' cur':'')+'" data-i="'+i+'" aria-label="Question '+(i+1)+(st==='ok'?', answered right':st==='no'?', answered wrong':', not answered')+'">'+(i+1)+'</button>'}).join('')+'</div>';
+  h+='<div class="cells">'+cellsHtml(Math.floor(qpos/CELLN)*CELLN)+'</div>';
   box.innerHTML=h;
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; renderQ();
     /* right answer: move on by itself after a moment (owner, 23 Nov 2026); a wrong one stays so the answer can be read */
@@ -365,7 +374,7 @@ function renderQ(){
     StudySosChecks.wire($('#tbChecks'),q.checks,(ok,filled,total)=>{ const qk=$('#tbQuick'); if(qk) qk.hidden=!(ok===total); });
     const gq=$('#tbGotQuick'); if(gq) gq.onclick=()=>mark(0);
     const g=$('#tbGot'); if(g) g.onclick=()=>mark(0); const m=$('#tbMiss'); if(m) m.onclick=()=>mark(1); }
-  box.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{ qpos=+b.dataset.i; renderQ(); });
+  wireCells(box.querySelector('.cells'));
   { const sb=$('#qscr'); if(sb) sb.onclick=()=>{ StudyScratch.setOpen(!StudyScratch.isOpen()); renderQ(); };
     const sx=$('#scrBox'); if(sx) StudyScratch.mount(sx,scrId,has=>{ const b=$('#qscr'); if(b) b.textContent='Scratchpad'+(has?' ✎':''); }); }
   const fl=$('#qflag'); if(fl) fl.onclick=()=>{ const id=deck[qpos].id; store.flag=store.flag||{}; if(store.flag[id]) delete store.flag[id]; else store.flag[id]=1; save(); fl.setAttribute('aria-pressed',String(!!store.flag[id])); };

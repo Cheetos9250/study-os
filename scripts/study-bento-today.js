@@ -16,7 +16,7 @@ function data(){libs();
  var streak=S?S.streak(now,[per,S.pomoPerDay(read('studyos.pomolog.v1')),S.tickDays(read('studyos.today.v1'))]):0;
  return {done:done,g:g,due:due,streak:streak};
 }
-function ring(done,g){var p=Math.min(100,Math.round(done/g*100));return '<span class="bt-ring" style="--p:'+p+'%" role="img" aria-label="'+done+' of '+g+' questions today"><span>'+done+'/'+g+'</span></span>';}
+function ring(done,g){var p=Math.min(100,Math.round(done/g*100));return '<span class="bt-ring" style="--p:'+p+'%" role="img" aria-label="'+done+' of '+g+' questions today"><span></span></span>';}
 function build(){
  var hx=document.getElementById('heroExam'),grid=document.getElementById('bento'),hero=hx&&hx.closest('.hero');if(!hx||(!grid&&!hero))return;
  if(!grid){grid=document.createElement('section');grid.id='bento';grid.className='bento';grid.setAttribute('aria-label','Today at a glance');hero.parentNode.insertBefore(grid,hero);

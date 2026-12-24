@@ -165,7 +165,7 @@ Do:
 - Use the tokens; check light and dark.
 - Keep one main (coral) action per screen.
 - Hide before you add. Use plain words.
-- Keep tap targets at least 44px on touch screens.
+- Keep tap targets at least 44px on touch screens. iPad landscape is wider than the phone/iPad rules, so sizes for it go in the `@media(hover:none) and (pointer:coarse)` block at the end of `study-bento.css`. A small checkbox keeps its size and grows its tap area with `::before`.
 
 Don't:
 - Add shadows, gradients (other than the hero tile), decorations, emoji tiles or extra fonts.

@@ -123,13 +123,6 @@
      "id": "fx-6"
     },
     {
-     "ch": "c3",
-     "title": "Straight-line depreciation",
-     "formula": "Straight-line = (Cost − Salvage) ÷ Life",
-     "src": "sum",
-     "ref": "Adjusting entries 4 แบบ"
-    },
-    {
      "ch": "c4",
      "title": "Current ratio",
      "formula": "Current assets ÷ Current liabilities\nใช้ดูความสามารถชำระหนี้ระยะสั้น",

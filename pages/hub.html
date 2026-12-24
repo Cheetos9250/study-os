@@ -95,7 +95,7 @@ button.danger{color:var(--red)}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=43">
+<link rel="stylesheet" href="assets/study-bento.css?v=44">
 </head>
 <body>
 <div class="container">
@@ -131,27 +131,26 @@ function examFor(courseKey,catId,now){
 function subjects(now){
  $('#title').textContent='Lessons';$('#crumb').hidden=true;$('#secTitle').hidden=false;
  const wideKey=(settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0]||{}).course||'';
- const foc=document.documentElement.classList.contains('focus');
  const ne=settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0],nc=ne&&T.COURSES.find(x=>x.key===ne.course),box=$('#nextStep');
  if(nc&&summaries[nc.key]){const s=summaries[nc.key],ids=(ne.cats||[]).filter(x=>s.per[x]),first=ids[0]||Object.keys(s.per)[0],lab=x=>(s.per[x].label||x).replace(/^0?(\d+)\s*/,'Ch. $1 ');
   const done=Object.values(s.per).filter(p=>p.cards&&p.seen>=p.cards).length,tot=Object.keys(s.per).length;
-  box.hidden=false;box.innerHTML='<div class="bub"><b>Up next: '+esc(nc.name)+(first?' · '+esc(lab(first)):'')+'</b><span>'+done+' of '+tot+' chapters completed · '+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="'+(first?link(nc,foc?'prac':'sum',first):'#'+nc.key)+'">'+(foc?'Practice '+(first&&/^Ch\. \d+/.test(lab(first))?esc(/^Ch\. \d+/.exec(lab(first))[0]):'now'):'Start lesson')+'</a>';}else box.hidden=true;
+  box.hidden=false;box.innerHTML='<div class="bub"><b>Up next: '+esc(nc.name)+(first?' · '+esc(lab(first)):'')+'</b><span>'+done+' of '+tot+' chapters completed · '+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="'+(first?link(nc,'sum',first):'#'+nc.key)+'">Start lesson</a>';}else box.hidden=true;
  const open=T.COURSES.filter(c=>!T.archived(now).has(c.key)),openKey=nc&&open.includes(nc)?nc.key:(open[0]||{}).key;
  const cards=open.map(c=>{
   const s=summaries[c.key];
   if(!s)return '<div class="card subj"><h3>'+esc(c.name)+'</h3><p class="full">'+esc(c.full)+'</p><p class="empty">'+(errors.includes(c.key)?'Could not load':'Loading…')+'</p></div>';
   const per=Object.values(s.per),tot=per.length,done=per.filter(p=>p.cards&&p.seen>=p.cards).length;let a=0,r=0;for(const x of per){a+=x.answered;r+=x.correct;}
-  const row='<a class="card subj t-'+c.key+'" href="#'+c.key+'" aria-label="Open '+esc(c.name)+'"><h3><span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span><span class="hs-t">'+esc(c.name)+'<small>'+tot+' chapters · '+(a?Math.round(r/a*100):0)+'% quiz score</small></span></h3><span class="prog"><span><b>'+done+'</b> / '+tot+'</span><i class="bar" aria-hidden="true"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></i></span><span class="go">Lessons →</span></a>';
+  const row='<a class="card subj t-'+c.key+'" href="#'+c.key+'" aria-label="Open '+esc(c.name)+'"><h3><span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span><span class="hs-t">'+esc(c.name)+'<small>'+tot+' chapters · '+(a?Math.round(r/a*100)+'% quiz score':done?'no quiz answers yet':'not started')+'</small></span></h3><span class="prog"><span><b>'+done+'</b> / '+tot+'</span><i class="bar" aria-hidden="true"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></i></span><span class="go">Lessons →</span></a>';
   if(c.key!==openKey)return row;
-  const lis=Object.keys(s.per).slice(0,3).map(id=>{const m=/^0?(\d+)\s*(.*)$/.exec(s.per[id].label||id);return '<a class="subj-ch" href="'+link(c,foc?'prac':'sum',id)+'"><span>'+(m?m[1].padStart(2,'0'):'')+'</span>'+esc(m?m[2]:s.per[id].label)+'<i aria-hidden="true">›</i></a>';}).join('');
+  const lis=Object.keys(s.per).slice(0,3).map(id=>{const m=/^0?(\d+)\s*(.*)$/.exec(s.per[id].label||id);return '<a class="subj-ch" href="'+link(c,'sum',id)+'"><span>'+(m?m[1].padStart(2,'0'):'')+'</span>'+esc(m?m[2]:s.per[id].label)+'<i aria-hidden="true">›</i></a>';}).join('');
   return row+'<div class="chlist">'+lis+(tot>3?'<a class="more" href="#'+c.key+'">Show all '+tot+' chapters</a>':'')+'</div>';
  });
  const lang=(k,code,n)=>'<a class="hs-row t-'+k+'" href="language-os/index.html?lang='+k+'"><span class="jersey sm" aria-hidden="true">'+code+'</span><span class="hs-t">'+n+'<small>'+(k==='en'?'Words and games':'Words, games and HSK')+'</small></span><i aria-hidden="true">↗</i></a>';
  const ex=nc&&summaries[nc.key]?(ne.cats||[]).filter(x=>summaries[nc.key].per[x]).slice(0,4):[];
  $('#hubLang').innerHTML=lang('en','EN','English')+lang('zh','ZH','Chinese');
- $('#hubRec').innerHTML=ex.map(id=>{const p=summaries[nc.key].per[id],m=/^0?(\d+)\s*(.*)$/.exec(p.label||id);return '<a class="hs-row" href="'+link(nc,foc?'prac':'sum',id)+'"><span class="hs-t">'+esc(m?m[2]:p.label)+'<small>'+esc(nc.name)+' · Ch. '+(m?m[1]:id)+'</small></span><i aria-hidden="true">›</i></a>';}).join('');
+ $('#hubRec').innerHTML=ex.map(id=>{const p=summaries[nc.key].per[id],m=/^0?(\d+)\s*(.*)$/.exec(p.label||id);return '<a class="hs-row" href="'+link(nc,'sum',id)+'"><span class="hs-t">'+esc(m?m[2]:p.label)+'<small>'+esc(nc.name)+' · Ch. '+(m?m[1]:id)+'</small></span><i aria-hidden="true">›</i></a>';}).join('');
  $('#hubRecH').hidden=$('#hubRec').hidden=!ex.length;$('#hubSide').hidden=false;
- $('#view').className='grid3';$('#view').innerHTML=cards.join('');
+ $('#secTitle').hidden=!open.length;$('#view').className='grid3';$('#view').innerHTML=open.length?cards.join(''):'<div class="ar-empty"><b>Term finished</b><span>Your subjects are in Archive. Add a new exam date to bring one back here.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a><a href="pages/calendar.html">Add exam date</a></div></div>';
 }
 function chapters(c,now){
  const D=data[c.key],s=summaries[c.key];
@@ -162,7 +161,7 @@ function chapters(c,now){
   const book=c.key==='acc'&&/^c\d+$/.test(id)?'<a href="study/pdf-sets.html?book=1&amp;ch='+id.slice(1)+'">Textbook</a>':'';
   return '<div class="card chap"><h3>'+esc(label)+(ex?' <span class="tagx">'+esc(ex.title)+' · '+(ex.days===0?'today':ex.days+'d')+'</span>':'')+'</h3>'
    +'<div class="meta">'+(document.documentElement.classList.contains('focus')?'':'<span class="due">Due <b>'+p.due+'</b></span><span>Cards <b>'+p.seen+'/'+p.cards+'</b></span>')+'<span>Quiz <b>'+(p.quiz?(p.answered?Math.round(acc*100)+'%':'–'):'–')+'</b></span></div>'
-   +'<div class="acts">'+(document.documentElement.classList.contains('focus')?'<a class="main" href="'+link(c,'prac',id)+'">Practice</a>':'<a class="main" href="'+link(c,'sum',id)+'">Lesson</a><a href="'+link(c,'cards',id)+'">Cards</a><a href="'+link(c,'prac',id)+'">Practice</a>')+book+noteBtn(c.key+':'+id)+'</div>'+noteBox(c.key+':'+id)+'</div>';
+   +'<div class="acts"><a class="main" href="'+link(c,'sum',id)+'">Lesson</a>'+(document.documentElement.classList.contains('focus')?'':'<a href="'+link(c,'cards',id)+'">Cards</a>')+'<a href="'+link(c,'prac',id)+'">Practice</a>'+book+noteBtn(c.key+':'+id)+'</div>'+noteBox(c.key+':'+id)+'</div>';
  });
  rows.unshift('<div class="card chap"><h3>General notes</h3><div class="acts">'+noteBtn(c.key+':general')+'</div>'+noteBox(c.key+':general')+'</div>');
  $('#view').className='list';$('#view').innerHTML=rows.join('');
