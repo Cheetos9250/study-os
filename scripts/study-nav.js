@@ -334,11 +334,11 @@
   tb.addEventListener('click',function(e){if(e.detail)tb.blur();});
   function paint(){if(!T){tb.hidden=true;return;}var m=T.mode();tb.innerHTML=svg(m)+'<span>'+esc(T.LABEL[m])+'</span>';tb.setAttribute('aria-label',T.LABEL[m]+' (tap to change)');}
   tb.onclick=function(){if(T){T.cycle();paint();}};paint();
-  var fb=nav.querySelector('.sn-fold');
+  var fb=nav.querySelector('.sn-fold'),tog;
   function paintFold(){var on=!!(T&&T.collapsed&&T.collapsed());fb.innerHTML=svg(on?'unfold':'fold')+'<span>'+(on?'Expand sidebar':'Collapse sidebar')+'</span>';fb.setAttribute('aria-pressed',String(on));fb.title=on?'Expand sidebar':'Collapse sidebar';}
   if(!T||!T.setCollapsed)fb.hidden=true;else{fb.onclick=function(){var next=!T.collapsed(),R=document.documentElement;function sw(){T.setCollapsed(next);paintFold();}
-   if(!document.startViewTransition||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){sw();return;}
-   R.classList.add('sn-tog');var vt=document.startViewTransition(sw);vt.finished.finally(function(){R.classList.remove('sn-tog');});};paintFold();}
+   /* sn-tog runs the pop and the slide in study-bento.css; no view transition: it crashes WebKit here */
+   R.classList.add('sn-tog');sw();clearTimeout(tog);tog=setTimeout(function(){R.classList.remove('sn-tog');},450);};paintFold();}
  }
  /* running Pomodoro from Today (state read through StudyTheme.pomo): a small countdown on every other page */
  function pomo(){

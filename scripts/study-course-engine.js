@@ -308,6 +308,7 @@ function wireCells(el){ if(!el) return;
   el.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{ qpos=+b.dataset.i; renderQ(); });
   /* only the numbers are redrawn, so a half-written answer stays; the element may sit in the side panel (study-pro.js) */
   el.querySelectorAll('.cells-nav button').forEach((b,k)=>b.onclick=()=>{ el.innerHTML=cellsHtml(+b.dataset.from); wireCells(el); const two=el.querySelectorAll('.cells-nav button'); (two[k].disabled?two[1-k]:two[k]).focus(); el.dispatchEvent(new Event('scroll')); }); }
+let justId=null; /* the question answered a moment ago: only that render plays the pop / shake */
 function renderQ(){
   (function(box){ box.innerHTML='';
     [['all','All'],...CATS].forEach(([id,l])=>{
@@ -337,9 +338,10 @@ function renderQ(){
   h+='<div class="row" style="margin-bottom:12px">'+revChip()+'<button class="chip" id="missBtn" aria-pressed="'+missedOnly+'" type="button">Missed</button><button class="chip" id="unansBtn" aria-pressed="'+unansOnly+'" type="button">Unanswered</button>'+(setDone()?'<button class="chip" id="againBtn" type="button" aria-pressed="true">Start again</button>':'')+''+retChip()+(OPT.gen&&qcats.has('g')?'<button class="chip" id="genBtn" type="button">New problems</button>':'')+'<details class="qmore"><summary class="chip">More</summary><span class="qmore-row"><button class="chip" id="shufBtn" aria-pressed="'+shuffleOn+'" type="button">Shuffle</button><button class="chip" id="resetBtn" type="button">Clear answers</button></span></details></div>';
   if(!deck.length){ box.innerHTML=h+'<div class="empty">'+(reviewOnly?'Nothing to review right now. Come back tomorrow.':showOld?'No old questions here yet. A question becomes old after one right answer.':QS.some(q=>isOldQ(q)&&(!qcats.size||qcats.has(q.cat)))&&QS.filter(q=>typeOk(q)&&(!qcats.size||qcats.has(q.cat))).every(isOldQ)?'Everything here is an old question (answered right). Tap Old questions to review them.':(missedOnly||unansOnly)?'No questions match this filter':'No questions in this chapter')+'</div>'; wireQ(); return; }
   const q=deck[qpos], ch=store.ans[q.id], done=ch!==undefined&&!reviewFresh(q);
+  const just=justId===q.id; justId=null;
   if(qJump&&deck.some(x=>String(x.id)===qJump)&&String(q.id)!==qJump) qJump=null; /* deep link used once you move on */
   window.StudyLast&&StudyLast.mark({href:D.key+'.html?tab=prac&q='+encodeURIComponent(q.id),title:D.title+' · Practice',sub:'Q '+(qpos+1)+' · '+q.q,course:D.key});
-  h+='<div class="qcard"><div class="qbar"><i style="width:'+((qpos+1)/deck.length*100)+'%"></i></div><div class="qmeta"><b>Q '+(qpos+1)+'/'+deck.length+'</b><span>'+esc(catLabel(q.cat))+'</span>'+diffTag(q)+'<button class="qflag" id="qflag" type="button" aria-pressed="'+!!(store.flag&&store.flag[q.id])+'" aria-label="Flag this question (F)" title="Flag for review (F)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h11l-2 4 2 4H6"/></svg></button></div>';
+  h+='<div class="qcard'+(just?' just':'')+'"><div class="qbar"><i style="width:'+((qpos+1)/deck.length*100)+'%"></i></div><div class="qmeta"><b>Q '+(qpos+1)+'/'+deck.length+'</b><span>'+esc(catLabel(q.cat))+'</span>'+diffTag(q)+'<button class="qflag" id="qflag" type="button" aria-pressed="'+!!(store.flag&&store.flag[q.id])+'" aria-label="Flag this question (F)" title="Flag for review (F)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 4h11l-2 4 2 4H6"/></svg></button></div>';
   if(q.tb) h+='<div class="qsrc" style="font-size:12px;opacity:.7;margin:4px 0">'+esc(q.wtag||'Textbook style')+' · '+esc(q.tb)+'</div>';
   if(q.case) h+='<div class="qcase" style="border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:14px;line-height:1.55;overflow-wrap:anywhere">'+(q.md&&window.StudySosMd?StudySosMd(q.case):rich(q.case))+'</div>';
   if(q.open){ const shown=done||tbReveal.has(q.id);
@@ -364,15 +366,15 @@ function renderQ(){
   h+='<div class="qnav"><button class="btn" id="qprev" type="button" '+(qpos===0?'disabled':'')+'>Previous</button>'+(scrOn?'<button class="btn" id="qscr" type="button" aria-pressed="'+StudyScratch.isOpen()+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5 3 8-3s6 2 10-6"/></svg> Scratchpad'+(StudyScratch.has(scrId)?' ✎':'')+'</button>':'')+'<button class="btn primary" id="qnext" type="button" '+(qpos===deck.length-1?'disabled':'')+'>Next</button></div><p class="qkeys" aria-hidden="true"><span class="kc">A</span>–<span class="kc">D</span> or <span class="kc">1</span>–<span class="kc">4</span> answer · <span class="kc">←</span> <span class="kc">→</span> move · <span class="kc">Enter</span> next · <span class="kc">F</span> flag</p></div>';
   h+='<div class="cells">'+cellsHtml(Math.floor(qpos/CELLN)*CELLN)+'</div>';
   box.innerHTML=h;
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; renderQ();
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; justId=q.id; renderQ();
     /* right answer: move on by itself after a moment (owner, 23 Nov 2026); a wrong one stays so the answer can be read */
     if(ok&&qpos<deck.length-1){ const at=qpos,id=String(q.id); clearTimeout(autoNext); autoNext=setTimeout(()=>{ if(qpos===at&&deck[qpos]&&String(deck[qpos].id)===id){ qpos++; renderQ(); } },900); } });
   if(q.open){ const ta=$('#tbAns'); if(ta){ ta.value=tbNotes(q.src); ta.oninput=()=>{ clearTimeout(tbTimer); tbTimer=setTimeout(()=>tbSave(q.src,ta.value),400); }; ta.onblur=()=>{ clearTimeout(tbTimer); tbSave(q.src,ta.value); }; }
     jeCtl=null; const jb=$('#jeBox'); if(jb) jeCtl=StudyJE.mount(jb,{answer:q.je,rows:tbJe(q.src),save:rows=>tbSaveJe(q.src,rows),onAllCorrect:done?null:()=>mark(0)});
     fsCtl=null; const fb=$('#fsBox'); if(fb) fsCtl=StudyFS.mount(fb,{answer:q.fs,rows:tbFs(q.src),save:rows=>tbSaveFs(q.src,rows),onAllCorrect:done?null:()=>mark(0)});
     const flush=()=>{ if(ta){ clearTimeout(tbTimer); tbSave(q.src,ta.value); } if(jeCtl) jeCtl.flush(); if(fsCtl) fsCtl.flush(); };
-    const sb=$('#tbShow'); if(sb) sb.onclick=()=>{ flush(); tbReveal.add(q.id); renderQ(); };
-    const mark=v=>{ flush(); store.ans[q.id]=v; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,v===q.right,Date.now()); save(); renderQ(); };
+    const sb=$('#tbShow'); if(sb) sb.onclick=()=>{ flush(); tbReveal.add(q.id); justId=q.id; renderQ(); };
+    const mark=v=>{ flush(); store.ans[q.id]=v; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,v===q.right,Date.now()); save(); justId=q.id; renderQ(); };
     StudySosChecks.wire($('#tbChecks'),q.checks,(ok,filled,total)=>{ const qk=$('#tbQuick'); if(qk) qk.hidden=!(ok===total); });
     const gq=$('#tbGotQuick'); if(gq) gq.onclick=()=>mark(0);
     const g=$('#tbGot'); if(g) g.onclick=()=>mark(0); const m=$('#tbMiss'); if(m) m.onclick=()=>mark(1); }

@@ -192,10 +192,6 @@ html:not(.sn-collapsed) #studyNav .sn-tab[aria-current="page"]{background:var(--
 html:not(.sn-collapsed) #studyNav .sn-tab:hover,html:not(.sn-collapsed) #studyNav .sn-foot a:hover,html:not(.sn-collapsed) #studyNav .sn-foot button:hover{background:var(--panel-2)!important}
 html:not(.sn-collapsed) #studyNav .sn-fold{background:transparent!important;border:0!important;box-shadow:none!important}
 }
-/* Sidebar <-> pill switch animates like the GitHub app (owner, 2 Dec 2026): the menu morphs, the page cross-fades */
-html.sn-tog #studyNav{view-transition-name:sn-nav}
-html.sn-tog::view-transition-group(sn-nav){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
-html.sn-tog::view-transition-group(root){animation-duration:.42s}
 /* top-right Search pill also when the sidebar is open */
 @media(min-width:900px){html:not(.sn-collapsed) #snRight{display:flex;position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 16px);gap:2px;padding:6px;border-radius:999px;background:var(--panel,#fff);border:1px solid rgba(128,128,128,.28);box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:90}
 html:not(.sn-collapsed) #snRight button{width:44px;height:44px;min-height:44px!important;display:grid;place-items:center;border-radius:50%!important;padding:0!important;color:var(--ink,#111)!important}
@@ -224,21 +220,19 @@ html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.s
 @media(min-width:900px){html.sn-collapsed body::before{background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),transparent 100%)!important;border:0!important;height:calc(env(safe-area-inset-top) + 40px)!important}}
 /* Sidebar: Search lives only in the top-right pill (owner, 3 Dec 2026: no duplicate) */
 @media(min-width:900px){html:not(.sn-collapsed) #studyNav .sn-find{display:none!important}}
-/* Sidebar <-> pill: GitHub-style springy pop (owner, 3 Dec 2026): the new menu grows out of the corner with a soft blur and a slight overshoot */
-html.sn-tog::view-transition-group(sn-nav){animation-duration:.5s;animation-timing-function:cubic-bezier(.3,1.25,.4,1)}
-html.sn-tog::view-transition-old(sn-nav){animation:snOut .22s ease-in both;transform-origin:top left}
-html.sn-tog::view-transition-new(sn-nav){animation:snIn .5s cubic-bezier(.3,1.35,.4,1) both;transform-origin:top left}
-html.sn-tog::view-transition-old(root),html.sn-tog::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-@keyframes snIn{from{opacity:0;transform:scale(.6);filter:blur(10px)}55%{opacity:1;filter:blur(0)}to{opacity:1;transform:none;filter:none}}
-@keyframes snOut{to{opacity:0;transform:scale(.92);filter:blur(8px)}}
-@media(prefers-reduced-motion:reduce){html.sn-tog::view-transition-group(*),html.sn-tog::view-transition-old(*),html.sn-tog::view-transition-new(*){animation:none!important}}
+/* Sidebar <-> pill (owner, 3 Dec 2026: springy pop): the old menu goes at once, the new one pops in, the page slides via padding.
+   Plain CSS on purpose: a view transition here crashed WebKit on every toggle (24 Dec 2026). Two keyframe names, so a second quick tap restarts the pop. */
+@media(prefers-reduced-motion:no-preference){
+html.sn-tog #studyNav{animation:snPopSide .4s cubic-bezier(.3,1,.4,1)}
+html.sn-tog.sn-collapsed #studyNav{animation-name:snPopPill;animation-timing-function:cubic-bezier(.3,1.35,.4,1);transform-origin:top center}
+html.sn-tog body{transition:padding-left .4s cubic-bezier(.3,1.1,.4,1),padding-top .4s cubic-bezier(.3,1.1,.4,1)!important}
+}
+@keyframes snPopSide{from{opacity:0;transform:translateX(-24px)}}
+@keyframes snPopPill{from{opacity:0;transform:scale(.8)}}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{-webkit-backdrop-filter:saturate(1.6) brightness(1.25);backdrop-filter:saturate(1.6) brightness(1.25)}}
 html.sn-collapsed #studyNav .sn-tab span{position:relative;z-index:4}
 /* Zoom in allowed, never smaller than the page (owner, 3 Dec 2026) */
 html{touch-action:manipulation}
-/* Sidebar switch without ghosting (owner, 3 Dec 2026): only the menu is morphed; the page itself stays live and slides via padding */
-html.sn-tog{view-transition-name:none}
-html.sn-tog body{transition:padding-left .45s cubic-bezier(.3,1.1,.4,1),padding-top .45s cubic-bezier(.3,1.1,.4,1)!important}
 /* Top menu slides away while scrolling down (owner, 3 Dec 2026) */
 @media(min-width:900px){
 html.sn-collapsed #studyNav,html.sn-collapsed #snRight{transition:translate .32s cubic-bezier(.2,.8,.2,1),opacity .25s}
@@ -253,12 +247,18 @@ html.sn-collapsed body::before{display:none!important}}
 @media(max-width:899.98px){#snRight{display:none!important}}
 @media print{#snRight{display:none}}
 /* Page change (owner, 3 Dec 2026): menu stays still, only the page content fades and lifts */
-@media(min-width:900px){html.sn-collapsed #studyNav{view-transition-name:sn-nav-page}html.sn-collapsed #snRight{view-transition-name:sn-right}}
-::view-transition-group(sn-nav-page),::view-transition-group(sn-right){animation:none}
-::view-transition-old(sn-nav-page),::view-transition-old(sn-right){animation:none;opacity:0}
-::view-transition-new(sn-nav-page),::view-transition-new(sn-right){animation:none}
+@media(min-width:900px){#studyNav{view-transition-name:sn-nav-page}#snRight{view-transition-name:sn-right}#studyAcct{view-transition-name:sn-acct}}
+::view-transition-group(sn-nav-page),::view-transition-group(sn-right),::view-transition-group(sn-acct){animation:none}
+::view-transition-old(sn-nav-page),::view-transition-old(sn-right),::view-transition-old(sn-acct){animation:none;opacity:0}
+::view-transition-new(sn-nav-page),::view-transition-new(sn-right),::view-transition-new(sn-acct){animation:none}
 ::view-transition-old(root){animation:sos-out .14s ease-out both}
 ::view-transition-new(root){animation:sos-in .24s cubic-bezier(.2,.8,.2,1) both}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}::view-transition-old(root){opacity:0}}
+/* 24 Dec 2026: the old page stays on screen until the new one is built, at most .7s (then the loading logo), so nothing blinks blank. The menu is built late, so its old picture stays up until the change ends. */
+::view-transition-old(sn-nav-page):only-child,::view-transition-old(sn-right):only-child,::view-transition-old(sn-acct):only-child{opacity:1}
+html.sn-on:is(:not(.sn-ready),:has(#examsH):not(.home-data))::view-transition-old(*){animation:vtHold .7s both}
+html.sn-on:is(:not(.sn-ready),:has(#examsH):not(.home-data))::view-transition-new(*){animation:vtWait .7s both}
+@keyframes vtHold{from,to{opacity:1}}@keyframes vtWait{from,to{opacity:0}}
 /* a hidden lead panel stays hidden (owner, 3 Dec 2026: empty bar under the Lessons title) */
 .lead-panel[hidden]{display:none!important}
 /* course practice filters like the GitHub Inbox (owner, 3 Dec 2026): small pills in one row */
@@ -366,10 +366,10 @@ button:active,.acts a:active,a.sb:active,.subj:active,a.bt:active{transform:scal
 /* flashcards: the next card is dealt in and flips with a spring; the faces swap when the card is edge-on (about 80ms in), so WebKit never draws one mirrored */
 body .stage .card:has(>.face){transition:transform .6s cubic-bezier(.3,1.25,.4,1);animation:m-deal .42s var(--m-out) backwards}
 body .stage .card>.face{transition:visibility 0s linear .08s}
-/* answers: right pops, wrong shakes (done well before the 900ms auto-next), the explanation rises */
-.opt.right{animation:m-pop .5s var(--m-out)}
-.opt.wrong{animation:m-shake .42s ease-out}
-.qcard .explain{animation:m-up .4s .1s var(--m-out) backwards}
+/* answers: right pops, wrong shakes (done well before the 900ms auto-next), the explanation rises. Only just after answering (.just), not when you come back to the question */
+.qcard.just .opt.right{animation:m-pop .5s var(--m-out)}
+.qcard.just .opt.wrong{animation:m-shake .42s ease-out}
+.qcard.just .explain{animation:m-up .4s .1s var(--m-out) backwards}
 dialog[open]{animation:m-up .35s var(--m-out) backwards}
 }
 @keyframes m-tile{from{opacity:0;scale:.92}}
@@ -846,6 +846,8 @@ html.pro body:has(#examsH) .pro-side #exams .empty a{color:var(--muted);font-siz
 html.pro body:has(#examsH) .pro-side > #examsH{display:flex!important;justify-content:space-between;align-items:baseline}
 /* ---- Loading (owner, 18 Dec 2026): no half-built page. After 150 ms the Study OS icon and a thin coral bar show until the menu is ready; the page shows anyway after 10 s. Quicker loads show nothing. ---- */
 @keyframes snReveal{to{visibility:visible}}
+/* pages without a .page wrapper (Lessons, Archive, My PDF sets, course pages) wait for the menu too */
+html.sn-on:not(.sn-ready) body{visibility:hidden;animation:snReveal 0s 10s forwards}
 @keyframes snLoad{0%,1.5%{opacity:0}2.5%,99%{opacity:1}100%{opacity:0}}
 @keyframes snPulse{50%{transform:scale(.92);opacity:.7}}
 @keyframes snBar{from{background-position:-60% 0}to{background-position:160% 0}}
