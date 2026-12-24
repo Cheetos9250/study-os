@@ -181,7 +181,7 @@ Don't:
 
 ## Language OS (owner, 24 Dec 2026: one app, one style)
 
-Replaces the 11 Dec 2026 exception (game-style look). Language OS looks like the rest of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons or emoji on tiles.
+Replaces the 11 Dec 2026 exception (game-style look). Language OS looks like the rest of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons, decorative emoji or text heavier than 600.
 
 - What stays its own is **layout and content**: Home as a one-chapter vertical timeline with round step icons, Read with a player fixed at the bottom, one question per screen with a progress bar, pick then Check, and an answer sheet at the bottom. Picture choices are three cards side by side at every width, matching is a row of cards on top and a row below, and word tiles show their number key when there is a mouse (owner, 13 Dec 2026). Word pictures and the panda in lessons and the HSK 3 plan are content and stay.
 - Green and red (`--ok`, `--no`, text `--ok-t`, `--no-t` in `language-os/wordnest-bento.css`, the values Practice uses) mean right / done and wrong only.

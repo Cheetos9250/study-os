@@ -114,7 +114,7 @@
  }
  function lineHTML(lang,w,list){
   if(!list.length)return '';const id=lang==='zh'?w.mid:w.id;
-  return '<p class="wn-conf">⚠ Don\'t mix up with: '+list.map(c=>'<button type="button" class="wn-conf-b" data-action="wn-compare" data-lang="'+lang+'" data-a="'+esc(id)+'" data-b="'+esc(lang==='zh'?c.w.mid:c.w.id)+'"'+(lang==='zh'?' lang="zh"':'')+'>'+esc(lang==='zh'?c.w.hz:c.w.en)+'</button>').join(' ')+'</p>';
+  return '<p class="wn-conf">Don\'t mix up with: '+list.map(c=>'<button type="button" class="wn-conf-b" data-action="wn-compare" data-lang="'+lang+'" data-a="'+esc(id)+'" data-b="'+esc(lang==='zh'?c.w.mid:c.w.id)+'"'+(lang==='zh'?' lang="zh"':'')+'>'+esc(lang==='zh'?c.w.hz:c.w.en)+'</button>').join(' ')+'</p>';
  }
  const find=(lang,id)=>lang==='zh'?(ZG()?ZG().words().find(x=>x.mid===id):null):getWord(id);
  function dlg(){let d=document.getElementById('wnDlg');if(!d){d=document.createElement('dialog');d.id='wnDlg';d.className='wn-ai-dlg wn-dlg';d.setAttribute('aria-labelledby','wnDlgT');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-dlg-close]'))d.close();});}return d;}

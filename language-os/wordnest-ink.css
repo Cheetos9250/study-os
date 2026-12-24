@@ -8,7 +8,7 @@ h1,h2,h3,.mobile-logo,.logo,.stat-card strong,.big-number,.score{font-family:var
 .topbar{background:var(--panel);border-bottom:var(--bw) solid var(--ink)}
 .panel,.stat-card,.path-card,.game-card,.u-summary,.u-subject{background:var(--panel);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:none;color:var(--text)}
 body .u-flip{border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--panel);color:var(--text)}
-body .u-flip.back{background:var(--acc-soft);border-color:var(--ink)}
+body .u-flip.back{background:var(--panel);border-color:var(--ink)}
 body .u-option,body .u-rate button,body .u-cats button,body .u-tabs button,.select-input,.answer-input,input,select,textarea{border:2px solid var(--ink);border-radius:var(--r-s);background:var(--panel);color:var(--text);font-family:var(--ui)}
 body .u-tabs{background:var(--panel-2);border:2px solid var(--ink);border-radius:var(--r-s)}
 body .u-tabs button{border:0}

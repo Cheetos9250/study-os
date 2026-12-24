@@ -162,3 +162,13 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
  #mainContent .stats-grid .stat-card{min-height:0!important;padding:8px!important}
  #mainContent .stats-grid.mb24{margin-bottom:8px!important}
 }
+
+/* ---- text weight: Study OS stops at 600, so do the word games ---- */
+:is(#mainContent,#modalLayer,.toast-container) :is(b,strong,h2,label,.toast,.feedback,.wd-line,.wd-line *,.step-item,.step-index,.zg-big,.zg-py,.zg-hzs,.zg-w,.zg-w *,.wn-conf,.wn-clock,.zp-date,.zp-do,.u-rate small){font-weight:600!important}
+:is(#mainContent,#modalLayer) :is(.choice,.match-tile,.u-option,.zg-tile,.zg-tile span,.u-rate button,.answer-input,.field){font-weight:500!important}
+.toast-container .toast,#mainContent :is(.feedback,.step-item){font-size:14px!important}
+#mainContent .example{font-size:17px!important}
+#mainContent .example strong{color:inherit!important}
+#mainContent .step-item:not(.active) .step-index{color:var(--muted)}
+#mainContent .wd-extra{background:color-mix(in srgb,var(--no) 13%,var(--panel));color:var(--no-t)}
+#mainContent .wd-miss{background:color-mix(in srgb,var(--ok) 13%,var(--panel));color:var(--ok-t)}
