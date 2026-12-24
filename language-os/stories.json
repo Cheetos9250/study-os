@@ -46,5 +46,101 @@
 ["医生 检查 以后 说 我 感冒 了 ， 需要 好好:hǎo hǎo 休息:xiū xi 。","After checking me, the doctor said I had a cold and needed a good rest."],
 ["回 家 以后 ， 我 吃 了 药 ， 睡 了 很 久 。","When I got home, I took some medicine and slept for a long time."],
 ["今天 我 已经 好 多 了 。","Today I feel much better."]
+]},
+{"level":1,"title":"买 水果","en":"Buying fruit","lines":[
+["今天 上午 ， 我 去 商店 买 水果 。","This morning I went to the shop to buy fruit.",["我今天上午去商店买水果"]],
+["我 问 ： 苹果 怎么 卖 ？","I ask: how much are the apples?"],
+["店 里 的 女士 说 ： 五 块 钱 一 斤 。","The lady in the shop says: five yuan for half a kilo."],
+["太 好 了 ， 苹果 不 贵 。","Great, the apples are not expensive."],
+["我 买 了 六 个 苹果 。","I bought six apples."],
+["妈妈 说 苹果 非常 好吃 。","Mum says the apples are delicious."]
+]},
+{"level":1,"title":"我 的 中国 朋友","en":"My Chinese friend","lines":[
+["我 有 一 个 中国 朋友 。","I have a Chinese friend."],
+["她 叫 小雪:xiǎo xuě ， 今年 二十:èr shí 岁 。","Her name is Xiaoxue. She is twenty this year."],
+["她 是 大学生 ， 住 在 北京 。","She is a university student and lives in Beijing."],
+["她 教 我 汉语 ， 我 教 她 英语 。","She teaches me Chinese, and I teach her English."],
+["星期六:xīng qī liù 我们 一起 看 电影 。","On Saturdays we watch films together.",["我们星期六一起看电影"]],
+["我 很 喜欢 和 她 说话 。","I really like talking with her."]
+]},
+{"level":1,"title":"打电话","en":"On the phone: two friends talk","lines":[
+["喂:wéi ， 你 在 哪儿 ？","Hello, where are you?"],
+["我 在 家 ， 正在 看 电视 。","I am at home, watching TV."],
+["外边 天气 很 好 ， 你 想 出来 吗 ？","The weather is lovely outside. Do you want to come out?"],
+["好 ， 我们 几 点 见 ？","OK, what time shall we meet?"],
+["下午 三 点 ， 在 学校 门口 。","At three in the afternoon, at the school gate."],
+["好 的 ， 下午 见 ！","OK, see you this afternoon!"]
+]},
+{"level":1,"title":"我 的 房间","en":"My room","lines":[
+["这 是 我 的 房间 。","This is my room."],
+["房间 里 有 桌子 、 椅子 和 电脑 。","There is a desk, a chair and a computer in the room."],
+["桌子 上 有 三 本 中文 书 。","There are three Chinese books on the desk."],
+["我 的 猫 在 椅子 上 睡觉 。","My cat is sleeping on the chair."],
+["房间 不 大 ， 但是 很 漂亮 。","The room is not big, but it is pretty."],
+["我 很 喜欢 在 这儿 学习 。","I really like studying here."]
+]},
+{"level":2,"title":"问 路","en":"Asking the way: two people talk","lines":[
+["你好 ， 请问 地铁站 在 哪儿 ？","Hello, excuse me, where is the metro station?"],
+["往 前 走 ， 到 了 路口 往 左 走 。","Go straight ahead, and turn left at the crossing."],
+["地铁站 就 在 药店 旁边 。","The metro station is right next to the pharmacy."],
+["走路 要 多 长 时间 ？","How long does it take on foot?"],
+["不 远 ， 五 分钟 就 到 了 。","Not far. You will be there in five minutes."],
+["谢谢 你 ， 再见 ！","Thank you, goodbye!"]
+]},
+{"level":2,"title":"打车 去 机场","en":"A taxi to the airport: you and the driver","lines":[
+["你好 ， 我 要 去 机场 。","Hello, I would like to go to the airport."],
+["你 的 飞机 几 点 起飞 ？","What time does your plane leave?"],
+["上午 十 点 ， 现在 已经 八 点 了 。","At ten in the morning, and it is already eight."],
+["别 着急 ， 路上 车 不 多 。","Do not worry, there is not much traffic."],
+["我们 九 点 以前 一定 能 到 。","We will certainly get there before nine.",["九点以前我们一定能到"]],
+["太 好 了 ， 谢谢 您 ！","That is great, thank you!"]
+]},
+{"level":2,"title":"在 酒店","en":"At the hotel: a guest and the front desk","lines":[
+["您好:nín hǎo ， 我 想 住 两 个 晚上 。","Hello, I would like to stay for two nights."],
+["请 给 我 看 一下 您 的 护照 。","Please show me your passport."],
+["您 的 房间 在 五 楼 ， 电梯 在 右边 。","Your room is on the fifth floor. The lift is on the right."],
+["房间 里 可以 上网 吗 ？","Can I go online in the room?"],
+["可以 ， 早饭 从 七 点 开始 。","Yes, you can. Breakfast starts at seven."],
+["谢谢 ， 明天 早上 见 。","Thanks, see you tomorrow morning."]
+]},
+{"level":2,"title":"妹妹 的 生日","en":"My sister’s birthday","lines":[
+["昨天 是 我 妹妹 的 生日 。","Yesterday was my younger sister’s birthday.",["我妹妹的生日是昨天"]],
+["爸爸 买 了 一 个 很 大 的 生日蛋糕 。","Dad bought a very big birthday cake."],
+["我 送 给 她 一 本 有意思 的 书 。","I gave her an interesting book.",["我送一本有意思的书给她"]],
+["她 的 朋友 都 来 了 ， 大家 一起 唱歌 。","Her friends all came, and everyone sang together."],
+["妹妹 笑 着 说 ： 谢谢 大家 ！","My sister said with a smile: thank you, everyone!"],
+["晚上 十一:shí yī 点 我们 才 睡觉 。","We did not go to bed until eleven at night.",["我们晚上十一点才睡觉"]]
+]},
+{"level":3,"title":"搬家","en":"Moving house","lines":[
+["上 个 星期 我 搬家 了 。","I moved house last week.",["我上个星期搬家了"]],
+["新 家 在 公司 附近 ， 上班 很 方便 。","My new home is near the office, so getting to work is easy."],
+["朋友 帮 我 把 沙发 搬 到 了 三 楼 。","A friend helped me carry the sofa up to the third floor."],
+["我们 一边 打扫 一边 聊天儿 。","We chatted while we cleaned.",["我们一边聊天儿一边打扫"]],
+["晚上 我 请 他 去 饭馆 吃饭 。","In the evening I took him out to eat at a restaurant.",["我晚上请他去饭馆吃饭"]],
+["虽然 很 累 ， 但是 我 对 新 家 很 满意 。","I was tired, but I am very happy with my new home.",["我虽然很累但是对新家很满意","虽然我很累但是对新家很满意"]]
+]},
+{"level":3,"title":"手机 不见 了","en":"My phone is gone","lines":[
+["今天 早上 ， 我 的 手机 不见 了 。","This morning my phone was gone.",["我的手机今天早上不见了"]],
+["我 找 了 书包 和 房间 ， 都 没有 找到 。","I looked in my bag and my room, but did not find it."],
+["后来 我 用 朋友 的 手机 给 自己 打电话 。","Then I called myself from a friend’s phone.",["我后来用朋友的手机给自己打电话"]],
+["一 个 出租车 司机 接 了 电话 。","A taxi driver answered the phone."],
+["他 说 ， 我 把 手机 忘 在 车 上 了 。","He said that I had left my phone in the car."],
+["半 个 小时 以后 ， 他 把 手机 送 来 了 。","Half an hour later, he brought the phone over.",["他半个小时以后把手机送来了"]]
+]},
+{"level":3,"title":"学 做 中国 菜","en":"Learning to cook Chinese food","lines":[
+["我 对 中国 菜 很 感兴趣 。","I am very interested in Chinese food."],
+["邻居 阿姨 教 我 做 饺子 。","The lady next door teaches me to make dumplings."],
+["她 说 ， 先 洗 菜 ， 然后 再 准备 肉 。","She says: first wash the vegetables, then get the meat ready."],
+["我 第一:dì yī 次 做 的 饺子 很 难看 。","The first dumplings I made looked awful."],
+["但是 我 越 做 越 好 。","But I am getting better and better at it."],
+["现在 家人 都 说 ， 我 做 的 饺子 比 饭店 的 还 好吃 。","Now my family all say my dumplings taste even better than the restaurant’s.",["家人现在都说我做的饺子比饭店的还好吃"]]
+]},
+{"level":3,"title":"准备 考试","en":"Getting ready for the exam","lines":[
+["下 个 月 我 要 参加 汉语 考试 。","I am taking a Chinese exam next month.",["我下个月要参加汉语考试"]],
+["为了 提高 水平 ， 我 每天 听 半 个 小时 中文 节目 。","To improve my level, I listen to a Chinese programme for half an hour every day.",["我为了提高水平每天听半个小时中文节目"]],
+["如果 遇到 不 懂 的 词 ， 我 就 查 词典 。","If I meet a word I do not understand, I look it up in the dictionary.",["如果我遇到不懂的词就查词典","我如果遇到不懂的词就查词典"]],
+["周末 我 跟 同学 一起 做 练习 。","At weekends I do exercises with my classmates.",["我周末跟同学一起做练习"]],
+["老师 说 我 的 声音 太 小 ， 应该 多 说 。","The teacher says my voice is too quiet and I should speak more."],
+["我 相信 ， 只要 努力 ， 就 一定 能 考 好 。","I believe that if I work hard, I will certainly do well in the exam."]
 ]}
 ]
