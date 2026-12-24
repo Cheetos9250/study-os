@@ -1181,19 +1181,19 @@ body:not(#_){margin:0}
 html.pro.sn-collapsed .pro-side:not(#_){padding-top:calc(env(safe-area-inset-top) + 76px)}
 html.pro.sn-collapsed body:has(#examsH):not(#_){padding-top:calc(env(safe-area-inset-top) + 88px)!important}
 html.pro body:not(#_) .hero{padding-top:0!important}
-body:not(#_) :is(.page,.ps-page,.xl-page)>h1{font-size:30px!important;line-height:44px!important}}
+body:not(#_) :is(.page,.ps-page,.xl-page,main:not(.wrap))>h1{font-size:30px!important;line-height:44px!important}}
 @media(max-width:1099.98px){
 body:not(#_) .container>main>h1:first-child{margin-top:calc(max(24px,env(safe-area-inset-top)) + 8px)}
 body:not(#_):not(:has(#examsH)) .page{padding-top:max(24px,env(safe-area-inset-top))!important}
 body:has(#examsH) .page>:is(main,header.head):not(#_){max-width:none}}
 body:not(#_) :is(.ps-page,.xl-page)>h1{margin-bottom:8px}
-@media(max-width:1099.98px){body:not(#_) :is(.page>h1,.hero h1){margin-bottom:8px}}
+@media(max-width:1099.98px){body:not(#_) :is(.page>h1,.hero h1){margin-bottom:8px}
+body:not(#_) #exBox details:is(.ex,.past-ex){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}}
 body:not(#_) .page>.lead:not(#lead){font-weight:400}
 body:not(#_) .container #view:has(>.chap):not(#_){display:grid!important;gap:12px}
 body:not(#_) .chap h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 body:not(#_):not(#_) :is(.chap .acts,.panel>.row,.jd-chips .chips) :is(a,button):not(#_){font-size:15px!important;font-weight:500!important}
 body:not(#_) details#how{padding:0 14px 12px}
-body:not(#_) #exBox details:is(.ex,.past-ex){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
 body:not(#_) details.mn-ch{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
 @media(hover:none) and (pointer:coarse){
  body:not(#_):not(#_) :is(.ch a,#jeBox .je-row :is(input,button),#cy :is(input,select,button)){min-height:44px!important}
