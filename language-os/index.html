@@ -203,8 +203,8 @@ function bestVoice(lang,localOnly){if(!('speechSynthesis' in window))return null
  return best&&(lang==='zh-CN'||rank(best)>0)?best:null}
 let retrySaid=null;
 function useVoice(u,localOnly){const v=bestVoice(u.lang,localOnly||navigator.onLine===false);if(v)u.voice=v;
- if(v&&v.localService===false)u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;/* a network voice failed: say it once with a voice on the device */
-  const r=retrySaid=new SpeechSynthesisUtterance(u.text);r.lang=u.lang;r.rate=u.rate;useVoice(r,true);speechSynthesis.speak(r)};
+ if(v&&v.localService===false)u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled'){if(u.onfail)u.onfail();return}/* a network voice failed: say it once with a voice on the device */
+  const r=retrySaid=new SpeechSynthesisUtterance(u.text);r.lang=u.lang;r.rate=u.rate;r.onend=u.onend;r.onerror=u.onfail||null;useVoice(r,true);speechSynthesis.speak(r)};
  return u}
 if('speechSynthesis' in window)speechSynthesis.getVoices(); /* the list loads late: ask once now so the first tap already has it */
 /* /voice */
@@ -314,19 +314,20 @@ render();
 <script src="./wordnest-fx.js?v=2"></script>
 <script src="./wordnest-panda.js?v=3"></script>
 <script src="./wordnest-emoji.js?v=3"></script>
-<script src="./wordnest-zh-games.js?v=67"></script>
+<script src="./wordnest-zh-games.js?v=68"></script>
 <script src="./wordnest-zh-dict.js?v=4"></script>
 <script src="./wordnest-hsk.js?v=10"></script>
 <script src="./wordnest-board.js?v=4"></script>
 <script src="./wordnest-write.js?v=6"></script>
-<script src="./wordnest-read.js?v=2"></script>
+<script src="./wordnest-read.js?v=3"></script>
+<script src="./wordnest-grammar.js?v=1"></script>
 <script src="./wordnest-mock.js?v=1"></script>
-<script src="./wordnest-plan.js?v=8"></script>
-<script src="./wordnest-path.js?v=26"></script>
+<script src="./wordnest-plan.js?v=9"></script>
+<script src="./wordnest-path.js?v=27"></script>
 <script src="./wordnest-sound.js?v=1"></script>
 <script src="./wordnest-speak.js?v=2"></script>
 <script src="./wordnest-dict.js?v=2"></script>
 <script src="./wordnest-tools.js?v=2"></script>
-<script src="./wordnest-plus.js?v=8"></script>
+<script src="./wordnest-plus.js?v=9"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-/* Language OS (Chinese and English): Today as a learning path (owner, 12 Dec 2026), laid out like Duolingo: a stats bar on
-   top, a coloured banner for each chapter, then one round button per lesson of about 10 words on a winding path.
-   Tap the button to play that lesson. Reads the study progress that already exists; nothing new is saved. */
+/* Language OS (Chinese and English): Today as a timeline, one chapter at a time (owner, 24 Dec 2026; before that a winding path):
+   how far the level is, the chapter's name, then its lessons on a line. The first unfinished lesson is the open card.
+   Tap a lesson to play it; nothing is locked. Reads the study progress that already exists; nothing new is saved. */
 'use strict';
 (function(){
  const SIZE=10;                                       // words in one lesson button (one 10-question round)
@@ -52,9 +52,19 @@
   if(speak)add('speak',0,all,false);
   return out;
  }
- /* the first 40 words are shown as four small themes of two lessons each (only the heading changes, lesson numbers stay) */
+ /* the first 40 words are shown as four small themes of two lessons each */
  const THEMES=['Hello, how are you?','Family and drinks','Food, friends, things','Names and study'];
- if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests,order,CORE,trail};return;}
+ /* the chapters shown one at a time: every unit, the first one as its themes */
+ const chaptersOf=list=>list.flatMap(u=>u.cat!=='h1:start'?[{key:u.cat+'/0',cat:u.cat,name:u.name,nodes:u.nodes,from:0}]
+  :THEMES.map((name,i)=>({key:u.cat+'/'+i*2,cat:u.cat,name,nodes:u.nodes.slice(i*2,i*2+2),from:i*2})).filter(b=>b.nodes.length));
+ /* a long chapter keeps only the steps around the current one open: [earlier, shown, later]. A finished chapter shows everything. */
+ function around(items){
+  const now=items.findIndex(x=>x.kind==='lesson'&&x.state!=='done');
+  if(now<0)return [[],items,[]];
+  const from=now>3?now-1:0,to=items.length>now+8?now+6:items.length;
+  return [items.slice(0,from),items.slice(from,to),items.slice(to)];
+ }
+ if(typeof module==='object'&&module.exports){module.exports={units,SIZE,xpOf,xpTotal,quests,order,CORE,trail,chaptersOf,around};return;}
  if(!window.WORDNEST||typeof homeHTML!=='function'||typeof isZh!=='function')return;
  const ZG=window.WordNestZhGames,zh=()=>isZh()&&!!ZG;
  function zhWords(){
@@ -74,19 +84,21 @@
  const some=(ws,n)=>ws.map(w=>[Math.random(),w]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);          // a practice or review takes a few of the words, so it stays short
  /* what each language provides: its words, which are studied, chapter names, and how to play a lesson */
  const A={
-  zh:{size:5,flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.srs().s,names:zhNames,
+  zh:{size:5,flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.seen(),names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
    play(l){ZG.ready().then(()=>{ZG.state.miss=false;ZG.state.known=known(l.words);if(l.kind==='speak')ZG.start('speak',l.words);else ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ZG.state.hold=true;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
-  en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
+  en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id,hz:w.en})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(CATEGORIES.map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
    play(l){ui.learn={category:l.words[0]&&allWords().find(w=>w.id===l.words[0].mid).category,review:false,ids:l.words.map(w=>w.mid),index:0,stage:0,feedback:null,hadError:false,done:false,completed:0};ui.page='learn';render();}}
  };
  const L=()=>zh()?A.zh:A.en;
  const ico=(h,n)=>'<img class="dp-ico" src="./pics/'+h+'.svg" alt="" width="'+(n||24)+'" height="'+(n||24)+'">';
- const BEND=[0,-46,-72,-46,0,46,72,46],ROW=108;
- let view=null;                                        // the level shown, when the learner chose one
+ let view=null;                                        // the chapter shown, when the learner chose one
  const PATHS={lesson:'M2 9l10-5 10 5-10 5zM6 12v4c3 3 9 3 12 0v-4',practice:'M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10',review:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v4M8 20h8',speak:'M12 4a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3',done:'M5 13l4 4 10-11'};
- const icon=(kind,state)=>'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+PATHS[kind==='lesson'&&state==='done'?'done':kind]+'"/></svg>';
+ const icon=(kind,state)=>'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+PATHS[state==='done'?'done':kind]+'"/></svg>';
+ const NAMES={1:'HSK 1',2:'HSK 2',3:'HSK 3',4:'More words',x:'Book words'},levelOf=cat=>(/^h(\d):/.exec(cat)||[0,'x'])[1];
+ const isNow=b=>b.nodes.some(x=>x.state==='now');
+ const textOf=w=>'<span'+(zh()?' lang="zh"':'')+'>'+String(w.hz).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>';
   homeHTML=function(){
   const a=L(),words=a.words();
   if(!words.length)return '<div class="dp"><div class="dp-main"><p class="subheading">Loading your path…</p></div></div>';          // cards still loading
@@ -104,36 +116,27 @@
    +'<section class="dp-card"><h3>Daily quests</h3>'+quests(dayData()).map(q=>'<div class="dp-q'+(q.done?' dp-qd':'')+'"><p>'+(q.done?'✓ ':'')+q.text+'</p><div class="dp-meter dp-qm" role="progressbar" aria-label="'+q.text.replace(/<[^>]*>|"/g,'')+'" aria-valuemin="0" aria-valuemax="'+q.goal+'" aria-valuenow="'+q.n+'"><i style="width:'+Math.round(q.n/q.goal*100)+'%"></i><b>'+q.n+' / '+q.goal+'</b></div></div>').join('')+'</section>'
    +'<section class="dp-card"><h3>Review</h3><p>'+(due?due+' card'+(due===1?' is':'s are')+' ready to review':'Nothing to review right now')+'</p>'+(due?'<button type="button" class="btn btn-primary" data-page="studymerge">Review now</button>':'')+'</section>'
    +(zh()?'<section class="dp-card"><h3>HSK 3 plan</h3><p>Your path to test day</p><button type="button" class="btn btn-outline" data-action="zp-open">Open the plan</button></section>':'')+'</aside>';
-  /* one level at a time (HSK 1, 2, 3, more); English shows everything */
-  const sec=u=>(/^h(\d):/.exec(u.cat)||[0,'x'])[1],secs=[...new Set(list.map(sec))],nowU=list.find(u=>u.nodes.some(x=>x.state==='now'));
-  const at=zh()?(secs.includes(view)?view:sec(nowU||list[list.length-1])):null;
-  const blocks=list.filter(u=>!at||sec(u)===at).flatMap(u=>u.cat!=='h1:start'?[{u,name:u.name,nodes:u.nodes,from:0}]
-   :THEMES.map((name,i)=>({u,name,nodes:u.nodes.slice(i*2,i*2+2),from:i*2})).filter(b=>b.nodes.length));
+  const all=chaptersOf(list),nowAt=all.findIndex(isNow),picked=all.findIndex(b=>b.key===view),i=picked>=0?picked:nowAt>=0?nowAt:all.length-1,b=all[i],next=all[i+1];
+  const level=zh()?levelOf(b.cat):null,mine=level?list.filter(u=>levelOf(u.cat)===level):list,sum=k=>mine.reduce((n,u)=>n+u[k],0),part=Math.floor(sum('done')/sum('total')*100);
   const speak=zh()&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-  const what={practice:'practice',review:'unit review',speak:'speaking'};
-  let k=0,started=false;
-  const html=blocks.map((b,i)=>{
-   const items=zh()?trail(b.nodes,speak):b.nodes.map((l,j)=>({kind:'lesson',n:j,words:l.words,state:l.state,done:l.done,total:l.total}));
-   const words=b.nodes.reduce((a,x)=>a+x.total,0),done=b.nodes.reduce((a,x)=>a+x.done,0),ahead=started;
-   if(b.nodes.some(x=>x.state==='now'))started=true;
-   const xs=[],li=items.map((l,j)=>{
-    const x=BEND[k++%BEND.length];xs.push(x);
-    const n=b.from+l.n,pct=l.kind==='lesson'?Math.round(l.done/l.total*100):0;
-    const label=b.name+', '+(l.kind==='lesson'?'lesson '+(n+1)+', '+l.done+' of '+l.total+' words learned':what[l.kind])+(l.state==='now'?', start here':'');
-    return '<li class="dp-'+l.state+(ahead?' dp-ahead':'')+'" style="--x:'+x+'px">'
-     +(l.state==='now'?'<span class="dp-bubble" aria-hidden="true">START</span>':'')
-     +'<span class="dp-ring" style="--p:'+pct+'%"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+b.u.cat+'" data-n="'+(l.kind==='lesson'?n:b.from+l.n)+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'" aria-label="'+label+'"'+(l.state==='now'?' aria-current="step"':'')+'>'+icon(l.kind,l.state)+'</button></span></li>';
-   }).join('');
-   const h=xs.length*ROW,d=xs.map((x,j)=>j?'C'+xs[j-1]+' '+(j*ROW)+' '+x+' '+(j*ROW)+' '+x+' '+(j*ROW+ROW/2):'M'+x+' '+(ROW/2)).join(' ');
-   return '<section class="dp-unit dp-u'+(i%5)+'"><div class="dp-banner"><div><h2>'+b.name+'</h2><small><b class="dp-num">'+(i+1)+'</b> '+done+' / '+words+' words</small></div>'
-    +'<span class="dp-acts"><button type="button" class="dp-guide" data-action="dp-toc" aria-label="All chapters"><b aria-hidden="true">☰</b> <span>Chapters</span></button>'
-    +(i===0&&zh()?'<button type="button" class="dp-guide" data-action="zp-open" aria-label="HSK 3 plan">'+ico('1f5fa',26)+' <span>Plan</span></button>':'')+'</span></div>'
-    +'<div class="dp-trail">'+(i%2===0?WordNestPanda.svg('wave','dp-panda'):'')+'<svg class="dp-line" width="200" height="'+h+'" viewBox="-100 0 200 '+h+'" aria-hidden="true"><path d="'+d+'"/></svg><ol>'+li+'</ol></div></section>';
-  }).join('');
-  const names={1:'HSK 1',2:'HSK 2',3:'HSK 3',4:'More words',x:'Book words'},i=secs.indexOf(at);
-  const go=(j,text)=>secs[j]===undefined||!at?'':'<button type="button" class="dp-section" data-action="dp-sec" data-sec="'+secs[j]+'"><small>'+text+'</small><b>'+names[secs[j]]+'</b></button>';
-  return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'+go(i-1,'Back to')+html+go(i+1,'Next section')
-   +(nowU?'<button type="button" class="dp-back" data-action="dp-now" aria-label="Go to my lesson" hidden>↑</button>':'')+'</div>'+side+'</div>';
+  const items=zh()?trail(b.nodes,speak):b.nodes.map((l,j)=>({kind:'lesson',n:j,words:l.words,state:l.state,done:l.done,total:l.total}));
+  const cur=items.find(x=>x.kind==='lesson'&&x.state!=='done'),[early,shown,late]=around(items);
+  const row=l=>{
+   const n=b.from+l.n,on=l===cur;
+   const name={practice:'Practice',review:'Chapter review',speak:'Speaking'}[l.kind]||'Lesson '+(n+1);
+   const info=l.kind==='lesson'?l.words.map(textOf).join(' · '):l.kind==='practice'?'Words of lessons '+n+' and '+(n+1):l.kind==='review'?'5 words of this chapter':'Say words of this chapter';
+   return '<li class="dp-'+(on?'now':l.state==='done'?'done':'open')+' dp-k-'+l.kind+'"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+b.cat+'" data-n="'+n+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'"'+(on?' aria-current="step"':'')+'>'
+    +'<span class="dp-dot">'+icon(l.kind,l.state)+'</span><span class="dp-txt"><b>'+name+(l.state==='done'?'<span class="dp-sr">, done</span>':'')+'</b><small>'+info+'</small>'
+    +(on?(l.done?'<small>'+l.done+' of '+l.total+' words learned</small>':'')+'<span class="dp-start">'+(l.done?'Continue':'Start')+'</span>':'')+'</span></button></li>';
+  };
+  const rows=l=>'<ol>'+l.map(row).join('')+'</ol>',fold=(l,text)=>l.length?'<details><summary>'+l.length+' '+text+(l.length>1?' steps':' step')+'</summary>'+rows(l)+'</details>':'';
+  const lessons=b.nodes.filter(x=>x.state==='done').length;
+  return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'
+   +'<div class="dp-level"><p><b>'+(level?NAMES[level]:'All words')+'</b><span>'+part+'% done</span></p><div class="dp-lbar" role="progressbar" aria-label="'+(level?NAMES[level]:'All words')+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+part+'"><i style="width:'+part+'%"></i></div></div>'
+   +'<div class="dp-head"><div><h1>'+b.name.replace(/^HSK \d · |^More words · /,'')+'</h1><p>'+lessons+' of '+b.nodes.length+(b.nodes.length===1?' lesson':' lessons')+' done</p></div><button type="button" class="dp-guide" data-action="dp-toc">Chapters</button></div>'
+   +'<div class="dp-line">'+fold(early,'earlier')+rows(shown)+fold(late,'more')+'</div>'
+   +(next?'<button type="button" class="dp-section" data-action="dp-sec" data-sec="'+next.key+'"><small>Next chapter</small><b>'+next.name+'</b></button>':'')
+   +(nowAt>=0&&nowAt!==i?'<button type="button" class="dp-section" data-action="dp-now"><b>Back to my lesson</b></button>':'')+'</div>'+side+'</div>';
  };
  const css=document.createElement('style');
  css.textContent='.dp-main{max-width:620px;margin:0 auto}.dp-side{display:none}'
@@ -145,43 +148,33 @@
   +'.dp .dp-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--panel,var(--white));color:var(--text);font:inherit;font-size:16px;font-weight:800}'
   +'.dp button.dp-chip{cursor:pointer}.dp button.dp-chip:active{transform:translateY(3px);border-bottom-width:2px}'
   +'.dp-goal i{width:22px;height:22px;border-radius:50%;background:conic-gradient(#58b80f var(--p),color-mix(in srgb,var(--muted) 30%,transparent) 0)}'
-  +'.dp-u0{--c:#c2226b}.dp-u1{--c:#b85500}.dp-u2{--c:#0d7f55}.dp-u3{--c:#6b3fc8}.dp-u4{--c:#0d6fa8}'
-  +'.dp-unit{margin:0 0 14px;padding:12px 12px 4px;border-radius:26px;background:color-mix(in srgb,var(--c) 9%,transparent)}'
-  +'.dp-banner{position:sticky;top:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;padding:12px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 18%,var(--panel,var(--white)));color:var(--text);box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 9%,var(--bg))}'
-  +'.dp-banner h2{margin:0 0 4px;font-size:21px;color:var(--text)}.dp-banner small{font-weight:800;opacity:.85}.dp-num{display:inline-block;min-width:24px;margin-right:6px;padding:1px 7px;border-radius:8px;background:var(--c);color:#fff;text-align:center}'
-  +'.dp .dp-guide{flex:none;height:48px;border:0;background:transparent;cursor:pointer}'
-  +'.dp-acts{display:flex;flex:none}.dp .dp-guide b{display:block;line-height:1}.dp .dp-guide{width:auto;min-width:56px;padding:0 6px;color:var(--text);font-size:22px}.dp .dp-guide span{font-size:12px;font-weight:800}'
+  +'.dp{--g:#2f7d07}.dp-level p{display:flex;justify-content:space-between;margin:0 0 8px;font-size:16px}.dp-level p span{color:var(--muted)}.dp-lbar{height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}.dp-lbar i{display:block;height:100%;border-radius:10px;background:#58b80f}'
+  +'.dp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:26px 0 18px}.dp-head h1{margin:0;font-size:28px;line-height:1.25}.dp-head p{margin:4px 0 0;color:var(--muted);font-size:16px}'
+  +'.dp .dp-guide{flex:none;min-height:46px;padding:0 16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--panel);color:var(--text);font:inherit;font-weight:800;cursor:pointer}'
   +'.dp-toc{width:min(520px,94vw);max-height:80vh;padding:0 14px 14px;border:2px solid var(--line);border-radius:22px;background:var(--panel,var(--white));color:var(--text)}.dp-toc::backdrop{background:rgba(0,0,0,.55)}'
-  +'.dp-toc-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:14px 4px 10px;background:var(--panel,var(--white))}.dp-toc-head h2{margin:0;font-size:20px}.dp-toc-head button{width:44px;height:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer}'
-  +'.dp-toc>button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.dp-toc>button[aria-current]:not(#x){border-color:var(--c)!important;border-width:3px!important}'
-  +'.dp-toc i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900}.dp-toc b,.dp-toc small{display:block}.dp-toc small{opacity:.75}'
-  +'.dp-trail{position:relative;padding-top:30px}.dp-trail ol{position:relative;list-style:none;margin:0;padding:0}'
-  +'.dp-line{position:absolute;left:50%;top:30px;margin-left:-100px;overflow:visible}.dp-line path{fill:none;stroke:color-mix(in srgb,var(--c) 26%,transparent);stroke-width:10;stroke-linecap:round}'
-  +'.dp-trail li{display:flex;flex-direction:column;align-items:center;justify-content:center;width:max-content;height:'+ROW+'px;margin:0 auto;position:relative;left:var(--x)}'
-  +'.dp-ring{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--c) var(--p,0%),transparent 0)}'
-  +'.dp .dp-node{display:grid;place-items:center;width:72px;height:66px;border:0;border-radius:50%!important;background:var(--c);color:#fff;cursor:pointer;box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%),inset 0 4px 0 rgba(255,255,255,.28);transition:transform .08s,box-shadow .08s}'
-  +'.dp .dp-node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--c),#000 32%)}'
-  +'.dp .dp-open .dp-node,.dp .dp-ahead .dp-node{background:color-mix(in srgb,var(--muted) 34%,var(--panel,var(--white)));color:var(--muted);box-shadow:0 7px 0 color-mix(in srgb,var(--muted) 48%,var(--panel,var(--white)))}'
-  +'.dp .dp-ahead:first-child .dp-node{background:var(--c);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--c),#000 32%)}'
-  +'.dp .dp-done .dp-node{background:#ffc800;color:#7a4b00;box-shadow:0 7px 0 #c79500,inset 0 4px 0 rgba(255,255,255,.4)}'
-  +'.dp-bubble{position:absolute;z-index:2;bottom:calc(50% + 40px);padding:5px 12px;border:2px solid var(--c);border-radius:10px;background:var(--panel,var(--white));color:var(--c);font-weight:900;font-size:13px;white-space:nowrap;animation:dp-hop 1.4s ease-in-out infinite}'
-  +':root[data-theme="dark"] .dp-bubble{color:color-mix(in srgb,var(--c) 60%,#fff)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .dp-bubble{color:color-mix(in srgb,var(--c) 60%,#fff)}}'
-  +'@keyframes dp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.dp-bubble{animation:none}}'
-  +'.dp .dp-section{display:flex;flex-direction:column;align-items:center;width:100%;margin:6px 0 16px;padding:12px;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;background:transparent;color:var(--text);font:inherit;cursor:pointer}.dp-section small{opacity:.75}.dp-section b{font-size:19px}'
-  +'.dp .dp-back{position:sticky;bottom:92px;z-index:6;display:block;width:48px;height:48px;margin:0 auto 0 0;border:2px solid var(--line);border-bottom-width:5px;border-radius:50%;background:var(--panel,var(--white));color:var(--text);font-size:22px;font-weight:900;cursor:pointer}'
-  +'.dp .dp-back[hidden]{display:none}.dp-panda{position:absolute;width:96px;height:115px;top:40px;right:4%;pointer-events:none}'
-  +'@media(max-width:520px){.dp .dp-guide span{display:none}.dp-panda{width:70px;height:84px;right:0}}';
+  +'.dp-toc-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 4px 10px;background:var(--panel,var(--white))}.dp-toc-head h2{margin:0;font-size:20px}.dp-toc-head button{width:44px;height:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer}'
+  +'.dp-toc>button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.dp-toc>button[aria-current]:not(#x){border-color:var(--a10)!important;border-width:3px!important}.dp-toc h3{margin:14px 4px 8px;font-size:15px;color:var(--muted)}'
+  +'.dp-toc i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--panel-2);color:var(--text);font-style:normal;font-weight:900}.dp-toc .ok i{background:#2f7d07;color:#fff}.dp-toc b,.dp-toc small{display:block}.dp-toc small{opacity:.75}'
+  +'.dp-line ol{list-style:none;margin:0;padding:0}.dp-line li{position:relative;padding-bottom:8px}.dp-line li::before{content:"";position:absolute;left:25px;top:30px;bottom:-14px;width:3px;background:var(--line-strong,#8884)}.dp-line li.dp-done::before{background:var(--g)}.dp-line>:last-child>li:last-child::before,.dp-line details li:last-child::before{display:none}'
+  +'.dp .dp-node{position:relative;display:flex;align-items:flex-start;gap:16px;width:100%;padding:0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}'
+  +'.dp-dot{flex:none;display:grid;place-items:center;width:53px;height:53px;border-radius:50%;background:var(--panel-2);color:var(--muted);box-shadow:0 0 0 4px var(--bg)}.dp-done .dp-dot{background:var(--g);color:#fff}.dp-now .dp-dot{background:var(--a10);color:var(--a10-ink)}'
+  +'.dp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:5px 0}.dp-txt b{font-size:17px;line-height:1.35}.dp-txt small{font-size:15px;line-height:1.5;color:var(--muted)}'
+  +'.dp-now .dp-txt{padding:14px 16px 16px;border:2px solid var(--a10);border-radius:18px;background:var(--panel)}.dp-start{display:grid;place-items:center;min-height:50px;margin-top:10px;border-radius:16px;background:var(--g);color:#fff;font-size:17px;font-weight:800;box-shadow:0 4px 0 #1f5604}.dp-node:active .dp-start{transform:translateY(3px);box-shadow:0 1px 0 #1f5604}'
+  +'.dp-k-review .dp-txt{padding:10px 16px;border-radius:18px;background:color-mix(in srgb,#f5b400 18%,var(--panel))}'
+  +'.dp-line details{margin:0 0 10px}.dp-line summary{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:var(--panel-2);font-weight:700;cursor:pointer}.dp-line details[open] summary{margin-bottom:12px}.dp-line summary::before{content:"›";margin-right:10px;font-size:20px}.dp-line details[open] summary::before{transform:rotate(90deg)}.dp-line summary::-webkit-details-marker{display:none}'
+  +'.dp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}'
+  +'.dp .dp-section{display:flex;flex-direction:column;align-items:center;width:100%;margin:6px 0 16px;padding:12px;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;background:transparent;color:var(--text);font:inherit;cursor:pointer}.dp-section small{opacity:.75}.dp-section b{font-size:19px}.dp-line+.dp-section{margin-top:14px}'
+  +'@media(max-width:520px){.dp-head h1{font-size:24px}}';
  document.head.appendChild(css);
- /* table of contents: every chapter with its progress; tap one to play its next lesson (the first one again when all are done) */
+ /* every chapter with its progress, by level; tap one to see its lessons */
  function chapters(){
-  const a=L(),list=units(a.words(),a.seen(),a.names(),a.size),now=list.findIndex(u=>u.nodes.some(n=>n.state==='now'));
+  const a=L(),list=chaptersOf(units(a.words(),a.seen(),a.names(),a.size));let level='';
   const d=document.createElement('dialog');d.className='dp-toc';d.setAttribute('aria-label','Chapters');
   d.innerHTML='<div class="dp-toc-head"><h2>Chapters</h2><button type="button" data-x aria-label="Close">✕</button></div>'
-   +list.map((u,i)=>'<button type="button" class="dp-u'+(i%4)+'" data-n="'+i+'"'+(i===now?' aria-current="step"':'')+'><i>'+(u.done>=u.total?'★':i+1)+'</i><span><b>'+u.name+'</b><small>'+u.done+' / '+u.total+' words</small></span></button>').join('');
+   +list.map((b,i)=>{const n=b.nodes.reduce((s,x)=>s+x.total,0),done=b.nodes.reduce((s,x)=>s+x.done,0),lv=zh()?NAMES[levelOf(b.cat)]:'',head=lv!==level?'<h3>'+(level=lv)+'</h3>':'';
+    return head+'<button type="button" data-key="'+b.key+'"'+(done>=n?' class="ok"':'')+(isNow(b)?' aria-current="step"':'')+'><i>'+(done>=n?'✓':i+1)+'</i><span><b>'+b.name.replace(/^HSK \d · |^More words · /,'')+'</b><small>'+done+' / '+n+' words</small></span></button>';}).join('');
   d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;      // a tap outside the list closes it
-   d.close();const u=b&&b.dataset.n&&list[+b.dataset.n];if(!u)return;
-   view=(/^h(\d):/.exec(u.cat)||[0,'x'])[1];
-   const j=Math.max(0,u.nodes.findIndex(n=>n.state!=='done'));last=[u.cat,String(j)];a.play(u.nodes[j]);window.scrollTo({top:0,behavior:'instant'});};
+   d.close();if(b&&b.dataset.key){view=b.dataset.key;render();window.scrollTo({top:0,behavior:'instant'});}};
   d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();
   const cur=d.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
  }
@@ -190,7 +183,7 @@
  handleAction=function(el){
   if(el.dataset.action==='dp-toc')return chapters();
   if(el.dataset.action==='dp-sec'){view=el.dataset.sec;render();window.scrollTo({top:0,behavior:'instant'});return;}
-  if(el.dataset.action==='dp-now'){view=null;render();const b=document.querySelector('.dp-now');if(b)b.scrollIntoView({block:'center'});return;}
+  if(el.dataset.action==='dp-now'){view=null;render();window.scrollTo({top:0,behavior:'instant'});return;}
   if(el.dataset.action==='dp-go'){
    const a=L(),u=units(a.words(),a.seen(),a.names(),a.size).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
    const d=el.dataset,mine=u&&u.nodes.slice(+d.from,+d.from+(+d.count)),kind=d.kind||'lesson';
@@ -200,12 +193,10 @@
   }
   if(ZG&&el.dataset.action==='zg-menu'&&ZG.state.back){ZG.state.back=false;ZG.state.mode='';ui.page='home';render();
    const b=last&&[...document.querySelectorAll('[data-action="dp-go"]')].find(x=>x.dataset.cat===last[0]&&x.dataset.n===last[1]&&(x.dataset.kind||'lesson')===(last[2]||'lesson'));
-   if(b)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
+   if(b&&b.getClientRects().length)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
   return baseHandle(el);
  };
- /* the arrow back to the current lesson shows only when that lesson is off the screen */
- addEventListener('scroll',()=>{const b=document.querySelector('.dp-back'),n=document.querySelector('.dp-now');if(!b)return;const r=n&&n.getBoundingClientRect();b.hidden=!!r&&r.bottom>0&&r.top<innerHeight;},{passive:true});
- /* Enter on the path starts the lesson marked START */
+ /* Enter on the path starts the lesson of the open card */
  document.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKey||ui.page!=='home'||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test((e.target||{}).tagName))return;
   const b=document.querySelector('.dp-now .dp-node');if(b){e.preventDefault();b.click();}

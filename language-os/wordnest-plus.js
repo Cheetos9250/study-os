@@ -20,9 +20,9 @@
  const enWords=()=>typeof allWords==='function'?allWords():[];
  const addedAt=w=>{const m=/^custom-(\d+)/.exec(w.id||'');return m?+m[1]:0;};
  function enItems(){return enWords().map(w=>{const p=progressFor(w.id)||{};return {id:w.id,w,wrong:+p.wrong||0,correct:+p.correct||0,seen:!!p.seen,added:addedAt(w)};});}
- function zhItems(){const g=ZG();if(!g)return [];const s=g.srs().s;return g.words().map(w=>{const x=s[w.mid];return {id:w.mid,w,wrong:x?(+x.lapses||0)+(Number(x.last)===1?1:0):0,correct:x&&x.st==='rev'?1:0,seen:!!x,added:0};});}
+ function zhItems(){const g=ZG();if(!g)return [];const s=g.srs().s;return g.words().map(w=>{const x=s[w.mid];return {id:w.mid,w,wrong:x?(+x.lapses||0)+(Number(x.last)===1?1:0):0,correct:x&&x.st==='rev'?1:0,seen:g.learned(x),added:0};});}
  function status(){
-  if(LANG==='zh'){const g=ZG();return g?T.statusZh(g.words().map(w=>w.mid),g.srs().s):{new:0,learning:0,mastered:0};}
+  if(LANG==='zh'){const g=ZG();return g?T.statusZh(g.words().map(w=>w.mid),g.seen()):{new:0,learning:0,mastered:0};}
   return T.statusEn(enWords().map(w=>w.id),data.progress||{});
  }
  /* ---------- bloom plant (inline SVG, ink style) ---------- */
@@ -289,7 +289,7 @@
    case 'wn-panic-pick':panicPick(+el.dataset.k);return;
    case 'wn-panic-exit':clearInterval(P.timer);ui.page='progress';render();return;
    case 'wn-weak':weakStart();return;
-   case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();el.setAttribute('aria-pressed',String(!data.settings.hidePinyin));el.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');render();return;
+   case 'wn-pinyin':data.settings.hidePinyin=!data.settings.hidePinyin;store();{const b=document.querySelector('.wn-pyt')||el;/* the Read player has the same switch: the top bar shows the state */b.setAttribute('aria-pressed',String(!data.settings.hidePinyin));b.textContent='拼音 '+(data.settings.hidePinyin?'off':'on');}render();return;
    case 'wn-compare':compare(el.dataset.lang,el.dataset.a,el.dataset.b);return;
    case 'wn-link':{const l=el.dataset.lang,on=el.getAttribute('aria-pressed')!=='true';setLink(linkKey(l,el.dataset.a),linkKey(l,el.dataset.b),on);compare(l,el.dataset.a,el.dataset.b);toast(on?'Linked':'Unlinked');render();return;}
    case 'wn-linkpick':linkPicker(el.dataset.lang,el.dataset.id);return;

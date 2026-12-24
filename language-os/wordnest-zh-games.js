@@ -73,6 +73,9 @@
  const meaning=w=>{if(!w.alt)return w.en;const s=String(w.alt).split(';').map(x=>x.trim()).filter(Boolean);return s.find(x=>!NOTE.test(x))||s[0]||w.en;};
  const sensesOf=w=>meaning(w)+';'+(w.alt||'');          // the shown meaning plus the rest, so same-meaning words are never set against each other
  function srs(){return uReadSrs(deck());}
+ /* a word saved from a story is in the review queue but not studied yet: its entry has last:0 (owner, 24 Dec 2026) */
+ const learned=v=>!!v&&v.last!==0;
+ const seen=()=>Object.fromEntries(Object.entries(srs().s).filter(([,v])=>learned(v)));
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
  /* the filter is one chapter or one topic ("t:food") */
  const inCat=(w,cat)=>cat==='all'||w.cat===cat||(cat.startsWith('t:')&&!!window.WordNestTopics&&'t:'+WordNestTopics.of(w.hz)===cat);
@@ -89,26 +92,41 @@
   if(w.sent){if(window.WordNestSync)WordNestSync.count(correct,'zs:'+w.mid);return;}          // a sentence is not a card: it only counts toward the daily goal, nothing else is saved
   if(window.WordNestSync&&!kept)WordNestSync.count(correct,'zh:'+w.mid);                 // every answer counts toward the daily goal
   const d=deck();if(!d||typeof uSchedule!=='function')return;
-  const p=uReadSrs(d),cur=p.s[w.mid],now=Date.now(),isDue=!cur||Number(cur.due||0)<=now;
+  const p=uReadSrs(d),cur=learned(p.s[w.mid])?p.s[w.mid]:undefined,now=Date.now(),isDue=!cur||Number(cur.due||0)<=now;
   if(correct&&!isDue)return;
   /* a path lesson left half way does not mark its new words as studied (owner, 13 Dec 2026): they are saved when the lesson ends */
   if(!cur&&G.hold&&ui.page==='zhgames'){G.held.push([w,correct]);return;}
   const day=uStartDay(now);if(p.m.day!==day){p.m.day=day;p.m.newDone=0;}
   if(!cur)p.m.newDone=(Number(p.m.newDone)||0)+1;
   p.s[w.mid]=uSchedule(cur,correct?3:1);
-  try{const old=JSON.parse(localStorage.getItem(d.markKey+'-srs')||'{}')||{};localStorage.setItem(d.markKey+'-srs',JSON.stringify({...old,s:p.s,m:p.m}));}catch{toast('Could not save progress');return;}
+  store(d,p);
+ }
+ function store(d,p){
+  try{const old=JSON.parse(localStorage.getItem(d.markKey+'-srs')||'{}')||{};localStorage.setItem(d.markKey+'-srs',JSON.stringify({...old,s:p.s,m:p.m}));}catch{toast('Could not save progress');return false;}
   if(window.StudyCloud)StudyCloud.dirty();
+  return true;
+ }
+ /* Read: put a word in the review queue, due now. A word that already has a schedule is left alone. ts:1 makes any real answer
+    from another device win the sync merge, so saving can never replace study progress. */
+ const inReview=hz=>{const s=srs().s;return words().some(w=>w.hz===hz&&s[w.mid]);};
+ function save(w){
+  const d=deck();if(!d||inReview(w.hz))return false;
+  const p=uReadSrs(d);p.s[w.mid]={st:'learn',step:0,ease:2.5,ivl:0,lapses:0,ts:1,due:Date.now(),last:0};
+  return store(d,p);
  }
  /* Android Chrome drops a speak() that comes right after cancel(), and collects an utterance nobody holds: wait a moment and keep it in a variable */
  let said=null,sayTimer=0,quietUntil=0;
 /* sounds never run into each other (owner, 13 Dec 2026): a word waits for the right / wrong chime to end, and a new question stops the old word */
 function hush(){clearTimeout(sayTimer);if('speechSynthesis' in window)speechSynthesis.cancel();}
 function chime(ms){hush();quietUntil=Date.now()+ms;}
- function say(text,rate){
+ /* done(true) when the text was read to the end, done(false) when the voice failed or was stopped */
+ function say(text,rate,done){
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
   clearTimeout(sayTimer);speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;said=u;
+  if(done){u.onend=()=>done(true);u.onfail=()=>done(false);}          // onfail: also called by useVoice when its second try fails
   if(typeof useVoice==='function')useVoice(u);
+  if(done&&!u.onerror)u.onerror=u.onfail;
   sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},Math.max(60,quietUntil-Date.now()));
  }
  /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered
@@ -263,8 +281,8 @@ function revHTML(it,w,found,head){
   ['他 是 中国 人 吗 ？','他 是 中国 人 。','He is Chinese.','我 很 好 。','你 是 老师 吗 ？'],
   ['你 喜欢 喝 茶 吗 ？','我 喜欢 喝 茶 。','I like drinking tea.','我 是 老师 。','他 是 中国 人 。'],
   ['你 想 喝 水 吗 ？','我 不 想 喝 水 。','I don\'t want to drink water.','这 是 我 的 妈妈 。','他 是 老师 。']];
+ const line=(z,en)=>buildSentences([{level:1,lines:[[z,en||'-']]}])[0];
  function drills(met,hz){
-  const line=(z,en)=>buildSentences([{level:1,lines:[[z,en||'-']]}])[0];
   return shuffle(DRILLS).map(row=>{const [q,right,en,...wrong]=row;
    const all=[q,right,...wrong].filter(Boolean),ok=all.every(z=>z.split(' ').every(t=>!/\p{Script=Han}/u.test(t)||met.has(t)));
    if(!ok||!all.some(z=>z.split(' ').some(t=>hz.has(t))))return null;
@@ -311,9 +329,16 @@ function revHTML(it,w,found,head){
   return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+scene+prompt+'</div>'+(it.dir==='gap'||FILL(it.dir)?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
    +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length>=(FILL(it.dir)?it.target.length:1)?'':'disabled')+'>Check</button>')+'</div>';
  }
+ /* a round of hand-written questions [English, right, wrong, wrong] (Grammar); back = the text of the button that leaves it */
+ function startSet(id,rows,back){
+  start('set');
+  G.items=shuffle(rows).map(([en,right,...wrong])=>{const w=line(right,en);w.mid=id+rows.findIndex(r=>r[0]===en);return {w,mode:'trans',toZh:true,choices:shuffle([w,...wrong.map(z=>line(z))]),opts:[]};});
+  G.mix=true;G.back=false;G.set=back;syncMode();
+ }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
  function start(mode,forced){
-  G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  G.set=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  if(mode==='set')return;
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
    G.items=shuffle(SEN).slice(0,ROUND).map((w,i)=>mode==='bank'?bankItem(w,i):({w,opts:[]}));syncMode();
@@ -329,8 +354,8 @@ function revHTML(it,w,found,head){
    G.items=pick;
   }else{
    /* in a path lesson (G.known): choices and sentences use only words met so far, in this lesson or before */
-   const met=G.mix&&G.known?new Set([...G.known,...all.filter(w=>srs().s[w.mid]).map(w=>w.hz)]):null,near=met?all.filter(w=>met.has(w.hz)):all;
-   G.items=G.mix?mixItems(list.slice(0,ROUND),near.length<8?all:near,met&&srs().s):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
+   const had=seen(),met=G.mix&&G.known?new Set([...G.known,...all.filter(w=>had[w.mid]).map(w=>w.hz)]):null,near=met?all.filter(w=>met.has(w.hz)):all;
+   G.items=G.mix?mixItems(list.slice(0,ROUND),near.length<8?all:near,met&&had):list.slice(0,ROUND).map(w=>({w,opts:FIELD[mode]?options(w,FIELD[mode],all):[]}));
    if(mode==='meaning')G.items.forEach(it=>{const o=pictureOptions(it.w,all);if(o){it.pic=true;it.opts=o;}});          // "which of these is tea?" with pictures
    /* a path lesson ends with up to two word-tile sentences that use this lesson's words */
    refreshSentences();
@@ -521,7 +546,7 @@ function revHTML(it,w,found,head){
   const time=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
   const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
   const btns='<div class="pill-row mt20">'+(G.back&&!G.mix?'':G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
-   +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.back?'Back to path':'All games')+'</button></div>';
+   +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.set||(G.back?'Back to path':'All games'))+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
   return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>TIME</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
@@ -678,7 +703,7 @@ function revHTML(it,w,found,head){
   document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
   document.addEventListener('click',e=>{if(dropped){e.stopPropagation();e.preventDefault();}},true);   // the click after a drag must not remove the word
  }
- window.WordNestZhGames={saidIt,words,inCat,options,start,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
+ window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};

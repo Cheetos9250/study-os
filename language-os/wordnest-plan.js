@@ -78,7 +78,7 @@
   if(error)return heading('HSK 3 plan','',back)+'<div class="panel"><p>Could not load the plan. Check your connection.</p><button class="btn btn-primary" data-action="zp-open">Try again</button></div>';
   const words=ZG.words();
   if(!rows||!words.length)return heading('HSK 3 plan','',back)+'<div class="panel"><p>Loading…</p></div>';
-  const exam=chosen(),today=now(),list=stages(exam),seen=ZG.srs().s,days=between(today,exam),n={i:0,found:false};
+  const exam=chosen(),today=now(),list=stages(exam),seen=ZG.seen(),days=between(today,exam),n={i:0,found:false};
   const sub=days>0?days+(days===1?' day':' days')+' to go · 30 minutes a day':days===0?'Today is the day. 加油!':'This test day has passed. Pick the next one.';
   const options=DATES.filter(d=>d>=today||d===exam).map(d=>'<option value="'+d+'"'+(d===exam?' selected':'')+'>'+nice(d)+' '+d.slice(0,4)+'</option>').join('');
   return heading('HSK 3 plan',sub,back)
@@ -118,7 +118,7 @@
   if(a==='zp-open'){ui.page='zhplan';if(!rows)load();paint();window.scrollTo({top:0,behavior:'instant'});return;}
   if(a==='zp-note'){toast(el.dataset.msg);return;}
   if(a==='zp-words'){
-   const todo=count(rows,ZG.words(),ZG.srs().s,el.dataset.levels.split(',').map(Number)).todo;
+   const todo=count(rows,ZG.words(),ZG.seen(),el.dataset.levels.split(',').map(Number)).todo;
    ZG.state.miss=false;ZG.start('meaning',todo.slice(0,10));ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});return;
   }
   return baseHandle(el);
