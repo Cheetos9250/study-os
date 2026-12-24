@@ -196,7 +196,7 @@ function revHTML(it,w,found,head){
   });
  }
  const syncMode=()=>{const it=G.items[G.i];if(G.mix&&it){G.mode=it.mode;G.board=it.board||null;}};          // the screens read G.mode, so it follows the question
- /* Sentences: the lines of stories.json, sentences.json (HSK 1–3) and tatoeba.json. A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
+ /* Sentences: the lines of stories.json, sentences.json (HSK 1–3), tatoeba.json and hsk-sentences.json. A line becomes a question only when every word has pinyin in the deck. Nothing is stored. */
  let SEN=null,RAW=null,SENN=0;
  function buildSentences(j){
   const py=new Map(words().map(w=>[w.hz,w.py])),HZ=/\p{Script=Han}/u,out=[];
@@ -211,10 +211,14 @@ function revHTML(it,w,found,head){
   return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=4').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
  /* Tatoeba sentences (24 Dec 2026; tatoeba.json, built by scripts/build-tatoeba.cjs): a big file, so it comes after the hand-written lines and nothing waits for it.
     w.src = [Chinese id, its author, English id, its author] marks them: written by many people, so they are never the wrong choices next to a right one
-    (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too). */
- let TT=false;
- function moreSentences(get){if(TT)return;TT=true;
-  get('./tatoeba.json?v=1').then(j=>{RAW=RAW.concat({level:1,lines:j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])});SENN=words().length;SEN=buildSentences(RAW);},()=>{TT=false;});}
+    (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too).
+    HSK sentences (25 Dec 2026; hsk-sentences.json, built by scripts/build-hsk-sentences.cjs) follow the same rules; their w.src is only [id]. */
+ const TT={},FILES={
+  './hsk-sentences.json?v=1':j=>j.map(r=>[r[0],r[1],null,null,[r[2]]]),
+  './tatoeba.json?v=1':j=>j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])
+ };
+ function moreSentences(get){for(const [u,rows] of Object.entries(FILES)){if(TT[u])continue;TT[u]=true;
+  get(u).then(j=>{RAW=RAW.concat({level:1,lines:rows(j)});SENN=words().length;SEN=buildSentences(RAW);},()=>{TT[u]=false;});}}
  const few=a=>a.length>300?Array.from({length:200},()=>a[Math.floor(Math.random()*a.length)]):a;          // enough sentences to take extra tiles from
  /* sentences for you: those with at most one word you have not studied come first, in a random order */
  const easyFirst=list=>{const had=seen(),know=new Set(words().filter(w=>had[w.mid]||(w.also||[]).some(m=>had[m])).map(w=>w.hz)),odd=x=>Math.max(1,new Set(x.toks.filter(t=>!know.has(t.hz)).map(t=>t.hz)).size);
@@ -520,7 +524,7 @@ function revHTML(it,w,found,head){
   });
  }
  /* CC BY asks for the authors' names and a link */
- const credit=w=>w.src?'<p class="zg-src"><a href="https://tatoeba.org/en/sentences/show/'+Number(w.src[0])+'" target="_blank" rel="noopener">Tatoeba</a>: '+esc(w.src[1])+(w.src[3]===w.src[1]?'':', English '+esc(w.src[3]))+' (<a href="https://creativecommons.org/licenses/by/2.0/fr/deed.en" target="_blank" rel="noopener">CC BY</a>)</p>':'';
+ const credit=w=>w.src?w.src.length<2?'<p class="zg-src"><a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>':'<p class="zg-src"><a href="https://tatoeba.org/en/sentences/show/'+Number(w.src[0])+'" target="_blank" rel="noopener">Tatoeba</a>: '+esc(w.src[1])+(w.src[3]===w.src[1]?'':', English '+esc(w.src[3]))+' (<a href="https://creativecommons.org/licenses/by/2.0/fr/deed.en" target="_blank" rel="noopener">CC BY</a>)</p>':'';
  function feedback(w,ok,extra){
   const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
   return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+credit(w)
