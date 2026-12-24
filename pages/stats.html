@@ -60,15 +60,15 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 .rd .ln{font-size:14px;line-height:1.5}.rd .ln span{color:var(--muted)}.rd .go{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 12px;border:2px solid var(--ink);border-radius:var(--r-s);font-weight:700;font-size:14px;color:inherit;text-decoration:none}
 .rkey{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:2px}.rkey i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:4px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bdg{border:2px solid var(--ink);border-radius:var(--r);padding:10px 12px;background:var(--panel);display:grid;gap:2px}.bdg .ic{font-size:26px;line-height:1}.bdg b{font-size:14px}.bdg span{font-size:12.5px;color:var(--muted)}
-.bdg.off{border-style:dashed;opacity:.62}.bdg.off .ic{filter:grayscale(1)}.bdg .pg{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:4px}.bdg .pg i{display:block;height:100%;background:var(--ink)}
+.bdg.off{border-style:dashed}.bdg.off b{color:var(--muted)}.bdg.off .ic{filter:grayscale(1);opacity:.62}.bdg .pg{height:6px;border-radius:3px;background:var(--line-soft);overflow:hidden;margin-top:4px}.bdg .pg i{display:block;height:100%;background:var(--ink)}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.ch{grid-template-columns:minmax(0,1fr) 56px auto}.tile .n{font-size:34px}}
 </style>
-<script src="scripts/study-theme.js?v=10"></script>
+<script src="scripts/study-theme.js?v=11"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=45">
+<link rel="stylesheet" href="assets/study-bento.css?v=46">
 </head>
 <body>
 <div class="page">
@@ -76,14 +76,14 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <div class="tiles" id="tiles" aria-label="Summary"></div>
 <main>
 <div class="tf" role="group" aria-label="Time range for the charts"><button type="button" data-tf="7">7 days</button><button type="button" data-tf="30" aria-pressed="true">30 days</button><button type="button" data-tf="all">All time</button></div>
-<section class="panel" aria-labelledby="qh"><h3 id="qh">Questions answered</h3><p class="sub"><span class="tfl">Last 30 days</span> · each question counts on the day you last answered it</p><div class="chart" id="qChart"></div></section>
-<section class="panel" aria-labelledby="wh"><h3 id="wh">Language OS words</h3><p class="sub" id="wsub"><span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS</p><div class="chart" id="wChart"></div></section>
-<section class="panel" aria-labelledby="ph"><h3 id="ph">Pomodoro minutes</h3><p class="sub"><span class="tfl">Last 30 days</span> · finished 25-minute sessions</p><div class="chart" id="pChart"></div></section>
-<section class="panel" aria-labelledby="rh"><h3 id="rh">Exam readiness</h3><p class="sub">How much of each question bank you have done and got right, and whether your pace finishes it before the exam</p><div id="ready" class="ready"><p class="note">Loading…</p></div></section>
-<section class="panel" aria-labelledby="hh"><h3 id="hh">Study heatmap</h3><p class="sub" id="hsub">Questions answered and Language OS words per day</p><div id="heat"></div></section>
-<section class="panel" aria-labelledby="kh"><h3 id="kh">This week</h3><p class="sub" id="ksub">Monday to today, against the same days last week</p><div id="week"></div><div id="wtarget" class="wtarget"></div></section>
-<section class="panel" aria-labelledby="ih"><h3 id="ih">Study habits</h3><p class="sub">From the time of your answers and your Pomodoro subjects</p><div id="habits" class="habits"><p class="note">Loading…</p></div></section>
-<section class="panel" aria-labelledby="bh"><h3 id="bh">Badges</h3><p class="sub" id="bsub">Earned from what you have already done</p><div id="badges" class="badges"></div></section>
+<section class="panel" aria-labelledby="qh"><h3 aria-level="2" id="qh">Questions answered</h3><p class="sub"><span class="tfl">Last 30 days</span> · each question counts on the day you last answered it</p><div class="chart" id="qChart"></div></section>
+<section class="panel" aria-labelledby="wh"><h3 aria-level="2" id="wh">Language OS words</h3><p class="sub" id="wsub"><span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS</p><div class="chart" id="wChart"></div></section>
+<section class="panel" aria-labelledby="ph"><h3 aria-level="2" id="ph">Pomodoro minutes</h3><p class="sub"><span class="tfl">Last 30 days</span> · finished 25-minute sessions</p><div class="chart" id="pChart"></div></section>
+<section class="panel" aria-labelledby="rh"><h3 aria-level="2" id="rh">Exam readiness</h3><p class="sub">How much of each question bank you have done and got right, and whether your pace finishes it before the exam</p><div id="ready" class="ready"><p class="note">Loading…</p></div></section>
+<section class="panel" aria-labelledby="hh"><h3 aria-level="2" id="hh">Study heatmap</h3><p class="sub" id="hsub">Questions answered and Language OS words per day</p><div id="heat"></div></section>
+<section class="panel" aria-labelledby="kh"><h3 aria-level="2" id="kh">This week</h3><p class="sub" id="ksub">Monday to today, against the same days last week</p><div id="week"></div><div id="wtarget" class="wtarget"></div></section>
+<section class="panel" aria-labelledby="ih"><h3 aria-level="2" id="ih">Study habits</h3><p class="sub">From the time of your answers and your Pomodoro subjects</p><div id="habits" class="habits"><p class="note">Loading…</p></div></section>
+<section class="panel" aria-labelledby="bh"><h3 aria-level="2" id="bh">Badges</h3><p class="sub" id="bsub">Earned from what you have already done</p><div id="badges" class="badges"></div></section>
 <h2>By subject and chapter</h2>
 <section class="panel"><div class="sortbar"><label>Sort chapters <select id="sortCh"><option value="">Course order</option><option value="weak">Weakest first</option><option value="recent">Least recent first</option><option value="progress">Least progress first</option></select></label></div><ul class="subj" id="subj"><li class="note">Loading…</li></ul></section>
 </main>
@@ -93,7 +93,7 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-motivation.js?v=2"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=28"></script>
+<script src="scripts/study-nav.js?v=29"></script>
 <script>
 (function(){
 'use strict';
@@ -126,7 +126,7 @@ function chart(el,map,unit){
  let g='<line class="grid" x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(top)+'" y2="'+y(top)+'"/><line class="grid" x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(top/2)+'" y2="'+y(top/2)+'"/>'
   +'<text x="'+(P.l-6)+'" y="'+(y(top)+4)+'" text-anchor="end">'+top+'</text><text x="'+(P.l-6)+'" y="'+(y(top/2)+4)+'" text-anchor="end">'+top/2+'</text><text x="'+(P.l-6)+'" y="'+(base+4)+'" text-anchor="end">0</text>';
  days.forEach((d,i)=>{const x=P.l+i*slot+1,v=vals[i],lab=fmtDay(d)+': '+v+' '+unit;
-  g+='<rect class="hit" x="'+(P.l+i*slot)+'" y="'+P.t+'" width="'+slot+'" height="'+(base-P.t)+'" tabindex="0" data-tip="'+esc(lab)+'" aria-label="'+esc(lab)+'"></rect>'
+  g+='<rect class="hit" role="img" x="'+(P.l+i*slot)+'" y="'+P.t+'" width="'+slot+'" height="'+(base-P.t)+'" tabindex="0" data-tip="'+esc(lab)+'" aria-label="'+esc(lab)+'"></rect>'
    +'<path class="bar'+(i===n-1?' today':'')+'" d="'+bar(x,v)+'"/>';});
  g+='<line class="axis" x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+base+'" y2="'+base+'"/>';
  [0,Math.floor((n-1)/2),n-1].forEach(i=>{g+='<text x="'+(P.l+i*slot+slot/2)+'" y="'+(H-4)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+(i===n-1?'Today':fmtDay(days[i]))+'</text>';});
@@ -172,8 +172,8 @@ try{const v=sessionStorage.getItem('studyos.stats.tf');if(v==='7'||v==='all')set
  function paintTarget(){let h0={};try{h0=JSON.parse(read('studyos.home.v1')||'{}')||{};}catch(e){}
   const tg=M.target(h0.wtarget),qn=wk.rows.filter(r=>per[r.key]).reduce((n,r)=>n+r.now,0),pn=(wk.rows.find(r=>r.key==='pomo')||{now:0}).now;
   const bar=(v,t,l)=>{const pc=t?Math.min(100,Math.round(v/t*100)):0;return '<div class="tg"><span>'+l+': <b>'+v+' / '+t+'</b>'+(t&&v>=t?' · done ✓':'')+'</span><span class="tgb" role="img" aria-label="'+esc(l+' '+v+' of '+t)+'"><i style="width:'+pc+'%"></i></span></div>';};
-  const box=$('#wtarget');box.innerHTML='<h4>Weekly target</h4>'+bar(qn,tg.q,'Questions')+bar(pn,tg.p,'Pomodoro minutes')+'<button type="button" class="tgedit">Edit target</button>';
-  box.querySelector('.tgedit').onclick=()=>{box.innerHTML='<h4>Weekly target</h4><label>Questions a week <input type="number" min="0" max="5000" inputmode="numeric" id="tgq" value="'+tg.q+'"></label><label>Pomodoro minutes a week <input type="number" min="0" max="10080" step="25" inputmode="numeric" id="tgp" value="'+tg.p+'"></label><div class="tgrow"><button type="button" class="tgsave">Save</button><button type="button" class="tgcancel">Cancel</button></div>';
+  const box=$('#wtarget');box.innerHTML='<h4 aria-level="3">Weekly target</h4>'+bar(qn,tg.q,'Questions')+bar(pn,tg.p,'Pomodoro minutes')+'<button type="button" class="tgedit">Edit target</button>';
+  box.querySelector('.tgedit').onclick=()=>{box.innerHTML='<h4 aria-level="3">Weekly target</h4><label>Questions a week <input type="number" min="0" max="5000" inputmode="numeric" id="tgq" value="'+tg.q+'"></label><label>Pomodoro minutes a week <input type="number" min="0" max="10080" step="25" inputmode="numeric" id="tgp" value="'+tg.p+'"></label><div class="tgrow"><button type="button" class="tgsave">Save</button><button type="button" class="tgcancel">Cancel</button></div>';
    box.querySelector('.tgcancel').onclick=paintTarget;
    box.querySelector('.tgsave').onclick=()=>{let h={};try{h=JSON.parse(read('studyos.home.v1')||'{}')||{};}catch(e){alert('Could not read your Today data; nothing was saved.');return;}
     h.wtarget=M.target({q:$('#tgq').value,p:$('#tgp').value});try{localStorage.setItem('studyos.home.v1',JSON.stringify(h));window.StudyCloud&&StudyCloud.dirty&&StudyCloud.dirty();}catch(e){alert('Could not save.');return;}paintTarget();};};}

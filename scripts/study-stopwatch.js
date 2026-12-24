@@ -15,7 +15,7 @@
     + '#swBox button.on{background:var(--ink,#16161b);color:var(--paper,#fff)}#swBox #swReset{padding:0;width:44px}';
   document.head.appendChild(st);
   var box = document.createElement('div'); box.id = 'swBox';
-  box.innerHTML = '<button type="button" id="swMain" aria-label="Start stopwatch">⏱ Timer</button><button type="button" id="swReset" aria-label="Reset stopwatch" hidden>↺</button>';
+  box.innerHTML = '<button type="button" id="swMain" aria-label="Timer, start stopwatch">⏱ Timer</button><button type="button" id="swReset" aria-label="Reset stopwatch" hidden>↺</button>';
   document.body.appendChild(box);
   var main = box.querySelector('#swMain'), reset = box.querySelector('#swReset');
   /* the nav's running-Pomodoro pill (#snPomo) sits in the same corner: move below it while it is shown (owner, 24 Nov 2026) */

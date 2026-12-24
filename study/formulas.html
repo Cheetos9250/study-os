@@ -43,11 +43,11 @@ details.f>summary::after{content:"›";font-size:22px;color:var(--muted);transit
 details.f[open]>summary::after{transform:rotate(90deg)}
 details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </style>
-<script src="scripts/study-theme.js?v=10"></script>
+<script src="scripts/study-theme.js?v=11"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=45">
+<link rel="stylesheet" href="assets/study-bento.css?v=46">
 </head>
 <body>
 <div class="page">
@@ -59,7 +59,7 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </main>
 </div>
 <script src="scripts/study-formula-calc.js?v=2"></script>
-<script src="scripts/study-nav.js?v=28"></script>
+<script src="scripts/study-nav.js?v=29"></script>
 <script>
 (function(){
 'use strict';
@@ -98,7 +98,7 @@ function render(){
 }
 /* wide screens: the side panel always shows a formula, so Try it is there from the first moment */
 function autoPick(n){var H=document.documentElement;
- if(!H.classList.contains('pro')){if(n<8)setTimeout(function(){autoPick(n+1);},250);return;}
+ if(!H.classList.contains('pro')||!document.querySelector('.pro-side')){if(n<8)setTimeout(function(){autoPick(n+1);},250);return;}
  if(q.value.trim()||document.querySelector('#out details.pro-on'))return;
  var f=out.querySelector('summary');if(f)f.click();}
 fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j){

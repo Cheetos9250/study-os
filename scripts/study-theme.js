@@ -23,21 +23,36 @@
   sp.innerHTML='<img src="'+ic+'" alt=""><i></i>';
   root.appendChild(sp);
   var gone=false,hide=function(){if(gone)return;gone=true;sp.classList.add('off');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},300);};
-  /* leave only when the page is really finished: loaded, sidebar built (sn-ready) and, on a wide screen, the side panel placed (pro); else the old layout shows for a moment */
-  var navAt=0,tick=setInterval(function(){
-   if(document.readyState!=='complete')return;
-   var needNav=!!document.querySelector('script[src*="study-nav.js"]'),nav=!needNav||root.classList.contains('sn-ready');
-   if(!nav)return;
-   if(!navAt)navAt=Date.now();
-   var wide=window.matchMedia&&matchMedia('(min-width:1100px)').matches;
-   if(!needNav||!wide||root.classList.contains('pro')||(Date.now()-navAt>1500&&!root.classList.contains('runner'))){clearInterval(tick);hide();}
+  /* leave only when the page is really finished: loaded, and the menu and side panel built (sn-ready); else the old layout shows for a moment */
+  var tick=setInterval(function(){
+   if(document.readyState!=='complete'||(document.querySelector('script[src*="study-nav.js"]')&&!root.classList.contains('sn-ready')))return;
+   clearInterval(tick);hide();
   },80);
   addEventListener('pageshow',function(e){if(e.persisted)hide();});
-  setTimeout(function(){clearInterval(tick);hide();},8000);
+  setTimeout(function(){clearInterval(tick);hide();
+   /* study-pro.js never came (connection lost): give its space back and show the parts it would have moved */
+   if(!root.classList.contains('sn-ready')){root.classList.remove('pro','pro-hasfind','pro-grades');root.classList.add('sn-ready');}
+  },8000);
  }}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
  if(collapsed)root.classList.add('sn-collapsed');
+ /* Keep the space for the menu and the side panel from the first paint, so the page does not move when study-nav.js and
+    study-pro.js build them later (24 Dec 2026). The page list must match PAGES in study-pro.js (tests/layout-jump.test.cjs). */
+ var PANEL=/^(index|practice|flashcards|calendar|grades|formulas|hub|archive|mock|mistakes|pdf-sets|stats|classroom|gemini|feedback|progress-backup|progress-restore)\.html$/;
+ function frame(path,q,wide){
+  var file=(path.split('/').pop()||'index.html').toLowerCase(),c=[];
+  if(/\/language-os\//.test(path)||/^(desk|signin)\.html$/.test(file)||/[?&]sheet=1\b/.test(q))return c;
+  c.push('sn-on');
+  var cram=/[?&]cram=1\b/.test(q),prac=/[?&]tab=prac\b/.test(q),sum=/[?&]tab=sum\b/.test(q),panel=PANEL.test(file);
+  if(/^(acc|eco|math|eng|zh)\.html$/.test(file)){
+   if(sum||(!prac&&!cram)){c.push('cardpage');panel=true;}
+   else if(prac&&!cram&&!/^(eng|zh)/.test(file)){c.push('runner');panel=true;}
+  }
+  if(wide&&panel){c.push('pro','pro-hasfind');if(file==='grades.html')c.push('pro-grades');}
+  return c;
+ }
+ try{frame(location.pathname,location.search,!!(window.matchMedia&&matchMedia('(min-width:1100px)').matches)).forEach(function(k){root.classList.add(k);});}catch(e){}
  function setCollapsed(on){collapsed=!!on;root.classList.toggle('sn-collapsed',collapsed);try{if(collapsed)localStorage.setItem(NAV_KEY,'collapsed');else localStorage.removeItem(NAV_KEY);}catch(e){}return collapsed;}
  /* Focus mode (default on): the owner studies with practice questions and notes, so summaries and flashcards are hidden. Data is untouched. */
  var FOCUS_KEY='studyos.focus.v1',focus=true;

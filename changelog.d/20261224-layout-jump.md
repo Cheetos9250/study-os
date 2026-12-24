@@ -1,0 +1,5 @@
+- Pages no longer move while they load on a wide screen: the space for the menu and the side panel is kept from the first paint.
+- Easier to read: subject tags, locked badges on Stats, the locked step on the Full cycle page and the question numbers in Practice have enough contrast in light and dark mode.
+- Desk can be zoomed. Accounting, Economics and Math flashcards no longer show a "Typing" button that did nothing.
+- Screen readers: a flashcard reads only the side that shows; charts, meters, tabs and tables on Stats, Excel, Desk, Feedback, Archive and Language OS have proper names and headings.
+- The loading screen leaves about 1.5 seconds sooner on Full cycle, JE Drill and Excel on a wide screen.
