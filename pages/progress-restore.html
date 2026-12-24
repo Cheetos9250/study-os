@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 <script src="scripts/study-accent.js?v=2"></script>
   <title>Restore missing progress · Study OS</title>
   <style>
@@ -42,7 +42,7 @@
     button:disabled{opacity:.5;cursor:not-allowed}
     #preview{padding-left:22px;font-size:14px;overflow-wrap:anywhere}
 </style>
-<script src="scripts/study-theme.js?v=13"></script>
+<script src="scripts/study-theme.js?v=14"></script>
 </head>
 <body>
 <main>
@@ -66,7 +66,7 @@
     <p>This operation does not touch Notion, Cloudflare, Study Planner IndexedDB, or any stored sync keys. It does not restore data that was never in the backup file. The original textbook PDF is not included; select it again in the reader if needed.</p>
   </div>
 </main>
-<script src="scripts/study-progress-backup.js?v=20261223-textbook"></script>
+<script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
 <script src="scripts/study-progress-restore.js?v=20261223-textbook"></script>
 <script>
 (function() {
@@ -93,10 +93,10 @@
     if (key === "studyos.hskplan.v1") return "HSK plan test date";
     if (key === "studyos.desk.v1") return "Desk display events and settings";
     if (key === "studyos.scratch.v1") return "Scratchpad working";
-    var courses = {acc:"Accounting",eco:"Economics",math:"Mathematics",eng:"English",zh:"Chinese"};
+    var courses = {acc:"Accounting",eco:"Economics",math:"Mathematics",eng:"English",zh:"Chinese",iacc:"Intermediate Accounting",bmath:"Business Math"};
     if (key.startsWith("study-")) return courses[key.slice(6)] + " quiz history";
     var prefix = key.replace(/-(srs|typ)$/, "");
-    var names = {"acc-flashcards-v1":"Accounting","econ-flashcards-v1":"Economics","math-flashcards-v1":"Mathematics","eng-vocab-v1":"English","zh-vocab-v1":"Chinese"};
+    var names = {"acc-flashcards-v1":"Accounting","econ-flashcards-v1":"Economics","math-flashcards-v1":"Mathematics","eng-vocab-v1":"English","zh-vocab-v1":"Chinese","iacc-flashcards-v1":"Intermediate Accounting","bmath-flashcards-v1":"Business Math"};
     return names[prefix] + (key.endsWith("-srs") ? " flashcard schedule" : " typing preference");
   }
   input.addEventListener("change", async function() {
@@ -148,6 +148,6 @@
   });
 })();
 </script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 </body>
 </html>

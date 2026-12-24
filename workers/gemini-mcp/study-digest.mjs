@@ -32,7 +32,7 @@ export function finishedCourse(key,exams,now){
 
 /** deps: {progress(env,key), courseData(env,courseObj)} from worker.mjs. A failing course is skipped, not fatal. */
 export async function digestFeed(env,now,deps){
- const list=T.COURSES.filter(c=>['acc','eco','math'].includes(c.key));
+ const list=T.COURSES;
  const out=await Promise.all(list.map(async c=>{
   try{const [D,doc]=await Promise.all([deps.courseData(env,c),deps.progress(env,c.key).catch(()=>null)]);return courseDigest(c,D,doc,now);}
   catch{return null;}}));

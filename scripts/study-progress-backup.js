@@ -18,7 +18,9 @@
     eco: "econ-flashcards-v1",
     math: "math-flashcards-v1",
     eng: "eng-vocab-v1",
-    zh: "zh-vocab-v1"
+    zh: "zh-vocab-v1",
+    iacc: "iacc-flashcards-v1",
+    bmath: "bmath-flashcards-v1"
   });
   var KEYS = Object.freeze(
     Object.keys(COURSES).flatMap(function (course) {
@@ -122,7 +124,7 @@
     if (key === "studyos.hskplan.v1") return "HSK plan test date";
     if (key === "studyos.desk.v1") return "Desk display events and settings";
     if (key === "studyos.scratch.v1") return "Scratchpad working";
-    var names = { acc: "Accounting", eco: "Economics", math: "Mathematics", eng: "English", zh: "Chinese" };
+    var names = { acc: "Accounting", eco: "Economics", math: "Mathematics", eng: "English", zh: "Chinese", iacc: "Intermediate Accounting", bmath: "Business Math" };
     for (var course of Object.keys(COURSES)) {
       if (key === "study-" + course) return names[course] + " quiz answers";
       if (key === COURSES[course] + "-srs") return names[course] + " flashcard schedules";

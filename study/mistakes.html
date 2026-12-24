@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>Mistakes — Study OS</title>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
+<link rel="stylesheet" href="assets/study-world.css?v=12">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 .page{max-width:900px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 110px max(18px,env(safe-area-inset-left))}
@@ -34,11 +34,11 @@
 .mn-bad{color:var(--text)}.mn-ok{font-weight:700}
 h2{font-size:20px;margin:0 0 8px}
 </style>
-<script src="scripts/study-theme.js?v=13"></script>
+<script src="scripts/study-theme.js?v=14"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 </head>
 <body>
 <div class="page">
@@ -48,8 +48,8 @@ h2{font-size:20px;margin:0 0 8px}
 <main id="app"><p class="muted">Loading…</p></main>
 </div>
 <script src="scripts/study-je-drill.js?v=2"></script>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 <script>
 (function(){
 'use strict';
@@ -64,10 +64,11 @@ async function load(c){if(data[c.key])return data[c.key];const r=await fetch(c.d
 function mistakes(D,st){const ans=(st&&st.ans)||{},ats=(st&&st.ats)||{},rst=Number(st&&st.rst)||0,out=[];
  (D.quiz||[]).forEach((q,i)=>{const a=ans[i];if(a===undefined||a===null||a===q[3])return;const t=Number(ats[i])||0;if(rst&&t&&t<rst)return;out.push({i,q,a,t});});
  return out.sort((p,r)=>r.t-p.t);}
-function chips(){$('#subs').innerHTML=[['all','All']].concat(T.COURSES.map(c=>[c.key,c.name])).map(([k,l])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(sub===k)+'">'+esc(l)+'</button>').join('');
+const LIST=T.COURSES.slice().sort((a,b)=>T.archived().has(a.key)-T.archived().has(b.key)); /* finished courses last */
+function chips(){$('#subs').innerHTML=[['all','All']].concat(LIST.map(c=>[c.key,c.name])).map(([k,l])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(sub===k)+'">'+esc(l)+'</button>').join('');
  $('#subs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sub=b.dataset.k;chips();paint();};}
 async function paint(){
- const list=T.COURSES.filter(c=>sub==='all'||c.key===sub);let h='',total=0;
+ const list=LIST.filter(c=>sub==='all'||c.key===sub);let h='',total=0;
  for(const c of list){let D;try{D=await load(c);}catch(e){h+='<section class="panel"><h2>'+esc(c.name)+'</h2><p class="muted">Could not load this subject.</p></section>';continue;}
   const ms=mistakes(D,read('study-'+c.key));total+=ms.length;
   const by={};ms.forEach(m=>{(by[m.q[0]]=by[m.q[0]]||[]).push(m);});

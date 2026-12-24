@@ -4,7 +4,7 @@ const root=path.join(__dirname,'..');
 const TOKEN='t'.repeat(40);
 const study={ans:{0:0,1:0},ats:{0:Date.UTC(2026,10,22),1:Date.UTC(2026,10,23)}};
 function env(calls){
- const prog={acc:{study},eco:{study:{}},math:{study:{}},today:{today:{timetable:[{day:1,start:'09:00',end:'12:00',name:'Accounting'}]}}};
+ const prog={acc:{study},eco:{study:{}},math:{study:{}},iacc:{study:{}},bmath:{study:{}},today:{today:{timetable:[{day:1,start:'09:00',end:'12:00',name:'Accounting'}]}}};
  return {MCP_READ_TOKEN:TOKEN,PROGRESS_SYNC_KEY:'k'.repeat(30),
   PROGRESS:{fetch:async req=>{calls.push({method:req.method,url:req.url,key:req.headers.get('X-Sync-Key')});const s=req.url.split('/').pop();return new Response(JSON.stringify(prog[s]),{status:200});}},
   SITE_FETCH:async u=>{const f=u.replace(/^https:\/\/cheetos9250\.github\.io\/study-os\//,'');return new Response(fs.readFileSync(path.join(root,f),'utf8'),{status:200});}};

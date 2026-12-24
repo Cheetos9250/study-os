@@ -1163,6 +1163,1153 @@
      "ref": "Measures of position: quartiles & percentiles"
     }
    ]
+  },
+  "iacc": {
+   "name": "Intermediate Accounting 1",
+   "cats": [
+    [
+     "c1",
+     "01 Assets"
+    ],
+    [
+     "c2",
+     "02 Cash"
+    ],
+    [
+     "c3",
+     "03 Accounts receivable"
+    ],
+    [
+     "c4",
+     "04 Notes receivable"
+    ],
+    [
+     "c5",
+     "05 Inventories"
+    ],
+    [
+     "c6",
+     "06 Investments"
+    ],
+    [
+     "c7",
+     "07 Plant assets"
+    ],
+    [
+     "c8",
+     "08 Natural resources"
+    ],
+    [
+     "c9",
+     "09 Intangible assets"
+    ],
+    [
+     "c10",
+     "10 Investment property (IFRS)"
+    ],
+    [
+     "c11",
+     "11 Borrowing costs (IFRS)"
+    ]
+   ],
+   "items": [
+    {
+     "ch": "c1",
+     "title": "Current ratio",
+     "formula": "Current ratio = Current assets ÷ Current liabilities",
+     "src": "sum",
+     "ref": "สินทรัพย์ใน Classified balance sheet"
+    },
+    {
+     "ch": "c3",
+     "title": "Realizable value",
+     "formula": "Realizable value = Accounts receivable − Allowance",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c3",
+     "title": "Percent of sales",
+     "formula": "Bad debts expense = Credit sales × Rate (ไม่ดูยอดเดิม)",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c3",
+     "title": "Percent of receivables",
+     "formula": "Required allowance = Accounts receivable × Rate",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c3",
+     "title": "Aging of receivables",
+     "formula": "Required allowance = ผลรวมของ (ยอดแต่ละช่วงอายุ × Rate)",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c3",
+     "title": "Adjustment to the allowance",
+     "formula": "Adjustment = Required allowance − Credit balance เดิม (หรือ + Debit balance เดิม)",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c3",
+     "title": "Credit card sales",
+     "formula": "Cash = Sales − Card fee",
+     "src": "sum",
+     "ref": "ลูกหนี้และหนี้สูญ"
+    },
+    {
+     "ch": "c4",
+     "title": "Note interest",
+     "formula": "Interest = Principal × Annual rate × Days ÷ 360",
+     "src": "sum",
+     "ref": "Notes receivable"
+    },
+    {
+     "ch": "c4",
+     "title": "Note maturity value",
+     "formula": "Maturity value = Principal + Interest",
+     "src": "sum",
+     "ref": "Notes receivable"
+    },
+    {
+     "ch": "c4",
+     "title": "Present value of a single amount",
+     "formula": "PV = FV ÷ (1 + i)ⁿ",
+     "src": "sum",
+     "ref": "Time value of money (Appendix B)"
+    },
+    {
+     "ch": "c4",
+     "title": "Future value of a single amount",
+     "formula": "FV = PV × (1 + i)ⁿ",
+     "src": "sum",
+     "ref": "Time value of money (Appendix B)"
+    },
+    {
+     "ch": "c4",
+     "title": "Present value of an ordinary annuity",
+     "formula": "PV = Payment × (1 − (1 + i)⁻ⁿ) ÷ i",
+     "src": "sum",
+     "ref": "Time value of money (Appendix B)"
+    },
+    {
+     "ch": "c4",
+     "title": "Future value of an ordinary annuity",
+     "formula": "FV = Payment × ((1 + i)ⁿ − 1) ÷ i",
+     "src": "sum",
+     "ref": "Time value of money (Appendix B)"
+    },
+    {
+     "ch": "c5",
+     "title": "Cost",
+     "formula": "Inventory cost = Invoice cost − Discount + Costs to make it ready for sale",
+     "src": "sum",
+     "ref": "Inventories: ต้นทุนและวิธีคิด"
+    },
+    {
+     "ch": "c5",
+     "title": "Weighted average",
+     "formula": "Average cost = Cost of goods available ÷ Units available",
+     "src": "sum",
+     "ref": "Inventories: ต้นทุนและวิธีคิด"
+    },
+    {
+     "ch": "c5",
+     "title": "Inventory turnover",
+     "formula": "Turnover = Cost of goods sold ÷ Average inventory",
+     "src": "sum",
+     "ref": "Inventories: errors, ratios, การประมาณ"
+    },
+    {
+     "ch": "c5",
+     "title": "Days’ sales in inventory",
+     "formula": "Days = Ending inventory ÷ Cost of goods sold × 365",
+     "src": "sum",
+     "ref": "Inventories: errors, ratios, การประมาณ"
+    },
+    {
+     "ch": "c5",
+     "title": "Retail inventory method",
+     "formula": "Ending at cost = Ending at retail × (Goods available at cost ÷ Goods available at retail)",
+     "src": "sum",
+     "ref": "Inventories: errors, ratios, การประมาณ"
+    },
+    {
+     "ch": "c5",
+     "title": "Gross profit method",
+     "formula": "Ending inventory = Goods available − Net sales × (1 − Gross profit ratio)",
+     "src": "sum",
+     "ref": "Inventories: errors, ratios, การประมาณ"
+    },
+    {
+     "ch": "c6",
+     "title": "Equity method (20–50%)",
+     "formula": "Balance = Cost + Share of earnings − Share of dividends",
+     "src": "sum",
+     "ref": "Investments"
+    },
+    {
+     "ch": "c6",
+     "title": "Gain on sale of a security",
+     "formula": "Gain = Net proceeds − Cost",
+     "src": "sum",
+     "ref": "Investments"
+    },
+    {
+     "ch": "c6",
+     "title": "Fair value adjustment",
+     "formula": "Adjustment = ยอดที่ควรมี (Fair value − Cost) − ยอดเดิม",
+     "src": "sum",
+     "ref": "Investments"
+    },
+    {
+     "ch": "c7",
+     "title": "Lump-sum purchase",
+     "formula": "Cost share = Total price × Appraised value ÷ Total appraised value",
+     "src": "sum",
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+    },
+    {
+     "ch": "c7",
+     "title": "Straight-line",
+     "formula": "Depreciation = (Cost − Salvage value) ÷ Useful life",
+     "src": "sum",
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+    },
+    {
+     "ch": "c7",
+     "title": "Units-of-production",
+     "formula": "Depreciation = (Cost − Salvage value) ÷ Total units × Units produced",
+     "src": "sum",
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+    },
+    {
+     "ch": "c7",
+     "title": "Double-declining-balance",
+     "formula": "Depreciation = 2 ÷ Useful life × Beginning book value",
+     "src": "sum",
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+    },
+    {
+     "ch": "c7",
+     "title": "Change in estimate",
+     "formula": "New depreciation = (Book value − New salvage value) ÷ Remaining life",
+     "src": "sum",
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+    },
+    {
+     "ch": "c7",
+     "title": "Book value",
+     "formula": "Book value = Cost − Accumulated depreciation",
+     "src": "sum",
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+    },
+    {
+     "ch": "c7",
+     "title": "Gain or loss on disposal",
+     "formula": "Gain = Cash received − Book value",
+     "src": "sum",
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+    },
+    {
+     "ch": "c7",
+     "title": "Exchange gain or loss",
+     "formula": "Gain = Trade-in allowance − Book value of old asset",
+     "src": "sum",
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+    },
+    {
+     "ch": "c7",
+     "title": "Total asset turnover",
+     "formula": "Turnover = Net sales ÷ Average total assets",
+     "src": "sum",
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+    },
+    {
+     "ch": "c8",
+     "title": "Depletion per unit",
+     "formula": "Depletion per unit = (Cost − Salvage value) ÷ Total units of capacity",
+     "src": "sum",
+     "ref": "Natural resources"
+    },
+    {
+     "ch": "c8",
+     "title": "Depletion for the period",
+     "formula": "Depletion = Depletion per unit × Units extracted",
+     "src": "sum",
+     "ref": "Natural resources"
+    },
+    {
+     "ch": "c8",
+     "title": "Book value of the resource",
+     "formula": "Book value = Cost − Accumulated depletion",
+     "src": "sum",
+     "ref": "Natural resources"
+    },
+    {
+     "ch": "c9",
+     "title": "Goodwill",
+     "formula": "Goodwill = Purchase price − Market value of net assets",
+     "src": "sum",
+     "ref": "Intangible assets"
+    },
+    {
+     "ch": "c11",
+     "title": "Specific borrowing",
+     "formula": "Capitalised = Actual interest − Temporary investment income",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    },
+    {
+     "ch": "c11",
+     "title": "Capitalisation rate",
+     "formula": "Rate = Total interest ÷ Weighted general borrowings",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    },
+    {
+     "ch": "c11",
+     "title": "General borrowing",
+     "formula": "Capitalised = Average expenditure × Capitalisation rate",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    }
+   ]
+  },
+  "bmath": {
+   "name": "Foundation Mathematics for Business",
+   "cats": [
+    [
+     "c1",
+     "01 Sets"
+    ],
+    [
+     "c2",
+     "02 Logic"
+    ],
+    [
+     "c3",
+     "03 Real numbers and polynomials"
+    ],
+    [
+     "c4",
+     "04 Functions"
+    ],
+    [
+     "c5",
+     "05 Exponential and logarithm"
+    ],
+    [
+     "c6",
+     "06 Trigonometry"
+    ],
+    [
+     "c7",
+     "07 Complex numbers"
+    ],
+    [
+     "c8",
+     "08 Matrices"
+    ],
+    [
+     "c9",
+     "09 Sequences and series"
+    ],
+    [
+     "c10",
+     "10 Interest and annuities"
+    ],
+    [
+     "c11",
+     "11 Analytic geometry"
+    ],
+    [
+     "c12",
+     "12 Vectors in 3D"
+    ],
+    [
+     "c13",
+     "13 Counting"
+    ],
+    [
+     "c14",
+     "14 Probability"
+    ],
+    [
+     "c15",
+     "15 Statistics"
+    ],
+    [
+     "c16",
+     "16 Probability distributions"
+    ],
+    [
+     "c17",
+     "17 Limits and continuity"
+    ],
+    [
+     "c18",
+     "18 Derivatives"
+    ],
+    [
+     "c19",
+     "19 Integrals"
+    ]
+   ],
+   "items": [
+    {
+     "ch": "c1",
+     "title": "Venn: union",
+     "formula": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+     "src": "card",
+     "ref": "A-Level Math 1",
+     "id": "01-1"
+    },
+    {
+     "ch": "c1",
+     "title": "Union of three sets",
+     "formula": "n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)",
+     "src": "sum",
+     "ref": "เซต"
+    },
+    {
+     "ch": "c1",
+     "title": "ผลต่าง",
+     "formula": "A − B = A ∩ B′",
+     "src": "sum",
+     "ref": "เซต"
+    },
+    {
+     "ch": "c1",
+     "title": "De Morgan's laws",
+     "formula": "(A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′",
+     "src": "sum",
+     "ref": "เซต"
+    },
+    {
+     "ch": "c1",
+     "title": "Number of subsets",
+     "formula": "n(P(A)) = 2ⁿ เมื่อ A มี n สมาชิก",
+     "src": "sum",
+     "ref": "เซต"
+    },
+    {
+     "ch": "c3",
+     "title": "Quadratic formula",
+     "formula": "x = (−b ± √(b² − 4ac)) ÷ 2a",
+     "src": "sum",
+     "ref": "จำนวนจริงและพหุนาม"
+    },
+    {
+     "ch": "c3",
+     "title": "Sum of roots",
+     "formula": "Sum = −b ÷ a",
+     "src": "sum",
+     "ref": "จำนวนจริงและพหุนาม"
+    },
+    {
+     "ch": "c3",
+     "title": "Product of roots",
+     "formula": "Product = c ÷ a",
+     "src": "sum",
+     "ref": "จำนวนจริงและพหุนาม"
+    },
+    {
+     "ch": "c4",
+     "title": "Composite",
+     "formula": "(f ∘ g)(x) = f(g(x)) → ทำ g ก่อน",
+     "src": "sum",
+     "ref": "ฟังก์ชัน"
+    },
+    {
+     "ch": "c4",
+     "title": "Vertex",
+     "formula": "x = −b ÷ 2a",
+     "src": "sum",
+     "ref": "ฟังก์ชัน"
+    },
+    {
+     "ch": "c4",
+     "title": "Break-even point",
+     "formula": "Q = Fixed cost ÷ (Price − Variable cost per unit)",
+     "src": "sum",
+     "ref": "ฟังก์ชัน"
+    },
+    {
+     "ch": "c4",
+     "title": "Tip",
+     "formula": "f⁻¹(a) = b แปลว่า f(b) = a ไม่ต้องหาสูตร inverse ก็ได้",
+     "src": "sum",
+     "ref": "ฟังก์ชัน"
+    },
+    {
+     "ch": "c5",
+     "title": "นิยาม",
+     "formula": "log_b x = y ก็ต่อเมื่อ bʸ = x (b > 0, b ≠ 1, x > 0)",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c5",
+     "title": "Log of a product",
+     "formula": "log(ab) = log a + log b",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c5",
+     "title": "Log of a quotient",
+     "formula": "log(a/b) = log a − log b",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c5",
+     "title": "Log of a power",
+     "formula": "log(aⁿ) = n × log a",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c5",
+     "title": "Change of base",
+     "formula": "log_a b = log b ÷ log a",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c5",
+     "title": "Tip",
+     "formula": "เจอ a²ˣ กับ aˣ ให้ตั้ง A = aˣ แล้วแก้เป็นสมการกำลังสอง",
+     "src": "sum",
+     "ref": "Exponential และ Logarithm"
+    },
+    {
+     "ch": "c6",
+     "title": "มุมสองเท่า",
+     "formula": "sin 2θ = 2 sin θ cos θ\ncos 2θ = cos²θ − sin²θ = 1 − 2 sin²θ = 2 cos²θ − 1",
+     "src": "card",
+     "ref": "A-Level Math 1",
+     "id": "06-4"
+    },
+    {
+     "ch": "c6",
+     "title": "ผลบวกมุม",
+     "formula": "sin(A ± B) = sin A cos B ± cos A sin B\ncos(A ± B) = cos A cos B ∓ sin A sin B",
+     "src": "card",
+     "ref": "A-Level Math 1",
+     "id": "06-5"
+    },
+    {
+     "ch": "c6",
+     "title": "Pythagorean identity",
+     "formula": "sin²θ + cos²θ = 1",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c6",
+     "title": "Double angle for cosine",
+     "formula": "cos 2θ = 1 − 2 sin²θ",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c6",
+     "title": "Sine of a sum",
+     "formula": "sin(A + B) = sin A cos B + cos A sin B",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c6",
+     "title": "Law of sines",
+     "formula": "a ÷ sin A = b ÷ sin B",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c6",
+     "title": "Law of cosines",
+     "formula": "a² = b² + c² − 2bc cos A",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c6",
+     "title": "Triangle area",
+     "formula": "Area = 1/2 × ab × sin C",
+     "src": "sum",
+     "ref": "ตรีโกณมิติ"
+    },
+    {
+     "ch": "c7",
+     "title": "กำลังของ i",
+     "formula": "ดูเศษของ n ÷ 4: 1 → i · 2 → −1 · 3 → −i · 0 → 1",
+     "src": "sum",
+     "ref": "จำนวนเชิงซ้อน"
+    },
+    {
+     "ch": "c7",
+     "title": "Modulus",
+     "formula": "|z| = √(a² + b²)",
+     "src": "sum",
+     "ref": "จำนวนเชิงซ้อน"
+    },
+    {
+     "ch": "c7",
+     "title": "สมบัติ",
+     "formula": "|zw| = |z||w| · |zⁿ| = |z|ⁿ · z z̄ = |z|²",
+     "src": "sum",
+     "ref": "จำนวนเชิงซ้อน"
+    },
+    {
+     "ch": "c7",
+     "title": "Polar form",
+     "formula": "z = r(cos θ + i sin θ)",
+     "src": "sum",
+     "ref": "จำนวนเชิงซ้อน"
+    },
+    {
+     "ch": "c7",
+     "title": "De Moivre’s theorem",
+     "formula": "zⁿ = rⁿ(cos nθ + i sin nθ)",
+     "src": "sum",
+     "ref": "จำนวนเชิงซ้อน"
+    },
+    {
+     "ch": "c8",
+     "title": "Matrix product",
+     "formula": "(m×n)(n×p) → m×p · แถวคูณคอลัมน์",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c8",
+     "title": "Determinant 2×2",
+     "formula": "det A = a × d − b × c",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c8",
+     "title": "Cramer’s rule",
+     "formula": "x = Dₓ ÷ D",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c8",
+     "title": "Matrix equation",
+     "formula": "AX = B → X = A⁻¹B",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c9",
+     "title": "Σ ที่ใช้บ่อย",
+     "formula": "Σk = n(n + 1) ÷ 2\nΣk² = n(n + 1)(2n + 1) ÷ 6\nΣk³ = [n(n + 1) ÷ 2]²",
+     "src": "card",
+     "ref": "A-Level Math 1",
+     "id": "09-6"
+    },
+    {
+     "ch": "c9",
+     "title": "Arithmetic nth term",
+     "formula": "aₙ = a₁ + (n − 1) × d",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c9",
+     "title": "Arithmetic sum",
+     "formula": "Sₙ = n × (a₁ + aₙ) ÷ 2",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c9",
+     "title": "Geometric nth term",
+     "formula": "aₙ = a₁ × rⁿ⁻¹",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c9",
+     "title": "Geometric sum",
+     "formula": "Sₙ = a₁ × (rⁿ − 1) ÷ (r − 1)",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c9",
+     "title": "Infinite geometric sum",
+     "formula": "S = a₁ ÷ (1 − r) เมื่อ |r| < 1",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c9",
+     "title": "Sum of integers",
+     "formula": "Σk = n × (n + 1) ÷ 2",
+     "src": "sum",
+     "ref": "Sigma และ Telescoping"
+    },
+    {
+     "ch": "c9",
+     "title": "Sum of squares",
+     "formula": "Σk² = n × (n + 1) × (2n + 1) ÷ 6",
+     "src": "sum",
+     "ref": "Sigma และ Telescoping"
+    },
+    {
+     "ch": "c9",
+     "title": "Telescoping",
+     "formula": "1 ÷ [k(k + 1)] = 1/k − 1/(k + 1)",
+     "src": "sum",
+     "ref": "Sigma และ Telescoping"
+    },
+    {
+     "ch": "c9",
+     "title": "Tip",
+     "formula": "aₙ = Sₙ − Sₙ₋₁ เมื่อ n ≥ 2",
+     "src": "sum",
+     "ref": "Sigma และ Telescoping"
+    },
+    {
+     "ch": "c10",
+     "title": "Simple interest amount",
+     "formula": "I = P × r × t",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c10",
+     "title": "Compound amount",
+     "formula": "A = P × (1 + r/m)^(m × t)",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c10",
+     "title": "Present value of a single sum",
+     "formula": "PV = A ÷ (1 + i)ⁿ",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c10",
+     "title": "Effective rate",
+     "formula": "EAR = (1 + r/m)^m − 1",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c10",
+     "title": "Continuous compounding",
+     "formula": "A = P × e^(r × t)",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c10",
+     "title": "Future value of an annuity",
+     "formula": "FV = R × ((1 + i)ⁿ − 1) ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Present value of an annuity",
+     "formula": "PV = R × (1 − (1 + i)⁻ⁿ) ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Annuity due",
+     "formula": "Annuity due = Ordinary annuity × (1 + i)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Loan payment",
+     "formula": "R = PV × i ÷ (1 − (1 + i)⁻ⁿ)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Sinking fund payment",
+     "formula": "R = FV × i ÷ ((1 + i)ⁿ − 1)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Perpetuity",
+     "formula": "PV = R ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c11",
+     "title": "สมการวงกลม",
+     "formula": "(x − h)² + (y − k)² = r²\nศูนย์กลาง (h, k) รัศมี r",
+     "src": "card",
+     "ref": "A-Level Math 1",
+     "id": "11-4"
+    },
+    {
+     "ch": "c11",
+     "title": "Distance between two points",
+     "formula": "d = √((x₂ − x₁)² + (y₂ − y₁)²)",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Slope of a line",
+     "formula": "m = (y₂ − y₁) ÷ (x₂ − x₁)",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Point-slope form",
+     "formula": "y − y₁ = m(x − x₁)",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Distance from a point to a line",
+     "formula": "d = |Ax₁ + By₁ + C| ÷ √(A² + B²)",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Parabola",
+     "formula": "(x − h)² = 4c(y − k) · โฟกัส (h, k + c)",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Ellipse",
+     "formula": "x²/a² + y²/b² = 1 · c² = a² − b²",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c11",
+     "title": "Hyperbola",
+     "formula": "x²/a² − y²/b² = 1 · c² = a² + b²",
+     "src": "sum",
+     "ref": "เรขาคณิตวิเคราะห์และภาคตัดกรวย"
+    },
+    {
+     "ch": "c12",
+     "title": "Magnitude",
+     "formula": "|u| = √(u₁² + u₂² + u₃²)",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c12",
+     "title": "Dot product",
+     "formula": "u · v = u₁v₁ + u₂v₂ + u₃v₃",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c12",
+     "title": "Angle between vectors",
+     "formula": "cos θ = (u · v) ÷ (|u| × |v|)",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c12",
+     "title": "Parallelogram area",
+     "formula": "Area = |u × v|",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c12",
+     "title": "Parallelepiped volume",
+     "formula": "Volume = |u · (v × w)|",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c12",
+     "title": "ตั้งฉาก / ขนาน",
+     "formula": "u · v = 0 / u = kv",
+     "src": "sum",
+     "ref": "เวกเตอร์ในสามมิติ"
+    },
+    {
+     "ch": "c13",
+     "title": "Permutation",
+     "formula": "P(n, r) = n! ÷ (n − r)!",
+     "src": "sum",
+     "ref": "หลักการนับ"
+    },
+    {
+     "ch": "c13",
+     "title": "Combination",
+     "formula": "C(n, r) = n! ÷ (r! × (n − r)!)",
+     "src": "sum",
+     "ref": "หลักการนับ"
+    },
+    {
+     "ch": "c13",
+     "title": "Repeated items",
+     "formula": "Arrangements = n! ÷ (n₁! × n₂! × …)",
+     "src": "sum",
+     "ref": "หลักการนับ"
+    },
+    {
+     "ch": "c13",
+     "title": "Circular arrangement",
+     "formula": "Arrangements = (n − 1)!",
+     "src": "sum",
+     "ref": "หลักการนับ"
+    },
+    {
+     "ch": "c13",
+     "title": "Binomial term",
+     "formula": "T = C(n, r) × aⁿ⁻ʳ × bʳ",
+     "src": "sum",
+     "ref": "หลักการนับ"
+    },
+    {
+     "ch": "c14",
+     "title": "Probability of an event",
+     "formula": "P(E) = n(E) ÷ n(S)",
+     "src": "sum",
+     "ref": "ความน่าจะเป็น"
+    },
+    {
+     "ch": "c14",
+     "title": "Union of events",
+     "formula": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+     "src": "sum",
+     "ref": "ความน่าจะเป็น"
+    },
+    {
+     "ch": "c14",
+     "title": "Complement",
+     "formula": "P(E) = 1 − P(E′)",
+     "src": "sum",
+     "ref": "ความน่าจะเป็น"
+    },
+    {
+     "ch": "c14",
+     "title": "Mutually exclusive",
+     "formula": "P(A ∩ B) = 0",
+     "src": "sum",
+     "ref": "ความน่าจะเป็น"
+    },
+    {
+     "ch": "c14",
+     "title": "Difference",
+     "formula": "P(A − B) = P(A) − P(A ∩ B)",
+     "src": "sum",
+     "ref": "ความน่าจะเป็น"
+    },
+    {
+     "ch": "c15",
+     "title": "Mean",
+     "formula": "Mean = Σx ÷ N",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Weighted mean",
+     "formula": "Weighted mean = Σwx ÷ Σw",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Percentile position",
+     "formula": "Position = i × (N + 1) ÷ 100",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Population variance",
+     "formula": "σ² = Σ(x − μ)² ÷ N",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Sample variance",
+     "formula": "s² = Σ(x − x̄)² ÷ (n − 1)",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Interquartile range",
+     "formula": "IQR = Q₃ − Q₁",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c15",
+     "title": "Coefficient of variation",
+     "formula": "CV = SD ÷ Mean",
+     "src": "sum",
+     "ref": "สถิติ"
+    },
+    {
+     "ch": "c16",
+     "title": "Expected value",
+     "formula": "E(X) = Σ x × P(X = x)",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Variance of X",
+     "formula": "Var(X) = Σ x² × P(X = x) − μ²",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Binomial probability",
+     "formula": "P(X = x) = C(n, x) × pˣ × (1 − p)ⁿ⁻ˣ",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Binomial mean",
+     "formula": "μ = n × p",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Binomial variance",
+     "formula": "σ² = n × p × (1 − p)",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Standard score",
+     "formula": "z = (x − μ) ÷ σ",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c16",
+     "title": "Tip",
+     "formula": "Normal: P(Z > a) = 1 − P(Z < a) และ P(Z < −a) = P(Z > a)",
+     "src": "sum",
+     "ref": "ตัวแปรสุ่มและการแจกแจง"
+    },
+    {
+     "ch": "c17",
+     "title": "Continuous at a",
+     "formula": "lim f(x) = f(a)",
+     "src": "sum",
+     "ref": "ลิมิตและความต่อเนื่อง"
+    },
+    {
+     "ch": "c18",
+     "title": "Power",
+     "formula": "d/dx xⁿ = n × xⁿ⁻¹",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Product",
+     "formula": "(uv)′ = u′v + uv′",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Quotient",
+     "formula": "(u/v)′ = (u′v − uv′) ÷ v²",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Chain",
+     "formula": "f(g(x))′ = f′(g(x)) × g′(x)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Exponential derivative",
+     "formula": "(e^(kx))′ = k × e^(kx)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Log derivative",
+     "formula": "(ln u)′ = u′ ÷ u",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Marginal",
+     "formula": "MC = C′(x) · MR = R′(x) · MP = P′(x)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c18",
+     "title": "Maximum profit",
+     "formula": "MR = MC",
+     "src": "sum",
+     "ref": "ค่าสูงสุดและต่ำสุด"
+    },
+    {
+     "ch": "c19",
+     "title": "Power rule for integrals",
+     "formula": "∫xⁿ dx = xⁿ⁺¹ ÷ (n + 1) + C (n ≠ −1)",
+     "src": "sum",
+     "ref": "อินทิกรัล"
+    },
+    {
+     "ch": "c19",
+     "title": "Definite integral",
+     "formula": "∫ₐᵇ f(x) dx = F(b) − F(a)",
+     "src": "sum",
+     "ref": "อินทิกรัล"
+    },
+    {
+     "ch": "c19",
+     "title": "การเคลื่อนที่",
+     "formula": "s = ∫v dt · v = ∫a dt",
+     "src": "sum",
+     "ref": "อินทิกรัล"
+    }
+   ]
   }
  }
 }

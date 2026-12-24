@@ -7,7 +7,7 @@
  * Requires a new SQLite-backed Durable Object namespace and a NEW independent
  * secret. Merely committing this file must NEVER activate or deploy it.
  */
-const SUBJECTS=['acc','eco','math','eng','zh','today','home','extra','scratch'];
+const SUBJECTS=['acc','eco','math','eng','zh','iacc','bmath','today','home','extra','scratch'];
 const SUBJECT_SET=new Set(SUBJECTS);
 const MAX_BYTES=350_000;
 // 'home' carries the Today cover, icon and card images (data URLs), so it gets more room.

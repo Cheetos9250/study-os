@@ -5,7 +5,7 @@
  else root.StudyCourseStorage=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(root){
  'use strict';
- const courses=Object.freeze({acc:'acc-flashcards-v1',eco:'econ-flashcards-v1',math:'math-flashcards-v1',eng:'eng-vocab-v1',zh:'zh-vocab-v1'});
+ const courses=Object.freeze({acc:'acc-flashcards-v1',eco:'econ-flashcards-v1',math:'math-flashcards-v1',eng:'eng-vocab-v1',zh:'zh-vocab-v1',iacc:'iacc-flashcards-v1',bmath:'bmath-flashcards-v1'});
  function courseKeys(course,mark){
   if(!Object.prototype.hasOwnProperty.call(courses,course)||courses[course]!==mark)throw Error('Unknown course storage configuration');
   return ['study-'+course,mark+'-srs',mark+'-typ'];

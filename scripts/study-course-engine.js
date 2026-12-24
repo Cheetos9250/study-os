@@ -684,6 +684,7 @@ window.__xs=(()=>{
           try{localStorage.removeItem(progressKeyName);}catch(e){}
           busy=false;paint();return;
         }
+        if(r.status===404&&(D.key==='iacc'||D.key==='bmath')){ dirtyFlag=false;say('Saved on this device · not in cloud sync yet',true);busy=false;paint();return; } /* the Worker does not have these courses until its next deploy */
         if(!r.ok)throw Error('GET HTTP '+r.status);
         const etag=(r.headers?.get?.('X-Sync-Revision')??r.headers?.get?.('ETag'))||'';
         const revision=/^"[0-9]+"$/.test(etag)?etag:'';

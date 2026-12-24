@@ -13,7 +13,9 @@ const T=require('./study-today.js');
 const COURSES=[
  {key:'acc',subj:'Accounting',data:'data/courses/acc.js',extra:'data/courses/acc-extra.js',mcq:{file:'scripts/acc-textbook-mcq.js',list:'ACC_TB_MCQ'},englishOnly:true},
  {key:'eco',subj:'Economics',data:'data/courses/eco.js',mcq:{file:['scripts/eco-practice-mcq.js','scripts/eco-exam-mcq.js'],list:'ECO_PRACTICE_MCQ',cat:['f','Macro · Fiscal Policy']}},
- {key:'math',subj:'Math for Life',data:'data/courses/math.js',mcq:{file:'scripts/math-practice-mcq.js',list:'MATH_PRACTICE_MCQ'}}
+ {key:'math',subj:'Math for Life',data:'data/courses/math.js',mcq:{file:'scripts/math-practice-mcq.js',list:'MATH_PRACTICE_MCQ'}},
+ {key:'iacc',subj:'Intermediate Accounting 1',data:'data/courses/iacc.js'},
+ {key:'bmath',subj:'Foundation Mathematics for Business',data:'data/courses/bmath.js'}
 ];
 function courseData(file){const m=/^const D = (\{.*\});\s*$/m.exec(read(file));if(!m)throw Error('no D in '+file);return JSON.parse(m[1]);}
 function runScript(file){const ctx={window:{}};ctx.globalThis=ctx.window;[].concat(file).forEach(f=>vm.runInNewContext(read(f),ctx,{filename:f,timeout:5000}));return ctx.window;}

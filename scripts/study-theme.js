@@ -47,7 +47,7 @@
   if(/\/language-os\//.test(path)||/^(desk|signin)\.html$/.test(file)||/[?&]sheet=1\b/.test(q))return c;
   c.push('sn-on');
   var cram=/[?&]cram=1\b/.test(q),prac=/[?&]tab=prac\b/.test(q),sum=/[?&]tab=sum\b/.test(q),panel=PANEL.test(file);
-  if(/^(acc|eco|math|eng|zh)\.html$/.test(file)){
+  if(/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/.test(file)){
    if(sum||(!prac&&!cram)){c.push('cardpage');panel=true;}
    else if(prac&&!cram&&!/^(eng|zh)/.test(file)){c.push('runner');panel=true;}
   }

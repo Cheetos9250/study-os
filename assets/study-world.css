@@ -135,7 +135,7 @@ h2 .sec-link,h2 small,h2 a{order:2}
 .badge{font:700 12px var(--ui);background:var(--hi);color:var(--hi-t);border:1.5px solid var(--ink);border-radius:4px}
 
 /* ---------- course tones ---------- */
-.t-acc{--team:var(--t-acc)}.t-eco{--team:var(--t-eco)}.t-math{--team:var(--t-math)}.t-eng,.t-voc{--team:var(--t-eng)}.t-zh{--team:var(--t-zh)}
+.t-acc,.t-iacc{--team:var(--t-acc)}.t-eco{--team:var(--t-eco)}.t-math,.t-bmath{--team:var(--t-math)}.t-eng,.t-voc{--team:var(--t-eng)}.t-zh{--team:var(--t-zh)}
 .tag{display:inline-block;font:900 11px/1.6 var(--ui);padding:0 8px;border-radius:4px;border:2px solid var(--ink);background:var(--team,var(--blue-soft));color:#111;margin-right:8px;vertical-align:1px}
 .jersey{flex:none;display:inline-grid;place-items:center;min-width:46px;height:38px;padding:0 8px;border-radius:4px;border:2.5px solid var(--ink);background:var(--team,var(--acc-soft));color:#111;font:700 14px/1 var(--num)}
 .jersey.sm{min-width:42px;height:30px;font-size:12px;padding:0 7px}

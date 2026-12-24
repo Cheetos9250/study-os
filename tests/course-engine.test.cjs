@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..'),R=p=>fs.readFileSync(path.join(ROOT,p),'utf8');
 const T=require('../scripts/study-today.js');
-const PAGES=['acc','eco','math','eng','zh'];
+const PAGES=['acc','eco','math','iacc','bmath','eng','zh'];
 test('each course page loads its data file, then the shared engine; no course data or engine left inline',()=>{
   for(const c of PAGES){const h=R('subjects/'+c+'.html');
     assert.ok(h.length<40000,c+'.html stays small ('+h.length+')');

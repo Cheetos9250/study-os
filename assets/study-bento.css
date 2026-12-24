@@ -572,7 +572,7 @@ body:has(#examsH) #classes .cls{display:flex!important;align-items:center;gap:12
 body:has(#examsH) #classes{display:block!important}
 body:has(#examsH) #classes .cls b{order:3;margin-left:auto;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 body:has(#examsH) #classes .cls .jersey{order:0;border:0!important;border-radius:4px!important;padding:3px 6px!important;font-size:11px!important;font-weight:600;color:color-mix(in srgb,var(--sc,var(--text)) 60%,var(--text))!important;background:color-mix(in srgb,var(--sc,#888) 16%,transparent)!important;box-shadow:none!important}
-body:has(#examsH) .t-acc{--sc:#3f9b7c}body:has(#examsH) .t-eco{--sc:#b9801c}body:has(#examsH) .t-math{--sc:#3f7fc0}body:has(#examsH) .t-eng{--sc:#8b6fc0}body:has(#examsH) .t-zh{--sc:#c2566b}
+body:has(#examsH) .t-acc{--sc:#3f9b7c}body:has(#examsH) .t-eco{--sc:#b9801c}body:has(#examsH) .t-math{--sc:#3f7fc0}body:has(#examsH) .t-iacc{--sc:#0f9488}body:has(#examsH) .t-bmath{--sc:#6366f1}body:has(#examsH) .t-eng{--sc:#8b6fc0}body:has(#examsH) .t-zh{--sc:#c2566b}
 body:has(#examsH) section.box[aria-label=Tasks]{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;position:relative}
 body:has(#examsH) #taskForm{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:0!important}
 body:has(#examsH) #taskForm #tTitle{flex:1 1 180px;min-width:0;border-color:transparent!important;background:transparent!important}
@@ -602,7 +602,7 @@ html.pro body:has(#examsH){padding-top:0!important}html.pro body:has(#examsH) > 
 html.pro body:has(#examsH) .pro-side > .pro-find{order:-4}html.pro body:has(#examsH) .pro-side > :is(#bt-goal,#bt-due,#bt-streak,#bt-today){order:-3}html.pro body:has(#examsH) .pro-side > :is(#examsH,#exams){order:-2}
 
 /* ---- Main pages as flat rows, like the approved mock (owner, 18 Dec 2026) ---- */
-body .t-acc{--sc:#3f9b7c}body .t-eco{--sc:#b9801c}body .t-math{--sc:#3f7fc0}body .t-eng{--sc:#8b6fc0}body .t-zh{--sc:#c2566b}
+body .t-acc{--sc:#3f9b7c}body .t-eco{--sc:#b9801c}body .t-math{--sc:#3f7fc0}body .t-iacc{--sc:#0f9488}body .t-bmath{--sc:#6366f1}body .t-eng{--sc:#8b6fc0}body .t-zh{--sc:#c2566b}
 body section.lead-panel:not([hidden]):not(#_){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:6px 0 16px!important;margin:0 0 14px!important;min-height:0!important}
 body section.lead-panel .bub:not(#_){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
 body section.lead-panel .bub b{font-size:15px!important;font-weight:600!important;line-height:1.35!important}
@@ -898,7 +898,7 @@ body #ttDet > summary .s-closed{display:inline}body #ttDet > summary .s-open{dis
 body #ttDet[open] > summary .s-closed{display:none}body #ttDet[open] > summary .s-open{display:inline}
 body #ttDet.show-sum:not([open]) > summary{display:flex}
 
-.wk-ev.t-acc{border-left-color:#34d399!important}.wk-ev.t-eco{border-left-color:#fbbf24!important}.wk-ev.t-math{border-left-color:#60a5fa!important}.wk-ev.t-eng{border-left-color:#a78bfa!important}.wk-ev.t-zh{border-left-color:#f472b6!important}
+.wk-ev.t-acc{border-left-color:#34d399!important}.wk-ev.t-eco{border-left-color:#fbbf24!important}.wk-ev.t-math{border-left-color:#60a5fa!important}.wk-ev.t-iacc{border-left-color:#2dd4bf!important}.wk-ev.t-bmath{border-left-color:#818cf8!important}.wk-ev.t-eng{border-left-color:#a78bfa!important}.wk-ev.t-zh{border-left-color:#f472b6!important}
 
 /* Grades (18 Dec 2026): side panel with the term summary, flat badge column, progress bar, course tags */
 html.pro-grades body:has(#gpa) .page > .btns,html.pro-grades body:has(#gpa) main .btns{right:334px}
@@ -1141,9 +1141,9 @@ body:has(#gpa):not(:has(#courses details)) #gpa{display:none!important}
 /* practice: one button per drill row, as on the wide side panel */
 body:has(#pf) .pc.strip[data-sub] .acts a:not(.main){display:none!important}}
 /* light mode: readable subject badges and calendar lines */
-:root[data-theme="light"] body .t-acc:not(#_){--sc:#047857}:root[data-theme="light"] body .t-eco:not(#_){--sc:#92400e}:root[data-theme="light"] body .t-math:not(#_){--sc:#1d4ed8}:root[data-theme="light"] body .t-eng:not(#_){--sc:#6d28d9}:root[data-theme="light"] body .t-zh:not(#_){--sc:#be185d}
+:root[data-theme="light"] body .t-acc:not(#_){--sc:#047857}:root[data-theme="light"] body .t-eco:not(#_){--sc:#92400e}:root[data-theme="light"] body .t-math:not(#_){--sc:#1d4ed8}:root[data-theme="light"] body .t-iacc:not(#_){--sc:#0f766e}:root[data-theme="light"] body .t-bmath:not(#_){--sc:#4338ca}:root[data-theme="light"] body .t-eng:not(#_){--sc:#6d28d9}:root[data-theme="light"] body .t-zh:not(#_){--sc:#be185d}
 :root[data-theme="light"] .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}
-@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) body .t-acc:not(#_){--sc:#047857}:root:not([data-theme="dark"]) body .t-eco:not(#_){--sc:#92400e}:root:not([data-theme="dark"]) body .t-math:not(#_){--sc:#1d4ed8}:root:not([data-theme="dark"]) body .t-eng:not(#_){--sc:#6d28d9}:root:not([data-theme="dark"]) body .t-zh:not(#_){--sc:#be185d}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) body .t-acc:not(#_){--sc:#047857}:root:not([data-theme="dark"]) body .t-eco:not(#_){--sc:#92400e}:root:not([data-theme="dark"]) body .t-math:not(#_){--sc:#1d4ed8}:root:not([data-theme="dark"]) body .t-iacc:not(#_){--sc:#0f766e}:root:not([data-theme="dark"]) body .t-bmath:not(#_){--sc:#4338ca}:root:not([data-theme="dark"]) body .t-eng:not(#_){--sc:#6d28d9}:root:not([data-theme="dark"]) body .t-zh:not(#_){--sc:#be185d}
 :root:not([data-theme="dark"]) .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}}
 
 /* UX review (24 Dec 2026): readable badges, name bigger than its note, question numbers in pages of 30, finger-size targets on touch screens */
@@ -1210,3 +1210,8 @@ html.pro.cardpage:not(.sn-ready) :is(#srsCounts,#tab-cards > .controls,#cats,#su
 html.pro.runner:not(.sn-ready) body #tab-prac #qBody{display:block!important}
 html.pro.runner:not(.sn-ready) body #qBody > :is(.score,.cells,#qscr){display:none!important}
 body:not(#_):not(#_) #tab-cards .controls .chip[hidden],body:not(#_):not(#_) .pro-side .controls .chip[hidden]{display:none!important}
+/* long course names (24 Dec 2026): chapter names that wrap stay left; the runner title stops before the timer on phones */
+html.cardpage body .pro-side :is(#cats,#sumCats) .chip:not(#_){text-align:left}
+#courses .pc[data-s=iacc]{--sc:#2dd4bf}#courses .pc[data-s=bmath]{--sc:#818cf8}
+@media(max-width:899.98px){html.runner main.wrap > header:not(#_){padding-right:158px!important;flex-wrap:nowrap!important}html.runner main.wrap > header:not(#_) h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}html.runner main.wrap > header:not(#_) .course-crumb{flex:none}}
+@media(min-width:900px){body:not(#_) .page #courses .pc .nm{flex:1 1 0!important}}
