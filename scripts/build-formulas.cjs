@@ -9,6 +9,19 @@ const ASK = /สูตร|formula|equation|สมการ|คำนวณ|calcu
 const BAD_HEAD = /ตัวอย่าง|สหรัฐฯ|Exhibit|เปรียบเทียบ|Keynesian|Service vs|Special Journals|Petty Cash|Bank Reconciliation|Inventory Systems|Valuing|Disposing/i;
 const BAD_LABEL = /ตัวอย่าง|^\d{4}$|^ปีฐาน|Exhibit|^คำนวณ$|^อ่านผล|^Note$|Golden|Replenish|Making Payments|Types of Transactions|COGS Recording|Subsidiary|Full employment|^สาเหตุ|^รูปทรง|^ราคา|^แก้ถดถอย|^AD เพิ่ม|Growth vs|^Exhibit|CPI vs/i;
 const BAD_FORMULA = /^(ค่ารักษา|Demand-pull|Spending multiplier = 4|รายจ่ายของครัวเรือน|รายได้ของครัวเรือน|Straight-line = \(Cost)/; /* worked examples / descriptions that only contain '=', and a tip that repeats the depreciation formula */
+/* one entry per title (owner, 24 Dec 2026): these were listed 2-4 times, so one entry carries the lines below, each taken from
+   the repeats. The Try it calculator reads the first line. A new repeated title fails tests/formulas.test.cjs until it is added here. */
+const MERGE = {
+  'CPI': ['CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100', 'ตะกร้าปีนี้ ÷ ตะกร้าปีฐาน × 100 (ปีฐาน CPI = 100 เสมอ)'],
+  'Real income': ['Real income = Nominal income ÷ CPI (as decimal, or CPI/100)', 'Nominal income ÷ CPI × 100'],
+  'Inflation rate': ['(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100'],
+  'Unemployment rate': ['Unemployment rate = (Unemployed ÷ Civilian labor force) × 100', '% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน'],
+  'Spending multiplier': ['Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS', 'k = 1 ÷ (1 − MPC) = 1 ÷ MPS', 'ΔGDP = ΔG × k'],
+  'Tax multiplier': ['Tax multiplier = −MPC ÷ (1 − MPC)', 'เครื่องหมายลบ: ขึ้นภาษี → GDP ลด', 'Tax multiplier = 1 − Spending multiplier', '(MPC 0.75 → spending multiplier 4 → tax multiplier −3)'],
+  'Simple interest': ['I = Prt (t เป็นปี)', 'A = P + I = P(1 + rt)'],
+  'Compound interest': ['A = P(1 + i)^N', 'i = r/n · N = nt (n: ปีละ 1, 2, 4, 12, 360)'],
+  'Percentile rank': ['Percentile rank = (จำนวนที่ต่ำกว่า / N) × 100', 'คะแนน 70 จาก 10 คน มี 6 คนต่ำกว่า → 60'],
+};
 const clean = s => String(s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 const TITLES = JSON.parse(fs.readFileSync(path.join(root, 'data/formula-titles.json'), 'utf8')).titles || {};
 const SLIDES = JSON.parse(fs.readFileSync(path.join(root, 'data/formulas-slides.json'), 'utf8'));
@@ -67,6 +80,14 @@ for (const [c, name] of COURSES) {
   list.length = 0; list.push(...kept);
   /* short English names (owner, 3 Dec 2026): data/formula-titles.json, keyed by the formula's first line */
   list.forEach(e => { const t = TITLES[String(e.formula).split('\n')[0]]; if (t) e.title = t; });
+  for (const t in MERGE) {
+    const same = list.filter(e => e.title === t);
+    if (same.length < 2) continue;
+    const text = same.map(e => e.formula).join('\n'), lost = MERGE[t].find(l => !text.includes(l));
+    if (lost || same.some(e => e.ch !== same[0].ch)) throw new Error('check MERGE for ' + t + ': ' + (lost || 'two chapters'));
+    same[0].formula = MERGE[t].join('\n');
+    same.slice(1).forEach(e => list.splice(list.indexOf(e), 1));
+  }
   out.courses[c] = { name, cats, items: list };
 }
 fs.writeFileSync(path.join(root, 'data/formulas.json'), JSON.stringify(out, null, 1) + '\n');

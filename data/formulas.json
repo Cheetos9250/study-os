@@ -527,7 +527,7 @@
     {
      "ch": "i",
      "title": "CPI",
-     "formula": "CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100",
+     "formula": "CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100\nตะกร้าปีนี้ ÷ ตะกร้าปีฐาน × 100 (ปีฐาน CPI = 100 เสมอ)",
      "src": "slide",
      "ref": "Inflation.pdf"
     },
@@ -541,17 +541,9 @@
     {
      "ch": "i",
      "title": "Real income",
-     "formula": "Real income = Nominal income ÷ CPI (as decimal, or CPI/100)",
+     "formula": "Real income = Nominal income ÷ CPI (as decimal, or CPI/100)\nNominal income ÷ CPI × 100",
      "src": "slide",
      "ref": "Inflation.pdf"
-    },
-    {
-     "ch": "i",
-     "title": "CPI",
-     "formula": "(ต้นทุนตะกร้า ณ ราคาปีปัจจุบัน ÷ ต้นทุนตะกร้าเดียวกัน ณ ราคาปีฐาน) × 100",
-     "src": "card",
-     "ref": "Inflation",
-     "id": "m3-5"
     },
     {
      "ch": "i",
@@ -560,34 +552,6 @@
      "src": "card",
      "ref": "Inflation",
      "id": "m3-8"
-    },
-    {
-     "ch": "i",
-     "title": "CPI",
-     "formula": "ตะกร้าปีนี้ ÷ ตะกร้าปีฐาน × 100 (ปีฐาน CPI = 100 เสมอ)",
-     "src": "sum",
-     "ref": "Inflation: นิยาม & สาเหตุ"
-    },
-    {
-     "ch": "i",
-     "title": "Inflation rate",
-     "formula": "(CPI ปี 2 − CPI ปี 1) ÷ CPI ปี 1 × 100",
-     "src": "sum",
-     "ref": "Inflation: นิยาม & สาเหตุ"
-    },
-    {
-     "ch": "i",
-     "title": "Real income",
-     "formula": "Nominal income ÷ CPI × 100",
-     "src": "sum",
-     "ref": "Inflation: นิยาม & สาเหตุ"
-    },
-    {
-     "ch": "i",
-     "title": "Real income",
-     "formula": "Nominal income ÷ (CPI / 100)",
-     "src": "sum",
-     "ref": "Purchasing power · Real income · ผลต่อความมั่งคั่ง"
     },
     {
      "ch": "b",
@@ -599,7 +563,7 @@
     {
      "ch": "b",
      "title": "Unemployment rate",
-     "formula": "Unemployment rate = (Unemployed ÷ Civilian labor force) × 100",
+     "formula": "Unemployment rate = (Unemployed ÷ Civilian labor force) × 100\n% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน",
      "src": "slide",
      "ref": "Business Cycle and Unemployment.pdf"
     },
@@ -612,33 +576,11 @@
     },
     {
      "ch": "b",
-     "title": "Unemployment rate",
-     "formula": "% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน\n= Unemployed ÷ Civilian labor force × 100",
-     "src": "card",
-     "ref": "Business Cycle",
-     "id": "m2-8"
-    },
-    {
-     "ch": "b",
      "title": "Civilian labor force",
      "formula": "Labor force = Employed + Unemployed (ว่างงานและกำลังหางาน)\nคนที่ไม่หางานไม่นับในกำลังแรงงาน",
      "src": "card",
      "ref": "Formula",
      "id": "fx-3"
-    },
-    {
-     "ch": "b",
-     "title": "Unemployment rate",
-     "formula": "Unemployed ÷ Labor force × 100",
-     "src": "sum",
-     "ref": "ตลาดแรงงาน & Full employment"
-    },
-    {
-     "ch": "b",
-     "title": "Unemployment rate",
-     "formula": "Unemployed ÷ Civilian labor force × 100",
-     "src": "sum",
-     "ref": "Labor force: ใครนับ ใครไม่นับ (BLS)"
     },
     {
      "ch": "d",
@@ -704,32 +646,16 @@
     {
      "ch": "f",
      "title": "Spending multiplier",
-     "formula": "Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS",
+     "formula": "Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS\nk = 1 ÷ (1 − MPC) = 1 ÷ MPS\nΔGDP = ΔG × k",
      "src": "slide",
      "ref": "Fiscal Policy.pdf"
     },
     {
      "ch": "f",
      "title": "Tax multiplier",
-     "formula": "Tax multiplier = 1 − Spending multiplier\n(MPC 0.75 → spending multiplier 4 → tax multiplier −3)",
+     "formula": "Tax multiplier = −MPC ÷ (1 − MPC)\nเครื่องหมายลบ: ขึ้นภาษี → GDP ลด\nTax multiplier = 1 − Spending multiplier\n(MPC 0.75 → spending multiplier 4 → tax multiplier −3)",
      "src": "slide",
      "ref": "Fiscal Policy.pdf"
-    },
-    {
-     "ch": "f",
-     "title": "Spending multiplier",
-     "formula": "k = 1 ÷ (1 − MPC) = 1 ÷ MPS\nΔGDP = ΔG × k",
-     "src": "card",
-     "ref": "Fiscal Policy",
-     "id": "m7-6"
-    },
-    {
-     "ch": "f",
-     "title": "Tax multiplier",
-     "formula": "Tax multiplier = −MPC ÷ (1 − MPC)\nเครื่องหมายลบ: ขึ้นภาษี → GDP ลด",
-     "src": "card",
-     "ref": "Fiscal Policy",
-     "id": "m7-8"
     },
     {
      "ch": "f",
@@ -741,24 +667,10 @@
     },
     {
      "ch": "f",
-     "title": "Spending multiplier",
-     "formula": "1 ÷ (1 − MPC)",
-     "src": "sum",
-     "ref": "Fiscal Policy"
-    },
-    {
-     "ch": "f",
      "title": "Balanced budget",
      "formula": "multiplier = 1",
      "src": "sum",
      "ref": "Fiscal Policy"
-    },
-    {
-     "ch": "f",
-     "title": "Tax multiplier",
-     "formula": "−MPC ÷ (1 − MPC) ขนาดน้อยกว่า spending multiplier อยู่ 1 เสมอ",
-     "src": "sum",
-     "ref": "Fiscal policy: เครื่องมือ, multiplier, supply-side"
     },
     {
      "ch": "n",
@@ -1055,7 +967,7 @@
     {
      "ch": "c5",
      "title": "Simple interest",
-     "formula": "I = Prt\nA = P + I = P(1 + rt)",
+     "formula": "I = Prt (t เป็นปี)\nA = P + I = P(1 + rt)",
      "src": "card",
      "ref": "Ch.5",
      "id": "05-13"
@@ -1121,13 +1033,6 @@
     },
     {
      "ch": "c5",
-     "title": "Simple interest",
-     "formula": "I = Prt (t เป็นปี)",
-     "src": "sum",
-     "ref": "4. Simple interest (ดอกเบี้ยเชิงเดียว)"
-    },
-    {
-     "ch": "c5",
      "title": "Future value (simple)",
      "formula": "A = P + I = P(1 + rt)",
      "src": "sum",
@@ -1146,13 +1051,6 @@
      "formula": "I = ยอดเฉลี่ย × r × (วันในรอบ/365)",
      "src": "sum",
      "ref": "5. Buying on credit"
-    },
-    {
-     "ch": "c5",
-     "title": "Compound interest",
-     "formula": "A = P(1 + i)ᴺ i = r/n · N = nt",
-     "src": "sum",
-     "ref": "6. Compound interest (ทบต้น) & inflation"
     },
     {
      "ch": "c5",
@@ -1201,7 +1099,7 @@
     {
      "ch": "c7",
      "title": "Percentile rank",
-     "formula": "(จำนวนที่ต่ำกว่า ÷ N) × 100\nคะแนน 70 จาก 10 คน มี 6 คนต่ำกว่า → 60",
+     "formula": "Percentile rank = (จำนวนที่ต่ำกว่า / N) × 100\nคะแนน 70 จาก 10 คน มี 6 คนต่ำกว่า → 60",
      "src": "card",
      "ref": "Ch.7",
      "id": "07-20"
@@ -1255,13 +1153,6 @@
      "ch": "c7",
      "title": "Quartiles",
      "formula": "ตำแหน่ง Qr = r(N + 1)/4 (r = 1, 2, 3)",
-     "src": "sum",
-     "ref": "Measures of position: quartiles & percentiles"
-    },
-    {
-     "ch": "c7",
-     "title": "Percentile rank",
-     "formula": "Percentile rank = (จำนวนที่ต่ำกว่า / N) × 100",
      "src": "sum",
      "ref": "Measures of position: quartiles & percentiles"
     },

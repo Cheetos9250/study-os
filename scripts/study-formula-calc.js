@@ -11,14 +11,15 @@ function parse(line){
  function flush(){var t=buf.trim();buf='';if(!t)return true;
   if(prev==='val')return false;/* two operands in a row, e.g. "Time (note)" */
   toks.push(/^\d+([.,]\d+)?%?$/.test(t)?{n:parseFloat(t.replace(',','.'))/(/%$/.test(t)?100:1)}:{v:t});prev='val';return true;}
+ /* a hyphen inside a word ("current-year prices") belongs to the name; a minus has a space beside it */
  for(var k=0;k<rhs.length;k++){var c=rhs[k];
   if(c==='('){if(!flush())return null;if(prev==='val')return null;toks.push('(');prev='op';}
   else if(c===')'){if(!flush())return null;toks.push(')');prev='val';}
-  else if(c in OPS&&OPS[c]&&!(c==='-'&&/\S/.test(buf)&&/^\S+$/.test(buf.trim())&&rhs[k+1]!==' '&&rhs[k-1]!==' ')){if(!flush())return null;if(prev==='op'&&c!=='-'&&c!=='−')return null;toks.push(c);prev='op';}
+  else if(c in OPS&&OPS[c]&&!(c==='-'&&/\S/.test(buf)&&rhs[k+1]!==' '&&rhs[k-1]!==' ')){if(!flush())return null;if(prev==='op'&&c!=='-'&&c!=='−')return null;toks.push(c);prev='op';}
   else buf+=c;}
  if(!flush()||prev==='op')return null;
  var vars=[];toks.forEach(function(t){if(t.v&&vars.indexOf(t.v)<0)vars.push(t.v);});
- if(vars.length<1||vars.length>5||vars.some(function(v){return v.length>40||/[=:;]/.test(v);})||!toks.some(function(t){return OPS[t]}))return null;
+ if(vars.length<1||vars.length>5||vars.some(function(v){return v.length>50||/[=:;]/.test(v);})||!toks.some(function(t){return OPS[t]}))return null;
  return {label:lhs,vars:vars,toks:toks};
 }
 function evaluate(p,vals){

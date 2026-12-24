@@ -1,0 +1,1 @@
+- Formulas: nine Economics and Math formulas that were listed 2–4 times are now one entry each, with their different details kept together (142 formulas). The CPI calculator read "current-year" as a minus and gave a wrong answer; fixed.
