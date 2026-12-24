@@ -13,6 +13,7 @@ test('every sentence has both credits, its own text, and pinyin for every word',
   assert.ok(Number.isInteger(id)&&Number.isInteger(eid)&&data.authors[by]&&data.authors[eby],l);assert.ok(en.length>1&&en===en.trim(),l);
   ids.add(id);text.add([...l.replace(/:[^\u3000-\u9fff\uff00-\uffef“”…]+/g,'')].filter(c=>HAN.test(c)).join(''));
   for(const [hz,py] of toks(l))if(HAN.test(hz)){assert.ok(py||DECK.has(hz),l);if(py)assert.match(py,/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü ]+$/,l);}else assert.match(hz,/^[，。？！；：、“”…]$/,l);
+  assert.ok(toks(l).filter(t=>HAN.test(t[0])).length>=3,l);
   assert.ok(!RUDE.test(en)&&!RUDEZH.test(l.replace(/ /g,'')),l);
  }
  assert.equal(ids.size,data.rows.length);assert.equal(text.size,data.rows.length);

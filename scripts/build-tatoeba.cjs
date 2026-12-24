@@ -88,7 +88,7 @@ function cut(h,whole,both,ifs){
  for(let i=0;i<n;i++)if(B[i])for(let k=1;k<=MX&&i+k<=n;k++){
   const w=h.slice(i,i+k),mine=DECK.has(w),one=whole.has(i+','+k);
   if(w==='的话'&&!ifs)continue;
-  if(!mine&&!(k>1&&one&&DICT.has(w)&&(both.has(i+','+k)||k>2||SURE.has(w))&&(!LOOSE.has(w[0])||SURE.has(w))&&!'得地的'.includes(w[0])&&!'的了吗呢吧'.includes(w[k-1])))continue;
+  if(!mine&&!(k>1&&one&&DICT.has(w)&&(both.has(i+','+k)||k>2||SURE.has(w))&&(!LOOSE.has(w[0])||SURE.has(w))&&!'得的'.includes(w[0])&&!'的了吗呢吧'.includes(w[k-1])))continue;
   const c=B[i][0]+(mine?1:1.3)+(one||k===1?0:.4);
   if(!B[i+k]||c<B[i+k][0])B[i+k]=[c,w,i];
  }
@@ -100,7 +100,7 @@ function line(text,latn,why){
  if(sy.length!==h.length)return why('pinyin does not fit the characters');
  const whole=new Set(),also=new Set();let at=0;for(const w of latn.split(/\s+/)){const k=syll(w).length;if(k)whole.add(at+','+k);at+=k;}
  at=0;for(const s of wordy.segment(text)){const k=[...s.segment].filter(c=>HAN.test(c)).length;if(k){const id=at+','+k;if(whole.has(id))also.add(id);whole.add(id);}at+=k;}
- const ws=cut(h,whole,also,/(如果|要是|假如|的话[，,])/.test(text)&&!/[听说].{1,4}的话/.test(text));if(!ws)return why('no clear word cut');
+ const ws=cut(h,whole,also,/(如果|要是|假如|的话[，,])/.test(text)&&!/[听说].{1,4}的话/.test(text));if(!ws)return why('no clear word cut');if(ws.length<3)return why('fewer than three words');          // buildSentences needs three
  const pos=[];[...text].forEach((c,i)=>{if(HAN.test(c))pos.push(i);});
  const chars=[...text],out=[];let i=0,p=0;
  for(const w of ws){
