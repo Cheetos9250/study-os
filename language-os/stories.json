@@ -104,9 +104,9 @@
 ["谢谢 ， 明天 早上 见 。","Thanks, see you tomorrow morning."]
 ]},
 {"level":2,"title":"妹妹 的 生日","en":"My sister’s birthday","lines":[
-["昨天 是 我 妹妹 的 生日 。","Yesterday was my younger sister’s birthday."],
+["昨天 是 我 妹妹 的 生日 。","Yesterday was my younger sister’s birthday.",["我妹妹的生日是昨天"]],
 ["爸爸 买 了 一 个 很 大 的 生日蛋糕 。","Dad bought a very big birthday cake."],
-["我 送 给 她 一 本 有意思 的 书 。","I gave her an interesting book."],
+["我 送 给 她 一 本 有意思 的 书 。","I gave her an interesting book.",["我送一本有意思的书给她"]],
 ["她 的 朋友 都 来 了 ， 大家 一起 唱歌 。","Her friends all came, and everyone sang together."],
 ["妹妹 笑 着 说 ： 谢谢 大家 ！","My sister said with a smile: thank you, everyone!"],
 ["晚上 十一:shí yī 点 我们 才 睡觉 。","We did not go to bed until eleven at night.",["我们晚上十一点才睡觉"]]
@@ -115,14 +115,14 @@
 ["上 个 星期 我 搬家 了 。","I moved house last week.",["我上个星期搬家了"]],
 ["新 家 在 公司 附近 ， 上班 很 方便 。","My new home is near the office, so getting to work is easy."],
 ["朋友 帮 我 把 沙发 搬 到 了 三 楼 。","A friend helped me carry the sofa up to the third floor."],
-["我们 一边 打扫 一边 聊天儿 。","We chatted while we cleaned."],
+["我们 一边 打扫 一边 聊天儿 。","We chatted while we cleaned.",["我们一边聊天儿一边打扫"]],
 ["晚上 我 请 他 去 饭馆 吃饭 。","In the evening I took him out to eat at a restaurant.",["我晚上请他去饭馆吃饭"]],
-["虽然 很 累 ， 但是 我 对 新 家 很 满意 。","I was tired, but I am very happy with my new home."]
+["虽然 很 累 ， 但是 我 对 新 家 很 满意 。","I was tired, but I am very happy with my new home.",["我虽然很累但是对新家很满意","虽然我很累但是对新家很满意"]]
 ]},
 {"level":3,"title":"手机 不见 了","en":"My phone is gone","lines":[
 ["今天 早上 ， 我 的 手机 不见 了 。","This morning my phone was gone.",["我的手机今天早上不见了"]],
 ["我 找 了 书包 和 房间 ， 都 没有 找到 。","I looked in my bag and my room, but did not find it."],
-["后来 我 用 朋友 的 手机 给 自己 打电话 。","Then I called myself from a friend’s phone."],
+["后来 我 用 朋友 的 手机 给 自己 打电话 。","Then I called myself from a friend’s phone.",["我后来用朋友的手机给自己打电话"]],
 ["一 个 出租车 司机 接 了 电话 。","A taxi driver answered the phone."],
 ["他 说 ， 我 把 手机 忘 在 车 上 了 。","He said that I had left my phone in the car."],
 ["半 个 小时 以后 ， 他 把 手机 送 来 了 。","Half an hour later, he brought the phone over.",["他半个小时以后把手机送来了"]]
@@ -133,12 +133,12 @@
 ["她 说 ， 先 洗 菜 ， 然后 再 准备 肉 。","She says: first wash the vegetables, then get the meat ready."],
 ["我 第一:dì yī 次 做 的 饺子 很 难看 。","The first dumplings I made looked awful."],
 ["但是 我 越 做 越 好 。","But I am getting better and better at it."],
-["现在 家人 都 说 ， 我 做 的 饺子 比 饭店 的 还 好吃 。","Now my family all say my dumplings taste even better than the restaurant’s."]
+["现在 家人 都 说 ， 我 做 的 饺子 比 饭店 的 还 好吃 。","Now my family all say my dumplings taste even better than the restaurant’s.",["家人现在都说我做的饺子比饭店的还好吃"]]
 ]},
 {"level":3,"title":"准备 考试","en":"Getting ready for the exam","lines":[
 ["下 个 月 我 要 参加 汉语 考试 。","I am taking a Chinese exam next month.",["我下个月要参加汉语考试"]],
-["为了 提高 水平 ， 我 每天 听 半 个 小时 中文 节目 。","To improve my level, I listen to a Chinese programme for half an hour every day."],
-["如果 遇到 不 懂 的 词 ， 我 就 查 词典 。","If I meet a word I do not understand, I look it up in the dictionary."],
+["为了 提高 水平 ， 我 每天 听 半 个 小时 中文 节目 。","To improve my level, I listen to a Chinese programme for half an hour every day.",["我为了提高水平每天听半个小时中文节目"]],
+["如果 遇到 不 懂 的 词 ， 我 就 查 词典 。","If I meet a word I do not understand, I look it up in the dictionary.",["如果我遇到不懂的词就查词典","我如果遇到不懂的词就查词典"]],
 ["周末 我 跟 同学 一起 做 练习 。","At weekends I do exercises with my classmates.",["我周末跟同学一起做练习"]],
 ["老师 说 我 的 声音 太 小 ， 应该 多 说 。","The teacher says my voice is too quiet and I should speak more."],
 ["我 相信 ， 只要 努力 ， 就 一定 能 考 好 。","I believe that if I work hard, I will certainly do well in the exam."]
