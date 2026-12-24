@@ -29,10 +29,12 @@
    clearInterval(tick);hide();
   },80);
   addEventListener('pageshow',function(e){if(e.persisted)hide();});
-  setTimeout(function(){clearInterval(tick);hide();
-   /* study-pro.js never came (connection lost): give its space back and show the parts it would have moved */
+  setTimeout(function(){clearInterval(tick);hide();},8000);
+  /* the page finished loading but study-pro.js never came (connection lost): give its space back and show the parts it would have moved.
+     Counted from the load event, not from the start: a slow load must not give the space back and take it again. */
+  addEventListener('load',function(){setTimeout(function(){
    if(!root.classList.contains('sn-ready')){root.classList.remove('pro','pro-hasfind','pro-grades');root.classList.add('sn-ready');}
-  },8000);
+  },1000);});
  }}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
