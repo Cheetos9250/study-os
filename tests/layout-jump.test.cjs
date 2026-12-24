@@ -36,3 +36,7 @@ test('a flashcard tells a screen reader only the side that shows',()=>{
  assert.equal(E.split("sides(").length-1,3);
  assert.doesNotMatch(E,/aria-label="Card, tap to flip"/);
 });
+test('a slow load does not give the panel space back before the page has finished loading',()=>{
+ assert.match(T,/addEventListener\('load',function\(\)\{setTimeout\(function\(\)\{\s*if\(!root\.classList\.contains\('sn-ready'\)\)\{root\.classList\.remove\('pro'/);
+ assert.match(T,/setTimeout\(function\(\)\{clearInterval\(tick\);hide\(\);\},8000\);/);
+});

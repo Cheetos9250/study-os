@@ -1,0 +1,1 @@
+- On a slow connection (over 8 seconds) a page no longer jumps before the side panel appears.
