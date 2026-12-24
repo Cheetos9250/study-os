@@ -16,10 +16,10 @@
 <title>Hub — Study OS</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;line-height:1.55}
 .container{max-width:1040px;margin:auto;padding:clamp(18px,4vw,40px) max(18px,env(safe-area-inset-right)) 60px max(18px,env(safe-area-inset-left))}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.brand,h1,h2,h3,.big,.nums b,.acts a,.go{font-family:'Outfit','DM Sans','IBM Plex Sans Thai',system-ui,sans-serif}
+.brand,h1,h2,h3,.big,.nums b,.acts a,.go{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif}
 .brand{font-weight:800;font-size:21px;letter-spacing:-.6px;color:var(--text);text-decoration:none}.brand span{color:var(--purple)}
 .top-link{color:var(--purple);background:var(--lav);font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 6px;letter-spacing:-.5px}
 .lead{color:var(--muted);margin:0}
 h2{font-size:20px;margin:30px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-h2 small{font-family:'DM Sans',"IBM Plex Sans Thai",system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
+h2 small{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
 .card{background:var(--white);border:1px solid transparent;border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
 .countdown{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;margin-top:20px}
 .big{font-size:clamp(44px,9vw,64px);font-weight:800;line-height:1;color:var(--purple);grid-row:span 2;min-width:2ch;text-align:center}
@@ -49,7 +49,7 @@ h2 small{font-family:'DM Sans',"IBM Plex Sans Thai",system-ui,sans-serif;font-si
 .acts a.main{background:var(--purple);color:#fff;border-color:var(--purple)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .course h3{font-size:17px;margin:0 0 10px}
-.nums{display:flex;gap:18px;margin-bottom:12px}.nums div{font-size:13px;color:var(--muted)}.nums b{display:block;font-size:24px;font-family:'Outfit',system-ui,sans-serif;color:var(--text);line-height:1.2}
+.nums{display:flex;gap:18px;margin-bottom:12px}.nums div{font-size:13px;color:var(--muted)}.nums b{display:block;font-size:24px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;color:var(--text);line-height:1.2}
 .nums .due b{color:var(--red)}.nums .new b{color:var(--purple)}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 .small{font-size:13px;color:var(--muted);margin:6px 0 10px}
@@ -84,18 +84,18 @@ button.danger{color:var(--red)}
 .chap .meta b{color:var(--text)}.chap .meta .due b{color:var(--red)}
 .tagx{font-size:12px;font-weight:700;color:var(--orange);background:var(--orangebg);border-radius:6px;padding:1px 8px}
 .list{display:grid;gap:12px;margin-top:14px}
-.notebtn{font:500 13px 'IBM Plex Mono',monospace;font-family:inherit;border:1px dashed var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+.notebtn{font:500 13px ui-monospace,Menlo,Consolas,monospace;font-family:inherit;border:1px dashed var(--line);background:var(--bg);color:var(--muted);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
 .notebtn.has{border-style:solid;color:var(--text)}
 .notebox textarea{width:100%;min-height:180px;resize:vertical;font:15px/1.6 inherit;font-family:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
 .notebox textarea:focus{outline:2px solid var(--purple);outline-offset:1px}
 .notemeta{font-size:12px;color:var(--muted);margin:4px 0 0;min-height:16px}
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=10">
+<link rel="stylesheet" href="assets/study-world.css?v=11">
 <script src="scripts/study-theme.js?v=10"></script>
 <script src="scripts/study-accent.js?v=2"></script>
-<link rel="stylesheet" href="assets/study-eink-base.css?v=1">
+<link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=44">
+<link rel="stylesheet" href="assets/study-bento.css?v=45">
 </head>
 <body>
 <div class="container">
@@ -114,7 +114,7 @@ button.danger{color:var(--red)}
 <script src="scripts/study-today.js?v=4"></script>
 <script src="scripts/study-cloud.js?v=18"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
-<script src="scripts/study-nav.js?v=27"></script>
+<script src="scripts/study-nav.js?v=28"></script>
 <script>
 (function(){
 'use strict';

@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=44">
+<link rel="stylesheet" href="assets/study-bento.css?v=45">
 <script src="scripts/study-accent.js?v=2"></script>
   <title>Restore missing progress · Study OS</title>
   <style>
@@ -22,10 +22,10 @@
     @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181b2b;--card:#24283c;--ink:#f4f3ff;--muted:#b1b5cc;--line:#3b3d55;--accent:#a9a2ff;--on-accent:#202445}}
 :root[data-theme="dark"]{--bg:#181b2b;--card:#24283c;--ink:#f4f3ff;--muted:#b1b5cc;--line:#3b3d55;--accent:#a9a2ff;--on-accent:#202445}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif}
     main{max-width:650px;margin:0 auto;padding:28px 18px 60px}
     a{color:var(--accent)}
-    h1,h2{font-family:"Outfit","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif}
+    h1,h2{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif}
     h1{font-size:clamp(25px,5vw,32px);line-height:1.25;margin:24px 0 12px}
     h2{font-size:19px;margin:0 0 8px}
     p{margin:0 0 14px}
@@ -35,7 +35,7 @@
     .file-label{background:var(--card);color:var(--ink);border:1px solid var(--line)}
     button:focus-visible,.file-label:focus-within,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
-    .notice{padding:12px 14px;border-left:3px solid var(--accent);background:var(--bg);border-radius:6px}
+    .notice{padding:12px 14px;border:1px solid var(--line);background:var(--bg);border-radius:6px}
     #status,#checkStatus{min-height:1.5em;overflow-wrap:anywhere;margin-top:12px}
     code{font-size:0.9em;overflow-wrap:anywhere}
 
@@ -62,7 +62,7 @@
   <div class="panel">
     <h2>2. Restore missing data</h2>
     <p>Close other Study OS tabs before restoring. Use only a backup you created and trust. Review the file summary above, then confirm the action.</p>
-    <button type="button" id="restore" disabled>Restore missing progress</button>
+    <button type="button" id="restore" style="margin-bottom:14px" disabled>Restore missing progress</button>
     <p>This operation does not touch Notion, Cloudflare, Study Planner IndexedDB, or any stored sync keys. It does not restore data that was never in the backup file. The original textbook PDF is not included; select it again in the reader if needed.</p>
   </div>
 </main>
@@ -148,6 +148,6 @@
   });
 })();
 </script>
-<script src="scripts/study-nav.js?v=27"></script>
+<script src="scripts/study-nav.js?v=28"></script>
 </body>
 </html>

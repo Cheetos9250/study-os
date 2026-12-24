@@ -211,15 +211,15 @@ html.sn-collapsed #studyNav .sn-tab span{color:#1f2328;font-weight:500;-webkit-f
 }
 @media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed body::before{background:#0d1117!important;border-color:rgba(255,255,255,.08)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav,:root:not([data-theme="light"]) #snRight{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
 @media(min-width:900px){:root[data-theme="dark"].sn-collapsed body::before{background:#0d1117!important}:root[data-theme="dark"].sn-collapsed #studyNav,:root[data-theme="dark"] #snRight{background:#1f232b!important;border-color:rgba(255,255,255,.12)!important}:root[data-theme="dark"].sn-collapsed #studyNav .sn-tab span{color:#e6edf3}}
-@media(min-width:900px){html.sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#0a7cff!important}}
-@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:#4c9dff!important}}
+@media(min-width:900px){html.sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:var(--text)!important}}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-tab[aria-current="page"] span{color:var(--text)!important}}
 /* Liquid-glass bubble while dragging (owner, 3 Dec 2026: like the GitHub app): a clear lens above the tab text with a rainbow rim */
 html.sn-collapsed #studyNav .sn-bub.sn-glass{z-index:3!important;scale:1.2!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(.6px) saturate(1.9) brightness(1.08) contrast(1.06);backdrop-filter:blur(.6px) saturate(1.9) brightness(1.08) contrast(1.06);box-shadow:inset 3px 0 6px rgba(255,105,190,.38),inset -3px 0 6px rgba(80,160,255,.38),inset 0 -3px 6px rgba(255,214,102,.32),inset 0 2px 3px rgba(255,255,255,.7),0 10px 26px -8px rgba(0,0,0,.3)!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]).sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}}
 :root[data-theme="dark"].sn-collapsed #studyNav .sn-bub.sn-glass{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.35)!important}
 html.sn-collapsed #studyNav .sn-bub.sn-glass{scale:var(--sx,1.2) var(--sy,1.2)!important}
 html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot),html.sn-collapsed #studyNav.sn-dragging .sn-tab[aria-current="page"]:not(.sn-hot) span{color:var(--sn-fg)!important}
-html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.sn-hot span{color:#0a7cff!important}
+html.sn-collapsed #studyNav .sn-tab.sn-hot,html.sn-collapsed #studyNav .sn-tab.sn-hot span{color:var(--text)!important}
 /* No solid top bar (owner, 3 Dec 2026): pills float over the page like the GitHub app; only a soft fade under the clock */
 @media(min-width:900px){html.sn-collapsed body::before{background:linear-gradient(var(--bg,#fff) 0,var(--bg,#fff) env(safe-area-inset-top),transparent 100%)!important;border:0!important;height:calc(env(safe-area-inset-top) + 40px)!important}}
 /* Sidebar: Search lives only in the top-right pill (owner, 3 Dec 2026: no duplicate) */
@@ -466,7 +466,7 @@ html.runner #qBody .opts{display:grid;gap:8px}
 html.runner #qBody .opt{display:flex!important;align-items:center;gap:12px;min-height:52px;width:100%;box-sizing:border-box;text-align:left;margin:0!important;padding:8px 12px!important;border:1px solid var(--line)!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;box-shadow:none!important;opacity:1!important;font-weight:400}
 html.runner #qBody .opt:not(:disabled):hover{background:var(--panel)!important}
 html.runner #qBody .opt > span:not(.k){min-width:0;flex:1}
-html.runner #qBody .opt .k{flex:none;width:22px;height:22px;min-width:22px;box-sizing:border-box;display:grid!important;place-items:center;border-radius:5px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font:600 12px ui-monospace,'IBM Plex Mono',Menlo,Consolas,monospace!important;padding:0!important}
+html.runner #qBody .opt .k{flex:none;width:22px;height:22px;min-width:22px;box-sizing:border-box;display:grid!important;place-items:center;border-radius:5px!important;border:1px solid var(--line)!important;background:transparent!important;color:var(--muted)!important;font:600 12px ui-monospace,Menlo,Consolas,monospace!important;padding:0!important}
 html.runner #qBody .opt.right{border-color:var(--q-ok)!important}
 html.runner #qBody .opt.wrong{border-color:var(--q-no)!important}
 html.runner #qBody .opt.right .k{background:color-mix(in srgb,var(--q-ok) 16%,transparent)!important;color:var(--q-okt)!important}
@@ -513,6 +513,7 @@ html.pro.runner .pro-tools > #swBox{position:static!important;display:flex!impor
 html.pro.runner .pro-tools > #swBox > button{flex:1;min-height:44px;margin:0;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel)!important;color:var(--text)!important;box-shadow:none!important}
 html.pro.runner .pro-tools > #swBox > button[hidden]{display:none}
 @media(max-width:1099.98px){html.runner #swBox{position:absolute!important;top:calc(10px + env(safe-area-inset-top))!important;right:72px!important}}
+@media(min-width:900px) and (max-width:1099.98px){html.runner #swBox{top:calc(76px + env(safe-area-inset-top))!important;right:16px!important}}
 
 /* ---- Course page: Flashcards + Lessons header, flashcard template (owner approved, 18 Dec 2026). ---- */
 .stage .card .left-n,.stage .card .back-q,.stage .card .h-key{display:none}
@@ -1173,3 +1174,27 @@ body:not(#_) .page :is(#courses,#view):has(>.ar-empty){display:block!important}
  /* the box keeps its size; the area around it takes the tap */
  body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]::before{content:"";position:absolute;inset:-15px}
 }
+
+/* UI polish (24 Dec 2026): menu buttons cover nothing, same title place and size on every page, cards with a gap */
+body:not(#_){margin:0}
+@media(min-width:1100px){
+html.pro.sn-collapsed .pro-side:not(#_){padding-top:calc(env(safe-area-inset-top) + 76px)}
+html.pro.sn-collapsed body:has(#examsH):not(#_){padding-top:calc(env(safe-area-inset-top) + 88px)!important}
+html.pro body:not(#_) .hero{padding-top:0!important}
+body:not(#_) :is(.page,.ps-page,.xl-page,main:not(.wrap))>h1{font-size:30px!important;line-height:44px!important}}
+@media(max-width:1099.98px){
+body:not(#_) .container>main>h1:first-child{margin-top:calc(max(24px,env(safe-area-inset-top)) + 8px)}
+body:not(#_):not(:has(#examsH)) .page{padding-top:max(24px,env(safe-area-inset-top))!important}
+body:has(#examsH) .page>:is(main,header.head):not(#_){max-width:none}}
+body:not(#_) :is(.ps-page,.xl-page)>h1{margin-bottom:8px}
+@media(max-width:1099.98px){body:not(#_) :is(.page>h1,.hero h1){margin-bottom:8px}
+body:not(#_) #exBox details:is(.ex,.past-ex){border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}}
+body:not(#_) .page>.lead:not(#lead){font-weight:400}
+body:not(#_) .container #view:has(>.chap):not(#_){display:grid!important;gap:12px}
+body:not(#_) .chap h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+body:not(#_):not(#_) :is(.chap .acts,.panel>.row,.jd-chips .chips) :is(a,button):not(#_){font-size:15px!important;font-weight:500!important}
+body:not(#_) details#how{padding:0 14px 12px}
+body:not(#_) details.mn-ch{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
+@media(hover:none) and (pointer:coarse){
+ body:not(#_):not(#_) :is(.ch a,#jeBox .je-row :is(input,button),#cy :is(input,select,button)){min-height:44px!important}
+ body:not(#_):not(#_) #jeBox .je-row button{min-width:36px}}
