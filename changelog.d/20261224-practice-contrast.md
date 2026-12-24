@@ -1,0 +1,1 @@
+- Practice pages: the green on correct answers (light mode) and the "Report issue" link are darker, so they read clearly (contrast 4.5:1 or more).

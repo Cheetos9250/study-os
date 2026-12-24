@@ -451,7 +451,7 @@ html.pro .pro-side input[type=search]{height:44px!important;flex:none!important}
 html:root:root:root:not(.sn-collapsed) #studyNav [aria-current="page"] svg.sn-ic{color:var(--text)!important;stroke:var(--text)!important}
 
 /* ---- Practice question page (owner approved, 18 Dec 2026). html.runner is set by scripts/study-pro.js. ---- */
-html.runner{--q-ok:#10a56f;--q-okt:#067a50;--q-no:#dc3c3c;--q-not:#b42323}
+html.runner{--q-ok:#10a56f;--q-okt:#056642;--q-no:#dc3c3c;--q-not:#b42323}
 @media(prefers-color-scheme:dark){html.runner:not([data-theme="light"]){--q-ok:#34d399;--q-okt:#34d399;--q-no:#f87171;--q-not:#f87171}}
 html.runner[data-theme="dark"]{--q-ok:#34d399;--q-okt:#34d399;--q-no:#f87171;--q-not:#f87171}
 html.runner main.wrap > header{display:flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;margin:0 0 6px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:left!important}
