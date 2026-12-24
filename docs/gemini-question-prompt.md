@@ -24,5 +24,7 @@ Rules:
 - Intermediate Accounting uses U.S. GAAP, except the two chapters marked IFRS.
 - A new Chapter line may appear before any question to change the chapter for the questions after it.
 - Do not repeat a question from earlier days; change the situation and the numbers, not just the wording.
+- Work out each answer before you write it, and check that only one option is right.
+- Write math as plain text with Unicode signs, for example x² − 4x > 0, √(x + 1), log₂ x, 3/4, A ∪ B, ∫ 2x dx. Never use LaTeX, $ signs or Markdown symbols. Write a matrix as [[1, 2], [3, 4]].
 - No tables inside a question or option. Write amounts as plain numbers (for example 12,500).
 - Save the file as {SUBJECT}-{YYYY-MM-DD}.md.

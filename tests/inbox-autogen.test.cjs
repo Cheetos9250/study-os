@@ -37,7 +37,7 @@ test('every built-in chapter is one the inbox parser accepts',()=>{
 test('a daily run saves one parsed file per chapter, rotates on, rebuilds the cache, and sends the key only in the header',()=>{
   const w=world();const out=w.ctx.autogenNow();
   const files=w.list.filter(f=>f.name.endsWith('.md'));
-  assert.deepEqual(files.map(f=>f.name),['Intermediate Accounting-2026-12-01-01-assets.md','Intermediate Accounting-2026-12-01-02-cash.md','Intermediate Accounting-2026-12-01-03-accounts-receivable.md']);
+  assert.deepEqual(files.map(f=>f.name),['Intermediate Accounting-2026-12-01-01-assets.md','Business Math-2026-12-01-01-sets.md','Business Math-2026-12-01-02-logic.md']);
   assert.ok(!files[0].text.includes('```'),'code fence removed');
   assert.equal(w.ctx.parse(files[0].text,{}).rows.length,8);
   assert.equal(w.props.AUTOGEN_NEXT,'3');assert.ok(w.list.some(f=>f.name==='_inbox-cache.json'));

@@ -7,13 +7,14 @@
  * The Gemini key stays in this project's Script properties (your Google account only). It is never put in GitHub or the site.
  *
  * Setup (once, after the inbox setup works):
- *  1. Open the inbox project on script.google.com → Files → + → Script → name it  autogen  → paste this whole file → Save.
- *  2. Project Settings (gear) → Time zone: (GMT+07:00) Bangkok.
- *     Script properties → Add: GEMINI_API_KEY = your key from aistudio.google.com/apikey.
- *     Optional: AUTOGEN_CHAPTERS = a list split by | to limit the chapters, e.g.  Accounting/06 Inventory|Economics/Macro · GDP
+ *  1. Put this file in the inbox project as  autogen  (clasp push, or script.google.com → Files → + → Script → paste → Save).
+ *     Project Settings (gear) → Time zone: (GMT+07:00) Bangkok.
+ *  2. Project Settings → Script properties → Add: GEMINI_API_KEY = your key from aistudio.google.com/apikey → Save.
+ *     Optional: AUTOGEN_CHAPTERS = a list split by | to choose the chapters, e.g.  Accounting/06 Inventory|Economics/Macro · GDP
  *     Optional: AUTOGEN_PER_DAY (chapters per day, default 3) and AUTOGEN_N (questions per chapter, default 50).
- *  3. Pick the function  autogenNow  → Run once (allow "connect to an external service"). Check the log and the new file.
- *  4. Pick  setupAutogen  → Run. It starts the daily run at about 05:00. Run it again any time; it never makes two triggers.
+ *  3. Editor → open  autogen  → pick  setupAutogen  → Run, and allow "connect to an external service". It starts the daily run
+ *     at about 05:00 and makes the first questions at once (up to 6 minutes; the log says what was saved). Run it again any
+ *     time; it never makes two triggers.
  *  Stop: run  stopAutogen , or delete the trigger under Triggers (clock icon).
  */
 
@@ -21,26 +22,24 @@ var AUTOGEN_MODEL = 'gemini-flash-latest';
 var AUTOGEN_HOUR = 5;
 var AUTOGEN_MIN_ROWS = 5;      // a batch with fewer good questions than this is not saved
 var AUTOGEN_AVOID = 60;        // up to this many earlier questions of the chapter are listed as "do not repeat"
+var AUTOGEN_RUN_S = 320;       // Google stops a run after 6 minutes; the rest is for saving
+var AUTOGEN_CALL_S = 90;       // do not ask Gemini again with less time left than this
 
 /* Same text as docs/gemini-question-prompt.md (tests/inbox-autogen.test.cjs checks it). */
-var AUTOGEN_PROMPT = "Write practice questions for my {SUBJECT} course, chapter \"{CHAPTER}\". Make {N} new multiple-choice questions in English.\n\nOutput ONLY a Markdown file in exactly this layout, with nothing before or after it:\n\nSubject: {SUBJECT}\nChapter: {CHAPTER}\n\n---\nQuestion: <the question, one paragraph; put any numbers it needs inside it>\nA) <option>\nB) <option>\nC) <option>\nD) <option>\nAnswer: <one letter, A to D>\nExplanation: <say why the right answer is right only; never explain the wrong options>\n\n---\nQuestion: ...\n\nRules:\n- Exactly 4 options per question, exactly one right. Spread the right answer over A, B, C and D.\n- Subject must be one of: Accounting, Economics, Math for Life, Intermediate Accounting, Business Math.\n- Chapter must be copied exactly from this list. Accounting: 01 Business, 02 Recording, 03 Adjusting, 04 Cycle, 05 Merchandising, 06 Inventory, 07 AIS, 08 Cash, 09 Receivables. Economics: Micro · 002 Economic Way of Thinking, Micro · 003 Demand & Supply, Macro · GDP, Macro · Inflation & CPI, Macro · Business Cycle, Macro · AD–AS, Macro · Growth & Development, Macro · Money & Banking, Macro · Fiscal Policy, Macro · Monetary Policy. Math for Life: 05 Financial Math, 06 Sets & Venn, 07 Prob & Stats. Intermediate Accounting: 01 Assets, 02 Cash, 03 Accounts receivable, 04 Notes receivable, 05 Inventories, 06 Investments, 07 Plant assets, 08 Natural resources, 09 Intangible assets, 10 Investment property (IFRS), 11 Borrowing costs (IFRS). Business Math: 01 Sets, 02 Logic, 03 Real numbers and polynomials, 04 Functions, 05 Exponential and logarithm, 06 Trigonometry, 07 Complex numbers, 08 Matrices, 09 Sequences and series, 10 Interest and annuities, 11 Analytic geometry, 12 Vectors in 3D, 13 Counting, 14 Probability, 15 Statistics, 16 Probability distributions, 17 Limits and continuity, 18 Derivatives, 19 Integrals.\n- Intermediate Accounting uses U.S. GAAP, except the two chapters marked IFRS.\n- A new Chapter line may appear before any question to change the chapter for the questions after it.\n- Do not repeat a question from earlier days; change the situation and the numbers, not just the wording.\n- No tables inside a question or option. Write amounts as plain numbers (for example 12,500).\n- Save the file as {SUBJECT}-{YYYY-MM-DD}.md.\n";
+var AUTOGEN_PROMPT = "Write practice questions for my {SUBJECT} course, chapter \"{CHAPTER}\". Make {N} new multiple-choice questions in English.\n\nOutput ONLY a Markdown file in exactly this layout, with nothing before or after it:\n\nSubject: {SUBJECT}\nChapter: {CHAPTER}\n\n---\nQuestion: <the question, one paragraph; put any numbers it needs inside it>\nA) <option>\nB) <option>\nC) <option>\nD) <option>\nAnswer: <one letter, A to D>\nExplanation: <say why the right answer is right only; never explain the wrong options>\n\n---\nQuestion: ...\n\nRules:\n- Exactly 4 options per question, exactly one right. Spread the right answer over A, B, C and D.\n- Subject must be one of: Accounting, Economics, Math for Life, Intermediate Accounting, Business Math.\n- Chapter must be copied exactly from this list. Accounting: 01 Business, 02 Recording, 03 Adjusting, 04 Cycle, 05 Merchandising, 06 Inventory, 07 AIS, 08 Cash, 09 Receivables. Economics: Micro · 002 Economic Way of Thinking, Micro · 003 Demand & Supply, Macro · GDP, Macro · Inflation & CPI, Macro · Business Cycle, Macro · AD–AS, Macro · Growth & Development, Macro · Money & Banking, Macro · Fiscal Policy, Macro · Monetary Policy. Math for Life: 05 Financial Math, 06 Sets & Venn, 07 Prob & Stats. Intermediate Accounting: 01 Assets, 02 Cash, 03 Accounts receivable, 04 Notes receivable, 05 Inventories, 06 Investments, 07 Plant assets, 08 Natural resources, 09 Intangible assets, 10 Investment property (IFRS), 11 Borrowing costs (IFRS). Business Math: 01 Sets, 02 Logic, 03 Real numbers and polynomials, 04 Functions, 05 Exponential and logarithm, 06 Trigonometry, 07 Complex numbers, 08 Matrices, 09 Sequences and series, 10 Interest and annuities, 11 Analytic geometry, 12 Vectors in 3D, 13 Counting, 14 Probability, 15 Statistics, 16 Probability distributions, 17 Limits and continuity, 18 Derivatives, 19 Integrals.\n- Intermediate Accounting uses U.S. GAAP, except the two chapters marked IFRS.\n- A new Chapter line may appear before any question to change the chapter for the questions after it.\n- Do not repeat a question from earlier days; change the situation and the numbers, not just the wording.\n- Work out each answer before you write it, and check that only one option is right.\n- Write math as plain text with Unicode signs, for example x² − 4x > 0, √(x + 1), log₂ x, 3/4, A ∪ B, ∫ 2x dx. Never use LaTeX, $ signs or Markdown symbols. Write a matrix as [[1, 2], [3, 4]].\n- No tables inside a question or option. Write amounts as plain numbers (for example 12,500).\n- Save the file as {SUBJECT}-{YYYY-MM-DD}.md.\n";
 
-/* Every chapter the inbox accepts: this term first, then the finished subjects. */
+/* The term 2 chapters, so each day has both subjects. Finished subjects: list them in AUTOGEN_CHAPTERS. */
 var AUTOGEN_ALL = [
-  'Intermediate Accounting/01 Assets', 'Intermediate Accounting/02 Cash', 'Intermediate Accounting/03 Accounts receivable', 'Intermediate Accounting/04 Notes receivable',
-  'Intermediate Accounting/05 Inventories', 'Intermediate Accounting/06 Investments', 'Intermediate Accounting/07 Plant assets', 'Intermediate Accounting/08 Natural resources',
-  'Intermediate Accounting/09 Intangible assets', 'Intermediate Accounting/10 Investment property (IFRS)', 'Intermediate Accounting/11 Borrowing costs (IFRS)',
-  'Business Math/01 Sets', 'Business Math/02 Logic', 'Business Math/03 Real numbers and polynomials', 'Business Math/04 Functions',
-  'Business Math/05 Exponential and logarithm', 'Business Math/06 Trigonometry', 'Business Math/07 Complex numbers', 'Business Math/08 Matrices',
-  'Business Math/09 Sequences and series', 'Business Math/10 Interest and annuities', 'Business Math/11 Analytic geometry', 'Business Math/12 Vectors in 3D',
-  'Business Math/13 Counting', 'Business Math/14 Probability', 'Business Math/15 Statistics', 'Business Math/16 Probability distributions',
-  'Business Math/17 Limits and continuity', 'Business Math/18 Derivatives', 'Business Math/19 Integrals',
-  'Accounting/05 Merchandising', 'Accounting/06 Inventory', 'Accounting/07 AIS', 'Accounting/08 Cash', 'Accounting/09 Receivables',
-  'Economics/Macro · GDP', 'Economics/Macro · Inflation & CPI', 'Economics/Macro · Business Cycle', 'Economics/Macro · AD–AS',
-  'Economics/Macro · Growth & Development', 'Economics/Macro · Money & Banking', 'Economics/Macro · Fiscal Policy', 'Economics/Macro · Monetary Policy',
-  'Math for Life/05 Financial Math', 'Math for Life/06 Sets & Venn', 'Math for Life/07 Prob & Stats',
-  'Accounting/01 Business', 'Accounting/02 Recording', 'Accounting/03 Adjusting', 'Accounting/04 Cycle',
-  'Economics/Micro · 002 Economic Way of Thinking', 'Economics/Micro · 003 Demand & Supply'
+  'Intermediate Accounting/01 Assets', 'Business Math/01 Sets', 'Business Math/02 Logic',
+  'Intermediate Accounting/02 Cash', 'Business Math/03 Real numbers and polynomials', 'Business Math/04 Functions',
+  'Intermediate Accounting/03 Accounts receivable', 'Business Math/05 Exponential and logarithm', 'Business Math/06 Trigonometry',
+  'Intermediate Accounting/04 Notes receivable', 'Business Math/07 Complex numbers', 'Business Math/08 Matrices',
+  'Intermediate Accounting/05 Inventories', 'Business Math/09 Sequences and series', 'Business Math/10 Interest and annuities',
+  'Intermediate Accounting/06 Investments', 'Business Math/11 Analytic geometry', 'Business Math/12 Vectors in 3D',
+  'Intermediate Accounting/07 Plant assets', 'Business Math/13 Counting', 'Business Math/14 Probability',
+  'Intermediate Accounting/08 Natural resources', 'Business Math/15 Statistics', 'Business Math/16 Probability distributions',
+  'Intermediate Accounting/09 Intangible assets', 'Business Math/17 Limits and continuity', 'Business Math/18 Derivatives',
+  'Intermediate Accounting/10 Investment property (IFRS)', 'Business Math/19 Integrals', 'Intermediate Accounting/11 Borrowing costs (IFRS)'
 ];
 
 function autogenProps_() { return PropertiesService.getScriptProperties(); }
@@ -79,20 +78,25 @@ function autogenPrompt_(subject, chapter, n, earlier) {
   return p;
 }
 
-function autogenAsk_(key, prompt) {
+/* end: when this run must stop asking (ms). */
+function autogenAsk_(key, prompt, end) {
   var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + AUTOGEN_MODEL + ':generateContent';
-  var body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.9, maxOutputTokens: 32768 } });
+  var body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: 0.9, maxOutputTokens: 65536 } });
   var last = '';
   for (var attempt = 0; attempt < 2; attempt++) {
     if (attempt) Utilities.sleep(20000);
-    var res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, payload: body, muteHttpExceptions: true });
-    var code = res.getResponseCode();
+    var res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, payload: body, muteHttpExceptions: true,
+      timeoutSeconds: Math.max(1, Math.floor((end - Date.now()) / 1000)) });
+    var code = res.getResponseCode(), j = {};
+    try { j = JSON.parse(res.getContentText()) || {}; } catch (e) {}
     if (code === 200) {
-      var j = JSON.parse(res.getContentText()), c = j.candidates && j.candidates[0], parts = (c && c.content && c.content.parts) || [];
-      return parts.map(function (x) { return x.text || ''; }).join('');
+      var c = j.candidates && j.candidates[0], parts = (c && c.content && c.content.parts) || [];
+      var text = parts.map(function (x) { return x.text || ''; }).join('');
+      if (c && c.finishReason && c.finishReason !== 'STOP') text = text.slice(0, Math.max(0, text.lastIndexOf('\n---')));   // cut off: the last question is not whole
+      return text;
     }
-    last = 'Gemini HTTP ' + code;
-    if (!(code === 429 || code >= 500)) break;
+    last = 'Gemini HTTP ' + code + (j.error && j.error.message ? ': ' + String(j.error.message).split(key).join('[key]').slice(0, 200) : '');
+    if (!(code === 429 || code >= 500) || end - Date.now() < (AUTOGEN_CALL_S + 20) * 1000) break;
   }
   throw new Error(last);
 }
@@ -105,10 +109,10 @@ function autogenClean_(text) {
 }
 
 /* One chapter: returns a short log line. Saves nothing when the answer does not parse well. */
-function autogenOne_(key, dir, entry, n, day) {
+function autogenOne_(key, dir, entry, n, day, end) {
   var p = entry.split('/'), subject = subjectName(p[0]), chapter = p[1].trim(), name = autogenFileName_(subject, chapter, day);
   if (dir.getFilesByName(name).hasNext()) return name + ': already there';
-  var text = autogenClean_(autogenAsk_(key, autogenPrompt_(subject, chapter, n, autogenEarlier_(dir, subject, chapter))));
+  var text = autogenClean_(autogenAsk_(key, autogenPrompt_(subject, chapter, n, autogenEarlier_(dir, subject, chapter)), end));
   var res = parse(text, { Subject: subject, Chapter: chapter });
   var good = res.rows.filter(function (r) { return r.Subject === subject; });
   if (good.length < AUTOGEN_MIN_ROWS) return name + ': skipped, only ' + good.length + ' good questions (' + res.errors.slice(0, 3).join('; ') + ')';
@@ -116,20 +120,31 @@ function autogenOne_(key, dir, entry, n, day) {
   return name + ': saved ' + good.length + ' questions' + (res.errors.length ? ', ' + res.errors.length + ' dropped' : '');
 }
 
-/* The daily run (and the manual test). */
+/* The one to run by hand: starts the daily run and makes the first questions now. */
+function setupAutogen() {
+  if (!autogenProps_().getProperty('GEMINI_API_KEY')) throw new Error('Add the script property GEMINI_API_KEY first (Project Settings → Script properties).');
+  stopAutogen();
+  ScriptApp.newTrigger('autogenNow').timeBased().everyDays(1).atHour(AUTOGEN_HOUR).create();
+  Logger.log('Daily questions are on, at about ' + AUTOGEN_HOUR + ':00 (' + Session.getScriptTimeZone() + '). Chapters: ' + autogenList_().length + '. Making the first ones now…');
+  var saved = autogenNow().some(function (l) { return / saved /.test(l); });
+  Logger.log(saved ? 'Done. The new questions are in the inbox.' : 'No questions were saved this time. The lines above say why.');
+}
+
+/* The daily run. */
 function autogenNow() {
-  var key = autogenProps_().getProperty('GEMINI_API_KEY');
+  var end = Date.now() + AUTOGEN_RUN_S * 1000, key = String(autogenProps_().getProperty('GEMINI_API_KEY') || '').trim();   // a pasted key often ends with a space
   if (!key) throw new Error('Add the script property GEMINI_API_KEY first (Project Settings → Script properties).');
   var list = autogenList_(), perDay = autogenInt_('AUTOGEN_PER_DAY', 3, 10), n = autogenInt_('AUTOGEN_N', 50, 60);
   if (!list.length) throw new Error('AUTOGEN_CHAPTERS has no valid Subject/Chapter entries.');
   var props = autogenProps_(), next = (parseInt(props.getProperty('AUTOGEN_NEXT'), 10) || 0) % list.length;
   var dir = folder_(), day = autogenDay_(), log = [], saved = 0;
   for (var i = 0; i < Math.min(perDay, list.length); i++) {
+    if (end - Date.now() < AUTOGEN_CALL_S * 1000) { log.push('Out of time today; the next run goes on from here.'); break; }
     var entry = list[(next + i) % list.length];
-    try { var line = autogenOne_(key, dir, entry, n, day); if (/: saved /.test(line)) saved++; log.push(line); }
+    props.setProperty('AUTOGEN_NEXT', String((next + i + 1) % list.length));   // before the call, so a run that Google stops does not repeat it every day
+    try { var line = autogenOne_(key, dir, entry, n, day, end); if (/: saved /.test(line)) saved++; log.push(line); }
     catch (e) { log.push(entry + ': ' + String(e && e.message || e)); }
   }
-  props.setProperty('AUTOGEN_NEXT', String((next + Math.min(perDay, list.length)) % list.length));
   if (saved) rebuild_();
   log.forEach(function (l) { Logger.log(l); });
   return log;
@@ -137,11 +152,4 @@ function autogenNow() {
 
 function stopAutogen() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'autogenNow') ScriptApp.deleteTrigger(t); });
-}
-
-function setupAutogen() {
-  if (!autogenProps_().getProperty('GEMINI_API_KEY')) throw new Error('Add the script property GEMINI_API_KEY first.');
-  stopAutogen();
-  ScriptApp.newTrigger('autogenNow').timeBased().everyDays(1).atHour(AUTOGEN_HOUR).create();
-  Logger.log('Daily questions start at about ' + AUTOGEN_HOUR + ':00 (' + Session.getScriptTimeZone() + '). Chapters: ' + autogenList_().length);
 }
