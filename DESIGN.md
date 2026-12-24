@@ -94,8 +94,7 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 ## Overview
 
 - White ground, soft blue-grey tiles, 22px corners, 1px hairlines (`--line`). No shadows (the clean pass removes them everywhere).
-- Language OS has its own layout on the same tokens (owner, 10 Dec 2026: "same style, not the same layout").
-- **Language OS uses a blue accent** instead (owner, 10 Dec 2026), set at the top of `language-os/wordnest-bento.css`.
+- **One app, one style** (owner, 24 Dec 2026): Language OS uses the same tokens, coral main action, line icons, white side menu, 6-8px corners and hairlines as every other page; only its layouts are its own. The blue accent, the coloured menu icons and the chunky green buttons it had before are gone.
 - **One coral accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use neutral grey (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
 - **Page title:** direct child of `.page` / `.container > main`, 30px from 1100px wide, first line at the same height (pages with a back link: one row lower; JE Drill, Cycle and Excel are centred without a side panel; Home sits 6px lower) (rules at the end of `assets/study-bento.css`). With the menu collapsed, keep the top 72px free: the account button, the menu pill and the "…" button float there.
@@ -180,6 +179,11 @@ Don't:
 - `study-bento.css` still carries `.warm` tokens that nothing turns on; safe to remove in a cleanup.
 - Older stylesheets (`study-world.css`, `study-eink*.css`) are still loaded under Bento; folding them in would make pages lighter but needs careful screenshot checks.
 
-## Exception: Language OS, Chinese side (owner, 11 Dec 2026)
+## Language OS (owner, 24 Dec 2026: one app, one style)
 
-The owner asked for a game-style look like popular language apps, so `language-os/wordnest-duo.css` (scoped to `body.wn-zh`) overrides Bento there: rounded system font, chunky buttons that press down, green primary buttons, one question per screen with a progress bar, pick then Check, and a green / red answer sheet. The HSK 3 plan is a winding path of round buttons. Also asked for by the owner (13 Dec 2026): picture choices are three cards side by side at every width, matching is a row of cards on top and a row below, and word tiles show their number-key badge when there is a mouse. Home is a one-chapter vertical timeline with round step icons, and Read has a player fixed at the bottom (owner, 24 Dec 2026). Do not "fix" these back to Bento. Everything else stays Bento. Use no other company's name, mascot or artwork.
+Replaces the 11 Dec 2026 exception (game-style look). Language OS looks like the rest of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons, decorative emoji or text heavier than 600.
+
+- What stays its own is **layout and content**: Home as a one-chapter vertical timeline with round step icons, Read with a player fixed at the bottom, one question per screen with a progress bar, pick then Check, and an answer sheet at the bottom. Picture choices are three cards side by side at every width, matching is a row of cards on top and a row below, and word tiles show their number key when there is a mouse (owner, 13 Dec 2026). Word pictures and the panda in lessons and the HSK 3 plan are content and stay.
+- Green and red (`--ok`, `--no`, text `--ok-t`, `--no-t` in `language-os/wordnest-bento.css`, the values Practice uses) mean right / done and wrong only.
+- On wide screens the pinyin switch and the theme button sit at the bottom of the side menu; on phones they are in the top bar.
+- Files: `wordnest-bento.css` = the shared parts, `wordnest-duo.css` = Chinese lessons and games. Use no other company's name, mascot or artwork.

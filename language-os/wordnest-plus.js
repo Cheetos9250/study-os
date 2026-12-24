@@ -46,7 +46,7 @@
   return '<section class="panel wn-garden" aria-labelledby="wnGardenH"><div class="wn-garden-row">'+plantSVG(stage)+'<div class="wn-garden-text"><span class="section-kicker">YOUR WORD GARDEN</span><h3 id="wnGardenH">'+T.BLOOM[stage]+'</h3><p class="subheading">'+esc(next)+'</p>'
    +'<div class="wn-status" role="list"><span role="listitem"><b>'+st.new+'</b> New</span><span role="listitem"><b>'+st.learning+'</b> Learning</span><span role="listitem"><b>'+st.mastered+'</b> Mastered</span></div>'
    +'<div class="wn-bar" aria-hidden="true"><i style="width:'+(total?st.mastered/total*100:0)+'%"></i><i class="l" style="width:'+(total?st.learning/total*100:0)+'%"></i></div>'
-   +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">⚡ Panic review · 3 min</button><button class="btn btn-outline" data-action="wn-weak">Review weakest 10</button></div></div></div></section>';
+   +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">Panic review · 3 min</button><button class="btn btn-outline" data-action="wn-weak">Review weakest 10</button></div></div></div></section>';
  }
  /* ---------- goal calendar ---------- */
  function perDay(){const m={};Object.keys(data.days||{}).forEach(d=>{const n=+(data.days[d]&&data.days[d].answered)||0;if(n>0)m[d]=n;});return m;}
@@ -74,7 +74,7 @@
  }
  function panicHTML(){
   const done=P.i>=P.items.length||Date.now()>=P.end,l=Math.max(0,P.end-Date.now());
-  const head='<div class="page-heading"><div><div class="eyebrow mb16">⚡ PANIC REVIEW</div><h1>Quick review</h1><p class="subheading">10 words you miss most or added last. Tap fast.</p></div><button class="btn btn-outline" data-action="wn-panic-exit">Close</button></div>';
+  const head='<div class="page-heading"><div><div class="eyebrow mb16">PANIC REVIEW</div><h1>Quick review</h1><p class="subheading">10 words you miss most or added last. Tap fast.</p></div><button class="btn btn-outline" data-action="wn-panic-exit">Close</button></div>';
   if(done){clearInterval(P.timer);const answered=Math.min(P.i,P.items.length);
    return head+'<div class="panel"><h2>'+P.score+' / '+answered+' correct'+(answered<P.items.length?' · time up':'')+'</h2>'
     +(P.missed.length?'<h3 class="mt20">Missed</h3><div class="zg-miss">'+P.missed.map(w=>'<div class="word-row"><div class="word-meta"><h3'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(w))+(LANG==='zh'?' <small>'+esc(w.py)+'</small>':'')+'</h3><p>'+esc(meanOf(w))+'</p></div></div>').join('')+'</div>':'<p>All correct. Nice!</p>')
@@ -114,7 +114,7 @@
  }
  function lineHTML(lang,w,list){
   if(!list.length)return '';const id=lang==='zh'?w.mid:w.id;
-  return '<p class="wn-conf">⚠ Don\'t mix up with: '+list.map(c=>'<button type="button" class="wn-conf-b" data-action="wn-compare" data-lang="'+lang+'" data-a="'+esc(id)+'" data-b="'+esc(lang==='zh'?c.w.mid:c.w.id)+'"'+(lang==='zh'?' lang="zh"':'')+'>'+esc(lang==='zh'?c.w.hz:c.w.en)+'</button>').join(' ')+'</p>';
+  return '<p class="wn-conf">Don\'t mix up with: '+list.map(c=>'<button type="button" class="wn-conf-b" data-action="wn-compare" data-lang="'+lang+'" data-a="'+esc(id)+'" data-b="'+esc(lang==='zh'?c.w.mid:c.w.id)+'"'+(lang==='zh'?' lang="zh"':'')+'>'+esc(lang==='zh'?c.w.hz:c.w.en)+'</button>').join(' ')+'</p>';
  }
  const find=(lang,id)=>lang==='zh'?(ZG()?ZG().words().find(x=>x.mid===id):null):getWord(id);
  function dlg(){let d=document.getElementById('wnDlg');if(!d){d=document.createElement('dialog');d.id='wnDlg';d.className='wn-ai-dlg wn-dlg';d.setAttribute('aria-labelledby','wnDlgT');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-dlg-close]'))d.close();});}return d;}
@@ -198,7 +198,7 @@
   gameQuestionHTML=function(){
    const g=ui.game;if(!g||g.mode!=='sdict')return base.apply(this,arguments);
    const w=getWord(g.ids[g.index]);if(!w)return '';const found=g.answer!==null;
-   return '<div class="game-visual" style="height:110px;font-size:46px">📝</div><h2 class="game-title">Type the sentence you hear</h2><p class="game-desc">Case and punctuation do not matter.</p><div class="center"><button class="btn btn-ghost" data-action="speak-example" data-word="'+esc(w.id)+'">♫ Play sentence</button></div>'
+   return '<h2 class="game-title">Type the sentence you hear</h2><p class="game-desc">Case and punctuation do not matter.</p><div class="center"><button class="btn btn-ghost" data-action="speak-example" data-word="'+esc(w.id)+'">♫ Play sentence</button></div>'
     +'<form id="gameAnswerForm" class="center"><textarea id="gameAnswer" class="answer-input wn-sdict" rows="2" aria-label="The sentence you heard" placeholder="Type the sentence…" autocomplete="off" spellcheck="false" autocapitalize="off" '+(found?'disabled':'')+'></textarea>'+(!found?'<div class="lesson-actions"><button type="submit" class="btn btn-primary">Check answer →</button></div>':'')+'</form>'
     +(found?'<div class="feedback '+(g.answer===w.id?'ok':'wrong')+'">'+(g.answer===w.id?'✓ Correct! Great listening.':'✗ The sentence was: “'+esc(w.example)+'”')+'</div><div class="lesson-actions"><button class="btn btn-primary" data-action="game-next">'+(g.index===g.ids.length-1?'See results':'Next question →')+'</button></div>':'');
   };
@@ -244,7 +244,8 @@
  }
  /* phones: the theme button sits in the top bar, not floating over the content (study-theme.js adds it on DOMContentLoaded) */
  const narrow=matchMedia('(max-width:760px)');
- const placeTheme=()=>{const b=document.getElementById('studyThemeBtn');if(b&&bar)(narrow.matches?bar:document.body).appendChild(b);};
+ const placeTheme=()=>{const b=document.getElementById('studyThemeBtn');if(b&&bar)(narrow.matches?bar:document.body).appendChild(b);
+  const py=document.querySelector('.wn-pyt'),set=document.querySelector('.sidebar-settings'),box=bar&&bar.querySelector('.wn-hswitch');if(py&&set&&box){py.classList.toggle('nav-item',!narrow.matches);if(narrow.matches)box.append(py);else set.before(py);}};          // wide screens have no top bar: the pinyin switch is in the side menu
  document.addEventListener('DOMContentLoaded',placeTheme);
  narrow.addEventListener('change',placeTheme);
  /* a redraw puts a sideways chip row back at its start: bring the chosen chip into view */
@@ -253,22 +254,22 @@
  /* ---------- styles ---------- */
  const css=document.createElement('style');
  css.textContent=''
-  +'.wn-hswitch{display:flex;align-items:center;gap:4px}.wn-hswitch a,.wn-hswitch button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:900;font-size:13px;text-decoration:none}'
-  +'.wn-hswitch a[aria-current=page]{background:var(--ink);color:var(--paper)}.wn-hswitch .wn-pyt[aria-pressed=false]{background:var(--panel-2)}'
+  +'.wn-hswitch{display:flex;align-items:center;gap:4px}.wn-hswitch a,.wn-hswitch button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:600;font-size:13px;text-decoration:none}'
+  +'.wn-hswitch a[aria-current=page],.wn-hswitch .wn-pyt[aria-pressed=true]{background:var(--blue-soft)}'
   +'@media(max-width:560px){.topbar-date,#soundToggle{display:none}.mobile-logo{white-space:nowrap}.wn-hswitch a,.wn-hswitch button{padding:0 7px}.topbar-right{gap:8px}}'
   +'@media(max-width:400px){.topbar{padding:0 12px!important}.mobile-logo{font-size:17px!important}.topbar .topbar-right{gap:4px}}'
   +'.wn-hide-py .zg-py:not(.peek){filter:blur(7px);cursor:pointer;user-select:none}.wn-hide-py .u-flip.back strong>b:first-child{filter:blur(7px)}'
   +'.wn-garden-row{display:flex;gap:18px;align-items:center}.wn-plant{flex:none;width:120px;height:112px}.wn-garden-text{flex:1;min-width:0}.wn-garden h3{margin:4px 0 2px;font-size:22px}'
   +'.wn-status{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0}.wn-status b{font:700 22px var(--num,serif);margin-right:4px}'
-  +'.wn-bar{display:flex;height:10px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--panel-2);max-width:460px}.wn-bar i{display:block;height:100%;background:var(--ink)}.wn-bar i.l{background:var(--acc,#e33)}'
+  +'.wn-bar{display:flex;height:10px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--panel-2);max-width:460px}.wn-bar i{display:block;height:100%;background:var(--ink)}.wn-bar i.l{background:var(--acc,#e33)}'
   +'.wn-garden,.wn-heat-panel{margin-top:22px}'
   +'.wn-heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;max-width:100%;overflow:hidden;justify-content:start}'
   +'.wn-heat i,.wn-key{display:inline-block;width:clamp(12px,3.4vw,20px);aspect-ratio:1;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel)}'
   +'.wn-heat i.some,.wn-key.some{background:repeating-linear-gradient(135deg,var(--panel) 0 2px,var(--ink) 2px 3px)}.wn-heat i.met,.wn-key.met{background:var(--ink)}.wn-heat i.now{outline:2px solid var(--acc,#e33);outline-offset:1px}.wn-key{width:12px;vertical-align:-2px}'
   +'.wn-clock{font:700 26px var(--num,serif);font-variant-numeric:tabular-nums}.wn-term{font-size:clamp(40px,9vw,64px)}'
   +'.wd-line{margin:8px 0 0;font-size:18px;letter-spacing:.04em;overflow-wrap:anywhere}.wd-ok{color:inherit}.wd-miss{text-decoration:none;background:var(--low,#cfe8d6);color:var(--low-t,#123);border-bottom:2px solid currentColor;padding:0 1px}.wd-extra{background:var(--hi,#f6d0cb);color:var(--hi-t,#511);padding:0 1px}'
-  +'.wn-conf{margin:12px 0 0;font-weight:700;line-height:2}.wn-conf-b{min-height:40px;margin:0 2px;padding:0 10px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:900;cursor:pointer}'
-  +'.wn-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wn-side{border:2px solid var(--ink);border-radius:var(--r-s,8px);padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wn-side h3{font-size:24px;margin:0 0 4px}.wn-side p{margin:4px 0}'
+  +'.wn-conf{margin:12px 0 0;font-weight:700;line-height:2}.wn-conf-b{min-height:40px;margin:0 2px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:600;cursor:pointer}'
+  +'.wn-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wn-side{border:1px solid var(--line);border-radius:var(--r-s,8px);padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wn-side h3{font-size:24px;margin:0 0 4px}.wn-side p{margin:4px 0}'
   +'.wn-dlg{max-width:min(560px,calc(100vw - 32px))}.wn-link-r{margin-top:8px;max-height:46vh;overflow:auto}.wn-ai-conf{border-top:2px solid var(--ink);margin-top:10px;padding-top:6px}'
   +'.wn-sdict{width:min(100%,560px);min-height:80px;padding:10px 12px;font-size:17px;resize:vertical}'
   +'@media(max-width:520px){.wn-garden-row{flex-direction:column;align-items:flex-start}.wn-compare{grid-template-columns:1fr}}';

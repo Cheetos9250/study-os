@@ -295,7 +295,7 @@ function revHTML(it,w,found,head){
  function transHTML(it,w,found,head){
   const list=it.choices.map((x,k)=>{const cls=found?(x===w?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
    return '<button class="u-option'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'>'+(k+1)+'. '+(it.toZh?rubyHTML(x):esc(x.en))+'</button>';}).join('');
-  const play=(label)=>'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ '+label+'</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>';
+  const play=(label)=>'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ '+label+'</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">Slow</button></div>';
   const mine=G.answer===null?G.sel:G.answer,chat=it.chat?'<div class="zg-chat"><button type="button" class="zg-said" data-action="zg-sayw" data-hz="'+esc(it.chat.hz)+'" aria-label="Listen">♫ '+rubyHTML(it.chat)+'</button><span class="zg-reply">'+(mine===null?'':rubyHTML(it.choices[mine]))+'</span></div>':'';
   const ask=it.ask?chat:it.hear?play('Play again'):it.toZh?'<p class="zg-picq">'+esc(w.en)+'</p>':'<div class="zg-bubble"><p><button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> '+rubyHTML(w)+'</p></div>';
   return head+'<div class="zg-q"><p class="zg-ask">'+(it.ask||(it.hear?'Listen and select the correct translation':'Select the correct translation'))+'</p>'+ask+'</div>'+list+(found?feedback(w,it.choices[G.answer]===w):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
@@ -319,7 +319,7 @@ function revHTML(it,w,found,head){
   const ask=it.dir==='enfill'?'Complete the translation':FILL(it.dir)?'Complete the sentence':it.dir==='gap'?'Fill in the blank':it.dir==='en'?'Write this in English':it.dir==='zh'?(w.img?'Make the sentence, using all the words':'Write this in Chinese'):w.img?'What do you hear?':'Tap what you hear';
   const scene=w.img?'<img class="zg-scene" src="./pics/scene/'+esc(w.img)+'.jpg" alt="" width="480" height="320" onerror="this.remove()">':'';
   const prompt=it.dir==='enfill'?enFillHTML(it,w,found):FILL(it.dir)?'<p class="zg-picq">'+esc(w.en)+'</p><div class="zg-fill" lang="zh">'+fillHTML(it,w,found)+'</div>':it.dir==='gap'?'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p><b lang="zh">'+esc(w.hz.slice(0,at))+'<span class="zg-gap'+(found?(right?' zg-ok':' zg-bad'):'')+'">'+(G.picked.length?esc(it.tiles[G.picked[0]].t):'')+'</span>'+esc(w.hz.slice(at+it.target[0].length))+'</b><small>'+esc(w.en)+'</small></p></div>'
-   :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">🐢</button></div>'
+   :it.dir==='listen'?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline" data-action="zg-slow" aria-label="Play slowly">Slow</button></div>'
    :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+hoverHTML(w)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
   const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile'+(found?(good.has(p)?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
   const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
@@ -532,10 +532,10 @@ function revHTML(it,w,found,head){
   if(it.pic)return picHTML(it,w,found,head);
   const right=rightOf(G.mode,w);
   const prompt=G.mode==='listen'
-   ?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">🐢</button></div><p class="subheading mt10">Which word did you hear?</p>'
+   ?'<div class="pill-row zg-center"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><button class="btn btn-outline btn-lg" data-action="zg-slow" aria-label="Play slowly">Slow</button></div><p class="subheading mt10">Which word did you hear?</p>'
    :G.mode==='tones'
    ?'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(toneless(w.py))+'</p><button class="btn btn-outline" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Pick the right tones</p>'
-   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><span class="zg-hearrow"><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button><button type="button" class="btn btn-outline zg-hear" data-action="zg-slow" aria-label="Play slowly">🐢</button></span>'+(G.mode==='meaning'?'<p class="zg-py">'+esc(w.py)+'</p>':'')
+   :'<div class="zg-big" lang="zh">'+esc(w.hz)+'</div><span class="zg-hearrow"><button type="button" class="btn btn-outline zg-hear" data-action="zg-say" aria-label="Play the word">♫ Listen</button><button type="button" class="btn btn-outline zg-hear" data-action="zg-slow" aria-label="Play slowly">Slow</button></span>'+(G.mode==='meaning'?'<p class="zg-py">'+esc(w.py)+'</p>':'')
     +'<p class="subheading">'+(G.mode==='pinyin'?'Pick the pinyin':'Pick the meaning')+'</p>';
   const opts=it.opts.map((o,k)=>{const cls=found?(o===right?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
    return '<button class="u-option'+cls+(G.mode==='tones'?' zg-tone':'')+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+(G.mode==='listen'?' lang="zh"':'')+'>'+(k+1)+'. '+esc(o)+'</button>';}).join('');
@@ -548,7 +548,7 @@ function revHTML(it,w,found,head){
   const btns='<div class="pill-row mt20">'+(G.back&&!G.mix?'':G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.set||(G.back?'Back to path':'All games'))+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>TIME</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
@@ -627,12 +627,12 @@ function revHTML(it,w,found,head){
  // style
  const css=document.createElement('style');
  css.textContent='.zg-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}'
-  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px;min-height:120px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
-  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:700 20px var(--num,serif)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{font-size:28px}'
+  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
+  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:600 17px var(--ui)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{display:none}'
   +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
   +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
   +'.zg-bigpic{display:block;width:100%;max-width:180px;height:auto;margin:6px auto 14px}.zg-zhline{margin:0}.zg-enw{font-weight:700}.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
-  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--ink);color:var(--paper)}'
+  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--blue-soft)}'
   +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
   +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
   +'@media(max-width:520px){.zg-tile{font-size:14px;padding:8px}.zg-tile.zg-hz{font-size:22px}}';
