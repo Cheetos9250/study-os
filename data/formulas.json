@@ -533,8 +533,8 @@
     },
     {
      "ch": "i",
-     "title": "Annual inflation rate",
-     "formula": "Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100",
+     "title": "Inflation rate",
+     "formula": "Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100\n(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100",
      "src": "slide",
      "ref": "Inflation.pdf"
     },
@@ -544,14 +544,6 @@
      "formula": "Real income = Nominal income ÷ CPI (as decimal, or CPI/100)\nNominal income ÷ CPI × 100",
      "src": "slide",
      "ref": "Inflation.pdf"
-    },
-    {
-     "ch": "i",
-     "title": "Inflation rate",
-     "formula": "(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100",
-     "src": "card",
-     "ref": "Inflation",
-     "id": "m3-8"
     },
     {
      "ch": "b",

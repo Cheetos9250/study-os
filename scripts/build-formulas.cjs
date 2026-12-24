@@ -14,7 +14,7 @@ const BAD_FORMULA = /^(ค่ารักษา|Demand-pull|Spending multiplier 
 const MERGE = {
   'CPI': ['CPI = (Cost of market basket at current-year prices ÷ Cost of same market basket at base-year prices) × 100', 'ตะกร้าปีนี้ ÷ ตะกร้าปีฐาน × 100 (ปีฐาน CPI = 100 เสมอ)'],
   'Real income': ['Real income = Nominal income ÷ CPI (as decimal, or CPI/100)', 'Nominal income ÷ CPI × 100'],
-  'Inflation rate': ['(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100'],
+  'Inflation rate': ['Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100', '(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100'],
   'Unemployment rate': ['Unemployment rate = (Unemployed ÷ Civilian labor force) × 100', '% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน'],
   'Spending multiplier': ['Spending multiplier = 1 ÷ (1 − MPC)  or  1 ÷ MPS', 'k = 1 ÷ (1 − MPC) = 1 ÷ MPS', 'ΔGDP = ΔG × k'],
   'Tax multiplier': ['Tax multiplier = −MPC ÷ (1 − MPC)', 'เครื่องหมายลบ: ขึ้นภาษี → GDP ลด', 'Tax multiplier = 1 − Spending multiplier', '(MPC 0.75 → spending multiplier 4 → tax multiplier −3)'],
