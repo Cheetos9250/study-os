@@ -17,7 +17,8 @@ with the readings in Tatoeba's sentences. The English of those rows and of 背, 
 
 Update 25 Dec 2026: the English of 187 rows was rewritten by AI (Claude) against the Thai meaning on the card, because the first meaning taken from
 CC-CEDICT was a surname, a place, a note such as "variant of" or a less common use (成功 a town in Taiwan, 克 Croatia, 和平 a district). Five rows got the reading of the
-everyday meaning (结实 jiē shi, 所长 suǒ zhǎng, 本事 běn shi, 工夫 gōng fu, 生意 shēng yi), 79 rows a better topic, and the Thai of 重 (zhòng) now says heavy. Not checked by a teacher.
+everyday meaning (结实 jiē shi, 所长 suǒ zhǎng, 本事 běn shi, 工夫 gōng fu, 生意 shēng yi), 79 rows a better topic, and the Thai of 重,
+假 and 所长 now fits the reading on the card. In 126 more rows the main meaning was put before a less common one (种 kind before seed). Not checked by a teacher.
 
 bank-zh.json (24 Dec 2026): the HSK 4, 5 and 6 words of the 2026 syllabus (972 / 1,547 / 1,684), the `newest-4` to `newest-6` levels of
 complete-hsk-vocabulary (MIT; meanings from CC-CEDICT, CC BY-SA 4.0, shortened here). This file is shared under CC BY-SA 4.0. The Thai meanings were
