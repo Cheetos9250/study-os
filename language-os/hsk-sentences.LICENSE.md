@@ -1,7 +1,7 @@
 hsk-sentences.json and zh-examples.json: Chinese sentences with pinyin and English from hsk-sentences-audio by no7z
 (https://github.com/no7z/hsk-sentences-audio, `dist/sentences.json`, read on 24 Dec 2026), licensed CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/). Its word readings come from CC-CEDICT (CC BY-SA 4.0). Both files are shared under CC BY-SA 4.0.
-The app shows a link and the licence after every practice answer and under the word lists.
+The app shows a link and the licence after every practice answer and in every example.
 
 - hsk-sentences.json: `[words with spaces, English, id in the source]`. Only sentences whose words are all in the app and that are not in tatoeba.json,
   stories.json or sentences.json.
