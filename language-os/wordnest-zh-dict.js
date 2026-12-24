@@ -3,7 +3,8 @@
    in the flashcards and in the HSK 4-6 word bank. The answer side of a Chinese flashcard links here. Nothing is sent out.
    Word bank (24 Dec 2026): the buttons HSK 1-6 list every word of a level, with a practice round. bank-zh.json has rows
    [level, characters, pinyin, Thai, English], or [level, characters] when the word already has a flashcard. Bank words have no
-   flashcard and save no schedule: about 3,100 more would pass the 340 KB sync limit of the Chinese progress. */
+   flashcard and save no schedule: about 3,100 more would pass the 340 KB sync limit of the Chinese progress.
+   Tapping a word shows its example sentence from zh-examples.json {word: [sentence, pinyin, English]}, loaded on the first tap. */
 'use strict';
 (function(){
  const SHARDS=64,MAX=20;
@@ -47,6 +48,8 @@
  const loadBank=()=>rows?Promise.resolve():loading=loading||fetch('./bank-zh.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(j=>{rows=j;}).finally(()=>{loading=null;});
  const bank=()=>rows?bankWords(rows,ZG.words()):[];
  const levelWords=()=>{if(level>3)return bank().filter(x=>x.level===level).map(x=>x.w);const of=(uDeck('zh')||{}).level||{};return ZG.words().filter(w=>of[w.hz]===level);};
+ let examples=null;
+ const loadExamples=()=>examples=examples||fetch('./zh-examples.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).catch(e=>{examples=null;throw e;});
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function load(n){
   if(!cache.has(n)){
@@ -66,7 +69,7 @@
    +list.map(([py,def])=>'<p><strong>'+esc(toneMarks(py))+'</strong> '+esc(def)+'</p>').join('')+'</div>';
  }
  const mine=list=>list.length?'<h2>In your cards</h2>'+list.map(w=>'<div class="panel zd-entry"><div class="zd-head"><b lang="zh">'+esc(w.hz)+'</b>'+hear(w.hz)+'</div><p><strong>'+esc(w.py)+'</strong> '+esc(ZG.meaning(w))+'</p></div>').join(''):'';
- const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
+ const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh"><button type="button" class="wn-dict" data-action="zd-ex" data-w="'+esc(w.hz)+'" aria-expanded="false" title="Example sentence">'+esc(w.hz)+'</button> <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
  async function levelList(){
   const box=document.getElementById('zdOut'),turn=++run;
   if(!box)return;
@@ -79,7 +82,8 @@
   if(!list.length){box.innerHTML='<p>Loading…</p>';return;}          // the deck is still on its way: render() runs again when it is in
   box.innerHTML='<div class="zd-bar"><p>'+list.length.toLocaleString('en')+' words</p><button type="button" class="btn btn-primary" data-action="zd-practise">Practise 10 words</button></div>'
    +list.slice(0,shown).map(row).join('')+(list.length>shown?'<button type="button" class="btn btn-outline zd-more" data-action="zd-more">Show more</button>':'')
-   +(level>3?'<p class="zd-src">Words that are not in your flashcards count toward the daily goal only. Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI</p>':'');
+   +'<p class="zd-src">Tap a word for an example sentence. Examples: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (CC BY-SA 4.0).'
+   +(level>3?' Words that are not in your flashcards count toward the daily goal only. Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI':'')+'</p>';
  }
  async function search(){
   if(level)return levelList();
@@ -122,7 +126,7 @@
  css.textContent='.zd-input{width:100%;max-width:560px;min-height:48px;font-size:18px;margin-bottom:16px}#zdOut h2{font-size:18px;margin:20px 0 8px}'
   +'.zd-entry{margin-bottom:10px;padding:16px 18px}.zd-entry p{margin:6px 0 0;font-size:15px;line-height:1.5}.zd-head{display:flex;align-items:center;justify-content:space-between;gap:12px}'
   +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-src a{color:var(--link)}.zd-open{margin:10px 0}'
-  +'.zd-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.zd-bar p{margin:0}#zdOut .word-row{margin-bottom:8px}#zdOut .word-row h3{font-size:22px;margin:0}#zdOut .word-row small{font-size:15px;color:var(--muted)}#zdOut .word-meta{min-width:0;overflow-wrap:anywhere}#zdOut .word-meta p{white-space:normal}.zd-more{grid-column:1/-1;width:100%;margin-top:6px}#zdOut .zd-src{grid-column:1/-1}';
+  +'.zd-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.zd-bar p{margin:0}#zdOut .word-row{margin-bottom:8px}#zdOut .word-row h3{font-size:22px;margin:0}#zdOut .word-row small{font-size:15px;color:var(--muted)}#zdOut .word-meta{min-width:0;overflow-wrap:anywhere}#zdOut .word-meta p{white-space:normal}.word-row:has(.zd-ex){flex-wrap:wrap}.zd-ex{flex:0 0 100%;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:space-between}#zdOut .zd-ex p{margin:0;line-height:1.6;min-width:0;color:var(--muted)}#zdOut .zd-ex b{font-size:18px;font-weight:500;color:var(--text)}.zd-more{grid-column:1/-1;width:100%;margin-top:6px}#zdOut .zd-src{grid-column:1/-1}';
  document.head.appendChild(css);
  const navGames=document.querySelector('#sideNav [data-page=zhgames]');
  if(navGames){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhdict';b.innerHTML='<span class="nav-icon">📖</span> Words';navGames.after(b);}
@@ -142,6 +146,12 @@
  handleAction=function(el){
   const a=el.dataset.action;
   if(a==='zd-say'){ZG.say(el.dataset.w);return;}
+  if(a==='zd-ex'){
+   const row=el.closest('.word-row'),old=row.querySelector('.zd-ex');el.setAttribute('aria-expanded',!old);if(old){old.remove();return;}
+   const box=document.createElement('div');box.className='zd-ex';box.innerHTML='<p>Loading…</p>';row.appendChild(box);
+   loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(x[1])+'<br>'+esc(x[2])+'</p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';});
+   return;
+  }
   if(a==='zd-open'){query=el.dataset.w;level=0;page('zhdict');return;}
   if(a==='zd-level'){const n=+el.dataset.v;clearTimeout(timer);level=level===n?0:n;shown=PAGE;query='';document.getElementById('zdInput').value='';marks();search();return;}
   if(a==='zd-more'){const y=scrollY;shown+=PAGE;levelList().then(()=>window.scrollTo({top:y,behavior:'instant'}));return;}
