@@ -41,5 +41,6 @@ test('a bank word never gets a review schedule, and the bank is not loaded at th
  assert.ok(rec.indexOf('if(w.bank)return;')>0&&rec.indexOf('if(w.bank)return;')<rec.indexOf('uReadSrs'));
  const d=read('language-os/wordnest-zh-dict.js');
  assert.equal(d.split('bank-zh.json?v=').length,2);
+ assert.match(d,/const SOURCE='Sources: .*complete-hsk-vocabulary.*CC-CEDICT.*CC BY-SA 4\.0/);assert.equal(d.split("+SOURCE+").length,3);          // the level list and the search results
  assert.doesNotMatch(read('language-os/index.html')+read('sw.js'),/bank-zh/);
 });

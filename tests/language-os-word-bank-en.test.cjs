@@ -34,5 +34,7 @@ test('the bank stays out of the lessons, saves no schedule and loads only when n
  assert.match(js,/if\(!String\(id\)\.startsWith\('bank-'\)\)return baseRecord\(id,correct\);\s+if\(window\.WordNestSync\)WordNestSync\.count\(correct,null\);/);
  assert.equal(js.split('bank-en.json?v=').length,2);
  assert.doesNotMatch(html+read('sw.js'),/bank-en/);
- assert.match(js,/Yukio Tono, Tokyo University of Foreign Studies/);
+ const source=new Function(js.match(/ const source=levels=>.*;/)[0]+'return source;')();          // the lists are named under a level and under search results
+ assert.match(source(['B1','C2']),/Yukio Tono, Tokyo University of Foreign Studies; .*Octanove.*CC BY-SA 4\.0/);assert.doesNotMatch(source(['A1']),/Octanove/);assert.doesNotMatch(source(['C1']),/CEFR-J/);
+ assert.equal(js.split('source(').length,3);
 });

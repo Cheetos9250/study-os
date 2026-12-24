@@ -231,7 +231,7 @@
    if(d&&flip&&!root.querySelector('.wn-conf')){const c=uCurrent(d);if(c){let html='';
     if(d.key==='zh'&&ZG()){const w=ZG().words().find(x=>x.mid===c.mid);if(w)html=window.WordNestConfuse.zhLine(w);}
     else if(d.key==='eng'){const w=enWords().find(x=>x.en.toLowerCase()===String(c.f).toLowerCase());if(w)html=window.WordNestConfuse.enLine(w);}
-    if(html)flip.insertAdjacentHTML('afterend',html);}}
+    if(html)root.querySelector('.u-rate').insertAdjacentHTML('afterend',html);}}
   }
  }
  /* ---------- top bar: language switch and pinyin toggle ---------- */
