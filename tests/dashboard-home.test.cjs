@@ -6,7 +6,7 @@ test('navigation (Today · Flashcards · Practice · Lessons · Calendar) reache
  for(const h of ['index.html','study/flashcards.html','study/practice.html','pages/hub.html','pages/calendar.html'])assert.match(nav,new RegExp("href:'"+h.replace('.','\\.')+"'"),h);
  for(const f of ['index.html','study/flashcards.html','study/practice.html','pages/hub.html','pages/calendar.html','pages/progress-backup.html','pages/progress-restore.html','study/pdf-sets.html','subjects/acc.html','subjects/eco.html','subjects/math.html','subjects/eng.html','subjects/zh.html'])assert.match(read(f),/scripts\/study-nav\.js/,f);
  const practice=read('study/practice.html');
- for(const h of ['study/pdf-sets.html?book=1','language-os/'])assert.ok(practice.includes('href="'+h),h);
+ assert.ok(practice.includes('href="study/pdf-sets.html?book=1'));assert.ok(practice.includes('href="pages/archive.html'));assert.ok(read('pages/archive.html').includes('href="language-os/'));
  assert.match(read('study/flashcards.html'),/T\.LANGS\.map/);assert.match(read('study/flashcards.html'),/l\.app/);
  const T=require('../scripts/study-today.js');assert.deepEqual(T.LANGS.map(l=>l.app),['language-os/?lang=en','language-os/?lang=zh']);
  assert.match(html,/T\.LANGS\[1\]\.app/);

@@ -2,7 +2,7 @@
  "generated": "node scripts/build-formulas.cjs",
  "courses": {
   "acc": {
-   "name": "Accounting",
+   "name": "Foundations of Accounting",
    "cats": [
     [
      "c1",
@@ -309,7 +309,7 @@
    ]
   },
   "eco": {
-   "name": "Economics",
+   "name": "Principles of Economics",
    "cats": [
     [
      "c2",
@@ -681,7 +681,7 @@
    ]
   },
   "math": {
-   "name": "Math for Life",
+   "name": "Mathematics for Life",
    "cats": [
     [
      "c1",
