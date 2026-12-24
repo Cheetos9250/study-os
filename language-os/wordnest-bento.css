@@ -194,7 +194,7 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
 @media(max-width:1000px){.library-controls .levels{flex:1 0 100%}}
 /* phones: all six levels fit on one row */
 @media(max-width:760px){
- #mainContent .u-cats.levels{overflow:visible;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+ #mainContent .u-cats.levels{overflow:visible;display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;width:100%}
  #mainContent .u-cats.levels>button{padding-inline:0!important;white-space:nowrap}
  #mainContent .u-top select{flex:1 1 150px}
 }
