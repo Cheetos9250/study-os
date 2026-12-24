@@ -1,0 +1,1 @@
+- Home-screen app on iPad and iPhone: pull down from the top of a page to reload it with the newest version.
