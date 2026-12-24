@@ -24,6 +24,7 @@
   "Expenditure approach = รวมรายจ่ายซื้อสินค้าขั้นสุดท้าย": "GDP: two approaches",
   "ดัชนีเทียบราคาสินค้าขั้นสุดท้ายทั้งหมดกับปีฐาน": "GDP deflator & real GDP",
   "(CPI ปีนี้ − CPI ปีก่อน) ÷ CPI ปีก่อน × 100": "Inflation rate",
+  "Inflation rate = ((CPI in given year − CPI in previous year) ÷ CPI in previous year) × 100": "Inflation rate",
   "Natural rate of unemployment = Frictional + Structural": "Natural rate of unemployment",
   "% ของ Civilian labor force ที่ไม่มีงานและกำลังหางาน": "Unemployment rate",
   "Growth rate = (Real GDP ปีนี้ − Real GDP ปีก่อน) ÷ Real GDP ปีก่อน × 100": "Real GDP growth rate",

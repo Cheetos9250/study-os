@@ -1,0 +1,1 @@
+- Formulas: "Annual inflation rate" and "Inflation rate" are one entry with the English and Thai wording (141 formulas).
