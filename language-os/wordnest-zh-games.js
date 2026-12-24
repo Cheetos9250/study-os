@@ -248,7 +248,7 @@ function revHTML(it,w,found,head){
   const plain=t=>t.toLowerCase().replace(/can't|cannot/g,'can not').replace(/n't/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'s\b/g,' is').replace(/[^a-z0-9]+/g,' ').trim();          // I'm busy = I am busy
   const mine=new Set(w.toks.map(t=>t.hz)),seen=new Set([plain(w.en),w.hz]),opts=[w];
   const near=x=>x.toks.filter(t=>mine.has(t.hz)).length+Math.random();          // look-alikes first, so every word has to be read
-  for(const x of pool.filter(x=>x!==w&&!x.src).map(x=>[near(x),x]).sort((p,q)=>q[0]-p[0]).map(p=>p[1])){if(opts.length>=4)break;if(seen.has(plain(x.en))||seen.has(x.hz))continue;seen.add(plain(x.en));seen.add(x.hz);opts.push(x);}
+  for(const x of pool.filter(x=>x!==w&&!x.src).map(x=>[near(x),x]).sort((p,q)=>q[0]-p[0]).map(p=>p[1])){if(opts.length>=4)break;if(seen.has(plain(x.en))||seen.has(x.hz)||x.py===w.py)continue;seen.add(plain(x.en));seen.add(x.hz);opts.push(x);}
   return opts.length<4?null:{w,mode:'trans',toZh,choices:shuffle(opts),opts:[]};
  }
  /* "Complete the sentence": two or three words are blank, the rest of the sentence stays */
@@ -322,6 +322,8 @@ function revHTML(it,w,found,head){
  function isRight(it){
   const mine=G.picked.map(k=>it.tiles[k].t);
   if(it.dir==='en'||it.dir==='gap'||FILL(it.dir))return mine.join(' ')===it.target.join(' ');
+  const say=l=>l.map(t=>t.py).join(' ').replace(/\s+/g,' ');          // 他 and 她 sound the same: by ear either one is right
+  if(it.dir==='listen'&&say(G.picked.map(k=>it.tiles[k]))===say(it.w.toks))return true;
   const s=mine.join('');return s===it.target.join('')||(it.dir==='zh'&&(it.w.alt||[]).includes(s));
  }
  function bankHTML(it,w,found){

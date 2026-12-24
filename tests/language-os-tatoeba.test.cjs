@@ -33,7 +33,7 @@ test('the "More words" cards have the pinyin of their Thai meaning',()=>{
 test('Tatoeba sentences are credited, never wrong choices, never "Write this in Chinese"',()=>{
  const src=game.slice(game.indexOf(' const few='),game.indexOf(' /* "Complete the sentence"'));
  const make=(way)=>new Function('SEN','words','shuffle','normPy','distinct','meaning','seen',src+';return {bankItem,transItem,easyFirst};');
- const w=(hz,en,s)=>({hz,en,src:s?[1,'a',2,'b']:null,toks:[...hz].map(c=>({hz:c,py:c})),alt:[]});
+ const w=(hz,en,s)=>({hz,en,py:hz,src:s?[1,'a',2,'b']:null,toks:[...hz].map(c=>({hz:c,py:c})),alt:[]});
  const hand=[w('我很忙','I am busy.'),w('我很好','I am well.'),w('他很忙','He is busy.'),w('她很好','She is well.')],tt=[w('我好忙','I\'m busy.',1),w('你很忙','You are busy.',1)],SEN=hand.concat(tt);
  const deck=[...'我很忙'].map(c=>({hz:c,py:c,mid:c}));
  const g=make()(SEN,()=>deck,a=>a.slice(),x=>x,()=>()=>true,x=>x.hz,()=>({我:1,很:1,忙:1}));
@@ -43,5 +43,8 @@ test('Tatoeba sentences are credited, never wrong choices, never "Write this in 
  assert.equal(g.easyFirst([w('她好吗','x'),hand[0]])[0].hz,'我很忙');
  const cardOf=new Function(game.match(/const SECOND=.*\n.*const cardOf=.*/)[0]+';return cardOf;')(),zhi=new Map([['只',{py:'zhǐ'}]]);assert.match(cardOf(zhi,{hz:'只',py:'zhī'}).en,/^measure word/);
  for(const [hz,py] of data.rows.flatMap(r=>toks(r[0])))if(py&&DECK.has(hz)&&DECK.get(hz)!==py)assert.ok(cardOf(new Map(),{hz,py}),hz+' '+py);assert.ok(cardOf(zhi,{hz:'只',py:'zhǐ'}));
+ /* 他 and 她 sound the same: either order is right by ear, not in writing */
+ const right=new Function('G','FILL',game.slice(game.indexOf(' function isRight('),game.indexOf(' function bankHTML('))+';return isRight;')({picked:[1,0]},()=>false),ear=[{t:'他',hz:'他',py:'tā'},{t:'她',hz:'她',py:'tā'}],it=dir=>({dir,tiles:ear,target:['他','她'],w:{toks:ear,alt:[]}});
+ assert.equal(right(it('listen')),true);assert.equal(right(it('zh')),false);
  assert.match(game,/\+credit\(w\)/);assert.match(game,/i%4===1&&own\.length\?own\.shift\(\)/);
 });

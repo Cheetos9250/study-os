@@ -76,8 +76,8 @@ const READ={
 };
 const LOOSE=new Set([...'很不没太最更这那哪每一二两三四五六七八九十几半我你他她它您的了是有在也都就还再又真好多个']);          // 很多, 不会, 这本 … stay separate words
 const PUNCT={',':'，','.':'。','?':'？','!':'！',';':'；',':':'：','，':'，','。':'。','？':'？','！':'！','；':'；','：':'：','、':'、','“':'“','”':'”','…':'…'};
-const RUDE=/\b(sex\w*|rap(e|ed|ist|ing)|porn\w*|naked|nude|penis\w*|vagina\w*|breasts?|orgasm\w*|masturbat\w*|condoms?|prostitut\w*|whore\w*|slut\w*|bitch\w*|fuck\w*|shit\w*|bastard\w*|asshole|ass|dick|damn\w*|hell|suicide|kill\w*|murder\w*|stab\w*|torture\w*|hang(ed)? (himself|herself|myself)|nazi\w*|hitler|terroris\w*|bomb\w*|gun|guns|shoot\w*|shot (him|her|me|dead)|corpse\w*|blood|bleed\w*|virgin\w*|gay|lesbian\w*|homosexual\w*|jew\w*|muslim\w*|islam\w*|nigg\w*|fag\w*|retard\w*|drunk\w*|drugs|heroin|cocaine|marijuana|make love|made love|making love|sleep with|slept with|intercourse|menstruat\w*|period cramps|pregnan\w*|abortion|stupid|idiots?|moron\w*|dumb|fat|ugly|piss\w*|fart\w*|crap|crappy|sucks|tits|erotic\w*|horny|cunt|testic\w*|semen|sperm|genital\w*|diarrh\w*|communis\w*|tibet\w*|taiwan\w*|tiananmen|dictator\w*|war|massacre\w*|behead\w*|execut(ed|ion)|slave\w*|racis\w*|die in|want to die|go die|drop dead)\b/i;
-const RUDEZH=/性交|做爱|妈的|他妈|操你|去死|婊|妓|屁|傻[Bb逼]|混蛋|王八|自杀|杀|强奸|尸|裸|处女|上床|性感|性生活|性爱|鬼子/;
+const RUDE=/\b(sex\w*|rap(e|ed|ist|ing)|porn\w*|naked|nude|penis\w*|vagina\w*|breasts?|orgasm\w*|masturbat\w*|condoms?|prostitut\w*|whore\w*|slut\w*|bitch\w*|fuck\w*|shit\w*|bastard\w*|asshole|ass|dick|damn\w*|hell|suicide|kill\w*|murder\w*|stab\w*|torture\w*|hang(ed)? (himself|herself|myself)|nazi\w*|hitler|terroris\w*|bomb\w*|gun|guns|shoot\w*|shot (him|her|me|dead)|corpse\w*|virgin\w*|gay|lesbian\w*|homosexual\w*|jew\w*|muslim\w*|islam\w*|nigg\w*|fag\w*|retard\w*|drunk\w*|drugs|heroin|cocaine|marijuana|make love|made love|making love|sleep with|slept with|intercourse|menstruat\w*|period cramps|abortion|idiots?|moron\w*|piss\w*|fart(s|ed|ing)?|crap|crappy|sucks|tits|erotic\w*|horny|cunt|testic\w*|semen|sperm|genital\w*|diarrh\w*|communis\w*|tibet\w*|taiwan\w*|dictator\w*|war|massacre\w*|behead\w*|execut(ed|ion)|slave\w*|racis\w*|die in|want to die|go die|drop dead)\b/i;
+const RUDEZH=/性交|做过?爱|想死|(?<!妈)妈的|他妈(?!妈)|操你|去死|婊|妓|屁|傻[Bb逼]|混蛋|王八|自杀|杀|强奸|尸|裸|处女|性感|性生活|性爱|鬼子/;
 
 const wordy=new Intl.Segmenter('zh',{granularity:'word'}),MX=6;
 /* cut the characters into words: words of the app; a dictionary word that is not in the app is kept whole when its parts would mean something else (鞋子, 加拿大) */
@@ -149,8 +149,8 @@ if(require.main===module)(async()=>{
   if(had.has(c.h)){no('same sentence twice');continue;}
   const es=links.get(id).filter(i=>en.has(i)&&!bad.has(i)&&en.get(i).u&&en.get(i).u!=='\\N').sort((a,b)=>good.has(b)-good.has(a)||en.get(a).t.length-en.get(b).t.length||a-b);
   if(!es.length){no('no usable English');continue;}
-  if(RUDEZH.test(c.t)||es.some(i=>RUDE.test(en.get(i).t))){no('not for a study app');continue;}
-  const e=es.find(i=>{const t=en.get(i).t;return t.split(/\s+/).length<=16&&/^[A-Za-z"'“0-9]/.test(t)&&!/[^\x20-\x7e’‘“”—–…éñ]/.test(t);});
+  if(RUDEZH.test(c.t)||es.every(i=>RUDE.test(en.get(i).t))){no('not for a study app');continue;}
+  const e=es.find(i=>{const t=en.get(i).t;return !RUDE.test(t)&&t.split(/\s+/).length<=16&&/^[A-Za-z"'“0-9]/.test(t)&&!/[^\x20-\x7e’‘“”—–…éñ]/.test(t);});
   if(!e){no('English too long');continue;}
   const l=latn.has(id)?line(c.t,latn.get(id),no):no('no pinyin');if(!l)continue;
   had.add(c.h);out.push([l,en.get(e).t.trim(),+id,by(c.u),+e,by(en.get(e).u)]);
