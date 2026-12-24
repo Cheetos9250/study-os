@@ -1,0 +1,1 @@
+- Math Practice has questions again: the 34 + 67 multiple-choice questions for chapters 5–7 that were removed on 30 Nov are back, with the same ids, so earlier answers show again. One question that needed the slides now carries its own numbers. A chapter without questions (Ch. 4) no longer says everything was answered right.
