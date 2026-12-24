@@ -1,0 +1,1 @@
+- Lessons lists the classes in your timetable that have no lessons on the site yet, so a new term no longer shows "Term finished".
