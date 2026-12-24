@@ -4,7 +4,7 @@
 /* answer choices */
 body.wn-zh .btn{min-height:44px}
 body.wn-zh .btn-primary:disabled{background:var(--panel-2)!important;color:var(--muted)!important;opacity:1}
-body.wn-zh .zg-lesson .u-option.zg-sel{outline:2px solid var(--focus)!important;outline-offset:-2px;background:var(--blue-soft)!important}
+body.wn-zh .zg-lesson .u-option.zg-sel,body.wn-zh .zg-match .zg-tile.zg-on:not(#x){outline:2px solid var(--focus)!important;outline-offset:-2px;background:var(--blue-soft)!important}
 body.wn-zh .zg-lesson .u-option.right{outline:2px solid var(--ok)!important;outline-offset:-2px;background:color-mix(in srgb,var(--ok) 13%,var(--panel))!important;color:var(--text)!important;opacity:1}
 body.wn-zh .zg-lesson .u-option.wrong{outline:2px solid var(--no)!important;outline-offset:-2px;background:color-mix(in srgb,var(--no) 13%,var(--panel))!important;color:var(--text)!important;opacity:1}
 

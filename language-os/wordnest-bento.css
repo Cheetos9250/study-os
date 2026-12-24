@@ -17,7 +17,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .brand-green,.mobile-logo span{color:var(--text)!important}
 .main-nav{gap:2px!important}
 .sidebar :is(.nav-item,.wn-back):not(#x){height:auto;min-height:40px!important;display:flex;align-items:center;gap:12px!important;margin-bottom:4px;padding:0 12px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--text)!important;font:500 15px/1.6 var(--ui)!important;opacity:1!important;box-shadow:none!important}
-@media(hover:none) and (pointer:coarse){.sidebar :is(.nav-item,.wn-back):not(#x){min-height:44px!important}}
+@media(hover:none) and (pointer:coarse){.sidebar :is(.nav-item,.wn-back):not(#x),.sidebar .wn-switch a:not(#x):not(#y){min-height:44px!important}}
 .sidebar :is(.nav-item,.wn-back):not(#x):is(:hover,.active){background:var(--panel-2)!important}
 .nav-icon{display:none!important}
 .sidebar .nav-item::before,.sidebar .wn-back::before,.mobile-nav button::before{content:"";width:20px;height:20px;flex:none;background:var(--muted);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
@@ -48,7 +48,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .section-header h2{font-size:22px}
 .panel,.stat-card,.path-card,.game-card,.u-summary,.u-subject,.lesson-card,.game-play-card,.modal-box,.word-row{background:var(--panel)!important;color:var(--text)!important;border:0!important;border-radius:var(--r)!important;box-shadow:none!important}
 .modal-box{background:var(--bg)!important;border:1px solid var(--line)!important}
-.word-main,.game-title{color:var(--text)!important;justify-content:center}
+.word-main,.game-title,.result-card h2{color:var(--text)!important;justify-content:center}
 .word-visual,.example,.mini-metric,.notice{background:var(--panel-2)!important;color:var(--text)!important;border:0!important}
 .field,.answer-input,.search-input,.select-input{background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--line-strong)!important}
 .btn,button,select,input{border-radius:var(--r-s)!important}
@@ -69,6 +69,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .choice,.match-tile{background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--line-strong)!important}
 .choice.selected-correct,.match-tile.matched{background:color-mix(in srgb,var(--ok) 13%,var(--panel))!important;outline:2px solid var(--ok);outline-offset:-2px}
 .choice.selected-wrong{background:color-mix(in srgb,var(--no) 13%,var(--panel))!important;outline:2px solid var(--no);outline-offset:-2px}
+.choice:is(.selected-correct,.selected-wrong):disabled:not(#x){opacity:1!important}
 .match-tile.picked{border:2px solid var(--focus)!important}
 .toggle.on,.lesson-progress .current,.lesson-progress .filled{background:var(--a10)!important}
 .mobile-logo::first-letter{color:var(--text)!important}
@@ -141,7 +142,7 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 }
 
 /* dialogs sit above the phone tab bar and scroll when taller than the screen */
-.modal-layer:not([hidden]){z-index:1100}
+.modal-layer:not([hidden]){z-index:1100;background:rgba(0,0,0,.35)}
 .modal-box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
 /* Chinese settings: hide what only touches English data (Thai switch, English word list, and backup/reset, which would clear English progress, not the Chinese cards) */
 body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion]),.panel:has([data-action=reset-data])){display:none!important}

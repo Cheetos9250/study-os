@@ -198,7 +198,7 @@
   gameQuestionHTML=function(){
    const g=ui.game;if(!g||g.mode!=='sdict')return base.apply(this,arguments);
    const w=getWord(g.ids[g.index]);if(!w)return '';const found=g.answer!==null;
-   return '<div class="game-visual" style="height:110px;font-size:46px">📝</div><h2 class="game-title">Type the sentence you hear</h2><p class="game-desc">Case and punctuation do not matter.</p><div class="center"><button class="btn btn-ghost" data-action="speak-example" data-word="'+esc(w.id)+'">♫ Play sentence</button></div>'
+   return '<h2 class="game-title">Type the sentence you hear</h2><p class="game-desc">Case and punctuation do not matter.</p><div class="center"><button class="btn btn-ghost" data-action="speak-example" data-word="'+esc(w.id)+'">♫ Play sentence</button></div>'
     +'<form id="gameAnswerForm" class="center"><textarea id="gameAnswer" class="answer-input wn-sdict" rows="2" aria-label="The sentence you heard" placeholder="Type the sentence…" autocomplete="off" spellcheck="false" autocapitalize="off" '+(found?'disabled':'')+'></textarea>'+(!found?'<div class="lesson-actions"><button type="submit" class="btn btn-primary">Check answer →</button></div>':'')+'</form>'
     +(found?'<div class="feedback '+(g.answer===w.id?'ok':'wrong')+'">'+(g.answer===w.id?'✓ Correct! Great listening.':'✗ The sentence was: “'+esc(w.example)+'”')+'</div><div class="lesson-actions"><button class="btn btn-primary" data-action="game-next">'+(g.index===g.ids.length-1?'See results':'Next question →')+'</button></div>':'');
   };

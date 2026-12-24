@@ -88,7 +88,7 @@
  const css=document.createElement('style');
  css.textContent='.zd-input{width:100%;max-width:560px;min-height:48px;font-size:18px;margin-bottom:16px}#zdOut h2{font-size:18px;margin:20px 0 8px}'
   +'.zd-entry{margin-bottom:10px;padding:16px 18px}.zd-entry p{margin:6px 0 0;font-size:15px;line-height:1.5}.zd-head{display:flex;align-items:center;justify-content:space-between;gap:12px}'
-  +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-open{margin:10px 0}';
+  +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-src a{color:var(--link)}.zd-open{margin:10px 0}';
  document.head.appendChild(css);
  const navGames=document.querySelector('#sideNav [data-page=zhgames]');
  if(navGames){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhdict';b.innerHTML='<span class="nav-icon">📖</span> Words';navGames.after(b);}
