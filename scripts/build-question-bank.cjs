@@ -8,10 +8,12 @@
    Usage: node scripts/build-question-bank.cjs <out.json>   (the Gemini Worker deploy writes workers/gemini-mcp/bank.json; not committed) */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
+const T=require('./study-today.js');
+/* `subj` matches the Subject column of data/quiz.json, never rename it; the name shown comes from study-today.js */
 const COURSES=[
- {key:'acc',name:'Accounting',subj:'Accounting',data:'data/courses/acc.js',extra:'data/courses/acc-extra.js',mcq:{file:'scripts/acc-textbook-mcq.js',list:'ACC_TB_MCQ'},englishOnly:true},
- {key:'eco',name:'Economics',subj:'Economics',data:'data/courses/eco.js',mcq:{file:['scripts/eco-practice-mcq.js','scripts/eco-exam-mcq.js'],list:'ECO_PRACTICE_MCQ',cat:['f','Macro · Fiscal Policy']}},
- {key:'math',name:'Math',subj:'Math for Life',data:'data/courses/math.js',mcq:{file:'scripts/math-practice-mcq.js',list:'MATH_PRACTICE_MCQ'}}
+ {key:'acc',subj:'Accounting',data:'data/courses/acc.js',extra:'data/courses/acc-extra.js',mcq:{file:'scripts/acc-textbook-mcq.js',list:'ACC_TB_MCQ'},englishOnly:true},
+ {key:'eco',subj:'Economics',data:'data/courses/eco.js',mcq:{file:['scripts/eco-practice-mcq.js','scripts/eco-exam-mcq.js'],list:'ECO_PRACTICE_MCQ',cat:['f','Macro · Fiscal Policy']}},
+ {key:'math',subj:'Math for Life',data:'data/courses/math.js',mcq:{file:'scripts/math-practice-mcq.js',list:'MATH_PRACTICE_MCQ'}}
 ];
 function courseData(file){const m=/^const D = (\{.*\});\s*$/m.exec(read(file));if(!m)throw Error('no D in '+file);return JSON.parse(m[1]);}
 function runScript(file){const ctx={window:{}};ctx.globalThis=ctx.window;[].concat(file).forEach(f=>vm.runInNewContext(read(f),ctx,{filename:f,timeout:5000}));return ctx.window;}
@@ -36,7 +38,7 @@ function build(){
    const opts=[r.Correct,r['Wrong 1'],r['Wrong 2'],r['Wrong 3']].filter(x=>x&&String(x).trim());if(opts.length<2)return;
    const id='n-'+String(r.page_id||r.url||r.Question).split('?')[0].split('/').pop();if(hide.has(id))return;
    push(id,hit[0],r.Question,opts,0,r.Explanation);});
-  out.courses[c.key]={name:c.name,cats,questions:qs};
+  out.courses[c.key]={name:T.COURSES.find(x=>x.key===c.key).name,cats,questions:qs};
  }
  return out;
 }
