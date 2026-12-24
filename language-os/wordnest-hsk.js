@@ -38,8 +38,8 @@
   return d&&d.key==='zh'&&rows?addThai(merge(d,rows),thai):d;
  };
  const get=url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});
- const th=get('./zh-thai.json?v=2').catch(()=>null);   // no Thai: the English still shows
- get('./hsk-cards.json?v=8')
+ const th=get('./zh-thai.json?v=3').catch(()=>null);   // no Thai: the English still shows
+ get('./hsk-cards.json?v=9')
   .then(async j=>{thai=await th;rows=j;if(window.WordNestTopics)for(const r of j)if(r[5])WordNestTopics.hint(r[1],r[5]);render();})
   .catch(()=>toast('Could not load the HSK words'));
 })();
