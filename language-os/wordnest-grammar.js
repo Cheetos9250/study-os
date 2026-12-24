@@ -12,7 +12,7 @@
  function load(){
   if(M.topics||M.loading)return M.loading||Promise.resolve();
   M.error=false;
-  return M.loading=fetch('./grammar.json?v=1').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+  return M.loading=fetch('./grammar.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
    .then(j=>{M.topics=j;},()=>{M.error=true;}).then(()=>{M.loading=null;if(ui.page==='zhgrammar')paint();});
  }
  const plain=l=>RD.tokens(l,new Map()).map(t=>t.hz).join('');
@@ -38,7 +38,7 @@
   const t=M.topics.find(x=>x.id===M.open);
   if(t)return topicHTML(t);
   return heading('Grammar','One pattern on each page, with examples and practice.',learn)
-   +'<div class="zg-modes">'+M.topics.map(x=>'<button class="zg-mode" data-action="zgr-open" data-id="'+x.id+'"><small>HSK '+x.level+'</small><b lang="zh">'+esc(x.title)+'</b><small>'+esc(x.en)+'</small></button>').join('')+'</div>';
+   +'<div class="zg-modes">'+M.topics.slice().sort((a,b)=>a.level-b.level).map(x=>'<button class="zg-mode" data-action="zgr-open" data-id="'+x.id+'"><small>HSK '+x.level+'</small><b lang="zh">'+esc(x.title)+'</b><small>'+esc(x.en)+'</small></button>').join('')+'</div>';
  }
  function paint(){
   updateChrome();

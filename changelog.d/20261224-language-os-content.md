@@ -1,0 +1,1 @@
+- Language OS: 12 new Chinese stories (now 18, six for each HSK level), 12 new grammar pages (now 24, HSK 1 included) and 60 new English words in three topics: Travel, Food & home, Work & email.

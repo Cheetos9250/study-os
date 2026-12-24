@@ -21,7 +21,7 @@
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function load(){
   R.error=false;
-  fetch('./stories.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
+  fetch('./stories.json?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.json();})
    .then(j=>{R.stories=j;},()=>{R.error=true;})
    .then(()=>{if(ui.page==='zhread')paint();});
  }
@@ -78,7 +78,7 @@
   if(!R.stories)return heading('Read','',back)+'<div class="panel"><p>Loading…</p></div>';
   if(R.open!==null)return storyHTML(R.stories[R.open]);
   return heading('Read','Short stories. Tap any word to see what it means.',back)
-   +'<div class="zg-modes">'+R.stories.map((s,i)=>'<button class="zg-mode" data-action="zr-open" data-i="'+i+'"><small>HSK '+s.level+'</small><b lang="zh">'+esc(s.title.replace(/ /g,''))+'</b><small>'+esc(s.en)+'</small></button>').join('')+'</div>';
+   +'<div class="zg-modes">'+R.stories.map((s,i)=>[s,i]).sort((a,b)=>a[0].level-b[0].level).map(([s,i])=>'<button class="zg-mode" data-action="zr-open" data-i="'+i+'"><small>HSK '+s.level+'</small><b lang="zh">'+esc(s.title.replace(/ /g,''))+'</b><small>'+esc(s.en)+'</small></button>').join('')+'</div>';
  }
  function paint(){
   updateChrome();

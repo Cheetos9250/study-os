@@ -153,12 +153,75 @@ contract|สัญญา|Both companies signed the contract yesterday.|📑|fina
 inventory|สินค้าคงเหลือ|The business counts its inventory each month.|📦|finance|B2
 depreciation|ค่าเสื่อมราคา|The accountant records depreciation on equipment.|🏭|finance|B2
 receivable|ลูกหนี้การค้า|The receivable will be collected next month.|✉️|finance|B2
+airport|สนามบิน|We arrived at the airport two hours early.|🛫|travel|A2
+hotel|โรงแรม|The hotel is five minutes from the sea.|🏨|travel|A1
+ticket|ตั๋ว|I bought a ticket for the night train.|🎫|travel|A1
+map|แผนที่|The map shows every bus stop in town.|🗺️|travel|A1
+platform|ชานชาลา|The train leaves from platform two.|🚉|travel|A2
+reservation|การจอง|I have a reservation for two nights.|🛎️|travel|B1
+destination|จุดหมายปลายทาง|Our destination is a small town in the north.|📍|travel|B1
+island|เกาะ|The island has no cars, only bicycles.|🏝️|travel|A2
+souvenir|ของที่ระลึก|She bought a small souvenir for her mother.|🪆|travel|B1
+direction|ทิศทาง|We walked in the wrong direction for an hour.|🧭|travel|A2
+bridge|สะพาน|Cross the bridge and turn left.|🌉|travel|A2
+mountain|ภูเขา|It was cold at the top of the mountain.|⛰️|travel|A1
+beach|ชายหาด|We walked along the beach after dinner.|🏖️|travel|A1
+camera|กล้องถ่ายรูป|I left my camera on the bus.|📷|travel|A1
+taxi|แท็กซี่|We took a taxi because it was raining.|🚕|travel|A1
+ferry|เรือข้ามฟาก|The last ferry leaves at six o'clock.|⛴️|travel|B1
+museum|พิพิธภัณฑ์|The museum is closed on Mondays.|🏛️|travel|A2
+tent|เต็นท์|We put up the tent before it got dark.|⛺|travel|A2
+traffic|การจราจร|The traffic is heavy in the morning.|🚦|travel|A2
+explore|สำรวจ|We want to explore the old town on foot.|🥾|travel|B1
+breakfast|อาหารเช้า|He makes breakfast for the whole family.|🍳|home|A1
+vegetable|ผัก|A carrot is a vegetable that rabbits like.|🥕|home|A1
+noodles|ก๋วยเตี๋ยว|These noodles are too salty for me.|🍜|home|A1
+rice|ข้าว|Would you like more rice with your curry?|🍚|home|A1
+seafood|อาหารทะเล|The seafood here is fresh every day.|🦐|home|A2
+dessert|ของหวาน|We shared one dessert after dinner.|🍰|home|A2
+spicy|เผ็ด|I can't eat spicy food at night.|🌶️|home|A2
+coffee|กาแฟ|He drinks coffee without sugar.|☕|home|A1
+cook|ทำอาหาร|My father can cook Chinese food.|🧑‍🍳|home|A1
+knife|มีด|Be careful, that knife is very sharp.|🔪|home|A2
+spoon|ช้อน|Could I have a spoon for the soup?|🥄|home|A1
+key|กุญแจ|I can't find the key to my room.|🔑|home|A1
+bathroom|ห้องน้ำ|The bathroom is next to the stairs.|🛁|home|A1
+furniture|เฟอร์นิเจอร์|They bought new furniture for the living room.|🛋️|home|A2
+laundry|การซักผ้า|I do my laundry on Sunday morning.|🧺|home|B1
+garbage|ขยะ|Please take out the garbage tonight.|🗑️|home|A2
+clean|ทำความสะอาด|I clean my room every weekend.|🧹|home|A1
+candle|เทียน|We lit a candle when the power went out.|🕯️|home|B1
+plant|ต้นไม้|Water this plant twice a week.|🪴|home|A2
+soap|สบู่|Wash your hands with soap and warm water.|🧼|home|A2
+colleague|เพื่อนร่วมงาน|My colleague helped me finish the report.|👥|work|B1
+interview|การสัมภาษณ์|I wore a white shirt to my job interview.|👔|work|B1
+email|อีเมล|I sent you an email this morning.|📧|work|A1
+attachment|ไฟล์แนบ|Please open the attachment and check the numbers.|📎|work|B1
+signature|ลายเซ็น|The form needs your signature at the bottom.|🖋️|work|B1
+printer|เครื่องพิมพ์|The printer is out of paper again.|🖨️|work|A2
+password|รหัสผ่าน|Never share your password with anyone.|🔐|work|A2
+office|สำนักงาน|Our office is on the third floor.|🏢|work|A1
+keyboard|แป้นพิมพ์|He cleaned his keyboard with a soft brush.|⌨️|work|A2
+laptop|โน้ตบุ๊ก|I take my laptop to every class.|💻|work|A2
+achievement|ความสำเร็จ|Finishing the project was a great achievement.|🏆|work|B2
+manager|ผู้จัดการ|The manager answers every question herself.|🧑‍💼|work|A2
+customer|ลูกค้า|The customer asked for a refund.|🛍️|work|A2
+announcement|ประกาศ|The announcement will be made at noon.|📢|work|B1
+notification|การแจ้งเตือน|A notification came up on my phone.|🔔|work|B1
+repair|ซ่อม|Someone will repair the elevator today.|🔧|work|B1
+delivery|การจัดส่ง|The delivery arrived a day late.|🚚|work|B1
+elevator|ลิฟต์|The elevator is slow, so I take the stairs.|🛗|work|A2
+calculate|คำนวณ|Please calculate the total cost.|🧮|work|B1
+folder|แฟ้ม|Save the file in the shared folder.|📁|work|A2
 `;
 const BASE_WORDS = RAW.trim().split('\n').map((line,idx)=>{const [en,th,example,emoji,category,level]=line.split('|');return {id:`base-${idx+1}`,en,th,example,emoji,category,level};});
 const CATEGORIES = [
  {id:'everyday',name:'Everyday life',subtitle:'Useful words for real-world situations.',emoji:['🍎','🚲'],tone:'lilac',level:'A1–B1'},
  {id:'campus',name:'Campus life',subtitle:'Lectures, assignments and student life.',emoji:['📚','🎓'],tone:'peach',level:'B1–B2'},
  {id:'finance',name:'Business & finance',subtitle:'Accounting, money and business concepts.',emoji:['💰','📈'],tone:'mint',level:'B1–B2'},
+ {id:'travel',name:'Travel',subtitle:'Getting around and staying away from home.',emoji:['🛫','🏝️'],tone:'mint',level:'A1–B1'},
+ {id:'home',name:'Food & home',subtitle:'Eating, cooking and things around the house.',emoji:['🍜','🧺'],tone:'mint',level:'A1–B1'},
+ {id:'work',name:'Work & email',subtitle:'Offices, messages and job interviews.',emoji:['📧','👔'],tone:'mint',level:'A1–B2'},
  {id:'notion',name:'Study OS Verified',subtitle:'Verified vocabulary from your Study OS.',emoji:['📰','📖'],tone:'lilac',level:'B1–B2'}
 ];
 const GAMES = [
@@ -176,7 +239,8 @@ let data=loadData();
 let notionBusy=false;
 let ui={page:'home',learn:null,game:null,libraryFilter:'',libraryLimit:50,libraryCategory:'all',libraryFavorites:false,reviewOnly:false};
 const $=id=>document.getElementById(id);
-const allWords=()=>{const base=BASE_WORDS.concat(data.custom||[]),seen=new Set(base.map(w=>w.en.trim().toLowerCase()));return base.concat((data.notion||[]).filter(w=>{const k=w.en.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}));};
+/* words 1-59 came first; a later built-in word steps aside when the owner already has that word (its progress hangs on the owner's id) */
+const allWords=()=>{const key=w=>w.en.trim().toLowerCase(),own=new Set((data.custom||[]).concat(data.notion||[]).map(key)),base=BASE_WORDS.filter((w,i)=>i<59||!own.has(key(w))).concat(data.custom||[]),seen=new Set(base.map(w=>w.en.trim().toLowerCase()));return base.concat((data.notion||[]).filter(w=>{const k=w.en.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}));};
 const getWord=id=>allWords().find(w=>w.id===id);
 const h=str=>String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffled=arr=>[...arr].sort(()=>Math.random()-.5);
@@ -314,13 +378,13 @@ render();
 <script src="./wordnest-fx.js?v=2"></script>
 <script src="./wordnest-panda.js?v=3"></script>
 <script src="./wordnest-emoji.js?v=3"></script>
-<script src="./wordnest-zh-games.js?v=69"></script>
+<script src="./wordnest-zh-games.js?v=70"></script>
 <script src="./wordnest-zh-dict.js?v=5"></script>
 <script src="./wordnest-hsk.js?v=10"></script>
 <script src="./wordnest-board.js?v=5"></script>
 <script src="./wordnest-write.js?v=6"></script>
-<script src="./wordnest-read.js?v=4"></script>
-<script src="./wordnest-grammar.js?v=2"></script>
+<script src="./wordnest-read.js?v=5"></script>
+<script src="./wordnest-grammar.js?v=3"></script>
 <script src="./wordnest-mock.js?v=1"></script>
 <script src="./wordnest-plan.js?v=10"></script>
 <script src="./wordnest-path.js?v=28"></script>
