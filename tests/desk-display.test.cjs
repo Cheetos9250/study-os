@@ -109,7 +109,7 @@ test('desk page: English UI, own keys only, Open-Meteo only, separate manifest, 
   assert.match(html, /<link rel="manifest" href="desk\.webmanifest">/);
   const m = JSON.parse(rd('desk.webmanifest'));
   assert.equal(m.start_url, './pages/desk.html'); assert.equal(m.display, 'standalone'); assert.notEqual(m.id, JSON.parse(rd('manifest.webmanifest')).id);
-  for (const i of m.icons) assert.ok(fs.existsSync(path.join(ROOT, i.src)), i.src);
+  for (const i of m.icons) assert.ok(fs.existsSync(path.join(ROOT, i.src.split('?')[0])), i.src);
   assert.deepEqual([...ui.matchAll(/\bwr\(([^,]+),/g)].map(x => x[1]).sort(), ['CK', 'D.KEY', 'HOMEK']);
   assert.equal((ui.match(/localStorage\.setItem/g) || []).length, 1); assert.match(ui, /var wr = function \(k, v\) \{ try \{ localStorage\.setItem\(k, v\)/);
   assert.doesNotMatch(ui, /localStorage\.removeItem|sessionStorage\.setItem\((?!'studyos\.desk\.page')/);
