@@ -39,7 +39,7 @@
    add('note',k,v.text.split('\n')[0].slice(0,90),name(k)+(lab?' · '+lab[1]:'')+' · '+v.text.slice(0,120),'subjects/'+k+'.html?tab=prac'+(lab?'&cat='+enc(m[2]):''));
   }
   /* pages kept out of the menu still open from search (owner, 2 Dec 2026: Backup without menu clutter) */
-  for(const [t,sub,href] of [['Back up progress','Save a backup file of your progress (backup)','pages/progress-backup.html'],['Restore progress','Load a backup file (restore)','pages/progress-restore.html'],['Stats','Study statistics','pages/stats.html']])add('page','',t,sub,href);
+  for(const [t,sub,href] of [['Back up progress','Save a backup file of your progress (backup)','pages/progress-backup.html'],['Restore progress','Load a backup file (restore)','pages/progress-restore.html'],['Stats','Study statistics','pages/stats.html'],['Daily questions','New questions from Gemini every day: save their address on this device (inbox, Drive)','pages/gemini.html#h4s']])add('page','',t,sub,href);
   return out;
  }
  const RANK={page:0,note:0,q:1,tb:2,sum:3,card:4};
