@@ -44,6 +44,7 @@ body.wn-zh .zg-lesson .zg-check{width:100%;margin-top:14px}
 .zg-fb{background:var(--panel);color:var(--text);border-top:1px solid var(--line);box-shadow:inset 0 3px 0 var(--ok)}.zg-fb.no{box-shadow:inset 0 3px 0 var(--no)}
 .zg-fb.ok>.zg-fbin>b{color:var(--ok-t)}.zg-fb.no>.zg-fbin>b{color:var(--no-t)}
 .zg-fbin{max-width:640px;margin:0 auto}
+body .zg-fb p.zg-src{color:var(--muted)!important}.zg-src a{color:inherit;text-decoration:underline}
 .zg-fb>.zg-fbin>b{display:block;font-size:22px;margin-bottom:6px}
 body .zg-fb p{color:inherit!important;margin:0 0 8px;font-size:15px}
 body.wn-zh .zg-fb .pill-row{display:flex;gap:10px;margin-top:10px}
