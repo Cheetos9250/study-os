@@ -7,7 +7,7 @@
  if(root)root.StudySearch=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
- const COURSES=[['acc','Foundations of Accounting'],['eco','Principles of Economics'],['math','Mathematics for Life'],['eng','English'],['zh','Chinese']];
+ const COURSES=[['acc','Foundations of Accounting'],['eco','Principles of Economics'],['math','Mathematics for Life'],['iacc','Intermediate Accounting 1'],['bmath','Foundation Mathematics for Business'],['eng','English'],['zh','Chinese']];
  const SUBJ={Accounting:'acc','Math for Life':'math',Economics:'eco','English Vocab':'eng',Chinese:'zh'};
  const TYPE={page:'Page',q:'Question',card:'Card',sum:'Summary',note:'My note',tb:'Textbook'};
  const plain=t=>String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim();

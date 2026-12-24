@@ -12,7 +12,7 @@
   function pageId(path, search) {
     var f = String(path || '').split('/').pop().toLowerCase().replace(/\.html$/, '') || 'index';
     var m = /[?&]tab=(cards|sum|prac)\b/.exec(search || '');
-    if (/^(acc|eco|math|eng|zh)$/.test(f)) f += '-' + (m ? m[1] : 'cards');
+    if (/^(acc|eco|math|iacc|bmath|eng|zh)$/.test(f)) f += '-' + (m ? m[1] : 'cards');
     f = f.replace(/[^a-z0-9-]/g, '').slice(0, 40);
     return PAGE.test(f) ? f : 'other';
   }

@@ -1,11 +1,11 @@
-/* Test helper: course pages (subjects/acc|eco|math|eng|zh.html) load their data and the shared engine as separate files
+/* Test helper: course pages (subjects/acc|eco|math|iacc|bmath|eng|zh.html) load their data and the shared engine as separate files
    since 18 Nov 2026. readSource() returns a course page with those <script src> tags replaced by one inline
    <script> holding the same code, in load order, so source checks see what the browser runs. Other files are
    returned unchanged. */
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const ROOT=path.join(__dirname,'..');
-const COURSE=/^(acc|eco|math|eng|zh)\.html$/;
+const COURSE=/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/;
 const TAGS=/((?:<script src="data\/courses\/[^"]+"><\/script>\n)+)<script>(window\.StudyCourseOpts=[^\n]*)<\/script>\n((?:<script src="scripts\/(?:study-qsets|study-inbox|acc-topics)\.js[^"]*"><\/script>\n)*)<script src="scripts\/study-course-engine\.js[^"]*"><\/script>/;
 function file(rel){return fs.readFileSync(path.join(ROOT,rel),'utf8');}
 function inline(html){

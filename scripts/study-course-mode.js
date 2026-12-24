@@ -3,8 +3,8 @@
 (function(){
  'use strict';
  var LABEL={cards:'Flashcards',sum:'Lessons',prac:'Practice'};
- var NAME={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',eng:'English for Communication 1',zh:'Chinese'};
- var TAG={acc:['ACC','#3f9b7c'],eco:['ECO','#b9801c'],math:['MATH','#3f7fc0'],eng:['ENG','#8b6fc0'],zh:['ZH','#c2566b']};
+ var NAME={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',iacc:'Intermediate Accounting 1',bmath:'Foundation Mathematics for Business',eng:'English for Communication 1',zh:'Chinese'};
+ var TAG={acc:['ACC','#3f9b7c'],eco:['ECO','#b9801c'],math:['MATH','#3f7fc0'],iacc:['IACC','#0f9488'],bmath:['BMATH','#6366f1'],eng:['ENG','#8b6fc0'],zh:['ZH','#c2566b']};
  /* Flashcards and Lessons show a way back to Lessons and the three modes; each tab opens its own address, so the menu highlight follows. */
  function head(key,h1){
   var header=h1&&h1.parentNode;if(!header||!TAG[key]||header.querySelector('.course-crumb'))return;

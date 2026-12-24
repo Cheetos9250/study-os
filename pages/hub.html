@@ -90,12 +90,12 @@ button.danger{color:var(--red)}
 .notebox textarea:focus{outline:2px solid var(--purple);outline-offset:1px}
 .notemeta{font-size:12px;color:var(--muted);margin:4px 0 0;min-height:16px}
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
-<script src="scripts/study-theme.js?v=13"></script>
+<link rel="stylesheet" href="assets/study-world.css?v=12">
+<script src="scripts/study-theme.js?v=14"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 </head>
 <body>
 <div class="container">
@@ -111,10 +111,10 @@ button.danger{color:var(--red)}
 <aside id="hubSide" hidden><h2>Language OS</h2><div id="hubLang"></div><h2 id="hubRecH" hidden>Exam chapters</h2><div id="hubRec" hidden></div></aside>
 </main>
 </div>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-cloud.js?v=18"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 <script>
 (function(){
 'use strict';
@@ -155,7 +155,8 @@ function subjects(now){
 /* classes in the saved timetable that have no lessons on this site (owner, 24 Dec 2026): one row per class name, opens Calendar */
 function termClasses(){
  const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],by=new Map();
- for(const x of settings.timetable){if(x.skip||x.course)continue;by.set(x.name,(by.get(x.name)||[]).concat(DAY[x.day]+' '+x.start+'–'+x.end));}
+ const has=new Set((window.StudyToday?StudyToday.COURSES:[]).map(c=>c.name.toLowerCase())); /* a class typed without a subject but named like a course is already listed above */
+ for(const x of settings.timetable){if(x.skip||x.course||has.has(x.name.trim().toLowerCase()))continue;by.set(x.name,(by.get(x.name)||[]).concat(DAY[x.day]+' '+x.start+'–'+x.end));}
  return [...by].map(([name,times])=>{const tag=(name.match(/\b[A-Z0-9]/g)||[]).slice(0,3).join('')||name.slice(0,2);
   return '<a class="card subj" href="pages/calendar.html" aria-label="Open '+esc(name)+' in Calendar"><h3><span class="jersey sm" aria-hidden="true">'+esc(tag)+'</span><span class="hs-t">'+esc(name)+'<small>'+esc(times.join(', '))+' · no lessons yet</small></span></h3><span class="go">Calendar →</span></a>';});
 }

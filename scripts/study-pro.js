@@ -24,16 +24,16 @@ var PAGES={
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
 var pick=PAGES[file];
 /* Lessons (summary) mode of a course page: the chapter filter goes in the side panel. */
-var sum=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&/[?&]tab=sum\b/.test(location.search);
+var sum=/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/.test(file)&&/[?&]tab=sum\b/.test(location.search);
 if(sum)pick=function(){return [$('#sumCats')];};
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */
-var cards=/^(acc|eco|math|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
+var cards=/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/.test(file)&&!/[?&](tab=(sum|prac)|cram=1)\b/.test(location.search);
 if(cards)pick=function(){return ['#srsCounts','#tab-cards > .controls','#cats'].map($);};
 function root(){return $('body > .page, body > .container, body > main:not(.wrap), html.runner body > main.wrap, html.cardpage body > main.wrap');}
 /* Practice question page (acc, eco, math with ?tab=prac): score, tools and the question numbers go in the side panel.
    The engine re-renders #qBody on every answer, so the new pieces replace the old ones each time. */
-var runner=/^(acc|eco|math)\.html$/.test(file)&&/[?&]tab=prac\b/.test(location.search)&&!/[?&]cram=1\b/.test(location.search),tools=null,FAB=['calcBtn','qnBtn','swBox'];
+var runner=/^(acc|eco|math|iacc|bmath)\.html$/.test(file)&&/[?&]tab=prac\b/.test(location.search)&&!/[?&]cram=1\b/.test(location.search),tools=null,FAB=['calcBtn','qnBtn','swBox'];
 function runnerOn(){
  var box=document.getElementById('qBody');
  if(!tools){tools=document.createElement('div');tools.className='pro-tools';}

@@ -344,6 +344,7 @@
       return fetch(url, { headers: hdr, cache: 'no-store' }).then(function (r) {
         if (r.status === 401) { var e = Error('wrong sync key'); e.auth = true; throw e; }
         if (r.status === 404 && (s.id === 'home' || s.id === 'extra' || s.id === 'scratch')) return false; // Worker not updated yet: skip this subject
+        if (r.status === 404 && (s.id === 'iacc' || s.id === 'bmath')) return false; // Term 2 courses (24 Dec 2026): progress stays on this device until the Worker has them
         if (!r.ok) throw Error('read failed (HTTP ' + r.status + ')');
         var rev = r.headers.get('X-Sync-Revision') || '';
         if (!/^"[0-9]+"$/.test(rev)) throw Error('server sent no revision; nothing was written');

@@ -8,7 +8,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
  try{
   for(const [name,engine] of Object.entries({chromium,webkit})){
    const browser=await engine.launch();try{
-    for(const width of [390,820,1280])for(const course of ['acc','eco','math','eng','zh']){
+    for(const width of [390,820,1280])for(const course of ['acc','eco','math','iacc','bmath','eng','zh']){
      const context=await browser.newContext({viewport:{width,height:1000},acceptDownloads:true,reducedMotion:'reduce'});const writes=[],errors=[];
      await context.route('**/*',route=>{const req=route.request();if(req.method()!=='GET')writes.push(req.method());return req.method()==='GET'&&new URL(req.url()).origin===base?route.continue():route.abort();});
      async function checkRecovery(file,payload){

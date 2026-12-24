@@ -97,7 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 .subjects .arch{grid-column:1/-1;border:2px dashed var(--line-soft,rgba(127,127,127,.4));border-radius:var(--r,10px);padding:10px 14px}.subjects .arch summary{cursor:pointer;font-weight:800;min-height:32px}.subjects .arch ul{margin:6px 0 0;padding-left:18px;line-height:2}.subjects .arch a{font-weight:700}
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
+<link rel="stylesheet" href="assets/study-world.css?v=12">
 <style>
 .bk{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0;padding:12px 14px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--panel)}
 .bk svg{width:22px;height:22px;flex:none}
@@ -213,8 +213,8 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
-<script src="scripts/study-theme.js?v=13"></script>
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
+<script src="scripts/study-theme.js?v=14"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
 <body>
@@ -265,7 +265,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
   <div class="tabs" role="group" aria-label="Mode"><button class="tab" type="button" data-m="25" aria-pressed="true">pomodoro</button><button class="tab" type="button" data-m="5" aria-pressed="false">short break</button><button class="tab" type="button" data-m="15" aria-pressed="false">long break</button></div>
   <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
   <div class="pbtn"><button type="button" id="pStart">start</button><button type="button" class="ghost" id="pReset" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
-  <div class="pmeta"><select id="pSub" aria-label="Subject for this Pomodoro"><option value="">Any subject</option><option value="acc">Accounting</option><option value="eco">Economics</option><option value="math">Math</option><option value="eng">English</option><option value="zh">Chinese</option></select><select id="pSound" aria-label="Background sound"><option value="off">Sound off</option><option value="rain">Rain</option><option value="white">White noise</option><option value="brown">Brown noise</option></select></div>
+  <div class="pmeta"><select id="pSub" aria-label="Subject for this Pomodoro"><option value="">Any subject</option><option value="iacc">Intermediate Accounting</option><option value="bmath">Business Math</option><option value="acc">Accounting</option><option value="eco">Economics</option><option value="math">Math</option><option value="eng">English</option><option value="zh">Chinese</option></select><select id="pSound" aria-label="Background sound"><option value="off">Sound off</option><option value="rain">Rain</option><option value="white">White noise</option><option value="brown">Brown noise</option></select></div>
  </div>
 </section>
 <div class="tx-row" id="txRow" aria-label="Quick tools"></div>
@@ -284,13 +284,13 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-stats.js?v=1"></script>
 <script src="scripts/study-motivation.js?v=2"></script>
-<script src="scripts/study-today-extras.js?v=6"></script>
-<script src="scripts/study-last.js?v=2"></script>
-<script src="scripts/study-progress-backup.js?v=20261223-weekly"></script>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-cloud.js?v=18"></script>
+<script src="scripts/study-today-extras.js?v=7"></script>
+<script src="scripts/study-last.js?v=3"></script>
+<script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 <script src="scripts/study-bento-today.js?v=8" defer></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script>
@@ -492,7 +492,7 @@ $('#taskLists').addEventListener('change',e=>{const id=e.target.dataset&&e.targe
 const delTask=e=>{const b=e.target.closest&&e.target.closest('[data-del]'),id=b&&b.dataset.del;if(!id)return;e.preventDefault();const t=st.tasks.find(x=>x.id===id);if(t&&confirm('Delete "'+t.title+'"?')){st.tasks=st.tasks.filter(x=>x.id!==id);save();renderAll();}};
 $('#taskLists').addEventListener('pointerdown',e=>{if(e.button===0)delTask(e);});$('#taskLists').addEventListener('click',e=>{if(e.detail===0)delTask(e);});
 $('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#tTitle').value.trim(),date=$('#tDate').value;if(!title||!date)return;
- const m=/(บัญชี|acc)/i.test(title)?'acc':/(เศรษฐ|eco)/i.test(title)?'eco':/(คณิต|math)/i.test(title)?'math':undefined;
+ const live=k=>LIVE().some(c=>c.key===k)?k:0,m=/(บัญชี|acc)/i.test(title)?live('acc')||live('iacc')||'acc':/(เศรษฐ|eco)/i.test(title)?'eco':/(คณิต|math)/i.test(title)?live('math')||live('bmath')||'math':undefined;
  const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:title.slice(0,80),date,pri:$('#tPri').value,done:false};if(m)t.course=m;if($('#tRep').value)t.rep=$('#tRep').value;
  st.tasks.push(t);save();$('#tTitle').value='';renderAll();};
 $('#fDone').addEventListener('change',()=>{limit=8;renderTasks();});
@@ -536,7 +536,7 @@ function cloudState(){
 }
 function inCloud(k,c){
  if(!c.on)return false;
- if(/^study-(acc|eco|math|eng|zh)$/.test(k)||/-srs$/.test(k)||k==='studyos.today.v1'||k==='studyos.notes.v1')return true;
+ if(/^study-(acc|eco|math|iacc|bmath|eng|zh)$/.test(k)||/-srs$/.test(k)||k==='studyos.today.v1'||k==='studyos.notes.v1')return true;
  if(c.extra&&(k==='studyos.excel.v1'||k==='studyos.pdfsets.v1'||k==='studyos.accounting.textbook.progress.v1'))return true;
  return c.home&&(k==='studyos.home.v1'||k==='studyos.grades.v1');
 }

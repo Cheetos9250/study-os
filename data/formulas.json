@@ -1163,6 +1163,553 @@
      "ref": "Measures of position: quartiles & percentiles"
     }
    ]
+  },
+  "iacc": {
+   "name": "Intermediate Accounting 1",
+   "cats": [
+    [
+     "c1",
+     "01 Assets"
+    ],
+    [
+     "c2",
+     "02 Cash"
+    ],
+    [
+     "c3",
+     "03 Accounts receivable"
+    ],
+    [
+     "c4",
+     "04 Notes receivable"
+    ],
+    [
+     "c5",
+     "05 Inventories"
+    ],
+    [
+     "c6",
+     "06 Investments"
+    ],
+    [
+     "c7",
+     "07 Property, plant and equipment"
+    ],
+    [
+     "c8",
+     "08 Natural resources"
+    ],
+    [
+     "c9",
+     "09 Intangible assets"
+    ],
+    [
+     "c10",
+     "10 Investment property"
+    ],
+    [
+     "c11",
+     "11 Borrowing costs"
+    ]
+   ],
+   "items": [
+    {
+     "ch": "c2",
+     "title": "Adjusted bank balance",
+     "formula": "Bank balance + Deposits in transit − Outstanding checks = Adjusted balance",
+     "src": "sum",
+     "ref": "เงินสดและรายการเทียบเท่าเงินสด"
+    },
+    {
+     "ch": "c2",
+     "title": "Adjusted book balance",
+     "formula": "Book balance + Collections − Fees − NSF = Adjusted balance",
+     "src": "sum",
+     "ref": "เงินสดและรายการเทียบเท่าเงินสด"
+    },
+    {
+     "ch": "c3",
+     "title": "Loss allowance",
+     "formula": "Σ (ยอดแต่ละช่วงอายุ × Loss rate)",
+     "src": "sum",
+     "ref": "ลูกหนี้การค้าและ ECL"
+    },
+    {
+     "ch": "c3",
+     "title": "Impairment loss for the period",
+     "formula": "Impairment loss = Allowance ที่ต้องมี − Allowance ก่อนปรับ (ยอดเครดิต)",
+     "src": "sum",
+     "ref": "ลูกหนี้การค้าและ ECL"
+    },
+    {
+     "ch": "c4",
+     "title": "Note interest",
+     "formula": "Interest = Principal × Rate × Time",
+     "src": "sum",
+     "ref": "ตั๋วเงินรับ"
+    },
+    {
+     "ch": "c4",
+     "title": "Note maturity value",
+     "formula": "Maturity value = Principal + Interest",
+     "src": "sum",
+     "ref": "ตั๋วเงินรับ"
+    },
+    {
+     "ch": "c4",
+     "title": "Zero-interest note",
+     "formula": "PV = Face ÷ (1 + i)^n",
+     "src": "sum",
+     "ref": "ตั๋วเงินรับ"
+    },
+    {
+     "ch": "c4",
+     "title": "Effective interest",
+     "formula": "Interest revenue = Carrying amount × Effective rate",
+     "src": "sum",
+     "ref": "ตั๋วเงินรับ"
+    },
+    {
+     "ch": "c5",
+     "title": "Net realisable value (NRV)",
+     "formula": "NRV = Selling price − Costs to complete − Costs to sell",
+     "src": "sum",
+     "ref": "สินค้าคงเหลือ (IAS 2)"
+    },
+    {
+     "ch": "c5",
+     "title": "Gross profit method",
+     "formula": "Ending inventory = Goods available − Sales × (1 − GP%)",
+     "src": "sum",
+     "ref": "สินค้าคงเหลือ (IAS 2)"
+    },
+    {
+     "ch": "c5",
+     "title": "Retail method",
+     "formula": "Ending at cost = Ending at retail × Cost-to-retail ratio",
+     "src": "sum",
+     "ref": "สินค้าคงเหลือ (IAS 2)"
+    },
+    {
+     "ch": "c6",
+     "title": "Associate (20–50%)",
+     "formula": "Carrying amount = Cost + Share of profit − Dividends received (Equity method)",
+     "src": "sum",
+     "ref": "เงินลงทุน (IFRS 9, IAS 28)"
+    },
+    {
+     "ch": "c7",
+     "title": "Straight-line depreciation",
+     "formula": "Depreciation = (Cost − Residual) ÷ Useful life",
+     "src": "sum",
+     "ref": "PPE: ต้นทุนและค่าเสื่อม (IAS 16)"
+    },
+    {
+     "ch": "c7",
+     "title": "Double-declining balance",
+     "formula": "Depreciation = Carrying amount × 2 ÷ Useful life",
+     "src": "sum",
+     "ref": "PPE: ต้นทุนและค่าเสื่อม (IAS 16)"
+    },
+    {
+     "ch": "c7",
+     "title": "Units of production",
+     "formula": "Depreciation = (Cost − Residual) ÷ Total units × Units produced",
+     "src": "sum",
+     "ref": "PPE: ต้นทุนและค่าเสื่อม (IAS 16)"
+    },
+    {
+     "ch": "c7",
+     "title": "Change in estimate",
+     "formula": "New depreciation = (Carrying amount − Residual) ÷ Remaining life",
+     "src": "sum",
+     "ref": "PPE: ต้นทุนและค่าเสื่อม (IAS 16)"
+    },
+    {
+     "ch": "c7",
+     "title": "Disposal gain or loss",
+     "formula": "Gain = Proceeds − Carrying amount",
+     "src": "sum",
+     "ref": "PPE: ต้นทุนและค่าเสื่อม (IAS 16)"
+    },
+    {
+     "ch": "c7",
+     "title": "Impairment loss (IAS 36)",
+     "formula": "Impairment loss = Carrying amount − Recoverable amount",
+     "src": "sum",
+     "ref": "PPE: ตีราคาใหม่และด้อยค่า"
+    },
+    {
+     "ch": "c8",
+     "title": "Depletion rate",
+     "formula": "Depletion per unit = (Cost − Residual) ÷ Estimated units",
+     "src": "sum",
+     "ref": "ทรัพยากรธรรมชาติ"
+    },
+    {
+     "ch": "c8",
+     "title": "Depletion for the period",
+     "formula": "Depletion = Rate × Units extracted",
+     "src": "sum",
+     "ref": "ทรัพยากรธรรมชาติ"
+    },
+    {
+     "ch": "c9",
+     "title": "Goodwill",
+     "formula": "Goodwill = Consideration − FV of identifiable net assets (ซื้อ 100%)",
+     "src": "sum",
+     "ref": "สินทรัพย์ไม่มีตัวตน (IAS 38)"
+    },
+    {
+     "ch": "c11",
+     "title": "Specific borrowing",
+     "formula": "Capitalised = Actual interest − Temporary investment income",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    },
+    {
+     "ch": "c11",
+     "title": "Capitalisation rate",
+     "formula": "Rate = Total interest ÷ Weighted general borrowings",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    },
+    {
+     "ch": "c11",
+     "title": "General borrowing",
+     "formula": "Capitalised = Average expenditure × Capitalisation rate",
+     "src": "sum",
+     "ref": "ต้นทุนการกู้ยืม (IAS 23)"
+    }
+   ]
+  },
+  "bmath": {
+   "name": "Foundation Mathematics for Business",
+   "cats": [
+    [
+     "c1",
+     "01 Sets, equations, inequalities"
+    ],
+    [
+     "c2",
+     "02 Relations and functions"
+    ],
+    [
+     "c3",
+     "03 Types of functions"
+    ],
+    [
+     "c4",
+     "04 Limits and continuity"
+    ],
+    [
+     "c5",
+     "05 Sequences and series"
+    ],
+    [
+     "c6",
+     "06 Derivatives"
+    ],
+    [
+     "c7",
+     "07 Maximum and minimum"
+    ],
+    [
+     "c8",
+     "08 Interest"
+    ],
+    [
+     "c9",
+     "09 Annuities"
+    ],
+    [
+     "c10",
+     "10 Matrix algebra"
+    ]
+   ],
+   "items": [
+    {
+     "ch": "c1",
+     "title": "Venn: union",
+     "formula": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+     "src": "card",
+     "ref": "Study OS · 01",
+     "id": "01-1"
+    },
+    {
+     "ch": "c1",
+     "title": "Quadratic formula",
+     "formula": "x = (−b ± √(b² − 4ac)) ÷ 2a",
+     "src": "sum",
+     "ref": "เซต สมการ อสมการ"
+    },
+    {
+     "ch": "c2",
+     "title": "Slope of a line",
+     "formula": "m = (y₂ − y₁) ÷ (x₂ − x₁)",
+     "src": "sum",
+     "ref": "ความสัมพันธ์ ฟังก์ชัน กราฟ"
+    },
+    {
+     "ch": "c2",
+     "title": "Point-slope form",
+     "formula": "y − y₁ = m(x − x₁)",
+     "src": "sum",
+     "ref": "ความสัมพันธ์ ฟังก์ชัน กราฟ"
+    },
+    {
+     "ch": "c3",
+     "title": "Linear cost",
+     "formula": "C(x) = Fixed cost + Variable cost per unit × x",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Break-even point",
+     "formula": "Q = Fixed cost ÷ (Price − Variable cost per unit)",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Vertex",
+     "formula": "x = −b ÷ 2a",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Discriminant",
+     "formula": "D = b² − 4ac",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Exponential",
+     "formula": "y = a·bˣ โตหรือลดเป็นเท่าคงที่",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Logarithm",
+     "formula": "log_b x = y ↔ bʸ = x",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c3",
+     "title": "Equilibrium",
+     "formula": "Demand = Supply",
+     "src": "sum",
+     "ref": "ชนิดของฟังก์ชันและการใช้ในธุรกิจ"
+    },
+    {
+     "ch": "c4",
+     "title": "Continuous at a",
+     "formula": "lim f(x) = f(a)",
+     "src": "sum",
+     "ref": "ลิมิตและความต่อเนื่อง"
+    },
+    {
+     "ch": "c5",
+     "title": "Arithmetic nth term",
+     "formula": "aₙ = a₁ + (n − 1) × d",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c5",
+     "title": "Arithmetic sum",
+     "formula": "Sₙ = n × (a₁ + aₙ) ÷ 2",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c5",
+     "title": "Geometric nth term",
+     "formula": "aₙ = a₁ × rⁿ⁻¹",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c5",
+     "title": "Geometric sum",
+     "formula": "Sₙ = a₁ × (rⁿ − 1) ÷ (r − 1)",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c5",
+     "title": "Infinite geometric sum",
+     "formula": "S = a₁ ÷ (1 − r) เมื่อ |r| < 1",
+     "src": "sum",
+     "ref": "ลำดับและอนุกรม"
+    },
+    {
+     "ch": "c6",
+     "title": "Power",
+     "formula": "d/dx xⁿ = n × xⁿ⁻¹",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Product",
+     "formula": "(uv)′ = u′v + uv′",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Quotient",
+     "formula": "(u/v)′ = (u′v − uv′) ÷ v²",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Chain",
+     "formula": "f(g(x))′ = f′(g(x)) × g′(x)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Exponential derivative",
+     "formula": "(e^(kx))′ = k × e^(kx)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Log derivative",
+     "formula": "(ln u)′ = u′ ÷ u",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c6",
+     "title": "Marginal",
+     "formula": "MC = C′(x) · MR = R′(x) · MP = P′(x)",
+     "src": "sum",
+     "ref": "อนุพันธ์"
+    },
+    {
+     "ch": "c7",
+     "title": "Maximum profit",
+     "formula": "MR = MC",
+     "src": "sum",
+     "ref": "ค่าสูงสุดและต่ำสุด"
+    },
+    {
+     "ch": "c8",
+     "title": "Simple interest amount",
+     "formula": "I = P × r × t",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c8",
+     "title": "Compound amount",
+     "formula": "A = P × (1 + r/m)^(m × t)",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c8",
+     "title": "Present value of a single sum",
+     "formula": "PV = A ÷ (1 + i)ⁿ",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c8",
+     "title": "Effective rate",
+     "formula": "EAR = (1 + r/m)^m − 1",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c8",
+     "title": "Continuous compounding",
+     "formula": "A = P × e^(r × t)",
+     "src": "sum",
+     "ref": "ดอกเบี้ย"
+    },
+    {
+     "ch": "c9",
+     "title": "Future value of an annuity",
+     "formula": "FV = R × ((1 + i)ⁿ − 1) ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c9",
+     "title": "Present value of an annuity",
+     "formula": "PV = R × (1 − (1 + i)⁻ⁿ) ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c9",
+     "title": "Annuity due",
+     "formula": "Annuity due = Ordinary annuity × (1 + i)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c9",
+     "title": "Loan payment",
+     "formula": "R = PV × i ÷ (1 − (1 + i)⁻ⁿ)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c9",
+     "title": "Sinking fund payment",
+     "formula": "R = FV × i ÷ ((1 + i)ⁿ − 1)",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c9",
+     "title": "Perpetuity",
+     "formula": "PV = R ÷ i",
+     "src": "sum",
+     "ref": "เงินรายงวด (Annuities)"
+    },
+    {
+     "ch": "c10",
+     "title": "Matrix product",
+     "formula": "(m×n)(n×p) → m×p · แถวคูณคอลัมน์",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c10",
+     "title": "Determinant 2×2",
+     "formula": "det A = a × d − b × c",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c10",
+     "title": "Cramer’s rule",
+     "formula": "x = Dₓ ÷ D",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    },
+    {
+     "ch": "c10",
+     "title": "Matrix equation",
+     "formula": "AX = B → X = A⁻¹B",
+     "src": "sum",
+     "ref": "เมทริกซ์"
+    }
+   ]
   }
  }
 }

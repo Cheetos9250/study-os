@@ -10,7 +10,7 @@ Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from 
 | `index.html` | Today, the start page. Stays at the root. |
 | `pages/` | App pages: Lessons (`hub.html`), Calendar, Grades, Stats, Archive, AI tutor, Gemini, Classroom, Feedback, Desk, backup and restore. |
 | `study/` | Study modes: Flashcards, Practice, Mock exam, Mistakes, Formulas, My PDF sets. |
-| `subjects/` | Subject pages: `acc`, `eco`, `math`, `eng`, `zh` (one shared course engine), Excel (hidden), JE Drill, Cycle problem, and the old Textbook address (`accounting-textbook.html`, redirect only). |
+| `subjects/` | Subject pages: `acc`, `eco`, `math`, `iacc`, `bmath`, `eng`, `zh` (one shared course engine), Excel (hidden), JE Drill, Cycle problem, and the old Textbook address (`accounting-textbook.html`, redirect only). |
 | `404.html` | Sends old root addresses (bookmarks, the old Desk Home Screen app) to the new folder, keeping `?query` and `#part`. |
 | `assets/` | Styles (`study-bento.css` is the current look), icons, images. |
 | `scripts/` | Page scripts and shared helpers (nav, theme, sync, course engine), plus build scripts. |
@@ -25,7 +25,7 @@ Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from 
 ## Main pages
 
 Today `index.html` · Flashcards `study/flashcards.html` · Practice `study/practice.html` · Lessons `pages/hub.html` · Grades `pages/grades.html` · Calendar `pages/calendar.html` · Formulas `study/formulas.html` · Archive `pages/archive.html`.
-Course pages: `subjects/acc.html`, `eco.html`, `math.html`, `eng.html`, `zh.html`. Full list: `docs/agents-reference.md`.
+Course pages: `subjects/acc.html`, `eco.html`, `math.html`, `iacc.html`, `bmath.html`, `eng.html`, `zh.html`. Full list: `docs/agents-reference.md`.
 
 Pages in the three folders use `<base href="../">`, so their links and files are written from the site root. Where each page lives is listed once in `scripts/study-pages.js`.
 `today.html` (root) and `subjects/accounting-textbook.html` are only redirects that keep old links working.

@@ -30,7 +30,7 @@ const fs=require('node:fs/promises'),http=require('node:http'),path=require('nod
           });
           const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
           await page.goto(base+'/');
-          for(const course of ['acc','eco','math','eng','zh']){
+          for(const course of ['acc','eco','math','iacc','bmath','eng','zh']){
             const link=page.locator(`a[href="subjects/${course}.html"], a[href^="subjects/${course}.html?tab=cards"]`).first();
             console.log('Course journey:',engine,width,course);
             // English/Chinese are reached through WordNest now, so open those course pages directly.

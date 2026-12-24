@@ -44,7 +44,7 @@ test('GET /digest needs the Bearer token (never in the URL), is GET only and rea
  assert.equal((await get(e,'/digest',auth,'POST')).status,405);
  const r=await get(e,'/digest',auth);assert.equal(r.status,200);
  const j=await r.json();
- assert.deepEqual(j.courses.map(c=>c.key),['acc','eco','math']);
+ assert.deepEqual(j.courses.map(c=>c.key),['acc','eco','math','iacc','bmath']);
  assert.equal(j.courses[0].answered,4);assert.equal(j.totals.quiz_due,j.courses.reduce((n,c)=>n+c.quiz_due,0));
  assert.ok(calls.length>0&&calls.every(c=>c.method==='GET'));
  assert.ok(!JSON.stringify(j).includes(e.PROGRESS_SYNC_KEY));

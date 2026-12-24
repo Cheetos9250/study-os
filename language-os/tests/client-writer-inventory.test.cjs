@@ -6,7 +6,7 @@ const {readFileSync,readdirSync}=require('node:fs');
 const {join}=require('node:path');
 
 const ROOT=join(__dirname,'../..');
-const SUBJECTS=['acc','eco','math','eng','zh'];
+const SUBJECTS=['acc','eco','math','iacc','bmath','eng','zh'];
 const read=path=>__cs.read(join(ROOT,path),'utf8');
 function published(){
  return [

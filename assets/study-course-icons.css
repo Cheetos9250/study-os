@@ -21,9 +21,9 @@
   mask:var(--study-icon) center/contain no-repeat;
 }
 .course-title::before{width:.85em;height:.85em;flex-basis:.85em;margin-right:0;color:var(--accent)}
-.course-acc{--study-icon:var(--icon-accounting)}
+.course-acc,.course-iacc{--study-icon:var(--icon-accounting)}
 .course-eco{--study-icon:var(--icon-economics)}
-.course-math{--study-icon:var(--icon-math)}
+.course-math,.course-bmath{--study-icon:var(--icon-math)}
 .course-eng{--study-icon:var(--icon-english)}
 .course-zh{--study-icon:var(--icon-chinese)}
 .tabs [data-tab="cards"]{--study-icon:var(--icon-cards)}

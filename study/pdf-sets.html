@@ -66,21 +66,21 @@ h1{margin:0 0 4px;font-size:clamp(26px,4vw,36px)}
 .ps-err{color:#c4321c;font-size:14px}
 input[type=file]{display:none}
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
+<link rel="stylesheet" href="assets/study-world.css?v=12">
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
 <body>
-<script src="scripts/study-theme.js?v=13"></script>
+<script src="scripts/study-theme.js?v=14"></script>
 <main class="ps-page">
 <h1>My PDF sets</h1>
 <p class="ps-sub">All your PDFs in one place: teacher's practice sets, the accounting textbook, IFRS chapters. Files stay on this device only — they are not uploaded anywhere.</p>
 <div class="ps-bar">
  <button class="ps-btn ps-primary" id="addBtn" type="button">＋ Add PDF</button>
  <label class="ps-note" for="course">Subject</label>
- <select id="course" class="ps-btn" aria-label="Subject for new PDFs"><option value="eco">Economics</option><option value="math">Mathematics</option><option value="acc">Accounting</option><option value="other">Other</option></select>
+ <select id="course" class="ps-btn" aria-label="Subject for new PDFs"><option value="eco">Economics</option><option value="math">Mathematics</option><option value="acc">Accounting</option><option value="iacc">Intermediate Accounting</option><option value="bmath">Business Math</option><option value="other">Other</option></select>
  <input type="file" id="file" accept="application/pdf,.pdf" multiple aria-label="Choose PDF files to add">
  <span class="ps-err" id="err" role="alert"></span>
 </div>
@@ -140,7 +140,7 @@ addEventListener('studycloud:applied',e=>{const d=e.detail||{};if(!(d.subjects||
 
 function db(){ return new Promise((res,rej)=>{ if(!('indexedDB' in window)) return rej(new Error('This browser cannot store files.')); const r=indexedDB.open(DB,1); r.onupgradeneeded=()=>{ if(!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function idb(op,key,val){ const d=await db(); return new Promise((res,rej)=>{ const tx=d.transaction(STORE,op==='get'?'readonly':'readwrite'); const st=tx.objectStore(STORE); const rq=op==='get'?st.get(key):op==='put'?st.put(val,key):st.delete(key); rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error); tx.oncomplete=()=>d.close(); }); }
-const COURSE={eco:'Economics',math:'Mathematics',acc:'Accounting',other:'Other'};
+const COURSE={eco:'Economics',math:'Mathematics',acc:'Accounting',iacc:'Intermediate Accounting',bmath:'Business Math',other:'Other'};
 /* The accounting textbook PDF is shared with Textbook Exercises (its own IndexedDB), so it is stored once. */
 const BOOK_ID='ptextbook', BOOK_DB='studyos-accounting-pdf-v1', BOOK_STORE='book';
 function bookDb(){ return new Promise((res,rej)=>{ const r=indexedDB.open(BOOK_DB,1); r.onupgradeneeded=()=>{ if(!r.result.objectStoreNames.contains(BOOK_STORE)) r.result.createObjectStore(BOOK_STORE); }; r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
@@ -378,11 +378,11 @@ try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(
 <script src="scripts/accounting-answer-check.js?v=20261117"></script>
 <script src="scripts/acc-textbook-mcq.js?v=1"></script>
 <script src="scripts/study-calc.js?v=6"></script>
-<script src="scripts/study-last.js?v=2"></script>
+<script src="scripts/study-last.js?v=3"></script>
 <script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/fs-grid.js?v=4"></script>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-cloud.js?v=18"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=19"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 </body>
 </html>

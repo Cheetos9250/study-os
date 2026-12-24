@@ -12,7 +12,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(root){
  'use strict';
  const DAY=86400000,TZ=7*3600000,LOGKEY='studyos.pomolog.v1',NOTES='studyos.notes.v1';
- const NAMES={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',excel:'Excel',eng:'English',zh:'Chinese'};
+ const NAMES={acc:'Foundations of Accounting',eco:'Principles of Economics',math:'Mathematics for Life',iacc:'Intermediate Accounting 1',bmath:'Foundation Mathematics for Business',excel:'Excel',eng:'English',zh:'Chinese'};
  const dayKey=t=>new Date(Math.floor((t+TZ)/DAY)*DAY).toISOString().slice(0,10);
  function weekDays(now){const d=dayKey(now),dow=(new Date(d+'T00:00:00Z').getUTCDay()+6)%7,t0=Date.parse(d+'T00:00:00Z'),out=[];for(let i=dow;i>=0;i--)out.push(new Date(t0-i*DAY).toISOString().slice(0,10));return out;}
  /* minutes per subject this week (Monday → today), most first */
@@ -47,7 +47,7 @@
  function renderTime(){const el=$('#studyTime');if(!el)return;const w=weekTime(readJ(LOGKEY),Date.now()),total=w.reduce((n,[,v])=>n+v,0),max=Math.max(1,...w.map(([,v])=>v));
   el.hidden=!w.length;if(!w.length){el.innerHTML='';return;}el.innerHTML='<h3>Study time this week</h3><p class="sub">'+(Math.round(total/6)/10)+' h in all</p>'
    +(w.length?w.map(([k,v])=>'<div class="tx-bar"><span>'+esc(NAMES[k]||k)+'</span><i role="img" aria-label="'+esc((NAMES[k]||k)+' '+v+' minutes')+'"><b style="width:'+Math.round(v/max*100)+'%"></b></i><span>'+(v>=60?(Math.round(v/6)/10)+' h':v+' min')+'</span></div>').join('')
-    +((()=>{const miss=['acc','eco','math'].filter(k=>!w.some(([x])=>x===k));return miss.length?'<p class="sub" style="margin-top:6px">No Pomodoro yet this week: '+miss.map(k=>NAMES[k]).join(', ')+'.</p>':'';})())
+    +((()=>{const miss=(window.StudyToday?StudyToday.COURSES.map(c=>c.key).filter(k=>!StudyToday.archived().has(k)):['acc','eco','math']).filter(k=>!w.some(([x])=>x===k));return miss.length?'<p class="sub" style="margin-top:6px">No Pomodoro yet this week: '+miss.map(k=>NAMES[k]).join(', ')+'.</p>':'';})())
     :'<p class="sub">Pick a subject under the Pomodoro timer; finished 25-minute sessions show up here.</p>');}
  /* ---------- session log ---------- */
  let pending=null;
@@ -65,7 +65,7 @@
  let back=null;
  function toggleDrawer(on){const d=drawer();if(on===undefined)on=d.hidden;if(!on){d.hidden=true;if(back&&back.focus&&document.contains(back))try{back.focus({preventScroll:true});}catch(e){}else if(document.activeElement&&d.contains(document.activeElement))document.activeElement.blur();return;}
   back=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
-  const notes=readJ(NOTES),pins=['acc','eco','math'].map(k=>{const n=notes[k+':pins'];return [k,n&&typeof n.text==='string'?n.text.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('//')):[]];}).filter(([,l])=>l.length);
+  const notes=readJ(NOTES),pins=['acc','eco','math','iacc','bmath'].map(k=>{const n=notes[k+':pins'];return [k,n&&typeof n.text==='string'?n.text.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('//')):[]];}).filter(([,l])=>l.length);
   const dl=list=>'<dl>'+list.map(([t,b])=>'<dt>'+esc(t)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>';
   d.innerHTML='<h2><span>Formulas</span><button type="button" class="x" aria-label="Close formulas">×</button></h2>'
    +(pins.length?pins.map(([k,l])=>'<h3>📌 '+esc(NAMES[k])+'</h3>'+dl(l.map(x=>{const i=x.indexOf('::');return i>0?[x.slice(0,i).trim(),x.slice(i+2).trim()]:['',x];}))).join(''):'<p class="sub" style="font-size:13px">Your own pinned formulas show here. Add them on <a href="study/practice.html">Practice → Pinned formulas</a>.</p>')

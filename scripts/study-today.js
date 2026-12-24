@@ -17,7 +17,9 @@
  const COURSES=Object.freeze([
   {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Foundations of Accounting',full:'ACC',term:'Year 1 · Term 1'},
   {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',mark:'econ-flashcards-v1',name:'Principles of Economics',full:'ECO',term:'Year 1 · Term 1'},
-  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'}
+  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'},
+  {key:'iacc',page:'subjects/iacc.html',data:'data/courses/iacc.js',mark:'iacc-flashcards-v1',name:'Intermediate Accounting 1',full:'IACC',term:'Year 1 · Term 2'},
+  {key:'bmath',page:'subjects/bmath.html',data:'data/courses/bmath.js',mark:'bmath-flashcards-v1',name:'Foundation Mathematics for Business',full:'BMATH',term:'Year 1 · Term 2'}
  ]);
  // Scopes marked unconfirmed are assumptions until the learner edits them.
  const DEFAULT_EXAMS=Object.freeze([

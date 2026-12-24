@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.join(__dirname,'..'),B=require('../scripts/build-question-bank.cjs');
 const TOKEN='t'.repeat(40);let W,bank;
 const study={ans:{0:0,1:0,'err-1':1},ats:{0:1,1:2,'err-1':3}};
-const prog={acc:{study},eco:{study:{}},math:{study:{}},
+const prog={acc:{study},eco:{study:{}},math:{study:{}},iacc:{study:{}},bmath:{study:{}},
  today:{today:{exams:[],timetable:[{day:2,start:'13:00',end:'15:00',name:'Economics'}],notes:{'acc:c5':{text:'FOB shipping point :: buyer pays freight',updated:'2026-11-23'}}}},
  home:{home:{tasks:[{id:'t1',title:'Read ch 8',date:'2026-11-25',pri:'h',done:false}]},grades:{courses:[{name:'ACC',credits:3,items:[{name:'Mid',weight:30,got:24,max:30}]}]}}};
 const env={MCP_READ_TOKEN:TOKEN,PROGRESS_SYNC_KEY:'k'.repeat(30),
@@ -24,7 +24,7 @@ test('GET /export returns all tables with my answers, Bearer only',async()=>{
  const r=await W.fetch(new Request('https://x/export',{headers:{Authorization:'Bearer '+TOKEN}}),env);assert.equal(r.status,200);
  const {sheets}=await r.json();
  assert.deepEqual(Object.keys(sheets),['Summary','Questions','Notes','Tasks','Grades','Exams','Classes']);
- const Q=sheets.Questions;assert.equal(Q.length-1,bank.courses.acc.questions.length+bank.courses.eco.questions.length+bank.courses.math.questions.length);
+ const Q=sheets.Questions;assert.equal(Q.length-1,Object.values(bank.courses).reduce((n,c)=>n+c.questions.length,0));
  const row0=Q.find(x=>x[2]==='0'&&x[0]==='Foundations of Accounting');assert.equal(row0[12],'A');assert.equal(row0[13],'Right');
  assert.equal(Q.find(x=>x[2]==='1'&&x[0]==='Foundations of Accounting')[13],'Wrong');
  assert.equal(sheets.Notes[1][0],'acc:c5');assert.equal(sheets.Tasks[1][0],'Read ch 8');assert.equal(sheets.Grades[1][2],'Mid');

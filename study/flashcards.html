@@ -104,12 +104,12 @@ h1{margin:8px 0 0}
 .small{font-size:12px;color:var(--muted);margin:8px 0 0}
 
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
-<script src="scripts/study-theme.js?v=13"></script>
+<link rel="stylesheet" href="assets/study-world.css?v=12">
+<script src="scripts/study-theme.js?v=14"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 </head>
 <body>
 <div class="page">
@@ -122,9 +122,9 @@ h1{margin:8px 0 0}
 <section class="grid" id="langs" aria-label="Language flashcards"></section>
 </main>
 </div>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-cloud.js?v=18"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=19"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 <script>
 (function(){
 'use strict';
@@ -132,7 +132,7 @@ const T=window.StudyToday,$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(k){try{return localStorage.getItem(k);}catch{return null;}}
 const link=(c,tab,cat)=>c.page+'?tab='+tab+(cat?'&cat='+encodeURIComponent(cat):'');
-const ICON={acc:'<span class="jersey sm t-acc" aria-hidden="true">ACC</span>',eco:'<span class="jersey sm t-eco" aria-hidden="true">ECO</span>',math:'<span class="jersey sm t-math" aria-hidden="true">MATH</span>'};
+const ICON={acc:'<span class="jersey sm t-acc" aria-hidden="true">ACC</span>',eco:'<span class="jersey sm t-eco" aria-hidden="true">ECO</span>',math:'<span class="jersey sm t-math" aria-hidden="true">MATH</span>',iacc:'<span class="jersey sm t-iacc" aria-hidden="true">IACC</span>',bmath:'<span class="jersey sm t-bmath" aria-hidden="true">BMATH</span>'};
 let data={},langData={},failed=[];const LANGICON={eng:'<span class="jersey sm t-eng" aria-hidden="true">EN</span>',zh:'<span class="jersey sm t-zh" aria-hidden="true">ZH</span>'};
 function nextExam(now){const st=T.loadSettings(read(T.SETTINGS_KEY));return st.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d||a.date.localeCompare(b.date))[0]||null;}
 const inDays=d=>d===0?'today':d===1?'in 1 day':'in '+d+' days';

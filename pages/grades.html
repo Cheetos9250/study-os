@@ -174,12 +174,12 @@ body #courses details.course>summary .hint{grid-column:2;grid-row:2;justify-self
 body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 }
 </style>
-<link rel="stylesheet" href="assets/study-world.css?v=11">
-<script src="scripts/study-theme.js?v=13"></script>
+<link rel="stylesheet" href="assets/study-world.css?v=12">
+<script src="scripts/study-theme.js?v=14"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=48">
+<link rel="stylesheet" href="assets/study-bento.css?v=49">
 </head>
 <body>
 <div class="page">
@@ -194,9 +194,9 @@ body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 </main>
 </div>
 <script src="scripts/study-grades.js?v=4"></script>
-<script src="scripts/study-today.js?v=5"></script>
-<script src="scripts/study-cloud.js?v=18"></script>
-<script src="scripts/study-nav.js?v=31"></script>
+<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-cloud.js?v=19"></script>
+<script src="scripts/study-nav.js?v=32"></script>
 <script>
 (function(){
 'use strict';
@@ -223,7 +223,7 @@ function render(){
   paint();
 }
 /* Results only: inputs are never rebuilt while typing, so focus and the iPad keyboard stay put. */
-const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa'],eng:['ENG','#a78bfa'],zh:['ZH','#f472b6'],xls:['XLS','#2dd4bf']};
+const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa'],eng:['ENG','#a78bfa'],zh:['ZH','#f472b6'],xls:['XLS','#2dd4bf'],iacc:['IACC','#2dd4bf'],bmath:['BMATH','#818cf8']};
 function tagHtml(c){const t=TAGS[courseKey(c.name)]||['GEN','#94a3b8'];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
 /* the badge and credits column already say "(curved)" / "(0 credits)": drop them from the shown name only */
 function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
@@ -264,7 +264,7 @@ function finalHtml(c){
 }
 /* ---------- weakest chapter on the practice pages (course data loaded only for matching courses) ---------- */
 const T=window.StudyToday,WEAK={},LOADING={};
-function courseKey(name){const n=String(name).toLowerCase();return /spreadsheet|excel/.test(n)?'xls':/english|อังกฤษ/.test(n)?'eng':/chinese|จีน/.test(n)?'zh':/account|บัญชี/.test(n)?'acc':/econ|เศรษฐ/.test(n)?'eco':/math|คณิต/.test(n)?'math':'';}
+function courseKey(name){const n=String(name).toLowerCase();return /spreadsheet|excel/.test(n)?'xls':/intermediate accounting|บัญชีขั้นกลาง/.test(n)?'iacc':/foundation mathematics|คณิตศาสตร์พื้นฐานสำหรับธุรกิจ/.test(n)?'bmath':/english|อังกฤษ/.test(n)?'eng':/chinese|จีน/.test(n)?'zh':/account|บัญชี/.test(n)?'acc':/econ|เศรษฐ/.test(n)?'eco':/math|คณิต/.test(n)?'math':'';}
 function weakest(key){
  const C=T&&T.COURSES.find(x=>x.key===key);if(!C)return null;
  if(WEAK[key]!==undefined)return WEAK[key];

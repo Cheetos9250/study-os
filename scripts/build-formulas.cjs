@@ -3,7 +3,7 @@
    Run: node scripts/build-formulas.cjs   (tests/formulas.test.cjs checks the file is up to date and every text is in the data) */
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const COURSES = [['acc', 'Foundations of Accounting'], ['eco', 'Principles of Economics'], ['math', 'Mathematics for Life']];
+const COURSES = [['acc', 'Foundations of Accounting'], ['eco', 'Principles of Economics'], ['math', 'Mathematics for Life'], ['iacc', 'Intermediate Accounting 1'], ['bmath', 'Foundation Mathematics for Business']];
 const OPS = /[=÷×]|\/|\^|Σ|√/;
 const ASK = /สูตร|formula|equation|สมการ|คำนวณ|calculate/i;
 const BAD_HEAD = /ตัวอย่าง|สหรัฐฯ|Exhibit|เปรียบเทียบ|Keynesian|Service vs|Special Journals|Petty Cash|Bank Reconciliation|Inventory Systems|Valuing|Disposing/i;
