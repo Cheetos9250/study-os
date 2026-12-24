@@ -26,3 +26,9 @@ test('slide-PDF formulas carry their PDF name',()=>{
  for(const c of Object.keys(s).filter(k=>k!=='note'&&k!=='cats'))for(const e of s[c]){assert.ok(e.ch&&e.title&&e.formula&&/\.pdf$/.test(e.ref),e.title);}
  assert.ok(F().courses.eco.items.filter(i=>/\.pdf$/.test(i.ref)).length===s.eco.length);
 });
+test('a chapter lists each formula title once, with the extra details kept',()=>{
+ const f=F();
+ for(const c of Object.keys(f.courses)){const seen=new Set();for(const i of f.courses[c].items){const k=i.ch+'|'+i.title;assert.ok(!seen.has(k),c+' '+k+' is listed twice');seen.add(k);}}
+ const eco=t=>f.courses.eco.items.find(i=>i.title===t).formula;
+ assert.match(eco('Tax multiplier'),/−MPC ÷ \(1 − MPC\)/);assert.match(eco('Spending multiplier'),/ΔGDP = ΔG × k/);assert.match(eco('CPI'),/ปีฐาน CPI = 100 เสมอ/);
+});
