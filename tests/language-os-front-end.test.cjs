@@ -39,7 +39,8 @@ test('the source line: a web address shows as its site, a repeated chapter name 
 test('Learn lists only topics that have words; Words has one frame in both languages',()=>{
  const html=read('language-os/index.html'),topics=new Function('CATEGORIES','allWords',html.match(/function topics\(\)\{.*\}/)[0]+'return topics();');
  assert.deepEqual(topics([{id:'a'},{id:'b'}],()=>[{category:'a'}]),[{id:'a',words:1}]);
- assert.equal((html.match(/topics\(\)\.(reverse\(\)\.)?map/g)||[]).length,3);
+ assert.deepEqual(topics([{id:'a'}],()=>[{category:'personal'}]),[{id:'personal',name:'My words',words:1}]);
+ assert.equal((html.match(/topics\(\)\.(reverse\(\)\.)?map/g)||[]).length,2);assert.match(read('language-os/wordnest-path.js'),/topics\(\)/);
  assert.match(html,/function libraryHTML\(\)\{return heading\('Words',''/);
  assert.match(read('language-os/wordnest-zh-dict.js'),/heading\('Words',''\)/);
  // one main button per screen: adding a word is a quiet button

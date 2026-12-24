@@ -42,6 +42,19 @@
  const PY={toneless,toneOf,withTone,normPy,sameLetters,toneOptions};
  if(typeof module==='object'&&module.exports){module.exports=PY;return;}
  window.WordNestPinyin=PY;
+ /* styles of the lesson screen, for the English lessons (index.html) too; more in wordnest-duo.css */
+ const css=document.createElement('style');
+ css.textContent='.zg-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}'
+  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
+  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:600 17px var(--ui)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{display:none}'
+  +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
+  +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
+  +'.zg-bigpic{display:block;width:100%;max-width:180px;height:auto;margin:6px auto 14px}.zg-zhline{margin:0}.zg-enw{font-weight:700}.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
+  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--blue-soft)}'
+  +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
+  +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
+  +'@media(max-width:520px){.zg-tile{font-size:14px;padding:8px}.zg-tile.zg-hz{font-size:22px}}';
+ document.head.appendChild(css);
  if(!window.WORDNEST||WORDNEST.lang!=='zh')return;
 
  const MODES=[
@@ -646,19 +659,6 @@ function revHTML(it,w,found,head){
   }
   return false;
  }
- // style
- const css=document.createElement('style');
- css.textContent='.zg-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}'
-  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
-  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:600 17px var(--ui)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{display:none}'
-  +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
-  +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
-  +'.zg-bigpic{display:block;width:100%;max-width:180px;height:auto;margin:6px auto 14px}.zg-zhline{margin:0}.zg-enw{font-weight:700}.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
-  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--blue-soft)}'
-  +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
-  +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
-  +'@media(max-width:520px){.zg-tile{font-size:14px;padding:8px}.zg-tile.zg-hz{font-size:22px}}';
- document.head.appendChild(css);
  // nav: "Games" next to Flashcards
  const navCards=document.querySelector('#sideNav [data-page=studymerge]');
  if(navCards){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhgames';b.innerHTML='<span class="nav-icon">🎮</span> Learn';navCards.after(b);}

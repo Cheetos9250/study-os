@@ -154,19 +154,12 @@
  /* matching round: the page's own Match game, with words of one level */
  function startMatch(){
   const ids=pickSix(levelWords().map(x=>x.w)).map(w=>w.id);if(!ids.length)return;
-  ui.game={mode:'match',bank:level,ids,index:0,score:0,wrong:0,answer:null,result:false,match:{left:null,right:null,matched:[],rightOrder:shuffled(ids),errors:0}};
-  ui.page='practice';render();window.scrollTo({top:0,behavior:'instant'});
+  openGame({mode:'match',bank:level,ids});
  }
  const baseRecord=recordAnswer;
  recordAnswer=function(id,correct){
   if(!String(id).startsWith('bank-'))return baseRecord(id,correct);
   if(window.WordNestSync)WordNestSync.count(correct,null);          // no schedule: only the daily goal
- };
- const basePractice=practiceHTML;
- practiceHTML=function(){
-  const g=ui.game;if(!g||!g.bank)return basePractice();
-  if(!g.result)return basePractice().replace('← All games','← Back to words');
-  return heading('Session complete','')+'<div class="game-play-card result-card"><h2>'+(g.wrong?'Nice effort!':'Perfect round!')+'</h2><p>6 pairs matched, '+g.wrong+' wrong '+(g.wrong===1?'try':'tries')+'.</p><button class="btn btn-primary" data-action="wb-match">Next 6 words</button> <button class="btn btn-outline" data-action="exit-game">Back to words</button></div>';
  };
  const css=document.createElement('style');
  css.textContent='.wb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.wb-bar p{margin:0}.wb-src{font-size:12px;color:var(--muted)}.wb-src a{color:var(--link)}';

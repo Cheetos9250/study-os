@@ -26,6 +26,6 @@ test('dictionary answer: not found or empty gives null, non-https audio is ignor
 test('Language OS loads the dictionary, makes words tappable and stores nothing',()=>{
  const html=read('language-os/index.html');
  assert.match(html,/<script src="\.\/wordnest-dict\.js\?v=\d+"><\/script>/);
- assert.equal(html.split('${dictName(w)}').length,3);
+ assert.equal(html.split('${dictName(w)}').length,4);/* the word list, a new word, the words to practise */
  assert.doesNotMatch(read('language-os/wordnest-dict.js'),/localStorage|sessionStorage|indexedDB/);
 });

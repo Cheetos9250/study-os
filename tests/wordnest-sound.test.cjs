@@ -11,7 +11,7 @@ test('Chinese questions play their word when they appear, picture questions too 
 });
 test('English lesson steps that show the word say it, and the script is loaded',()=>{
  const s=read('language-os/wordnest-sound.js');
- assert.match(s,/l\.stage<2/);assert.match(s,/speak\(w\.en\)/);
+ assert.match(s,/l\.stage<2/);assert.match(s,/speak\(q\.say\)/);/* what is said when: tests/language-os-english-lessons.test.cjs */
  assert.doesNotMatch(s,/localStorage|sessionStorage/);
  assert.match(read('language-os/index.html'),/wordnest-path\.js\?v=\d+"><\/script>\s*<script src="\.\/wordnest-sound\.js\?v=\d+">/);
 });
