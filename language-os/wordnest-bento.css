@@ -172,3 +172,29 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
 #mainContent .step-item:not(.active) .step-index{color:var(--muted)}
 #mainContent .wd-extra{background:color-mix(in srgb,var(--no) 13%,var(--panel));color:var(--no-t)}
 #mainContent .wd-miss{background:color-mix(in srgb,var(--ok) 13%,var(--panel));color:var(--ok-t)}
+
+/* ---- Words and Learn: the same frame in both languages (25 Dec 2026) ---- */
+#librarySearch{width:100%;max-width:560px;min-height:48px;margin-bottom:16px;font-size:18px}
+.library-controls{align-items:center}
+#mainContent .library-controls .u-cats{margin:0!important}
+.word-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}
+.word-list>:not(.word-row){grid-column:1/-1}
+.word-list .list-head{margin:8px 0 0;font-size:18px}
+.word-list .word-meta{overflow-wrap:anywhere}
+.word-list .word-meta p{white-space:normal}
+.word-list .word-meta h3 small{color:var(--muted);font-size:12px;font-weight:400}
+.section-header h2{margin:0}
+.page-heading+.section-header{margin-top:0!important}
+#mainContent .game-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+#mainContent :is(.path-card,.game-card) h3{margin:0 0 4px;font-size:17px}
+#mainContent :is(.path-card,.game-card) p:not(#x){font-size:15px!important;font-weight:400;line-height:1.4}
+#mainContent .u-top select{max-width:none}
+#mainContent .zg-filter{justify-content:flex-start}
+#mainContent .zg-filter .u-cats{margin:0!important}
+@media(max-width:1000px){.library-controls .levels{flex:1 0 100%}}
+/* phones: all six levels fit on one row */
+@media(max-width:760px){
+ #mainContent .u-cats.levels{overflow:visible;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%}
+ #mainContent .u-cats.levels>button{padding-inline:0!important;white-space:nowrap}
+ #mainContent .u-top select{flex:1 1 150px}
+}
