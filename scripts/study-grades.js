@@ -16,8 +16,14 @@
  function normScale(s){if(!Array.isArray(s))return DEFAULT_SCALE.map(x=>[...x]);const out=s.filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Object.prototype.hasOwnProperty.call(POINTS,x[1])).map(x=>[x[0],x[1]]).sort((a,b)=>b[0]-a[0]);return out.length?out:DEFAULT_SCALE.map(x=>[...x]);}
  function normItem(it,i){if(!it||typeof it!=='object')return null;const w=num(it.weight),mx=num(it.max),g=it.got==null||it.got===''?null:num(it.got);
   return {id:typeof it.id==='string'&&it.id?it.id.slice(0,40):'i'+i,name:String(it.name||'Item').slice(0,40),weight:w!=null&&w>=0&&w<=100?w:0,max:mx!=null&&mx>0?mx:100,got:g!=null&&g>=0?g:null};}
+ /* the grade the registrar published (owner, 24 Dec 2026): optional, replaces the letter worked out from the items */
+ function officialGrade(v){const g=String(v==null?'':v).trim().toUpperCase();return g in POINTS||g==='S'||g==='U'?g:'';}
+ /* a course from an import link is the saved one with the same id, else the same name ("(curved)" / "(0 credits)" endings ignored) */
+ const nameKey=n=>String(n).replace(/\s*\([^)]*\)\s*$/,'').trim().toLowerCase();
+ function findSame(courses,c){return courses.find(x=>x.id===c.id)||courses.find(x=>nameKey(x.name)===nameKey(c.name));}
  function normCourse(c,i){if(!c||typeof c!=='object')return null;const cr=num(c.credits);
-  return {id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:/intensive english/i.test(String(c.name||''))?0:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
+  const g=officialGrade(c.grade);
+  return {...(g?{grade:g}:{}),id:typeof c.id==='string'&&c.id?c.id.slice(0,40):'g'+i,name:String(c.name||'Course').slice(0,60),credits:/intensive english/i.test(String(c.name||''))?0:cr!=null&&cr>=0&&cr<=12?cr:3,/* 0 = non-credit course (e.g. Intensive English): shown, not in GPA */
    items:(Array.isArray(c.items)?c.items:[]).slice(0,40).map(normItem).filter(Boolean),scale:courseScale(c)};}
  function courseScale(c){const sc=normScale(c.scale),n=String(c.name||'');if(!sameScale(sc,DEFAULT_SCALE))return sc;
   return (/english for communication 1/i.test(n)?EC1_SCALE:/spreadsheet/i.test(n)?SHEET_SCALE:sc).map(x=>[...x]);}
@@ -33,14 +39,14 @@
   const pctSoFar=doneWeight?earned/doneWeight*100:null;
   const curved=isCurved(c);
   const noCredit=c.credits===0&&!curved;/* non-credit course: the registrar gives S / U, not a letter */
-  const letter=curved||!done.length?'':noCredit?(pctSoFar>=50?'S':'U'):letterFor(earned,scale);
-  const needs=curved?[]:scale.filter(x=>x[1]!=='F').map(([min,l])=>({letter:l,need:remaining>0?(min-earned)/remaining*100:NaN}));
+  const letter=c.grade?c.grade:curved||!done.length?'':noCredit?(pctSoFar>=50?'S':'U'):letterFor(earned,scale);
+  const needs=curved||c.grade?[]:scale.filter(x=>x[1]!=='F').map(([min,l])=>({letter:l,need:remaining>0?(min-earned)/remaining*100:NaN}));
   return {weightTotal,doneWeight,earned,remaining,pctSoFar,letter,needs,curved,final:remaining===0&&done.length>0};
  }
  /* Score needed on the final for each letter. The final is the ungraded item named "final" (or the only ungraded item);
     other ungraded items are assumed at your rate so far. Returns null when there is no such item or no rate to assume. */
  function finalNeeds(c){
-  if(isCurved(c))return null;
+  if(isCurved(c)||c.grade)return null;
   const r=result(c),open=c.items.filter(x=>x.got==null&&x.weight>0);if(!open.length)return null;
   const fin=open.find(x=>/final/i.test(x.name))||(open.length===1?open[0]:null);if(!fin)return null;
   const others=open.filter(x=>x!==fin),rate=r.pctSoFar==null?null:r.pctSoFar/100;
@@ -50,5 +56,5 @@
    const pct=(min-r.earned-otherPts)/fin.weight*100;return {letter:l,pct,score:pct/100*fin.max};})};
  }
  function gpa(courses){let pts=0,credits=0;for(const c of courses){const r=result(c);if(!r.letter||!c.credits||!(r.letter in POINTS))continue;pts+=POINTS[r.letter]*c.credits;credits+=c.credits;}return {gpa:credits?pts/credits:0,credits};}
- return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,load,result,gpa,letterFor,finalNeeds};
+ return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,officialGrade,findSame,load,result,gpa,letterFor,finalNeeds};
 });

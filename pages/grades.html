@@ -148,6 +148,31 @@ details.course[open]>summary::after{transform:rotate(90deg)}
 details.course>summary h3{flex:1;margin:0}
 .course .res-more{display:none!important}
 .course table.items input{border-color:transparent!important;background:var(--panel-2,rgba(127,127,127,.08))!important}
+body #courses details.course>summary .g-name{flex:1}
+/* phone: the five-column table squeezed the item name to one letter, so each item is a name line over three labelled boxes */
+@media(max-width:560px){
+body #courses details.course table.items{display:block;width:100%;margin:0;padding:0;border:0}
+body #courses details.course table.items tbody{display:block}
+body #courses details.course table.items thead{display:none}
+body #courses details.course table.items tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 44px;gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+body #courses details.course table.items td{display:block;padding:0;border:0;min-width:0}
+body #courses details.course table.items td:first-child{grid-column:1/4}
+body #courses details.course table.items td:last-child{grid-column:4;grid-row:1}
+body #courses details.course table.items td:nth-child(n+2):nth-child(-n+4)::before{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+body #courses details.course table.items td:nth-child(2)::before{content:"Weight (%)"}
+body #courses details.course table.items td:nth-child(3)::before{content:"Score"}
+body #courses details.course table.items td:nth-child(4)::before{content:"Out of"}
+body #courses details.course table.items input{width:100%;min-height:44px!important;font-size:16px!important}
+body #courses details.course table.items .x{width:44px;min-height:44px}
+body #courses details.course .row-btns .mini{min-height:44px!important}
+body #courses details.course>summary.course-head{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 10px;align-items:center}
+body #courses details.course>summary .g-name{grid-column:1;grid-row:1}
+body #courses details.course>summary .res-score{display:contents}
+body #courses details.course>summary .big{grid-column:1;grid-row:2}
+body #courses details.course>summary .letter{grid-column:2;grid-row:1;justify-self:end}
+body #courses details.course>summary .hint{grid-column:2;grid-row:2;justify-self:end;margin:0}
+body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
+}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=11">
 <script src="scripts/study-theme.js?v=12"></script>
@@ -168,7 +193,7 @@ details.course>summary h3{flex:1;margin:0}
 <p class="status" id="gStatus" role="status"></p>
 </main>
 </div>
-<script src="scripts/study-grades.js?v=3"></script>
+<script src="scripts/study-grades.js?v=4"></script>
 <script src="scripts/study-today.js?v=4"></script>
 <script src="scripts/study-cloud.js?v=18"></script>
 <script src="scripts/study-nav.js?v=30"></script>
@@ -193,7 +218,7 @@ function render(){
    +c.items.map(it=>'<tr data-item="'+esc(it.id)+'"><td><input data-f="name" value="'+esc(it.name)+'" maxlength="40" aria-label="Item name"></td><td><input class="n" data-f="weight" inputmode="decimal" value="'+it.weight+'" aria-label="Weight"></td><td><input class="n" data-f="got" inputmode="decimal" value="'+(it.got==null?'':it.got)+'" placeholder="–" aria-label="Score"></td><td><input class="n" data-f="max" inputmode="decimal" value="'+it.max+'" aria-label="Out of"></td><td><button type="button" class="x" data-del-item aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>').join('')
    +'</tbody></table>'
    +'<div class="res-more"></div>'
-   +'<div class="row-btns"><button type="button" class="mini" data-add-item>+ Item</button><button type="button" class="mini" data-edit>Name / credits</button><button type="button" class="mini danger" data-del-course>Delete course</button></div></details>';}).join('')
+   +'<div class="row-btns"><button type="button" class="mini" data-add-item>+ Item</button><button type="button" class="mini" data-edit>Name / credits / grade</button><button type="button" class="mini danger" data-del-course>Delete course</button></div></details>';}).join('')
   :'';
   paint();
 }
@@ -204,13 +229,14 @@ function tagHtml(c){const t=TAGS[courseKey(c.name)]||['GEN','#94a3b8'];return t?
 function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
 /* the letter counts open items as 0 (owner rule), so say what the rest must score for the next letter */
 function paceHint(c,r){
+ if(c.grade)return 'Final grade';
  if(r.curved||!(r.remaining>0)||!c.credits)return '';
  const n=r.needs.find(x=>x.need>0&&x.need<=100);if(!n)return '';
  const f=G.finalNeeds(c),m=f&&f.needs.find(x=>x.letter===n.letter);
  return m&&m.pct>0&&m.pct<=100?'Need '+Math.ceil(m.pct-1e-6)+'% on '+f.item.name+' for '+n.letter:'Need '+Math.ceil(n.need-1e-6)+'% on the rest for '+n.letter;
 }
 /* pace: the same GPA, but each course graded on the points checked so far (the owner's letter counts open items as 0) */
-function paceChip(){let pts=0,cr=0;for(const c of st.courses){const r=G.result(c);if(r.curved||!c.credits||r.pctSoFar==null)continue;const l=G.letterFor(r.pctSoFar,c.scale);if(!(l in G.POINTS))continue;pts+=G.POINTS[l]*c.credits;cr+=c.credits;}
+function paceChip(){let pts=0,cr=0;for(const c of st.courses){const r=G.result(c);if(!c.credits||!c.grade&&(r.curved||r.pctSoFar==null))continue;const l=c.grade||G.letterFor(r.pctSoFar,c.scale);if(!(l in G.POINTS))continue;pts+=G.POINTS[l]*c.credits;cr+=c.credits;}
  return cr?'<div class="chip"><b>'+(pts/cr).toFixed(2)+'</b><span>Pace GPA</span></div>':'';}
 function paint(){
  const sum=G.gpa(st.courses);
@@ -225,7 +251,7 @@ function paint(){
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
   el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:13px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar" data-g="'+(r.curved||!r.letter?'':String(r.letter).charAt(0))+'"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
   el.querySelector('.g-sub').textContent=paceHint(c,r);
-  el.querySelector('.res-more').innerHTML=(r.weightTotal!==100?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
+  el.querySelector('.res-more').innerHTML=(r.weightTotal!==100&&!c.grade?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
    +finalHtml(c)+weakHtml(c);}
 }
@@ -265,7 +291,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(t.matches('[data-add-item]')){course(t).items.push({id:'i'+Date.now().toString(36),name:'Item',weight:0,got:null,max:100});save();render();}
  else if(t.matches('[data-del-item]')){const c=course(t),id=t.closest('[data-item]').dataset.item;c.items=c.items.filter(x=>x.id!==id);save();render();}
  else if(t.matches('[data-del-course]')){const c=course(t);if(confirm('Delete '+c.name+'?')){st.courses=st.courses.filter(x=>x!==c);save();render();}}
- else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=G.num(prompt('Credits',c.credits));c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>=0&&cr<=12)c.credits=cr;save();render();}});
+ else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=G.num(prompt('Credits',c.credits));c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>=0&&cr<=12)c.credits=cr;
+  const g=prompt('Final grade from the registrar (A, B+, … S, U). Leave empty to work it out from the scores.',c.grade||'');if(g!==null){const v=G.officialGrade(g);if(v)c.grade=v;else if(!g.trim())delete c.grade;}save();render();}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-empty-add],[data-empty-import]');if(!b)return;$(b.hasAttribute('data-empty-add')?'#addCourse':'#pasteGrades').click();});
 $('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr=G.num(prompt('Credits','3'));st.courses.push({id:'g'+Date.now().toString(36),name:n.trim().slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,items:[],scale:G.DEFAULT_SCALE});save();render();};
 /* One-time import from a link: pages/grades.html#grades=<base64url JSON>. The fragment never reaches the server. */
@@ -273,7 +300,9 @@ $('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr
 function importGrades(text){const m=String(text||'').trim().match(/#grades=([A-Za-z0-9_-]{8,12000})\s*$/);if(!m)return false;let inc=null;
  try{const b=m[1].replace(/-/g,'+').replace(/_/g,'/');inc=G.load(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));}catch{}
  if(!inc||!inc.courses.length){$('#gStatus').textContent='The grades link could not be read.';return true;}
- for(const c of inc.courses){const old=st.courses.find(x=>x.id===c.id);if(old){if(!confirm('Replace '+old.name+' with the version from the link?'))continue;st.courses[st.courses.indexOf(old)]=c;}else st.courses.push(c);}
+ const pairs=inc.courses.map(c=>[c,G.findSame(st.courses,c)]),same=pairs.filter(p=>p[1]),add=pairs.filter(p=>!p[1]);
+ if(same.length&&!confirm('Replace the saved items of these courses with the link?\n'+same.map(p=>'• '+p[1].name).join('\n')+(add.length?'\n\nNew courses to add:\n'+add.map(p=>'• '+p[0].name).join('\n'):''))){$('#gStatus').textContent='Nothing was changed.';return true;}
+ for(const [c,old] of pairs){if(old)st.courses[st.courses.indexOf(old)]={...c,id:old.id};else st.courses.push(c);}
  if(save())$('#gStatus').textContent='Imported '+inc.courses.length+' course(s).';return true;}
 if(/^#grades=/.test(location.hash)){importGrades(location.hash);history.replaceState(null,'',location.pathname+location.search);}
 $('#pasteGrades').onclick=()=>{const v=prompt('Paste the grades link');if(v===null)return;if(!importGrades(v))$('#gStatus').textContent='That is not a grades link.';render();};
