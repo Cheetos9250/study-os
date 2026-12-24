@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>Stats — Study OS</title>
-<link rel="stylesheet" href="assets/study-world.css?v=10">
+<link rel="stylesheet" href="assets/study-world.css?v=11">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 .page{max-width:1040px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 96px max(18px,env(safe-area-inset-left))}
@@ -33,11 +33,11 @@
 details.tbl{margin-top:6px;font-size:13px}details.tbl summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:700}
 details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tbl td,details.tbl th{border-bottom:1px solid var(--line-soft);padding:3px 6px;text-align:left}details.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
 .subj{margin:0;padding:0;list-style:none}.subj>li{border-top:2px solid var(--ink);padding:10px 0}.subj>li:first-child{border-top:0}
-.subj .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.subj .hd b{font-size:16px;flex:1}.subj .hd span{font-variant-numeric:tabular-nums;font-weight:700}
+.page ul.subj{border:0;padding:0}.subj .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.subj .hd b{font-size:16px;flex:1}.subj .hd span{font-variant-numeric:tabular-nums;font-weight:700}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) 110px 76px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
 .ch a{color:inherit;text-decoration:none;min-height:32px;display:flex;align-items:center}.ch a:hover{text-decoration:underline}
 .meter{height:8px;border-radius:4px;background:var(--line-soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--ink);border-radius:4px}
-.ch .pc{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;border:0;background:none;border-radius:0;white-space:nowrap}
+.ch .cp{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;border:0;background:none;border-radius:0;white-space:nowrap}
 .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--hc));grid-auto-columns:var(--hc);gap:3px;--hc:13px;overflow-x:auto;padding:4px 0 6px}
 .heat i{display:block;width:var(--hc);height:var(--hc);border-radius:3px;background:var(--line-soft);outline:none}.heat i.l1{background:color-mix(in srgb,var(--acc) 30%,var(--panel))}.heat i.l2{background:color-mix(in srgb,var(--acc) 55%,var(--panel))}.heat i.l3{background:color-mix(in srgb,var(--acc) 78%,var(--panel))}.heat i.l4{background:var(--acc)}.heat i.fut{background:transparent}
@@ -52,7 +52,7 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 .sortbar{margin:0 0 6px}.sortbar label{font-size:13px;font-weight:700;display:inline-flex;gap:8px;align-items:center}.sortbar select{min-height:40px;border:2px solid var(--ink);border-radius:var(--r-s);background:var(--panel);color:var(--text);font:600 14px var(--ui);padding:0 8px}
 .spark{width:108px;height:34px;flex:none}.spark polyline{fill:none;stroke:var(--acc);stroke-width:2.2}.spark circle{fill:var(--acc)}.spark .base{stroke:var(--line-soft);stroke-width:1}
 .subj .up{color:var(--ok,#1c7c4a);font-weight:700}.subj .down{color:var(--red,#c21f2f);font-weight:700}
-.ch .cx{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:-4px}.ch .pw{margin-left:6px;font-weight:700;color:var(--link,var(--acc-t))}
+.ch .cx{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:-4px}.ch .pw{margin-left:6px;font-weight:700;color:inherit;text-decoration:underline}
 .ready{display:grid;gap:12px}.rd{border-top:2px solid var(--line-soft);padding-top:10px}.rd:first-child{border-top:0;padding-top:0}
 .rd .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.rd .hd b{font-size:16px;flex:1}.rd .tag{font-size:12px;font-weight:900;border:2px solid currentColor;border-radius:4px;padding:0 6px}
 .rd .tag.ok{color:var(--ok,#1c7c4a)}.rd .tag.bad{color:var(--red,#c21f2f)}.rd .tag.mute{color:var(--muted)}
@@ -66,9 +66,9 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 </style>
 <script src="scripts/study-theme.js?v=10"></script>
 <script src="scripts/study-accent.js?v=2"></script>
-<link rel="stylesheet" href="assets/study-eink-base.css?v=1">
+<link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=44">
+<link rel="stylesheet" href="assets/study-bento.css?v=45">
 </head>
 <body>
 <div class="page">
@@ -93,7 +93,7 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-motivation.js?v=2"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=27"></script>
+<script src="scripts/study-nav.js?v=28"></script>
 <script>
 (function(){
 'use strict';
@@ -186,7 +186,7 @@ try{const v=sessionStorage.getItem('studyos.stats.tf');if(v==='7'||v==='all')set
   +(b.got?'<span>Earned ✓</span>':'<span>'+b.have+' / '+b.need+'</span><span class="pg" aria-hidden="true"><i style="width:'+Math.round(b.have/b.need*100)+'%"></i></span>')+'</div>').join('');
 })();
 /* drawn at the real width so axis text keeps its size on a phone */
-let rw=innerWidth,rt=null;addEventListener('resize',()=>{if(innerWidth===rw)return;rw=innerWidth;clearTimeout(rt);rt=setTimeout(charts,150);});
+let rw=$('#qChart').clientWidth,rt=null;new ResizeObserver(([e])=>{const w=Math.round(e.contentRect.width);if(w===rw)return;rw=w;clearTimeout(rt);rt=setTimeout(charts,150);}).observe($('#qChart'));
 /* subject and chapter accuracy: course data loaded like Practice does */
 const data={};
 function renderReady(){const M=window.StudyMotivation,el=$('#ready');if(!M||!el)return;
@@ -218,7 +218,7 @@ Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)
   const tw=wa[5],lw=wa[4],td=tw.pct!==null&&lw.pct!==null&&tw.a>=3&&lw.a>=3?tw.pct-lw.pct:null;
   return '<li><div class="hd"><b>'+esc(c.name)+'</b><span>'+a+' / '+q+' answered'+(a?' · <b>'+Math.round(r/a*100)+'% correct</b>':'')+(td!==null?' · <span class="'+(td>0?'up':td<0?'down':'')+'">'+(td>0?'▲ +':td<0?'▼ ':'')+td+' vs last week</span>':'')+'</span>'+spark+'</div>'
    +M.sortChapters(list,mode).map(p=>{const pc=p.pct,go=c.page+'?tab=prac&cat='+encodeURIComponent(p.id)+(p.answered>p.correct?'&missed=1':'');
-    return '<div class="ch"><a href="'+esc(c.page+'?tab=prac&cat='+encodeURIComponent(p.id))+'">'+esc(p.label)+'</a><span class="meter" role="img" aria-label="'+(pc==null?'not practised':pc+'% correct')+'"><i style="width:'+(pc||0)+'%"></i></span><span class="pc">'+(pc==null?'–':pc+'%')+' · '+p.answered+'/'+p.quiz
+    return '<div class="ch"><a href="'+esc(c.page+'?tab=prac&cat='+encodeURIComponent(p.id))+'">'+esc(p.label)+'</a><span class="meter" role="img" aria-label="'+(pc==null?'not practised':pc+'% correct')+'"><i style="width:'+(pc||0)+'%"></i></span><span class="cp">'+(pc==null?'–':pc+'%')+' · '+p.answered+'/'+p.quiz
      +(p.trend!==null&&p.trend!==0?' <span class="'+(p.trend>0?'up':'down')+'">'+(p.trend>0?'▲':'▼')+Math.abs(p.trend)+'</span>':'')+'</span>'
      +'<span class="cx">'+(p.idle===null?'not started':p.idle===0?'today':p.idle+'d ago')+(p.weak?' <a class="pw" href="'+esc(go)+'">Practice weakest →</a>':'')+'</span></div>';}).join('')+'</li>';});}
  let mode='';try{mode=sessionStorage.getItem('studyos.stats.sort')||'';}catch(e){}$('#sortCh').value=mode;

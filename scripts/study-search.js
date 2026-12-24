@@ -97,7 +97,7 @@
  }
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const CSS='#ssDlg[hidden]{display:none}#ssDlg{position:fixed;inset:0;z-index:96;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px 16px;background:rgba(0,0,0,.45)}'
- +'#ssDlg .ss-box{--b:#fff;--f:#111;--m:#505050;background:var(--b);color:var(--f);border:3px solid var(--f);border-radius:6px;width:min(680px,100%);max-height:calc(94dvh - 32px);display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(0,0,0,.25);font-family:"Zen Maru Gothic","Mali",system-ui,-apple-system,sans-serif;margin-top:6vh}'
+ +'#ssDlg .ss-box{--b:#fff;--f:#111;--m:#505050;background:var(--b);color:var(--f);border:3px solid var(--f);border-radius:6px;width:min(680px,100%);max-height:calc(94dvh - 32px);display:flex;flex-direction:column;box-shadow:6px 6px 0 rgba(0,0,0,.25);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;margin-top:6vh}'
  +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #ssDlg .ss-box{--b:#0e0e0f;--f:#f0f0ee;--m:#a9a9a6}}:root[data-theme="dark"] #ssDlg .ss-box{--b:#0e0e0f;--f:#f0f0ee;--m:#a9a9a6}'
  +'#ssDlg .ss-top{display:flex;gap:8px;padding:12px;border-bottom:2px solid var(--f)}'
  +'#ssDlg input{flex:1;min-width:0;min-height:46px;padding:0 14px;font:inherit;font-size:17px;border:2px solid var(--f);border-radius:6px;background:transparent;color:inherit}'

@@ -3,8 +3,8 @@
    (M PLUS Rounded 1c, Thai falls back to Mali). Monochrome: the cover image is the only colour.
    Dark mode is the inverted screen: black bezel and panels, light-grey ink. */
 :root,:root.warm{
- --ui:'M PLUS Rounded 1c','Mali',system-ui,-apple-system,sans-serif;
- --num:'M PLUS Rounded 1c','Mali',system-ui,sans-serif;--mono:var(--ui);
+ --ui:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;
+ --num:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;--mono:var(--ui);
  --bezel:#1d1b26;--bezel-ink:#e9e9ec;--bezel-mute:#b9b8c2;
  --bg:var(--bezel);--panel:#d9dcd9;--panel-2:#cdd0cd;--text:#16161b;--muted:#4b4c52;--line:#16161b;--line-soft:#a9aca9;--line-strong:#16161b;
  --ink:#16161b;--paper:#d9dcd9;--dot:#5a5b60;--halftone:#8c8f8c;

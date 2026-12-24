@@ -98,6 +98,8 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 - **Language OS uses a blue accent** instead (owner, 10 Dec 2026), set at the top of `language-os/wordnest-bento.css`.
 - **One coral accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use neutral grey (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
+- **Page title:** direct child of `.page` / `.container > main`, 30px from 1100px wide, same place on every page (rules at the end of `assets/study-bento.css`). With the menu collapsed, keep the top 72px free: the account button, the menu pill and the "…" button float there.
+- **`--hi-t` is the paper colour.** Use it only as text on a `--hi` background; as plain text it is invisible.
 - Light and dark: dark follows the system unless the theme menu sets `data-theme`. Theme choices are Auto / Dark / Light. **Warm paper was removed** (#293): a saved `warm` reads as Auto (`scripts/study-theme.js`).
 - No cover image, no subject covers, no mascot, no keyboard hints, no hatching or halftone (#287, #288, #290). Saved cover/card images stay in storage; they are only hidden.
 

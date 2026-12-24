@@ -11,7 +11,7 @@
  function all(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch(e){return {};}}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
  var CSS=''
- +'#qnBtn,#qn{--qn-ink:#111;--qn-paper:#fff;--qn-mute:#555;--qn-rule:#e2e2df;--qn-acc:var(--acc,#d43a2a);--qn-acc-ink:var(--acc-ink,#fff);font-family:"Zen Maru Gothic","Mali",system-ui,-apple-system,sans-serif;box-sizing:border-box}'
+ +'#qnBtn,#qn{--qn-ink:#111;--qn-paper:#fff;--qn-mute:#555;--qn-rule:#e2e2df;--qn-acc:var(--acc,#d43a2a);--qn-acc-ink:var(--acc-ink,#fff);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;box-sizing:border-box}'
  +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #qnBtn,:root:not([data-theme="light"]) #qn{--qn-ink:#f0f0ee;--qn-paper:#171718;--qn-mute:#a9a9a6;--qn-rule:#333335;--qn-acc:#ff8a7a;--qn-acc-ink:#0e0e0f}}'
  +':root[data-theme="dark"] #qnBtn,:root[data-theme="dark"] #qn{--qn-ink:#f0f0ee;--qn-paper:#171718;--qn-mute:#a9a9a6;--qn-rule:#333335;--qn-acc:#ff8a7a;--qn-acc-ink:#0e0e0f}'
  +'#qnBtn{position:fixed;z-index:72;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:3px solid var(--qn-ink);border-radius:6px;background:var(--qn-acc);color:var(--qn-acc-ink);font-weight:900;font-size:15px;cursor:pointer}'
@@ -20,7 +20,7 @@
  +'#qn{position:fixed;z-index:80;display:flex;flex-direction:column;background:var(--qn-paper);color:var(--qn-ink);border:3px solid var(--qn-ink)}'
  +'#qn[hidden]{display:none}'
  +'#qn .qn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:3px solid var(--qn-ink)}'
- +'#qn .qn-t{font:700 19px/1.2 "Kaisei Decol",serif;margin:0 4px 0 0}'
+ +'#qn .qn-t{font:700 19px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Sukhumvit Set,Noto Sans Thai,system-ui,sans-serif;margin:0 4px 0 0}'
  +'#qn select{flex:1;min-width:0;min-height:42px;border:2.5px solid var(--qn-ink);border-radius:6px;background:var(--qn-paper);color:var(--qn-ink);font-weight:700;font-size:14px;font-family:inherit;padding:0 8px}'
  +'#qn .qn-x{min-width:44px;min-height:42px;border:2.5px solid var(--qn-ink);border-radius:6px;background:var(--qn-paper);color:var(--qn-ink);cursor:pointer;display:inline-grid;place-items:center}'
  +'#qn .qn-x svg{width:18px;height:18px}'
