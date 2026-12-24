@@ -48,6 +48,7 @@ h2{font-size:20px;margin:0 0 8px}
 <main id="app"><p class="muted">Loading…</p></main>
 </div>
 <script src="scripts/study-je-drill.js?v=2"></script>
+<script src="scripts/study-matrix.js?v=1"></script>
 <script src="scripts/study-today.js?v=6"></script>
 <script src="scripts/study-nav.js?v=32"></script>
 <script>
@@ -56,7 +57,7 @@ h2{font-size:20px;margin:0 0 8px}
 /* Read-only: reads study-<course> answers, the course data files and studyos.jedrill.v1. Writes nothing. */
 const T=window.StudyToday,J=window.StudyJEDrill,$=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const rich=s=>{const h=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');return window.StudyMatrix?StudyMatrix(h):h;};
 let sub=new URLSearchParams(location.search).get('course')||'all';const data={};
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 async function load(c){if(data[c.key])return data[c.key];const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return data[c.key]=T.parseCourseData(await r.text());}
