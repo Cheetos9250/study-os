@@ -29,7 +29,10 @@
    clearInterval(tick);hide();
   },80);
   addEventListener('pageshow',function(e){if(e.persisted)hide();});
-  setTimeout(function(){clearInterval(tick);hide();},8000);
+  setTimeout(function(){clearInterval(tick);hide();
+   /* study-pro.js never came (connection lost): give its space back and show the parts it would have moved */
+   if(!root.classList.contains('sn-ready')){root.classList.remove('pro','pro-hasfind','pro-grades');root.classList.add('sn-ready');}
+  },8000);
  }}catch(e){}
  var NAV_KEY='studyos.nav.v1',collapsed=false;
  try{collapsed=localStorage.getItem(NAV_KEY)==='collapsed';}catch(e){}
