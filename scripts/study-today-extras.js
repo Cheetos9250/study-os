@@ -58,7 +58,7 @@
    +(list.length?'<ul class="tx-logs">'+list.map(x=>'<li><small>'+hhmm(x.t)+(x.s?' · '+esc(NAMES[x.s]||x.s):'')+'</small>'+esc(x.n)+'</li>').join('')+'</ul>':'');
   const f=$('#txLogForm');if(f){f.onsubmit=e=>{e.preventDefault();const v=$('#txLogIn').value;if(v.trim()){try{localStorage.setItem(LOGKEY,JSON.stringify(addLog(readJ(LOGKEY),pending.end,pending.sub,v)));window.StudyCloud&&StudyCloud.dirty();}catch(err){}}pending=null;renderLog();};
    $('#txLogSkip').onclick=()=>{pending=null;renderLog();};setTimeout(()=>{try{$('#txLogIn').focus({preventScroll:true});}catch(e){}},50);}}
- function sessionDone(sub,end){pending={sub:sub||'',end:end||Date.now()};renderLog();renderTime();const el=$('#sessionLog');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+ function sessionDone(sub,end){pending={sub:sub||'',end:end||Date.now()};renderLog();renderTime();const el=$('#sessionLog');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});}
  /* ---------- formulas drawer ---------- */
  function drawer(){let d=$('#txDrawer');if(!d){d=document.createElement('aside');d.id='txDrawer';d.hidden=true;d.setAttribute('role','dialog');d.setAttribute('aria-label','Formulas');document.body.appendChild(d);
    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)toggleDrawer(false);});}return d;}
@@ -84,7 +84,7 @@
  function help(){alert('Keyboard shortcuts on Today\n\nSpace  start / pause the Pomodoro\nN  add a task\nF  formulas\nW  quick words\nCtrl+K or /  search\n?  this help');}
  function keys(e){if(e.metaKey||e.ctrlKey||e.altKey)return;const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
   if(e.key===' '){if(a&&/^(BUTTON|A)$/.test(a.tagName))return; /* Space presses the focused button as usual */const b=$('#pStart');if(b){e.preventDefault();b.click();}}
-  else if(e.key==='n'||e.key==='N'){const t=$('#tTitle');if(t){e.preventDefault();t.focus();t.scrollIntoView({block:'center',behavior:'smooth'});}}
+  else if(e.key==='n'||e.key==='N'){const t=$('#tTitle');if(t){e.preventDefault();t.focus();t.scrollIntoView({block:'center'});}}
   else if(e.key==='f'||e.key==='F'){e.preventDefault();toggleDrawer();}
   else if(e.key==='w'||e.key==='W'){e.preventDefault();showWords();}
   else if(e.key==='?'){e.preventDefault();help();}}
