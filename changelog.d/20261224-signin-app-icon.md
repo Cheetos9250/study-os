@@ -1,0 +1,1 @@
+- Sign-in page: Add to Home Screen from Language OS now installs Language OS (its own icon, name and start page), not Study OS.
