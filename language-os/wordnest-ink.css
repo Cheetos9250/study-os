@@ -19,8 +19,8 @@ body .u-summary th,.u-summary td{border-bottom:1px solid var(--line-soft)}
 .btn{border:2px solid var(--ink);border-radius:var(--r-s);font-family:var(--ui);font-weight:900}
 .btn-primary{background:var(--ink);color:var(--paper)}
 .btn-primary:hover{background:var(--acc);color:var(--acc-ink)}
-.btn-outline,.btn-ghost{background:var(--panel);color:var(--text)}
-.btn-outline:hover,.btn-ghost:hover{background:var(--panel-2)}
+.btn-outline{background:var(--panel);color:var(--text)}
+.btn-outline:hover{background:var(--panel-2)}
 .nav-item{border-radius:var(--r-s);font-weight:900;color:var(--text)}
 .nav-item.active{background:var(--ink);color:var(--paper)}
 .nav-item.active .nav-icon{filter:none}
@@ -46,7 +46,7 @@ body .u-summary th,.u-summary td{border-bottom:1px solid var(--line-soft)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* iPad touch targets: every control at least 44px (Study OS rule) */
-.mobile-nav button,.icon-btn,.text-link,.btn,.pill,.wn-back,main button,.sidebar-settings{min-height:44px}
+.mobile-nav button,.icon-btn,.text-link,.btn,.wn-back,main button,.sidebar-settings{min-height:44px}
 .icon-btn{min-width:44px}
 .mobile-nav button{min-width:44px;padding-top:0;padding-bottom:0}
 .text-link{display:inline-flex;align-items:center}
@@ -57,10 +57,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 #studyThemeBtn{left:auto!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(12px,env(safe-area-inset-bottom))!important;border:2px solid var(--ink)!important;background:var(--panel)!important}
 .sidebar-target,.sidebar-target [class]{color:var(--text)}
 .breadcrumb #breadcrumbCurrent{color:var(--text)}
-.word-row,.pill,.search-input{background:var(--panel);color:var(--text);border:2px solid var(--ink);border-radius:var(--r)}
-.pill{border-radius:var(--r-s)}
+.word-row,.search-input{background:var(--panel);color:var(--text);border:2px solid var(--ink);border-radius:var(--r)}
 .search-input{border-radius:var(--r-s)}
-.word-row .word-main,.word-row strong{color:var(--text)}
+.word-row strong{color:var(--text)}
 .mini-metric,.spaced-line{background:var(--panel-2);color:var(--text);border-radius:var(--r)}
 .notice{border:2px solid var(--ink);border-radius:var(--r)}
 /* Word library: long examples no longer push rows past the screen on iPad portrait / phone */

@@ -5,9 +5,9 @@
   'use strict';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  /* ---------- typo diff: which letters were right, missing or extra ---------- */
+  /* ---------- typo diff: which letters were right, missing or extra (or words: give two lists of words) ---------- */
   function diff(typed, right) {
-    var a = Array.from(String(typed || '')), b = Array.from(String(right || '')), n = a.length, m = b.length, i, j;
+    var a = Array.from(typed || ''), b = Array.from(right || ''), n = a.length, m = b.length, i, j;
     var L = []; for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
     for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
       L[i][j] = a[i].toLowerCase() === b[j].toLowerCase() ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
@@ -26,7 +26,7 @@
     return diff(typed, right).map(function (p) {
       var c = p[1] === ' ' ? '&nbsp;' : esc(p[1]);
       return p[0] === '=' ? '<span class="wd-ok">' + c + '</span>' : p[0] === '-' ? '<ins class="wd-miss" title="missing">' + c + '</ins>' : '<del class="wd-extra" title="extra">' + c + '</del>';
-    }).join('');
+    }).join(Array.isArray(typed) ? ' ' : '');
   }
   function editDistance(a, b) {
     a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase();

@@ -59,6 +59,7 @@
  }
  /* ---------- Panic Review: 10 words, 3 minutes, pick the meaning ---------- */
  const P={on:false,items:[],i:0,score:0,end:0,missed:[],flash:null,timer:null};
+ const clock=ms=>{const n=Math.ceil(ms/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const meanOf=w=>LANG==='zh'?ZG().meaning(w):w.th;
  const termOf=w=>LANG==='zh'?w.hz:w.en;
  function panicStart(){
@@ -69,7 +70,7 @@
    for(const o of all.slice().sort(()=>Math.random()-.5)){if(opts.length>=4)break;const m=meanOf(o);if(m&&!seen.has(m)){seen.add(m);opts.push(m);}}
    return {w:x.w,right,opts:opts.sort(()=>Math.random()-.5)};});
   Object.assign(P,{on:true,i:0,score:0,missed:[],flash:null,end:Date.now()+180000});
-  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=Math.floor(l/60000)+':'+String(Math.ceil(l/1000)%60).padStart(2,'0');if(!l){P.i=P.items.length;render();}},500);
+  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=clock(l);if(!l){P.i=P.items.length;render();}},500);
   ui.page='panic';render();window.scrollTo({top:0,behavior:'instant'});
  }
  function panicHTML(){
@@ -80,7 +81,7 @@
     +(P.missed.length?'<h3 class="mt20">Missed</h3><div class="zg-miss">'+P.missed.map(w=>'<div class="word-row"><div class="word-meta"><h3'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(w))+(LANG==='zh'?' <small>'+esc(w.py)+'</small>':'')+'</h3><p>'+esc(meanOf(w))+'</p></div></div>').join('')+'</div>':'<p>All correct. Nice!</p>')
     +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">Again</button>'+'<button class="btn btn-outline" data-action="wn-panic-exit">Done</button></div></div>';}
   const it=P.items[P.i];
-  return head+'<div class="panel"><div class="panel-header"><span class="badge">'+(P.i+1)+' / '+P.items.length+'</span><span class="wn-clock" id="pnClock" role="timer">'+Math.floor(l/60000)+':'+String(Math.ceil(l/1000)%60).padStart(2,'0')+'</span></div>'
+  return head+'<div class="panel"><div class="panel-header"><span class="badge">'+(P.i+1)+' / '+P.items.length+'</span><span class="wn-clock" id="pnClock" role="timer">'+clock(l)+'</span></div>'
    +'<div class="zg-q"><div class="zg-big wn-term"'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(it.w))+'</div></div>'
    +it.opts.map((o,k)=>'<button class="u-option'+(P.flash&&P.flash.k===k?(P.flash.ok?' right':' wrong'):P.flash&&o===it.right?' right':'')+'" data-action="wn-panic-pick" data-k="'+k+'" '+(P.flash?'disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>';
  }
@@ -96,7 +97,7 @@
   const items=enItems().filter(x=>x.seen),list=T.pickWeak(items.filter(x=>x.wrong>0),10);
   const pick=(list.length?list:items.sort((a,b)=>(progressFor(a.id).streak||0)-(progressFor(b.id).streak||0)).slice(0,10)).map(x=>x.id);
   if(!pick.length){toast('Practise a few words first');return;}
-  ui.game={mode:'type',ids:pick,index:0,score:0,wrong:0,answer:null,result:false,review:true};ui.page='practice';render();window.scrollTo({top:0,behavior:'instant'});
+  openGame({mode:'type',ids:pick});
  }
  /* ---------- confusable words ---------- */
  const linkKey=(lang,id)=>lang+':'+id;
@@ -173,7 +174,7 @@
   return '<div class="panel mt20"><span class="section-kicker">IMPORT / EXPORT WORDS</span><h3 class="mt10">CSV (Excel, Google Sheets, Anki)</h3><p>Export opens in Excel or Sheets. Import reads columns <b>word, meaning, example</b> (example optional), or an Anki “Notes in Plain Text” export. New words go to My words; words you already have are skipped.</p>'
    +'<div class="pill-row"><button class="btn btn-outline" data-action="wn-csv-out" data-which="all">↓ All words (CSV)</button><button class="btn btn-outline" data-action="wn-csv-out" data-which="mine">↓ My words (CSV)</button><button class="btn btn-primary" data-action="wn-csv-in">↑ Import CSV</button></div><input type="file" id="wnCsvIn" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden></div>';
  }
- /* ---------- English: typo highlighting + Sentence dictation ---------- */
+ /* ---------- English: Sentence dictation ---------- */
  if(LANG==='en'&&Array.isArray(GAMES)&&!GAMES.some(g=>g.mode==='sdict'))GAMES.splice(4,0,{mode:'sdict',icon:'📝',name:'Sentence dictation',desc:'Listen to a whole sentence and type it.'});
  if(typeof startGame==='function'){
   const base=startGame;
@@ -181,45 +182,14 @@
    if(mode!=='sdict')return base.apply(this,arguments);
    const pool=enWords().filter(w=>w.example&&w.example.length<=110&&w.example.toLowerCase()!==w.en.toLowerCase());
    if(!pool.length){toast('No example sentences yet');return;}
-   ui.game={mode:'sdict',ids:pool.sort(()=>Math.random()-.5).slice(0,8).map(w=>w.id),index:0,score:0,wrong:0,answer:null,result:false};ui.page='practice';render();
-  };
- }
- if(typeof answerGame==='function'){
-  const base=answerGame;
-  answerGame=function(value){
-   const g=ui.game;if(g&&g.answer===null)g.typed=String(value||'');
-   if(!g||g.mode!=='sdict')return base.apply(this,arguments);
-   const w=getWord(g.ids[g.index]);if(!w||g.answer!==null)return;
-   const ok=T.normSentence(value)===T.normSentence(w.example);g.answer=ok?w.id:'wrong';if(ok)g.score++;else g.wrong++;recordAnswer(w.id,ok);render();
-  };
- }
- if(typeof gameQuestionHTML==='function'){
-  const base=gameQuestionHTML;
-  gameQuestionHTML=function(){
-   const g=ui.game;if(!g||g.mode!=='sdict')return base.apply(this,arguments);
-   const w=getWord(g.ids[g.index]);if(!w)return '';const found=g.answer!==null;
-   return '<h2 class="game-title">Type the sentence you hear</h2><p class="game-desc">Case and punctuation do not matter.</p><div class="center"><button class="btn btn-ghost" data-action="speak-example" data-word="'+esc(w.id)+'">♫ Play sentence</button></div>'
-    +'<form id="gameAnswerForm" class="center"><textarea id="gameAnswer" class="answer-input wn-sdict" rows="2" aria-label="The sentence you heard" placeholder="Type the sentence…" autocomplete="off" spellcheck="false" autocapitalize="off" '+(found?'disabled':'')+'></textarea>'+(!found?'<div class="lesson-actions"><button type="submit" class="btn btn-primary">Check answer →</button></div>':'')+'</form>'
-    +(found?'<div class="feedback '+(g.answer===w.id?'ok':'wrong')+'">'+(g.answer===w.id?'✓ Correct! Great listening.':'✗ The sentence was: “'+esc(w.example)+'”')+'</div><div class="lesson-actions"><button class="btn btn-primary" data-action="game-next">'+(g.index===g.ids.length-1?'See results':'Next question →')+'</button></div>':'');
+   openGame({mode:'sdict',ids:shuffled(pool).slice(0,8).map(w=>w.id)});
   };
  }
  /* ---------- decorate pages after each render ---------- */
- let spoke='';
  function decorate(){
   const root=document.getElementById('mainContent');if(!root)return;
   document.body.classList.toggle('wn-hide-py',LANG==='zh'&&!!data.settings.hidePinyin);
   if(LANG==='en'){
-   const g=ui.game;
-   if(ui.page==='practice'&&g&&!g.result){
-    const w=getWord(g.ids[g.index]);
-    if(g.mode==='sdict'&&g.answer===null&&w&&spoke!==g.index+':'+w.id){spoke=g.index+':'+w.id;setTimeout(()=>speak(w.example),250);}
-    const fb=root.querySelector('.feedback');
-    if(fb&&w&&!fb.dataset.wn){fb.dataset.wn='1';
-     if(g.answer==='wrong'&&g.typed&&['type','dictation','sentence','sdict'].includes(g.mode))fb.insertAdjacentHTML('beforeend','<p class="wd-line">Your answer: '+T.diffHTML(g.typed.trim(),g.mode==='sdict'?w.example:w.en)+'</p>');
-     fb.insertAdjacentHTML('afterend',window.WordNestConfuse.enLine(w));}
-    if(g.mode==='sdict'){const el=root.querySelector('textarea#gameAnswer');if(el&&!el.dataset.wn){el.dataset.wn='1';el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el.form.requestSubmit();}});}}
-   }
-   if(ui.page==='learn'){const b=root.querySelector('[data-action="speak-example"][data-word]');if(b&&!root.querySelector('.wn-conf')){const w=getWord(b.dataset.word);const html=w&&window.WordNestConfuse.enLine(w);if(html)(b.closest('.lesson-actions')||b.parentElement).insertAdjacentHTML('afterend',html);}}
    if(ui.page==='progress'&&!root.querySelector('.wn-garden')){
     const anchor=[...root.querySelectorAll('.section-header')].find(x=>/^your word collections/i.test(x.textContent.trim()));
     const html=gardenHTML()+heatHTML();if(anchor)anchor.insertAdjacentHTML('beforebegin',html);else root.insertAdjacentHTML('beforeend',html);}
@@ -271,7 +241,6 @@
   +'.wn-conf{margin:12px 0 0;font-weight:700;line-height:2}.wn-conf-b{min-height:40px;margin:0 2px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font-weight:600;cursor:pointer}'
   +'.wn-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wn-side{border:1px solid var(--line);border-radius:var(--r-s,8px);padding:10px 12px;min-width:0;overflow-wrap:anywhere}.wn-side h3{font-size:24px;margin:0 0 4px}.wn-side p{margin:4px 0}'
   +'.wn-dlg{max-width:min(560px,calc(100vw - 32px))}.wn-link-r{margin-top:8px;max-height:46vh;overflow:auto}.wn-ai-conf{border-top:2px solid var(--ink);margin-top:10px;padding-top:6px}'
-  +'.wn-sdict{width:min(100%,560px);min-height:80px;padding:10px 12px;font-size:17px;resize:vertical}'
   +'@media(max-width:520px){.wn-garden-row{flex-direction:column;align-items:flex-start}.wn-compare{grid-template-columns:1fr}}';
  document.head.appendChild(css);
  /* ---------- Chinese games menu extras ---------- */

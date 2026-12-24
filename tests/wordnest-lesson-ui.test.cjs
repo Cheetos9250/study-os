@@ -10,7 +10,7 @@ test('a choice is graded only when Check is pressed, and recorded once',()=>{
  assert.match(check,/G\.answer!==null\|\|G\.sel===null/);
 });
 
-test('the lesson look is loaded and only touches the Chinese side',()=>{
+test('the lesson look is loaded last and only touches lessons and games',()=>{
  assert.match(read('language-os/index.html'),/wordnest-bento\.css\?v=\d+">\s*<link rel="stylesheet" href="\.\/wordnest-duo\.css\?v=\d+"/);
  const css=read('language-os/wordnest-duo.css');
  for(const line of css.split('\n').filter(l=>/^body[ .:]/.test(l)))assert.match(line,/wn-zh|zg-/,line);

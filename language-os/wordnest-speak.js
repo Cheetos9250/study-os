@@ -24,6 +24,7 @@
  function decorate(){
   const root=document.getElementById('mainContent');if(!root)return;
   root.querySelectorAll('[data-action="speak"][data-word]').forEach(b=>{
+   if(b.closest('.zg-lesson,.zg-miss')&&!b.closest('.zg-hearrow'))return;          // in a lesson only beside the word it shows, not where the word is the answer
    const after=b.nextElementSibling&&b.nextElementSibling.dataset.action==='ai-word'?b.nextElementSibling:b;
    if(after.nextElementSibling&&after.nextElementSibling.dataset.action==='en-mic')return;
    const x=document.createElement('button');x.type='button';x.dataset.action='en-mic';x.dataset.word=b.dataset.word;
