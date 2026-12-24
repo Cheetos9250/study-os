@@ -145,10 +145,10 @@ Fix one topic per PR. Never change storage formats.
 
 ### 13. Close stale PRs (Thai: เก็บกวาด PR)
 
-Status: needs owner (#102 closed 17 Nov 2026 at the owner's request; #68 still waits for the owner)
+Status: done (#102 closed 17 Nov 2026 at the owner's request; #68 closed without merging)
 
-- PR #102 (progress Worker deploy workflow) is already on `main`. Close it after confirming with the owner.
-- PR #68 (79 worked textbook answers) is waiting for the owner to decide whether to release or close it.
+- PR #102 (progress Worker deploy workflow) was already on `main`.
+- PR #68 (79 worked textbook answers) was closed; its answers are not released.
 
 ---
 

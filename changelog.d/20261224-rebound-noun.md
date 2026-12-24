@@ -1,0 +1,1 @@
+- News vocabulary: "rebound" now has both meanings, the verb (ฟื้นตัว) and the noun (การฟื้นตัว). The old export kept only the first card for each word (#40).
