@@ -14,3 +14,8 @@ Level 4 in this file means "More words": words of the 2021 list or older lists t
 
 Update 24 Dec 2026: 20 "More words" rows had the pinyin of a rare reading (弄 lòng, 提 dī, 结果 jiē guǒ …); they now have the usual one, found by comparing every card
 with the readings in Tatoeba's sentences. The English of those rows and of 背, 当, 强 and 朝 was corrected too.
+
+bank-zh.json (24 Dec 2026): the HSK 4, 5 and 6 words of the 2026 syllabus (972 / 1,547 / 1,684), the `newest-4` to `newest-6` levels of
+complete-hsk-vocabulary (MIT; meanings from CC-CEDICT, CC BY-SA 4.0, shortened here). This file is shared under CC BY-SA 4.0. The Thai meanings were
+written by AI (Claude) for Language OS and have not been checked by a teacher. Pinyin was compared with a second source (the readings in
+hsk-sentences-audio and the 2021 HSK list); 29 readings were changed. 一 and 不 keep their dictionary tone, as on the cards.

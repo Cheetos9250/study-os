@@ -1,6 +1,9 @@
 /* Language OS Chinese dictionary (?lang=zh → Dictionary): type Chinese characters to get pinyin, meanings and
    audio from CC-CEDICT, kept in data/cedict/ (built by scripts/build-cedict.cjs). Pinyin or English finds words
-   in the flashcard deck only. The answer side of a Chinese flashcard links here. Nothing is saved or sent out. */
+   in the flashcards and in the HSK 4-6 word bank. The answer side of a Chinese flashcard links here. Nothing is sent out.
+   Word bank (24 Dec 2026): the buttons HSK 1-6 list every word of a level, with a practice round. bank-zh.json has rows
+   [level, characters, pinyin, Thai, English], or [level, characters] when the word already has a flashcard. Bank words have no
+   flashcard and save no schedule: about 3,100 more would pass the 340 KB sync limit of the Chinese progress. */
 'use strict';
 (function(){
  const SHARDS=64,MAX=20;
@@ -30,10 +33,20 @@
   const p=plain(q);
   return words.filter(w=>plain(w.py).startsWith(p)||(q.length>1&&(w.en+' '+(w.alt||'')).toLowerCase().includes(q))).slice(0,MAX);
  }
- if(typeof module==='object'&&module.exports){module.exports={SHARDS,shard,toneMarks,deckMatches};return;}
+ /* bank rows → words like the deck's; a word with a flashcard is that card, so the two can never disagree */
+ function bankWords(rows,words){
+  const card=new Map(words.map(w=>[w.hz,w]));
+  return rows.map(([level,hz,py,th,en])=>({level,w:card.get(hz)||(py?{hz,py,en:th,alt:en,mid:'bank-'+hz,cat:'bank',bank:true}:null)})).filter(x=>x.w);
+ }
+ if(typeof module==='object'&&module.exports){module.exports={SHARDS,shard,toneMarks,deckMatches,bankWords};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh'||!window.WordNestZhGames)return;
  const ZG=window.WordNestZhGames,cache=new Map();
- let query='',run=0;
+ let query='',run=0,level=0,shown=0,rows=null,loading=null;
+ const PAGE=50;
+ /* the bank comes on the first search or the first HSK 4-6 button, never at the start */
+ const loadBank=()=>rows?Promise.resolve():loading=loading||fetch('./bank-zh.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(j=>{rows=j;}).finally(()=>{loading=null;});
+ const bank=()=>rows?bankWords(rows,ZG.words()):[];
+ const levelWords=()=>{if(level>3)return bank().filter(x=>x.level===level).map(x=>x.w);const of=(uDeck('zh')||{}).level||{};return ZG.words().filter(w=>of[w.hz]===level);};
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function load(n){
   if(!cache.has(n)){
@@ -53,12 +66,30 @@
    +list.map(([py,def])=>'<p><strong>'+esc(toneMarks(py))+'</strong> '+esc(def)+'</p>').join('')+'</div>';
  }
  const mine=list=>list.length?'<h2>In your cards</h2>'+list.map(w=>'<div class="panel zd-entry"><div class="zd-head"><b lang="zh">'+esc(w.hz)+'</b>'+hear(w.hz)+'</div><p><strong>'+esc(w.py)+'</strong> '+esc(ZG.meaning(w))+'</p></div>').join(''):'';
- async function search(){
+ const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
+ async function levelList(){
   const box=document.getElementById('zdOut'),turn=++run;
   if(!box)return;
-  const q=query.trim(),cards=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50));
+  if(level>3&&!rows){
+   box.innerHTML='<p>Loading…</p>';
+   try{await loadBank();}catch{if(turn===run&&box.isConnected)box.innerHTML='<p>Could not load the words. Check your connection and tap the level again.</p>';return;}
+   if(turn!==run||!box.isConnected)return;
+  }
+  const list=levelWords();
+  if(!list.length){box.innerHTML='<p>Loading…</p>';return;}          // the deck is still on its way: render() runs again when it is in
+  box.innerHTML='<div class="zd-bar"><p>'+list.length.toLocaleString('en')+' words</p><button type="button" class="btn btn-primary" data-action="zd-practise">Practise 10 words</button></div>'
+   +list.slice(0,shown).map(row).join('')+(list.length>shown?'<button type="button" class="btn btn-outline zd-more" data-action="zd-more">Show more</button>':'')
+   +(level>3?'<p class="zd-src">Words that are not in your flashcards count toward the daily goal only. Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI</p>':'');
+ }
+ async function search(){
+  if(level)return levelList();
+  const box=document.getElementById('zdOut'),turn=++run;
+  if(!box)return;
+  const q=query.trim();
+  if(q&&!rows){try{await loadBank();}catch{}if(turn!==run||!box.isConnected)return;}          // offline: the cards still answer
+  const more=q?deckMatches(q,bank().map(x=>x.w).filter(w=>w.bank)):[],own=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50)),cards=own+(more.length?'<h2>HSK 4–6 words</h2>'+more.map(row).join(''):'');
   const chars=[...q].filter(c=>HAN.test(c));
-  if(!chars.length){box.innerHTML=cards||(q?'<p>Not in your cards. Type Chinese characters to search the whole dictionary.</p>':'');return;}
+  if(!chars.length){box.innerHTML=cards||(q?'<p>No word found. Type Chinese characters to search the whole dictionary.</p>':'');return;}
   box.innerHTML='<p>Looking up…</p>';
   let html;
   try{
@@ -80,15 +111,18 @@
   const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Words';
   document.getElementById('mainContent').innerHTML=heading('Words','')
    +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="学习, xuexi or study" aria-label="Search the Chinese dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
+   +'<div class="u-cats" role="group" aria-label="Level">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="'+(level===n?'on':'')+'" data-action="zd-level" data-v="'+n+'" aria-pressed="'+(level===n)+'">HSK '+n+'</button>').join('')+'</div>'
    +'<div id="zdOut" aria-live="polite"></div>';
   search();
  }
+ const marks=()=>document.querySelectorAll('[data-action="zd-level"]').forEach(b=>{const on=+b.dataset.v===level;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
  let timer;
- document.addEventListener('input',e=>{if(e.target.id==='zdInput'){query=e.target.value;clearTimeout(timer);timer=setTimeout(search,300);}});
+ document.addEventListener('input',e=>{if(e.target.id==='zdInput'){query=e.target.value;if(level){level=0;marks();}clearTimeout(timer);timer=setTimeout(search,300);}});
  const css=document.createElement('style');
  css.textContent='.zd-input{width:100%;max-width:560px;min-height:48px;font-size:18px;margin-bottom:16px}#zdOut h2{font-size:18px;margin:20px 0 8px}'
   +'.zd-entry{margin-bottom:10px;padding:16px 18px}.zd-entry p{margin:6px 0 0;font-size:15px;line-height:1.5}.zd-head{display:flex;align-items:center;justify-content:space-between;gap:12px}'
-  +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-src a{color:var(--link)}.zd-open{margin:10px 0}';
+  +'.zd-head b{font-size:32px}.zd-src{font-size:12px;color:var(--muted)}.zd-src a{color:var(--link)}.zd-open{margin:10px 0}'
+  +'.zd-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.zd-bar p{margin:0}#zdOut .word-row{margin-bottom:8px}#zdOut .word-row h3{font-size:22px;margin:0}#zdOut .word-row small{font-size:15px;color:var(--muted)}#zdOut .word-meta{min-width:0;overflow-wrap:anywhere}#zdOut .word-meta p{white-space:normal}.zd-more{grid-column:1/-1;width:100%;margin-top:6px}#zdOut .zd-src{grid-column:1/-1}';
  document.head.appendChild(css);
  const navGames=document.querySelector('#sideNav [data-page=zhgames]');
  if(navGames){const b=document.createElement('button');b.className='nav-item';b.dataset.page='zhdict';b.innerHTML='<span class="nav-icon">📖</span> Words';navGames.after(b);}
@@ -104,11 +138,18 @@
   }
   return r;
  };
- const baseHandle=handleAction;
+ const baseHandle=handleAction,BACK='Back to words';
  handleAction=function(el){
   const a=el.dataset.action;
   if(a==='zd-say'){ZG.say(el.dataset.w);return;}
-  if(a==='zd-open'){query=el.dataset.w;page('zhdict');return;}
+  if(a==='zd-open'){query=el.dataset.w;level=0;page('zhdict');return;}
+  if(a==='zd-level'){const n=+el.dataset.v;clearTimeout(timer);level=level===n?0:n;shown=PAGE;query='';document.getElementById('zdInput').value='';marks();search();return;}
+  if(a==='zd-more'){const y=scrollY;shown+=PAGE;levelList().then(()=>window.scrollTo({top:y,behavior:'instant'}));return;}
+  if(a==='zd-practise'){
+   const all=levelWords(),pick=all.map(w=>[Math.random(),w]).sort((x,y)=>x[0]-y[0]).slice(0,10).map(x=>x[1]);
+   ZG.ready().then(()=>{ZG.state.miss=false;ZG.start('mix',pick,all);ZG.state.back=false;ZG.state.set=BACK;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});return;
+  }
+  if(a==='zg-menu'&&ZG.state.set===BACK){ZG.hush();ZG.state.set=null;ZG.state.mode='';page('zhdict');return;}
   return baseHandle(el);
  };
 })();

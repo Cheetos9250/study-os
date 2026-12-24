@@ -65,7 +65,7 @@
   if(a==='zgr-open')return show(el.dataset.id);
   if(a==='zgr-say'&&t){ZG.say(plain(t.examples[+el.dataset.i][0]));return;}
   if(a==='zgr-quiz'&&t){ZG.startSet('g-'+t.id+'-',t.quiz,'Back to grammar');ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});return;}
-  if(a==='zg-menu'&&ZG.state.set){ZG.hush();ZG.state.set=null;ZG.state.mode='';return show(M.open);}
+  if(a==='zg-menu'&&ZG.state.set==='Back to grammar'){ZG.hush();ZG.state.set=null;ZG.state.mode='';return show(M.open);}
   return baseHandle(el);
  };
 })();

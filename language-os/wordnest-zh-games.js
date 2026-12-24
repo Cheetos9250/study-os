@@ -91,6 +91,7 @@
  function record(w,correct,kept){          // kept: a held answer being saved now, already counted
   if(w.sent){if(window.WordNestSync)WordNestSync.count(correct,'zs:'+w.mid);return;}          // a sentence is not a card: it only counts toward the daily goal, nothing else is saved
   if(window.WordNestSync&&!kept)WordNestSync.count(correct,'zh:'+w.mid);                 // every answer counts toward the daily goal
+  if(w.bank)return;          // a word of the HSK 4-6 bank has no card (wordnest-zh-dict.js)
   const d=deck();if(!d||typeof uSchedule!=='function')return;
   const p=uReadSrs(d),cur=learned(p.s[w.mid])?p.s[w.mid]:undefined,now=Date.now(),isDue=!cur||Number(cur.due||0)<=now;
   if(correct&&!isDue)return;
@@ -348,8 +349,8 @@ function revHTML(it,w,found,head){
   G.items=shuffle(rows).map(([en,right,...wrong])=>{const w=line(right,en);w.mid=id+rows.findIndex(r=>r[0]===en);return {w,mode:'trans',toZh:true,choices:shuffle([w,...wrong.map(z=>line(z))]),opts:[]};});
   G.mix=true;G.back=false;G.set=back;syncMode();
  }
- /* forced: a ready word list (Review weakest 10) instead of the chapter pool */
- function start(mode,forced){
+ /* forced: a ready word list (Review weakest 10) instead of the chapter pool; among: more words to take wrong answers from (word bank) */
+ function start(mode,forced,among){
   G.set=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
   if(mode==='set')return;
   if(G.sent){
@@ -359,7 +360,7 @@ function revHTML(it,w,found,head){
    if(!G.items.length){G.mode='';toast('No sentences yet');return;}
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);return;
   }
-  const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=words();
+  const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=among?words().concat(among.filter(w=>w.bank)):words();
   if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
    /* two tiles with the same text would make one of them "wrong" for no visible reason */
