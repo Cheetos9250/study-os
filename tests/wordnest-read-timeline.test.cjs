@@ -21,6 +21,8 @@ test('a saved word is due now, not learned, and never beats a real answer in the
  assert.match(js,/const learned=v=>!!v&&v\.last!==0/);
  assert.match(js,/if\(!d\|\|inReview\(w\.hz\)\)return false/);
  assert.match(js,/ts:1,due:Date\.now\(\),last:0/);
+ assert.match(read('wordnest-plus.js'),/statusZh\(g\.words\(\)\.map\(w=>w\.mid\),g\.seen\(\)\)/);
+ assert.match(read('index.html'),/r\.onerror=u\.onfail/);
  for(const f of ['wordnest-path.js','wordnest-plan.js'])assert.match(read(f),/ZG\.seen\(\)|WordNestZhGames\.seen\(\)/,f);
 });
 test('the pages of Learn do not share an action name (the first script to answer would take the tap)',()=>{

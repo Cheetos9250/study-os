@@ -124,9 +124,9 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
   clearTimeout(sayTimer);speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;said=u;
-  if(done)u.onend=()=>done(true);
+  if(done){u.onend=()=>done(true);u.onfail=()=>done(false);}          // onfail: also called by useVoice when its second try fails
   if(typeof useVoice==='function')useVoice(u);
-  if(done&&!u.onerror)u.onerror=()=>done(false);
+  if(done&&!u.onerror)u.onerror=u.onfail;
   sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},Math.max(60,quietUntil-Date.now()));
  }
  /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered

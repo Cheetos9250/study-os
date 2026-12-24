@@ -20,9 +20,9 @@
  const enWords=()=>typeof allWords==='function'?allWords():[];
  const addedAt=w=>{const m=/^custom-(\d+)/.exec(w.id||'');return m?+m[1]:0;};
  function enItems(){return enWords().map(w=>{const p=progressFor(w.id)||{};return {id:w.id,w,wrong:+p.wrong||0,correct:+p.correct||0,seen:!!p.seen,added:addedAt(w)};});}
- function zhItems(){const g=ZG();if(!g)return [];const s=g.srs().s;return g.words().map(w=>{const x=s[w.mid];return {id:w.mid,w,wrong:x?(+x.lapses||0)+(Number(x.last)===1?1:0):0,correct:x&&x.st==='rev'?1:0,seen:!!x,added:0};});}
+ function zhItems(){const g=ZG();if(!g)return [];const s=g.srs().s;return g.words().map(w=>{const x=s[w.mid];return {id:w.mid,w,wrong:x?(+x.lapses||0)+(Number(x.last)===1?1:0):0,correct:x&&x.st==='rev'?1:0,seen:g.learned(x),added:0};});}
  function status(){
-  if(LANG==='zh'){const g=ZG();return g?T.statusZh(g.words().map(w=>w.mid),g.srs().s):{new:0,learning:0,mastered:0};}
+  if(LANG==='zh'){const g=ZG();return g?T.statusZh(g.words().map(w=>w.mid),g.seen()):{new:0,learning:0,mastered:0};}
   return T.statusEn(enWords().map(w=>w.id),data.progress||{});
  }
  /* ---------- bloom plant (inline SVG, ink style) ---------- */
