@@ -548,7 +548,7 @@ function revHTML(it,w,found,head){
   const btns='<div class="pill-row mt20">'+(G.back&&!G.mix?'':G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.set||(G.back?'Back to path':'All games'))+'</button></div>';
   /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>⚡ '+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>ACCURACY</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>TIME</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
@@ -627,12 +627,12 @@ function revHTML(it,w,found,head){
  // style
  const css=document.createElement('style');
  css.textContent='.zg-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}'
-  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:18px;min-height:120px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
-  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:700 20px var(--num,serif)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{font-size:28px}'
+  +'.zg-mode{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;background:var(--panel);color:var(--text);border:var(--bw,3px) solid var(--ink);border-radius:var(--r,10px);font:inherit}'
+  +'.zg-mode:hover{background:var(--panel-2)}.zg-mode b{font:600 17px var(--ui)}.zg-mode small{color:var(--muted);font-size:14px;line-height:1.4}.zg-ic{display:none}'
   +'.zg-q{text-align:center;margin:6px 0 14px}.zg-big{font:700 clamp(54px,12vw,88px)/1.15 "Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;margin:8px 0}'
   +'.zg-py{font-size:20px;font-weight:700;margin:0 0 6px}.zg-hzs{font-size:20px;font-weight:700}'
   +'.zg-bigpic{display:block;width:100%;max-width:180px;height:auto;margin:6px auto 14px}.zg-zhline{margin:0}.zg-enw{font-weight:700}.zg-match{display:grid;gap:30px}.zg-match>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.zg-tile{min-height:56px;margin:0 0 10px;text-align:center;overflow-wrap:anywhere}'
-  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--ink);color:var(--paper)}'
+  +'.zg-hz{font-size:24px;font-weight:700}.zg-tile.zg-on{background:var(--blue-soft)}'
   +'.u-option[lang=zh]{font-size:24px;font-weight:700}.u-option.zg-tone{font-size:20px;font-weight:700}.zg-miss{display:grid;gap:8px}.zg-miss small{font-size:14px;font-weight:600;color:var(--muted)}'
   +'.zg-type{margin:0 0 6px}.zg-type .pill-row{flex-wrap:wrap}.zg-type input{flex:1;min-width:0;min-height:48px;font-size:20px;padding:0 12px}'
   +'@media(max-width:520px){.zg-tile{font-size:14px;padding:8px}.zg-tile.zg-hz{font-size:22px}}';

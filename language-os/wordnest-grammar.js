@@ -49,10 +49,10 @@
  const show=id=>{M.open=id;ui.page='zhgrammar';load();paint();window.scrollTo({top:0,behavior:'instant'});};
  const css=document.createElement('style');
  css.textContent='.zgr{max-width:760px;display:grid;gap:16px}.zgr .panel{margin:0}.zgr h2{margin:0 0 6px;font-size:18px}.zgr p{margin:0;font-size:16px;line-height:1.5}'
-  +'.zgr .zgr-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}.zgr-form span{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.zgr-form .k{border-color:transparent;background:var(--a10);color:var(--a10-ink)}.zgr-form i{font-style:normal}'
+  +'.zgr .zgr-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}.zgr-form span{padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel)}.zgr-form .k{border-color:transparent;background:var(--a10);color:var(--a10-ink)}.zgr-form i{font-style:normal}'
   +'.zgr ul{list-style:none;margin:0;padding:0}.zgr li{display:flex;gap:14px;align-items:flex-start;padding:12px 0}.zgr li+li{border-top:1px solid var(--line)}.zgr li .btn{flex:none;min-width:48px}'
   +'.zgr .zgr-zh{font-size:23px;line-height:1.5}.zgr-zh b{color:var(--acc-t)}.zgr .zgr-py{font-size:14px;color:var(--muted)}'
-  +'.zgr .zgr-bad{background:color-mix(in srgb,#e0453b 12%,var(--panel))!important}.zgr-bad .zgr-zh{margin-top:6px}.zgr .zgr-go{width:100%;min-height:54px;font-size:17px}';
+  +'.zgr .zgr-bad{background:var(--panel)!important;box-shadow:inset 3px 0 0 var(--no)!important}.zgr-bad .zgr-zh{margin-top:6px}.zgr .zgr-go{width:100%;min-height:54px;font-size:17px}';
  document.head.appendChild(css);
  (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zgr-start"><span class="zg-ic" aria-hidden="true">📘</span><b>Grammar</b><small>One pattern per page, then practise it</small></button>');
  window.WordNestGrammar={load,open:show,forWord:hz=>forWord(M.topics,hz)};

@@ -66,7 +66,7 @@
     :'data-action="'+act.a+'" data-msg="'+act.text+'"'+(c?' data-levels="'+s.levels.join(',')+'"':'');
    const label=(exam?'Test day ':'Week of ')+nice(w.from)+(state==='now'?', this week: '+act.text:state==='next'?', locked':', past');
    return '<li style="--x:'+BEND[k%BEND.length]+'px" class="zp-'+state+'">'
-    +(state==='now'?'<span class="zp-bubble" aria-hidden="true">'+(today<w.from?'Starts '+nice(w.from):'START')+'</span>':'')
+    +(state==='now'?'<span class="zp-bubble" aria-hidden="true">'+(today<w.from?'Starts '+nice(w.from):'Start')+'</span>':'')
     +'<button type="button" class="zp-node" '+data+' aria-label="'+label+'"'+(state==='now'?' aria-current="step"':'')+(c?' style="--p:'+Math.round(c.done/c.of*100)+'%"':'')+'><span aria-hidden="true">'+icon+'</span></button>'
     +(state==='now'&&!exam?'<span class="zp-do" aria-hidden="true">'+act.text+'</span>':'')+'</li>';
   }).join('');
@@ -93,17 +93,15 @@
  }
  document.addEventListener('change',e=>{if(e.target.id==='zpDate'&&DATES.includes(e.target.value)){save(e.target.value);paint();}});
  const css=document.createElement('style');
- css.textContent='.zp{max-width:620px;margin:0 auto}.zp-date{display:flex;align-items:center;gap:10px;font-weight:700}.zp-date select{min-height:44px;font:inherit;padding:0 10px;border-radius:12px;background:var(--panel);color:var(--text);border:1px solid var(--ink)}'
-  +'.zp-u0{--c:#2f7d07}.zp-u1{--c:#1169b0}.zp-u2{--c:#7c3fc8}.zp-u3{--c:#a85800}.zp-u4{--c:#836500}'
-  +'.zp .zp-banner{margin:22px 0 6px;padding:14px 18px;border-radius:20px;background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c),#000 30%)}'
-  +'.zp .zp-banner h3{margin:2px 0;font-size:20px;color:#fff}.zp .zp-banner small,.zp .zp-banner span{color:#fff;font-weight:700}'
+ css.textContent='.zp{max-width:620px;margin:0 auto}.zp-date{display:flex;align-items:center;gap:10px;font-weight:700}.zp-date select{min-height:44px;font:inherit;padding:0 10px;border-radius:var(--r-s);background:var(--panel);color:var(--text);border:1px solid var(--line)}'
+  +'.zp .zp-banner{margin:22px 0 6px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}'
+  +'.zp .zp-banner h3{margin:2px 0;font-size:18px;font-weight:600}.zp .zp-banner small,.zp .zp-banner span{color:var(--muted)}'
   +'.zp-trail{position:relative}.zp-trail ol{list-style:none;margin:0;padding:12px 0 4px}'
   +'.zp-trail li{display:flex;flex-direction:column;align-items:center;padding:9px 0;width:max-content;margin:0 auto;position:relative;left:var(--x)}'
-  +'.zp .zp-node{width:76px;height:68px;border:0;border-radius:50%!important;background:var(--c);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 8px 0 color-mix(in srgb,var(--c),#000 32%),inset 0 4px 0 rgba(255,255,255,.28);transition:transform .08s,box-shadow .08s}'
-  +'.zp .zp-node:active{transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c),#000 32%)}'
-  +'.zp .zp-next .zp-node{background:color-mix(in srgb,var(--muted) 28%,var(--panel));box-shadow:0 8px 0 color-mix(in srgb,var(--muted) 48%,var(--panel));font-size:24px;filter:grayscale(1)}'
-  +'.zp .zp-now .zp-node{outline:6px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:7px;margin:12px 0}'
-  +'.zp-bubble{padding:6px 14px;border-radius:12px;background:var(--panel);color:var(--text);border:2px solid var(--muted);font-weight:800;font-size:14px;animation:zp-hop 1.4s ease-in-out infinite}'
+  +'.zp .zp-node{width:60px;height:60px;border:0;border-radius:50%!important;background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ok-t);font-size:26px;cursor:pointer}'
+  +'.zp .zp-next .zp-node{background:var(--panel-2);color:var(--muted);font-size:20px;filter:grayscale(1)}'
+  +'.zp .zp-now .zp-node{background:var(--a10);color:var(--a10-ink);margin:8px 0}'
+  +'.zp-bubble{padding:6px 14px;border-radius:var(--r-s);background:var(--panel);color:var(--text);border:1px solid var(--line);font-weight:600;font-size:14px;animation:zp-hop 1.4s ease-in-out infinite}'
   +'.zp-do{margin-top:6px;font-weight:700;font-size:14px;color:var(--text)}'
   +'@keyframes zp-hop{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.zp-bubble{animation:none}}'
   +'.zp-panda{position:absolute;width:120px;height:144px;top:50%;margin-top:-72px;pointer-events:none}'

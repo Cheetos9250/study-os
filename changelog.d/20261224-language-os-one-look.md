@@ -1,0 +1,1 @@
+- Language OS now looks like the rest of Study OS: coral main action, white side menu with line icons, flat 6-8px corners, no coloured icons or raised buttons; green and red only mean right and wrong. The pinyin switch and theme button moved into the side menu on wide screens.

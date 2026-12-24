@@ -1,33 +1,32 @@
 /* Language OS in the Study OS Bento look (owner, 1 Dec 2026; matched to Study OS Today on 10 Dec 2026).
    Loaded after ../assets/study-bento.css. Colours come from its tokens, so light and dark follow Study OS. */
-/* Language OS is blue, Study OS stays pink (owner, 10 Dec 2026). Same selectors as study-bento.css, loaded later. */
-html:root:root:root{--a10:#1d63d8;--a10-ink:#ffffff;--a10-soft:#e0efff;--acc:#1d63d8;--acc-ink:#ffffff;--acc-t:#1957c0;--acc-soft:#e0efff;--hero-g:linear-gradient(140deg,#d6eaff,#e3f7fb)}
-@media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){--a10:#93c5fd;--a10-ink:#0b1c33;--a10-soft:#1b2a40;--acc:#93c5fd;--acc-ink:#0b1c33;--acc-t:#93c5fd;--acc-soft:#1b2a40;--hero-g:linear-gradient(140deg,#1b2a40,#10323d)}}
-html:root:root:root[data-theme="dark"]{--a10:#93c5fd;--a10-ink:#0b1c33;--a10-soft:#1b2a40;--acc:#93c5fd;--acc-ink:#0b1c33;--acc-t:#93c5fd;--acc-soft:#1b2a40;--hero-g:linear-gradient(140deg,#1b2a40,#10323d)}
+/* The same look as Study OS (owner, 24 Dec 2026: one app, one style): its tokens as they are, coral main action. Only right / wrong colours are added, the ones Practice uses. */
+:root{--ok:#10a56f;--ok-t:#067a50;--no:#dc3c3c;--no-t:#b42323;--lo-blue:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#34d399;--ok-t:#34d399;--no:#f87171;--no-t:#f87171}}
+:root[data-theme="dark"]{--ok:#34d399;--ok-t:#34d399;--no:#f87171;--no-t:#f87171}
 /* decorations off: kicker lines, sparkles, breadcrumb, date, music note, avatar, footer, study tips */
 .eyebrow,.topbar-date,#soundToggle,.avatar,.breadcrumb,.nav-section-label,.main-footer,.sidebar-footer,.floating-label,.section-kicker,.lesson-side>.panel+.panel{display:none!important}
 html body{padding-top:env(safe-area-inset-top)!important}
 .app-shell,.main-zone{background:var(--bg)!important}
 
 /* ---- sidebar: the same as Study OS ---- */
-.sidebar{width:224px!important;background:var(--lo-side)!important;border:0!important;padding:20px 12px 16px!important;overflow-y:auto}
-:root{--lo-side:#e7ecf3;--lo-sel:rgba(60,70,90,.12);--lo-hover:rgba(60,70,90,.07);--lo-blue:#0a7cff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--lo-side:#1b1e26;--lo-sel:rgba(255,255,255,.1);--lo-hover:rgba(255,255,255,.06)}}
-:root[data-theme="dark"]{--lo-side:#1b1e26;--lo-sel:rgba(255,255,255,.1);--lo-hover:rgba(255,255,255,.06)}
-.brand{padding:4px 12px 14px!important;font:700 21px/1.2 var(--ui)!important;letter-spacing:-.02em!important}
+.sidebar{width:224px!important;background:var(--panel)!important;border:0!important;border-right:1px solid var(--line)!important;padding:15px 12px 16px!important;overflow-y:auto}
+.brand{display:flex!important;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;padding:0 8px!important;font:600 16px/1.2 var(--ui)!important;letter-spacing:0!important}
+.brand::before{content:"";width:28px;height:28px;flex:none;border-radius:7px;background:url("./favicon.svg") center/cover}
 .brand-symbol,.brand small{display:none!important}
 .brand-green,.mobile-logo span{color:var(--text)!important}
 .main-nav{gap:2px!important}
-.sidebar .nav-item,.sidebar .wn-back,body.dark .sidebar .nav-item{height:auto;min-height:44px!important;display:flex;align-items:center;gap:12px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--text)!important;font:400 17px var(--ui)!important;opacity:1!important}
-.sidebar .nav-item:hover,.sidebar .wn-back:hover{background:var(--lo-hover)!important}
-.sidebar .nav-item.active,body.dark .sidebar .nav-item.active{background:var(--lo-sel)!important}
+.sidebar :is(.nav-item,.wn-back):not(#x){height:auto;min-height:40px!important;display:flex;align-items:center;gap:12px!important;margin-bottom:4px;padding:0 12px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--text)!important;font:500 15px/1.6 var(--ui)!important;opacity:1!important;box-shadow:none!important}
+@media(hover:none) and (pointer:coarse){.sidebar :is(.nav-item,.wn-back):not(#x){min-height:44px!important}}
+.sidebar :is(.nav-item,.wn-back):not(#x):is(:hover,.active){background:var(--panel-2)!important}
 .nav-icon{display:none!important}
-.sidebar .nav-item::before,.sidebar .wn-back::before,.mobile-nav button::before{content:"";width:22px;height:22px;flex:none;background:var(--lo-blue);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.sidebar .nav-item::before,.sidebar .wn-back::before,.mobile-nav button::before{content:"";width:20px;height:20px;flex:none;background:var(--muted);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.sidebar .nav-item.active::before{background:var(--text)}
 .sidebar .wn-back{margin:0 0 8px!important;font-size:0!important}
 .sidebar .wn-back::after{content:"Study OS";font-size:17px}
-.wn-switch{background:var(--lo-hover);border-radius:999px;padding:4px;gap:4px!important}
-.wn-switch a{border:0!important;border-radius:999px!important}
-.wn-switch a[aria-current=page]{background:var(--text)!important;color:var(--bg)!important}
+.wn-switch{background:var(--panel-2);border-radius:var(--r);padding:3px;gap:3px!important}
+.wn-switch a:not(#x){min-height:38px!important;border:0!important;border-radius:var(--r-s)!important;font:500 14px var(--ui)!important}
+.wn-switch a[aria-current=page]{background:var(--panel)!important;color:var(--text)!important}
 .sidebar-target{display:none!important} /* the goal ring on the home page shows it */
 .sidebar-settings{margin-top:6px}
 :is(.sidebar,.mobile-nav) [data-page=home]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5%22%2F%3E%3Cpath%20d%3D%22M5%209.5V20h5v-6h4v6h5V9.5%22%2F%3E%3C%2Fsvg%3E")}
@@ -44,7 +43,7 @@ html body{padding-top:env(safe-area-inset-top)!important}
 /* ---- page ---- */
 .topbar{background:var(--bg)!important;border:0!important}
 .content{padding-top:12px!important}
-.content h1{font-size:32px!important;line-height:1.15;letter-spacing:-.02em;margin:0}
+.content h1{font-size:30px!important;line-height:1.15;letter-spacing:-.02em;margin:0}
 .section-header{margin:36px 0 12px!important;align-items:center}
 .section-header h2{font-size:22px}
 .panel,.stat-card,.path-card,.game-card,.u-summary,.u-subject,.lesson-card,.game-play-card,.modal-box,.word-row{background:var(--panel)!important;color:var(--text)!important;border:0!important;border-radius:var(--r)!important;box-shadow:none!important}
@@ -53,10 +52,10 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .word-visual,.example,.mini-metric,.notice{background:var(--panel-2)!important;color:var(--text)!important;border:0!important}
 .field,.answer-input,.search-input,.select-input{background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--line-strong)!important}
 .btn,button,select,input{border-radius:var(--r-s)!important}
-.btn{border:1px solid var(--line)!important;font-weight:700!important}
-.btn-primary,.lo-go{background:var(--a10)!important;color:var(--a10-ink)!important;border:0!important;border-radius:99px!important}
+.btn{border:1px solid var(--line)!important;font-weight:600!important}
+.btn-primary,.lo-go{background:var(--a10)!important;color:var(--a10-ink)!important;border:0!important}
 .btn-outline,.btn-ghost{background:var(--bg)!important;color:var(--text)!important}
-.pill{background:var(--panel)!important;border:0!important;border-radius:99px!important;color:var(--text)!important}
+.pill{background:var(--panel)!important;border:1px solid var(--line)!important;font-weight:500!important;color:var(--text)!important}
 .pill.selected{background:var(--blue-soft)!important}
 .badge{background:var(--panel-2)!important;color:var(--text)!important;border:0!important;border-radius:99px!important}
 .text-link{color:var(--link)!important}
@@ -68,11 +67,24 @@ html body{padding-top:env(safe-area-inset-top)!important}
 .row-grid>*,.split-panel>*,.learning-layout>*{min-width:0}
 
 .choice,.match-tile{background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--line-strong)!important}
-.choice.selected-correct,.match-tile.matched{background:var(--blue-soft)!important}
-.choice.selected-wrong{background:var(--acc-soft)!important}
+.choice.selected-correct,.match-tile.matched{background:color-mix(in srgb,var(--ok) 13%,var(--panel))!important;outline:2px solid var(--ok);outline-offset:-2px}
+.choice.selected-wrong{background:color-mix(in srgb,var(--no) 13%,var(--panel))!important;outline:2px solid var(--no);outline-offset:-2px}
 .match-tile.picked{border:2px solid var(--focus)!important}
 .toggle.on,.lesson-progress .current,.lesson-progress .filled{background:var(--a10)!important}
 .mobile-logo::first-letter{color:var(--text)!important}
+
+/* the old lavender and pale greys of the English pages, on the Study OS tokens */
+body :is(.word-thai,.phonetic,.step-item,.answer-hint,.question-number,.game-desc,.word-meta p,.footnote,.feature-item,.segmented button,.form-group label){color:var(--muted)}
+body :is(.lesson-progress span:not(.current,.filled),.step-index,.game-visual,.day-cell,.mini-track,.track,.toggle:not(.on),.segmented,.word-visual){background:var(--panel-2)!important}
+body .step-item.active{color:var(--text)}body .step-item.active .step-index{background:var(--a10)!important;color:var(--a10-ink)}body .step-item.done .step-index{color:var(--ok-t)}
+body .day-cell.has-1{background:color-mix(in srgb,var(--a10) 30%,var(--panel-2))!important}body .day-cell.has-2{background:color-mix(in srgb,var(--a10) 60%,var(--panel-2))!important}body .day-cell.has-3{background:var(--a10)!important}body .day-cell.today{outline-color:var(--text)}
+body .feedback.ok{background:color-mix(in srgb,var(--ok) 13%,var(--panel));color:var(--ok-t)}body .feedback.wrong{background:color-mix(in srgb,var(--no) 13%,var(--panel));color:var(--no-t)}
+body :is(.toast){background:var(--text);color:var(--bg)}
+body :is(.word-visual,.game-visual){border-radius:var(--r)}
+body .word-meta h3 span{color:var(--muted)!important}body .btn-danger{background:var(--panel)!important;color:var(--no-t)!important}
+body .topbar .mobile-logo{font-weight:600!important}
+body .badge,body .question-number{text-transform:none;font-weight:600}
+#mainContent .u-tabs{padding:3px;gap:3px;border-radius:var(--r);width:fit-content;max-width:100%}#mainContent .u-tabs button{background:transparent!important;font-weight:500}#mainContent .u-tabs button.on{background:var(--panel)!important}
 
 /* ---- home bento ---- */
 .lo-head p{margin:2px 0 16px;color:var(--muted);font-weight:700;font-size:16px}
@@ -112,7 +124,7 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 .lo-link{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .lo-bento .lo-hero{grid-row:span 2}
 @media(max-width:1000px){.lo-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.lo-bento .lo-hero{grid-row:auto}.path-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(min-width:761px){body.wn-en .topbar{display:none!important}.content{padding-top:28px!important}.topbar .wn-hswitch a{display:none!important}}
+@media(min-width:761px){body:is(.wn-en,.wn-zh) .topbar{display:none!important}.sidebar .wn-pyt{width:100%;cursor:pointer}.sidebar .wn-pyt::before{content:"ā"!important;-webkit-mask:none!important;mask:none!important;background:none!important;color:var(--muted);text-align:center;line-height:20px}.content{padding-top:28px!important}.topbar .wn-hswitch a{display:none!important}}
 @media(max-width:760px){
  .lo-bento{grid-auto-rows:minmax(104px,auto);gap:10px}
  .lo-side{grid-row:auto}
@@ -120,12 +132,12 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
  .content{padding-bottom:110px!important}
  .content h1{font-size:28px!important}
  .mobile-nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:1000;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom))!important;background:var(--bg)!important;border:0!important;border-top:1px solid var(--line)!important;overflow:visible!important;height:auto!important}
- .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--muted)!important;font:600 12px var(--ui)!important}
+ .mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--muted)!important}
+ .mobile-nav button:not(#x):not(#y){font:600 11.5px/1.4 var(--ui)!important}
  .mobile-nav button::before{background:currentColor}
- .mobile-nav button{border:2px solid transparent!important;border-radius:12px!important}
- .mobile-nav button.active{border-color:#84d8ff!important;background:color-mix(in srgb,#1cb0f6 14%,transparent)!important;color:color-mix(in srgb,#1cb0f6 45%,var(--text))!important}
+ .mobile-nav button.active{color:var(--text)!important;font-weight:700!important}
  .toast-container{bottom:90px!important}
- .topbar #studyThemeBtn{position:static!important;border-radius:8px!important}
+ .topbar #studyThemeBtn{position:relative!important;inset:auto!important;border-radius:8px!important}
 }
 
 /* dialogs sit above the phone tab bar and scroll when taller than the screen */
@@ -134,19 +146,10 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 /* Chinese settings: hide what only touches English data (Thai switch, English word list, and backup/reset, which would clear English progress, not the Chinese cards) */
 body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion]),.panel:has([data-action=reset-data])){display:none!important}
 body.wn-zh .spaced-line:has(+.setting-line [data-action=toggle-thai]){display:none}
-/* colour tab icons (owner, 13 Dec 2026): our own drawings in ./icons, over the line icons of wordnest-bento.css */
-body :is(.sidebar,.mobile-nav) [data-page=home]{--ic:url("./icons/nav-home.svg")}
-body :is(.sidebar,.mobile-nav) :is([data-page=zhgames],[data-page=practice]){--ic:url("./icons/nav-play.svg")}
-body :is(.sidebar,.mobile-nav) :is([data-page=library],[data-page=zhdict]){--ic:url("./icons/nav-words.svg")}
-body :is(.sidebar,.mobile-nav) [data-page=learn]{--ic:url("./icons/nav-book.svg")}
-body :is(.sidebar,.mobile-nav) [data-page=studymerge]{--ic:url("./icons/nav-cards.svg")}
-body :is(.sidebar,.mobile-nav) [data-page=review]{--ic:url("./icons/nav-review.svg")}
-body :is(.sidebar,.mobile-nav) [data-page=progress]{--ic:url("./icons/nav-progress.svg")}
-body :is(.sidebar,.mobile-nav) [data-page=settings]{--ic:url("./icons/nav-settings.svg")}
-body .sidebar .nav-item::before,body .mobile-nav button::before{width:30px;height:30px;-webkit-mask:none;mask:none;background:var(--ic) center/contain no-repeat}
-body .sidebar .nav-item,body.dark .sidebar .nav-item{min-height:52px!important;border-radius:14px!important;font-weight:800!important;border:2px solid transparent!important}
-body .sidebar .nav-item:not(#x){border-color:transparent!important;box-shadow:none!important}
-body .sidebar .nav-item.active:not(#x){border-color:#84d8ff!important;background:color-mix(in srgb,#1cb0f6 14%,transparent)!important;color:color-mix(in srgb,#1cb0f6 45%,var(--text))!important}
+/* the theme button sits in the side menu beside Settings, as in Study OS; on phones it is in the top bar */
+#studyThemeBtn:not(#x){border:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;color:var(--muted)!important}
+#studyThemeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:linear-gradient(90deg,transparent 50%,currentColor 50%);border:1.8px solid;border-color:currentColor!important;border-radius:50%;box-sizing:border-box}
+@media(min-width:761px){#studyThemeBtn:not(#x){left:168px!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important}.sidebar-settings.nav-item:not(#x){width:calc(100% - 48px);margin:6px 0 0}}
 
 /* the menu shows only once the language is known, so the extra items never flash */
 body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden}
@@ -158,5 +161,3 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
  #mainContent .stats-grid .stat-card{min-height:0!important;padding:8px!important}
  #mainContent .stats-grid.mb24{margin-bottom:8px!important}
 }
-/* the theme button (bottom right) must not sit on a message */
-@media(min-width:761px){.toast-container{right:72px!important}}
