@@ -109,7 +109,7 @@ h1{margin:8px 0 0}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=43">
+<link rel="stylesheet" href="assets/study-bento.css?v=44">
 </head>
 <body>
 <div class="page">
@@ -142,7 +142,8 @@ function render(){
  let wideKey='';
  const box=(emoji,name,s,acts,err,key)=>'<div class="pc'+(key&&key===wideKey?' wide':'')+'"><h3>'+emoji+esc(name)+'</h3>'+(s?'<div class="big'+(s.reviewNow?' due':'')+'">'+s.reviewNow+'<small>due</small> <span style="color:var(--text)">'+s.newToday+'</span><small>new</small></div>':'<p class="empty" style="padding:0">'+(err?'Could not load':'Loading…')+'</p>')+'<div class="acts">'+acts+'</div></div>';
  $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)).join('')+'';
- $('#courses').hidden=$('#coursesHead').hidden=!$('#courses').innerHTML; /* every subject archived: no empty heading */
+ $('#coursesHead').hidden=!$('#courses').innerHTML; /* every subject archived: no empty heading, say why */
+ if(!$('#courses').innerHTML)$('#courses').innerHTML='<div class="ar-empty"><b>Term finished</b><span>Your subjects are in Archive. Add a new exam date to bring one back here.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a><a href="pages/calendar.html">Add exam date</a></div></div>';
  const sums=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>({c,s:data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null})).filter(x=>x.s),ne=nextExam(now);
  if(sums.length){const due=sums.slice().sort((a,b)=>b.s.reviewNow-a.s.reviewNow)[0],ex=ne&&sums.find(x=>x.c.key===ne.course);
   const why=x=>ne&&ne.course===x.c.key?'Before '+esc(ne.title)+' '+inDays(ne.d):'';

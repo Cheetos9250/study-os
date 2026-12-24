@@ -652,7 +652,7 @@ html.pro.pro-hasfind body > :is(.page,.container,main:not(.wrap)){margin-top:0!i
 .wk-h small{max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;padding:1px 4px;border-radius:4px;background:var(--panel-2);color:var(--text)}
 .wk-h small.k-e{color:var(--a10);background:color-mix(in srgb,var(--a10) 14%,transparent)}
 .wk-ax,.wk-col{position:relative}
-.wk-ax i{position:absolute;right:6px;font-style:normal;font-size:10px;color:var(--muted)}
+.wk-ax i{position:absolute;right:6px;font-style:normal;font-size:12px;color:var(--muted)}
 .wk-col{border-left:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 44px)}
 .wk-col.on{background-color:color-mix(in srgb,var(--panel) 70%,transparent)}
 .wk-ev{position:absolute;left:2px;right:2px;box-sizing:border-box;overflow:hidden;padding:4px 6px;border-radius:6px;border-left:2px solid var(--sc,var(--muted));background:var(--panel-2);color:var(--muted);font-size:10px;line-height:1.3}
@@ -1044,7 +1044,7 @@ body .page .pc .big:not(.due){color:var(--muted)!important}
 body .page .pc .big:not(.due) b{color:var(--muted)!important}
 body .page .pro-side .pc.strip .acts a.main::after{content:"↗"!important}
 body .container #view .chlist a i{color:var(--muted);opacity:1;font-size:16px}
-body .container #view .chlist a.more{color:#a1a1aa;min-height:34px}
+body .container #view .chlist a.more{color:var(--muted);min-height:34px}
 body .container #view .chlist a.more::after{content:" ⌄";font-size:13px}
 .ar-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:36px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:center;color:var(--muted)}
 .ar-empty b{color:var(--text);font-weight:600;font-size:15px}
@@ -1142,3 +1142,34 @@ body:has(#pf) .pc.strip[data-sub] .acts a:not(.main){display:none!important}}
 :root[data-theme="light"] .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]) body .t-acc:not(#_){--sc:#047857}:root:not([data-theme="dark"]) body .t-eco:not(#_){--sc:#92400e}:root:not([data-theme="dark"]) body .t-math:not(#_){--sc:#1d4ed8}:root:not([data-theme="dark"]) body .t-eng:not(#_){--sc:#6d28d9}:root:not([data-theme="dark"]) body .t-zh:not(#_){--sc:#be185d}
 :root:not([data-theme="dark"]) .wk-col{border-left-color:#dcdce0!important;background-image:repeating-linear-gradient(#dcdce0 0 1px,transparent 1px var(--H,44px))!important}}
+
+/* UX review (24 Dec 2026): readable badges, name bigger than its note, question numbers in pages of 30, finger-size targets on touch screens */
+body:not(#_) :is(.page .pc,#view a.card.subj,#classes .cls,#hubSide .hs-row) .jersey{font-size:12px!important;min-width:50px!important}
+body:not(#_) .top>.pomo{margin-top:16px}
+body:not(#_) .page :is(#courses,#view)>.ar-empty{margin-top:16px}
+body:not(#_) .wk-h{font-size:12px!important}
+body:not(#_):not(#_) .page #courses .pc .nm h3{font-size:17px!important}
+body:not(#_):not(#_) .page .pc p.small{font-size:14px!important}
+html.runner:not(.pro) body:not(#_) .cells{max-height:none}
+html.runner .cells .cells-nav{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+html.runner body:not(#_) .cells-nav button{width:44px;min-height:32px;padding:0!important;border:1px solid var(--line)!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;font-size:18px!important}
+html.runner body:not(#_) .cells-nav button:disabled{opacity:.35}
+html.pro.runner .pro-side .cells{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.ar-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+body:not(#_) .ar-acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;color:var(--text);font-size:15px;font-weight:500;text-decoration:none}
+body:not(#_) .ar-acts a.go{border-color:var(--a10);background:var(--a10);color:var(--a10-ink)}
+body:not(#_) .page :is(#courses,#view):has(>.ar-empty){display:block!important}
+@media(hover:none) and (pointer:coarse){
+ html body:not(#_):not(#_) #studyNav:not(#_) :is(.sn-tab,.sn-foot a,.sn-fold){min-height:44px!important}
+ html body:not(#_):not(#_) #studyNav:not(#_) .sn-fold{min-width:44px!important}
+ html body:not(#_):not(#_):not(#_) :is(.page .pc .acts a:not(.pro-side *),.sec-link,#exams .empty a,main.wrap .tabs button,.course-crumb a,.pf button,.wk-tools button,.cal-h button,.bt-set,.pomo .tab,#view a.card.subj .go,#view .chlist a,.wk-vw button,#cats .chip,#sumCats .chip,.qsets .chip,.back,.fxx input,#pasteGrades,.modes button){min-height:44px!important}
+ html body:not(#_):not(#_) :is(.sec-link,#exams .empty a,.pf button,.wk-tools button,.course-crumb a){display:inline-flex!important;align-items:center;justify-content:center;min-width:44px}
+ html.pro body:not(#_):not(#_) .pro-side .plus{width:44px!important;height:44px!important}
+ html body:not(#_) .qmeta .qflag{width:44px;height:44px}
+ html body:not(#_):not(#_) .cells .cell{height:44px!important;min-height:44px!important;font-size:14px!important}
+ html.runner body:not(#_) .cells-nav button{min-height:44px}
+ html.runner body:not(#_) .cells{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important}
+ html.pro.runner body:not(#_) .pro-side .cells{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ /* the box keeps its size; the area around it takes the tap */
+ body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]::before{content:"";position:absolute;inset:-15px}
+}

@@ -8,7 +8,7 @@ const OPS = /[=÷×]|\/|\^|Σ|√/;
 const ASK = /สูตร|formula|equation|สมการ|คำนวณ|calculate/i;
 const BAD_HEAD = /ตัวอย่าง|สหรัฐฯ|Exhibit|เปรียบเทียบ|Keynesian|Service vs|Special Journals|Petty Cash|Bank Reconciliation|Inventory Systems|Valuing|Disposing/i;
 const BAD_LABEL = /ตัวอย่าง|^\d{4}$|^ปีฐาน|Exhibit|^คำนวณ$|^อ่านผล|^Note$|Golden|Replenish|Making Payments|Types of Transactions|COGS Recording|Subsidiary|Full employment|^สาเหตุ|^รูปทรง|^ราคา|^แก้ถดถอย|^AD เพิ่ม|Growth vs|^Exhibit|CPI vs/i;
-const BAD_FORMULA = /^(ค่ารักษา|Demand-pull|Spending multiplier = 4|รายจ่ายของครัวเรือน|รายได้ของครัวเรือน)/; /* worked examples / descriptions that only contain '=' */
+const BAD_FORMULA = /^(ค่ารักษา|Demand-pull|Spending multiplier = 4|รายจ่ายของครัวเรือน|รายได้ของครัวเรือน|Straight-line = \(Cost)/; /* worked examples / descriptions that only contain '=', and a tip that repeats the depreciation formula */
 const clean = s => String(s).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 const TITLES = JSON.parse(fs.readFileSync(path.join(root, 'data/formula-titles.json'), 'utf8')).titles || {};
 const SLIDES = JSON.parse(fs.readFileSync(path.join(root, 'data/formulas-slides.json'), 'utf8'));

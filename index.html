@@ -213,7 +213,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=1">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=43">
+<link rel="stylesheet" href="assets/study-bento.css?v=44">
 <script src="scripts/study-theme.js?v=10"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
@@ -247,6 +247,19 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <div class="classes" id="classes" aria-label="Classes today"></div>
 <section class="top">
  <div class="box" id="planBox" aria-label="Today's plan"><p class="empty">Loading…</p></div>
+<h2>Tasks</h2>
+<section class="box" aria-label="Tasks"><div id="taskLists">
+ <div id="tasks" role="list"></div>
+ <form class="toolbar" id="taskForm">
+  <input class="grow" id="tTitle" placeholder="+ Add task…" maxlength="80" required aria-label="Task">
+  <input type="date" id="tDate" aria-label="Due date" required>
+  <select id="tPri" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+  <select id="tRep" aria-label="Repeat"><option value="">No repeat</option><option value="d">Daily</option><option value="w">Weekly</option></select>
+  <button class="primary" type="submit">Add</button>
+ </form>
+ <h2 id="laterH" hidden>Later</h2><div id="tasksLater" role="list"></div></div>
+ <div class="toolbar" style="margin:4px 0 0"><button type="button" class="moreBtn" id="moreBtn" hidden>Show more</button><label class="show-done"><input type="checkbox" id="fDone" style="min-height:0;width:20px;height:20px"> Show done</label></div>
+</section>
  <div class="pomo" aria-label="Pomodoro timer">
   <div class="mascot" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" shape-rendering="crispEdges"><path d="M18 14h26v34H18z"/><path d="M22 14v34"/><path d="M16 19h4M16 25h4M16 31h4M16 37h4M16 43h4"/><path d="M28 24h2M38 24h2"/><path d="M30 31h6"/><path d="M44 34l10-10 3 3-10 10-4 1z"/><path d="M24 48v6M38 48v6M22 54h4M36 54h4"/><path d="M12 10l2 2M50 8l-2 3"/></svg><span class="bubble" id="pBubble">One focus block at a time.</span></div>
   <div class="tabs" role="group" aria-label="Mode"><button class="tab" type="button" data-m="25" aria-pressed="true">pomodoro</button><button class="tab" type="button" data-m="5" aria-pressed="false">short break</button><button class="tab" type="button" data-m="15" aria-pressed="false">long break</button></div>
@@ -264,20 +277,6 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <h2 id="examsH">Upcoming exams <a class="sec-link" href="pages/calendar.html">Edit →</a></h2>
 <div class="exams" id="exams"></div>
 
-<h2>Tasks</h2>
-<section class="box" aria-label="Tasks"><div id="taskLists">
- <div id="tasks" role="list"></div>
- <form class="toolbar" id="taskForm">
-  <input class="grow" id="tTitle" placeholder="+ Add task…" maxlength="80" required aria-label="Task">
-  <input type="date" id="tDate" aria-label="Due date" required>
-  <select id="tPri" aria-label="Priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
-  <select id="tRep" aria-label="Repeat"><option value="">No repeat</option><option value="d">Daily</option><option value="w">Weekly</option></select>
-  <button class="primary" type="submit">Add</button>
- </form>
- <h2 id="laterH" hidden>Later</h2><div id="tasksLater" role="list"></div></div>
- <div class="toolbar" style="margin:4px 0 0"><button type="button" class="moreBtn" id="moreBtn" hidden>Show more</button><label class="show-done"><input type="checkbox" id="fDone" style="min-height:0;width:20px;height:20px"> Show done</label></div>
-</section>
-
 <h2>Subjects</h2>
 <section class="subjects" id="subjects" aria-label="Subjects"></section>
 </main>
@@ -292,7 +291,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-cloud.js?v=18"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
 <script src="scripts/study-nav.js?v=27"></script>
-<script src="scripts/study-bento-today.js?v=6" defer></script>
+<script src="scripts/study-bento-today.js?v=7" defer></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script>
 (function(){
