@@ -76,7 +76,8 @@ select option{color:#111}
 </div>
 <script src="scripts/je-grid.js?v=6"></script>
 <script src="scripts/study-je-drill.js?v=2"></script>
-<script src="scripts/study-cycle.js?v=1"></script>
+<script src="scripts/study-cycle.js?v=2"></script>
+<script src="scripts/study-cycle-xlsx.js?v=1"></script>
 <script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-nav.js?v=32"></script>
@@ -118,6 +119,7 @@ function problemHTML(){
  const li=(a,b)=>'<li><span>'+esc(a)+'</span><span>'+b+'</span></li>';
  return '<section class="panel"><h2>'+esc(p.company)+' · '+esc(p.month)+'</h2>'
   +'<p class="muted">Uses a sales, purchases, cash receipts, cash payments and general journal. Perpetual inventory; discounts at the gross amount.</p>'
+  +'<div class="mk-row cy-bar"><button type="button" class="b" id="cyXl">Do it in Excel</button><span class="muted">The whole cycle, from journal to closing entries. The file checks your answers.</span></div>'
   +'<div class="cy-beg"><div><b>Customers, '+M()+' 1</b><ul>'+p.cust.map(c=>li(c.name,money(c.beg))).join('')+'</ul></div>'
   +'<div><b>Suppliers, '+M()+' 1</b><ul>'+p.sup.map(s=>li(s.name,money(s.beg))).join('')+'</ul></div>'
   +'<div><b>Other balances, '+M()+' 1</b><ul>'+li('Office Supplies',money(p.beg.supplies))+li('Prepaid Insurance',money(p.beg.insurance))+'</ul></div></div>'
@@ -234,7 +236,14 @@ app.addEventListener('input',e=>{const t=e.target,v=t.value.slice(0,20);
  else return;
  unmark(t);saveDraft();
 });
-app.addEventListener('click',e=>{const b=e.target.closest('[data-check],[data-show],#cyNew');if(!b)return;
+/* iPad and iPhone: the share sheet opens the file in Excel or saves it (a download does not work in the Home Screen app); elsewhere a download */
+function excel(){
+ const f=new File([StudyCycleXlsx.build(p)],'cycle-problem-'+p.seed+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const save=()=>{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);};
+ if(navigator.maxTouchPoints>1&&/^(Mac|iP)/.test(navigator.platform)&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')save();});else save();
+}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-check],[data-show],#cyNew,#cyXl');if(!b)return;
+ if(b.id==='cyXl'){excel();return;}
  if(b.id==='cyNew'){if(!confirm('Start a new problem? This one is cleared.'))return;try{sessionStorage.removeItem(DKEY);}catch(x){}start(newSeed());window.scrollTo({top:0});return;}
  if(b.dataset.check)CHECK[b.dataset.check]();else if(b.dataset.show&&confirm('Show the answer for this step?'))SHOW[b.dataset.show]();
 });
