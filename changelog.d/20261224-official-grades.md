@@ -1,1 +1,2 @@
 - Grades: a course can hold the final grade from the registrar; it replaces the worked-out letter and counts in the GPA. The import link finds saved courses by name too, and asks once.
+- Grades on a phone: item names are readable again (each item is a name line over Weight, Score and Out of), and the course line is tidy.

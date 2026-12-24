@@ -18,3 +18,7 @@ test('import finds the saved course by id, then by name',()=>{
  assert.equal(G.findSame(saved,{id:'n',name:'course one'}).id,'a');
  assert.equal(G.findSame(saved,{id:'n',name:'Course Three'}),undefined);
 });
+test('on a phone each item shows its name on its own line',()=>{
+ const g=require('node:fs').readFileSync(require('node:path').join(__dirname,'../pages/grades.html'),'utf8'),m=g.slice(g.indexOf('@media(max-width:560px){'));
+ assert.match(m,/table\.items td:first-child\{grid-column:1\/4\}/);
+});
