@@ -1,0 +1,1 @@
+- Gemini connector: the question bank uses the same subject names as the site.
