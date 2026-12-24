@@ -37,7 +37,8 @@
  }
  addEventListener('touchstart',function(e){
   if(busy)return;hide();
-  var t=e.touches[0];
+  var t=e.touches[0],a=document.activeElement;
+  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return; /* still typing: a reload could lose the text */
   if(e.touches.length!==1||t.touchType==='stylus'||(document.scrollingElement||root).scrollTop>0||(window.visualViewport&&visualViewport.scale>1.01)||blocked(e.target))return;
   x0=t.clientX;y0=t.clientY;on=true;
  },{passive:true});
