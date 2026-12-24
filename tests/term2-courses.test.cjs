@@ -36,3 +36,11 @@ test('grades and classes by name reach the right course',()=>{
  const f=/function courseKey\(name\)\{.*\}/.exec(read('pages/grades.html'))[0],key=new Function(f+';return courseKey;')();
  assert.deepEqual(['Intermediate Accounting 1','Foundation Mathematics for Business','Foundations of Accounting','Mathematics for Life'].map(key),['iacc','bmath','acc','math']);
 });
+test('an exam link gives an exam saved as Other its subject and chapters, without a second copy',()=>{
+ const src=/function importExams\(text\)\{[^]*?(?=\nif\(\/\^#exams=)/.exec(read('pages/calendar.html'))[0],line={textContent:''};
+ const settings={exams:[{id:'a',title:'Sample midterm',date:'2027-02-10',course:'other',cats:[],confirmed:false}]};
+ const run=new Function('T','settings','save','$',src+'\nreturn importExams;')(T,settings,()=>true,()=>line);
+ const link='#exams='+Buffer.from(JSON.stringify([{title:'Sample midterm',date:'2027-02-10',course:'iacc',cats:['c1','c2']}])).toString('base64url');
+ run(link);assert.deepEqual(settings.exams.map(e=>[e.id,e.course,e.cats]),[['a','iacc',['c1','c2']]]);assert.match(line.textContent,/Linked 1/);
+ run(link);assert.equal(settings.exams.length,1);assert.match(line.textContent,/already/);
+});
