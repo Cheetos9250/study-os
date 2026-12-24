@@ -15,6 +15,10 @@ Level 4 in this file means "More words": words of the 2021 list or older lists t
 Update 24 Dec 2026: 20 "More words" rows had the pinyin of a rare reading (弄 lòng, 提 dī, 结果 jiē guǒ …); they now have the usual one, found by comparing every card
 with the readings in Tatoeba's sentences. The English of those rows and of 背, 当, 强 and 朝 was corrected too.
 
+Update 25 Dec 2026: the English of 187 rows was rewritten by AI (Claude) against the Thai meaning on the card, because the first meaning taken from
+CC-CEDICT was a surname, a place, a note such as "variant of" or a less common use (成功 a town in Taiwan, 克 Croatia, 和平 a district). Five rows got the reading of the
+everyday meaning (结实 jiē shi, 所长 suǒ zhǎng, 本事 běn shi, 工夫 gōng fu, 生意 shēng yi), 79 rows a better topic, and the Thai of 重 (zhòng) now says heavy. Not checked by a teacher.
+
 bank-zh.json (24 Dec 2026): the HSK 4, 5 and 6 words of the 2026 syllabus (972 / 1,547 / 1,684), the `newest-4` to `newest-6` levels of
 complete-hsk-vocabulary (MIT; meanings from CC-CEDICT, CC BY-SA 4.0, shortened here). This file is shared under CC BY-SA 4.0. The Thai meanings were
 written by AI (Claude) for Language OS and have not been checked by a teacher. Pinyin was compared with a second source (the readings in
