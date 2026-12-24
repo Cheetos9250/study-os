@@ -441,20 +441,19 @@ function revHTML(it,w,found,head){
  const cleanZh=s=>String(s||'').replace(/[\s。，！？、.,!?]/g,'');
  window.WordNestHear=hear;
  /* ---------- screens ---------- */
- function topicsHTML(all){
-  const T=window.WordNestTopics;
-  if(!T)return '';
-  const n={};for(const w of all){const t=T.of(w.hz);n[t]=(n[t]||0)+1;}
-  return '<div class="u-cats" role="group" aria-label="Topic">'+T.list.filter(t=>n[t[0]]).map(t=>'<button class="'+(G.cat==='t:'+t[0]?'on':'')+'" data-action="zg-cat" data-cat="t:'+t[0]+'">'+esc(t[1])+' ('+n[t[0]]+')</button>').join('')+'</div>';
+ /* the words to play with: a chapter or a topic, both kept in G.cat */
+ function pickerHTML(all){
+  const d=deck(),T=window.WordNestTopics,n={};if(T)for(const w of all){const t=T.of(w.hz);n[t]=(n[t]||0)+1;}
+  const opt=(v,name)=>'<option value="'+esc(v)+'"'+(G.cat===v?' selected':'')+'>'+esc(name)+'</option>';
+  return '<select class="select-input" id="zgCat" aria-label="Words to play with">'+opt('all','All words ('+all.length+')')
+   +(d?'<optgroup label="Chapters">'+d.cats.map(c=>opt(c[0],c[1])).join('')+'</optgroup>':'')
+   +(T?'<optgroup label="Topics">'+T.list.filter(t=>n[t[0]]).map(t=>opt('t:'+t[0],t[1]+' ('+n[t[0]]+')')).join('')+'</optgroup>':'')+'</select>';
  }
  function menuHTML(){
-  const d=deck(),all=words(),s=srs().s,now=Date.now(),due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).length,miss=all.filter(w=>isMiss(s[w.mid])).length;
-  return '<div class="u-cats" role="group" aria-label="Chapter"><button class="'+(G.cat==='all'?'on':'')+'" data-action="zg-cat" data-cat="all">All ('+all.length+')</button>'
-   +(d?d.cats.map(c=>'<button class="'+(G.cat===c[0]?'on':'')+'" data-action="zg-cat" data-cat="'+esc(c[0])+'">'+esc(c[1])+'</button>').join(''):'')+'</div>'
-   +topicsHTML(all)
-   +'<div class="u-cats" role="group" aria-label="Words"><button class="'+(G.miss?'':'on')+'" data-action="zg-miss" data-v="0" aria-pressed="'+!G.miss+'">All words</button><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="1" aria-pressed="'+G.miss+'">Only my mistakes ('+miss+')</button>'
-   +'</div>'
-   +'<p class="subheading">'+due+(due===1?' word':' words')+' due · due words come first, then new ones. A wrong answer brings the word back soon.</p>'
+  const all=words(),s=srs().s,now=Date.now(),due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).length,miss=all.filter(w=>isMiss(s[w.mid])).length;
+  return '<div class="u-top zg-filter">'+pickerHTML(all)
+   +'<div class="u-cats"><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="'+(G.miss?0:1)+'" aria-pressed="'+G.miss+'">My mistakes ('+miss+')</button></div></div>'
+   +'<p class="subheading">'+(due?due+(due===1?' word is':' words are')+' due. Due words come first, then new ones.':'No words due. The games give you new words.')+'</p>'
    +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+(window.WordNestZhTiles||[]).join('')+'</div>';
  }
  function matchHTML(){
@@ -607,7 +606,6 @@ function revHTML(it,w,found,head){
  }
  function act(el){
   const a=el.dataset.action;
-  if(a==='zg-cat'){G.cat=el.dataset.cat;paint();return true;}
   if(a==='zg-miss'){G.miss=el.dataset.v==='1';paint();return true;}
   if(a==='zg-start'){start(el.dataset.mode);paint();window.scrollTo({top:0,behavior:'instant'});return true;}
   if(a==='zg-menu'){hush();G.mode='';paint();return true;}
@@ -675,6 +673,7 @@ function revHTML(it,w,found,head){
  const liveTones=t=>t.replace(/v/g,"ü").replace(/([a-zü]+)([1-4])/gi,(m,w,n)=>{const l=w.toLowerCase();let i=l.indexOf("a");if(i<0)i=l.indexOf("e");if(i<0&&l.includes("ou"))i=l.indexOf("o");if(i<0)for(let k=l.length-1;k>=0;k--)if("iouü".includes(l[k])){i=k;break;}return i<0?m:w.slice(0,i)+MK[l[i]][n-1]+w.slice(i+1);});
  if(typeof document.addEventListener==="function")document.addEventListener("input",e=>{const el=e.target;if(!el||el.id!=="zgIn"||e.isComposing)return;const v=liveTones(el.value);if(v!==el.value){const d=v.length-el.value.length,p=el.selectionStart;el.value=v;try{el.setSelectionRange(p+d,p+d);}catch(x){}}});
  /* keys: 1–4 (top row or numpad, also with NumLock off) pick an answer; Enter checks / continues */
+ if(typeof document.addEventListener==='function')document.addEventListener('change',e=>{if(e.target.id==='zgCat'){G.cat=e.target.value;paint();uRefocus('zgCat');}});
  if(typeof document.addEventListener==='function')document.addEventListener('keydown',e=>{
   if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
   const it=G.items&&G.items[G.i];

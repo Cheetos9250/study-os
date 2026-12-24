@@ -119,7 +119,7 @@
   const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Words';
   document.getElementById('mainContent').innerHTML=heading('Words','')
    +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="学习, xuexi or study" aria-label="Search the Chinese dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
-   +'<div class="u-cats" role="group" aria-label="Level">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="'+(level===n?'on':'')+'" data-action="zd-level" data-v="'+n+'" aria-pressed="'+(level===n)+'">HSK '+n+'</button>').join('')+'</div>'
+   +'<div class="u-cats levels" role="group" aria-label="Level">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="'+(level===n?'on':'')+'" data-action="zd-level" data-v="'+n+'" aria-pressed="'+(level===n)+'">HSK '+n+'</button>').join('')+'</div>'
    +'<div id="zdOut" aria-live="polite"></div>';
   const done=search();
   if(open.length)done.then(()=>document.querySelectorAll('#zdOut [data-action="zd-ex"][aria-expanded="false"]').forEach(b=>{if(open.includes(b.dataset.w))handleAction(b);}));
@@ -143,7 +143,7 @@
   const r=baseRender();
   if(ui.page==='studymerge'){
    const flip=document.querySelector('.u-flip.back'),d=uDeck(),c=flip&&d&&uCurrent(d),w=c&&ZG.words().find(x=>x.mid===c.mid);
-   if(w&&!document.querySelector('.zd-open'))flip.insertAdjacentHTML('afterend','<button type="button" class="btn btn-outline zd-open" data-action="zd-open" data-w="'+esc(w.hz)+'">Dictionary</button>');
+   if(w&&!document.querySelector('.zd-open'))document.querySelector('.u-rate').insertAdjacentHTML('afterend','<button type="button" class="btn btn-outline zd-open" data-action="zd-open" data-w="'+esc(w.hz)+'">Dictionary</button>');
   }
   return r;
  };
