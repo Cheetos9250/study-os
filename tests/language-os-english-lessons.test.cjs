@@ -91,6 +91,31 @@ test('a list that was saved with "v" or "n" as the meaning is read again once; a
  const now=JSON.parse(bad.store.vocabloom_mvp_v1);assert.ok(now.notion.length>=570);assert.ok(now.notion.every(w=>/[\u0E00-\u0E7F]/.test(w.th)));assert.deepEqual(now.progress,{'notion-x':{seen:true,correct:2}},'progress stays');
 });
 
+test('every word has a real blank in its sentence, and the sentence does not give it away',()=>{
+ const a=open();a.js('data.notion='+JSON.stringify(a.js('parseNotionExport')(cards).words));
+ const words=a.js('BASE_WORDS.concat(data.notion)'),text=s=>s.replace(/<[^>]+>/g,'').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+ for(const w of words){const q=a.js('gapHTML')(w,false).split('<small')[0],full=a.js('gapHTML')(w,true).split('<small')[0];
+  assert.equal(q.split('<span class="zg-gap"></span>').length,2,w.en);assert.doesNotMatch(text(q).toLowerCase(),new RegExp('\\b'+w.en.toLowerCase()+'\\b'),w.en);
+  assert.equal(text(full).replace('Fill in the blank',''),w.example,'after the answer the sentence is whole');}
+ const own=(en,example)=>a.js('gapHTML')({en,th:'ไทย',example,category:'personal'},false);
+ assert.match(own('untangle','She untangled it.'),/She <span class="zg-keep"><span class="zg-gap"><\/span>d<\/span> it\./);assert.match(own('go','I went home.'),/I went home\.<span class="zg-keep"><span class="zg-gap"><\/span><\/span>/);
+ assert.match(read('language-os/wordnest-duo.css'),/\.zg-keep\{white-space:nowrap\}/,'the ending stays on the line of the blank');
+});
+
+test('a word without a picture of its own shows its Thai, also when Thai is switched off',()=>{
+ const a=open();a.js("data.settings.thai=false;data.notion=[{id:'notion-a',en:'consumer price index',th:'ดัชนีราคาผู้บริโภค',example:'The consumer price index rose.',emoji:'📰',category:'notion',level:'B1'}]");
+ a.js("openLesson('notion',['notion-a'])");assert.doesNotMatch(a.page(),/📰/);assert.match(a.text(),/ดัชนีราคาผู้บริโภค/);
+ a.press('learn-continue');assert.match(a.text(),/ดัชนีราคาผู้บริโภค/);assert.match(a.text(),/Type the phrase: 3 words, 18 letters, starts with C/);
+ a.js("openLesson('everyday',['base-1'])");a.press('learn-continue');assert.match(a.page(),/zg-emoji/);assert.doesNotMatch(a.text(),/[\u0E00-\u0E7F]/);
+});
+
+test('reading the word list again keeps the known words in place, so finished lessons stay finished',async()=>{
+ const {units}=require('../language-os/wordnest-path.js'),real=open().js('parseNotionExport')(cards).words,known=real.slice(200,500).map((w,i)=>i?w:{...w,th:'v'});/* one read wrong, so the list is read again */
+ const a=open({saved:{progress:{},days:{},custom:[],notion:known,settings:{}}});await new Promise(r=>setImmediate(r));
+ const now=JSON.parse(a.store.vocabloom_mvp_v1).notion,ids=l=>Array.from(l,w=>w.id);assert.equal(now.length,real.length);assert.deepEqual(ids(now.slice(0,300)),ids(known));
+ const seen=Object.fromEntries(ids(known).slice(0,40).map(id=>[id,1])),done=l=>units(l.map(w=>({cat:'notion',mid:w.id})),seen,{})[0].nodes.filter(n=>n.state==='done').length;assert.equal(done(known),4);assert.equal(done(now),4);
+});
+
 test('voice: a new word is read, a blank is not given away, and an answer plays its note before the word',()=>{
  const a=open({sound:true}),hear=()=>{a.wait();return [a.said.splice(0),a.notes.splice(0)]};
  a.js("openLesson('everyday',['base-1'])");const w=a.js("getWord('base-1')");
@@ -112,4 +137,15 @@ test('keyboard: 1-4 pick, Enter presses the main button, a held key or an open b
 test('English uses the lesson styles of the Chinese side',()=>{
  const js=read('language-os/wordnest-zh-games.js');assert.ok(js.indexOf('document.head.appendChild(css)')<js.indexOf("WORDNEST.lang!=='zh')return"),'the shared styles come before the Chinese only part');
  const css=read('language-os/wordnest-duo.css');for(const part of ['.zg-quit','.zg-fb .btn-primary','.zg-lesson .zg-check','.zg-gap','.zg-bubble p'])assert.ok(css.includes('body:is(.wn-en,.wn-zh) '+part),part);
+});
+
+test('the activity calendar shows its colours: the grey rule must not be stronger',()=>{
+ const css=read('language-os/wordnest-bento.css'),grey=/body :is\(([^{]*\.day-cell[^{]*)\)\{/.exec(css);
+ /* :is() is as strong as its strongest part, so one long selector in the list turned every day grey */
+ assert.ok(grey);assert.doesNotMatch(grey[1],/\s/);assert.ok(css.indexOf(grey[0])<css.indexOf('body .day-cell.has-1{'));
+});
+
+test('the clock of the quick review is right at a full minute',()=>{
+ const clock=new Function(read('language-os/wordnest-plus.js').match(/const clock=.*;\};/)[0]+'return clock')();
+ assert.deepEqual([180000,179990,179000,120000,119500,60000,59001,1,0].map(clock),['3:00','3:00','2:59','2:00','2:00','1:00','1:00','0:01','0:00']);
 });

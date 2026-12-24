@@ -59,6 +59,7 @@
  }
  /* ---------- Panic Review: 10 words, 3 minutes, pick the meaning ---------- */
  const P={on:false,items:[],i:0,score:0,end:0,missed:[],flash:null,timer:null};
+ const clock=ms=>{const n=Math.ceil(ms/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0');};
  const meanOf=w=>LANG==='zh'?ZG().meaning(w):w.th;
  const termOf=w=>LANG==='zh'?w.hz:w.en;
  function panicStart(){
@@ -69,7 +70,7 @@
    for(const o of all.slice().sort(()=>Math.random()-.5)){if(opts.length>=4)break;const m=meanOf(o);if(m&&!seen.has(m)){seen.add(m);opts.push(m);}}
    return {w:x.w,right,opts:opts.sort(()=>Math.random()-.5)};});
   Object.assign(P,{on:true,i:0,score:0,missed:[],flash:null,end:Date.now()+180000});
-  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=Math.floor(l/60000)+':'+String(Math.ceil(l/1000)%60).padStart(2,'0');if(!l){P.i=P.items.length;render();}},500);
+  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=clock(l);if(!l){P.i=P.items.length;render();}},500);
   ui.page='panic';render();window.scrollTo({top:0,behavior:'instant'});
  }
  function panicHTML(){
@@ -80,7 +81,7 @@
     +(P.missed.length?'<h3 class="mt20">Missed</h3><div class="zg-miss">'+P.missed.map(w=>'<div class="word-row"><div class="word-meta"><h3'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(w))+(LANG==='zh'?' <small>'+esc(w.py)+'</small>':'')+'</h3><p>'+esc(meanOf(w))+'</p></div></div>').join('')+'</div>':'<p>All correct. Nice!</p>')
     +'<div class="pill-row mt20"><button class="btn btn-primary" data-action="wn-panic">Again</button>'+'<button class="btn btn-outline" data-action="wn-panic-exit">Done</button></div></div>';}
   const it=P.items[P.i];
-  return head+'<div class="panel"><div class="panel-header"><span class="badge">'+(P.i+1)+' / '+P.items.length+'</span><span class="wn-clock" id="pnClock" role="timer">'+Math.floor(l/60000)+':'+String(Math.ceil(l/1000)%60).padStart(2,'0')+'</span></div>'
+  return head+'<div class="panel"><div class="panel-header"><span class="badge">'+(P.i+1)+' / '+P.items.length+'</span><span class="wn-clock" id="pnClock" role="timer">'+clock(l)+'</span></div>'
    +'<div class="zg-q"><div class="zg-big wn-term"'+(LANG==='zh'?' lang="zh"':'')+'>'+esc(termOf(it.w))+'</div></div>'
    +it.opts.map((o,k)=>'<button class="u-option'+(P.flash&&P.flash.k===k?(P.flash.ok?' right':' wrong'):P.flash&&o===it.right?' right':'')+'" data-action="wn-panic-pick" data-k="'+k+'" '+(P.flash?'disabled':'')+'>'+esc(o)+'</button>').join('')+'</div>';
  }
