@@ -1,0 +1,1 @@
+- Sign-in page: the installed app also gets the right name and start page on iPad, which reads the manifest as soon as its link appears.
