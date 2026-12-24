@@ -107,7 +107,7 @@
   if(R.on)stop();
   const r=baseRender(),head=R.wait&&ui.page==='zhdict'&&document.querySelector('.page-heading');
   if(head)head.insertAdjacentHTML('beforeend','<button type="button" class="btn btn-outline" data-action="zr-back">← Story</button>');
-  else if(ui.page!=='zhgrammar'&&!ZG.state.set)R.wait=false;          // the quiz of a grammar page comes back to it, so the way to the story stays
+  else if(ui.page!=='zhgrammar'&&!(ui.page==='zhgames'&&ZG.state.set))R.wait=false;          // the quiz of a grammar page comes back to it, so the way to the story stays
   return r;
  };
  const baseHandle=handleAction;
