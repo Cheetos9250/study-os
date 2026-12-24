@@ -239,8 +239,8 @@ let data=loadData();
 let notionBusy=false;
 let ui={page:'home',learn:null,game:null,libraryFilter:'',libraryLimit:50,libraryCategory:'all',libraryFavorites:false,reviewOnly:false};
 const $=id=>document.getElementById(id);
-/* words 1-59 came first; a later built-in word steps aside when the owner already has that word (its progress hangs on the owner's id) */
-const allWords=()=>{const key=w=>w.en.trim().toLowerCase(),own=new Set((data.custom||[]).concat(data.notion||[]).map(key)),base=BASE_WORDS.filter((w,i)=>i<59||!own.has(key(w))).concat(data.custom||[]),seen=new Set(base.map(w=>w.en.trim().toLowerCase()));return base.concat((data.notion||[]).filter(w=>{const k=w.en.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}));};
+/* words 1-59 came first; a later built-in word steps aside when the owner already has that word, unless it was already studied here (progress hangs on the id) */
+const allWords=()=>{const key=w=>w.en.trim().toLowerCase(),own=new Set((data.custom||[]).concat(data.notion||[]).map(key)),base=BASE_WORDS.filter((w,i)=>i<59||!own.has(key(w))||(data.progress||{})[w.id]).concat(data.custom||[]),seen=new Set(base.map(w=>w.en.trim().toLowerCase()));return base.concat((data.notion||[]).filter(w=>{const k=w.en.trim().toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}));};
 const getWord=id=>allWords().find(w=>w.id===id);
 const h=str=>String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffled=arr=>[...arr].sort(()=>Math.random()-.5);

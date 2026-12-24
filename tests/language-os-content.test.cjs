@@ -23,6 +23,9 @@ test('a new built-in word steps aside for a word the owner already has',()=>{
  const src=html.match(/const allWords=[^\n]*/)[0],all=data=>new Function('BASE_WORDS','data',src+';return allWords();')(rows.map((r,i)=>({id:'base-'+(i+1),en:r[0]})),data);
  const ids=all({custom:[{id:'c1',en:'Hotel'}],notion:[{id:'n1',en:'ferry'},{id:'n2',en:'apple'}]}).filter(w=>/^(hotel|ferry|apple)$/i.test(w.en)).map(w=>w.id);
  assert.deepEqual(ids.sort(),['base-1','c1','n1']);assert.equal(all({}).length,rows.length);
+ /* the owner's word came later: the studied built-in word and its progress stay */
+ const id='base-'+(rows.findIndex(r=>r[0]==='ferry')+1);
+ assert.deepEqual(all({notion:[{id:'n1',en:'ferry'}],progress:{[id]:{seen:true}}}).filter(w=>w.en==='ferry').map(w=>w.id),[id]);
 });
 test('particles and words with two readings have the right pinyin in stories and grammar',()=>{
  const want={得:'de',着:'zhe',了:'le',还:'hái',长:'cháng',都:'dōu',教:'jiāo',喂:'wéi',把:'bǎ',吗:'ma',觉得:'jué de',睡觉:'shuì jiào'};
