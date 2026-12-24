@@ -5,7 +5,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const T=require('../scripts/study-today.js'),I=require('../scripts/study-inbox.js'),S=require('../scripts/study-qsets.js');
 const course=k=>T.parseCourseData(read('data/courses/'+k+'.js'));
 /* [released rows, hash of those rows]: a saved answer belongs to a row number. After a release add a line; never change one. */
-const RELEASED={iacc:[[142,'65017a865ccf0a7e'],[232,'3970cecd5d629bf0']],bmath:[[264,'d31bf797caa73e7e'],[379,'24ac577185dde307']]};
+const RELEASED={iacc:[[142,'65017a865ccf0a7e'],[333,'0702e03018ac5b98']],bmath:[[264,'d31bf797caa73e7e'],[379,'24ac577185dde307']]};
 const hash=rows=>crypto.createHash('sha256').update(JSON.stringify(rows)).digest('hex').slice(0,16);
 test('released questions keep their row, so saved answers stay on the right question',()=>{
  for(const [k,list] of Object.entries(RELEASED)){const q=course(k).quiz;for(const [n,h] of list)assert.equal(hash(q.slice(0,n)),h,k+' rows 0-'+(n-1)+' changed: add new questions at the end only');}

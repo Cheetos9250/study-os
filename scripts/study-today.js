@@ -122,23 +122,30 @@
   const reviewNow=Object.values(summaries).reduce((n,s)=>n+(s?s.reviewNow:0),0);
   if(reviewNow)tasks.push({id:'review',kind:'review',title:'Review due cards',detail:reviewNow+' cards'});
   const upcoming=exams.map(e=>({...e,days:daysUntil(e.date,now)})).filter(e=>e.days>=0).sort((a,b)=>a.days-b.days||a.date.localeCompare(b.date));
-  upcoming.forEach((e,i)=>{
-   const sum=summaries[e.course];if(!sum)return;if(i>0&&(e.days>14||(upcoming[0].days<=3&&upcoming[0].days>0)))return; // focus on an imminent exam (on exam day, keep the next ones moving)
+  /* only exams of subjects that have content here: another subject's exam must not silence the plan (25 Dec 2026) */
+  const live=upcoming.filter(e=>summaries[e.course]),first=live[0];
+  live.forEach((e,i)=>{
+   const sum=summaries[e.course],focus=i>0&&first.days<=3&&first.days>0;if(focus&&e.days-first.days>1)return; // focus on an imminent exam (an exam the day after it stays; on exam day, keep the next ones moving)
    const done=settings.done[e.id]||{};
    if(e.days===0){tasks.push({id:e.id+':day',kind:'exam',examId:e.id,course:e.course,title:'Exam today: '+e.title,detail:'Quick summary + missed questions'});return;}
    const scope=e.cats.map(id=>sum.per[id]).filter(Boolean);
    /* exam mode (last 3 days): missed questions and the weakest chapters of this exam come first */
-   if(e.days<=3){
+   if(e.days<=3&&!focus){
     const missed=scope.reduce((n,p)=>n+Math.max(0,p.answered-p.correct),0),cats=scope.filter(p=>p.answered>p.correct).map(p=>p.id);
     if(missed)tasks.push({id:e.id+':missed',kind:'missed',examId:e.id,course:e.course,cats,title:'Redo missed questions: '+e.title,detail:missed+' missed in '+cats.length+' chapter'+(cats.length>1?'s':'')+' · exam in '+e.days+' day'+(e.days>1?'s':''),exam:e.title,days:e.days});
     scope.filter(p=>{const a=accuracy(p);return a!==null&&p.answered>=2&&a<0.7;}).sort((a,b)=>accuracy(a)-accuracy(b)).slice(0,2)
      .forEach(p=>tasks.push({id:e.id+':weak:'+p.id,kind:'weak',examId:e.id,course:e.course,cat:p.id,title:'Weak chapter: '+p.label,detail:Math.round(accuracy(p)*100)+'% correct · practise until it is above 70%',exam:e.title,days:e.days}));
    }
+   if(!e.cats.length&&e.days>3){ // no chapters chosen: nothing to spread yet, so ask (only for the subject's next exam)
+    if(live.find(x=>x.course===e.course)===e)tasks.push({id:e.id+':scope',kind:'scope',examId:e.id,course:e.course,title:'Choose chapters: '+e.title,detail:'Then this plan spreads them over the '+e.days+' days left'});return;
+   }
    const remaining=scope.filter(p=>!done[p.id]||done[p.id]===today).sort((a,b)=>priority(b)-priority(a));
    if(e.days===1||!remaining.length){
+    if(e.days>7)return; // every chapter ticked early: reviews come back on their own schedule until the last week
     tasks.push({id:e.id+':final',kind:'final',examId:e.id,course:e.course,cats:e.cats.slice(),title:'Final review: '+e.title,detail:'Summaries + practice in all exam chapters'});return;
    }
    const studyDays=Math.max(1,e.days-1);
+   if(e.days>14&&studyDays>7*remaining.length)return; // about one chapter a week, like the lectures: start when that many weeks are left (always in the last two weeks)
    let k=Math.ceil(remaining.length/studyDays);if(i>0)k=Math.min(k,1);
    remaining.slice(0,k).forEach(p=>tasks.push({id:e.id+':'+p.id,kind:'chapter',examId:e.id,course:e.course,cat:p.id,
     title:p.label,exam:e.title,days:e.days,detail:'Summary → Cards → Practice',reason:reason(p),done:done[p.id]===today}));
@@ -163,11 +170,17 @@
  }
  /* Reads the saved exam list (browser only). Empty set when nothing is saved. */
  function archived(now){try{return archivedKeys(loadSettings(localStorage.getItem(SETTINGS_KEY)).exams,now==null?Date.now():now);}catch(e){return new Set();}}
+ /* Downloads the course files a page still needs into `data` (finished subjects are skipped: they are only in Archive). → keys that failed */
+ async function loadLive(data){
+  const a=archived(),failed=[];
+  await Promise.all(COURSES.filter(c=>!a.has(c.key)&&!data[c.key]).map(async c=>{try{const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error(r.status);data[c.key]=parseCourseData(await r.text());}catch(e){failed.push(c.key);}}));
+  return failed;
+ }
  function markChapter(settings,task,doneFlag,now){
   const next={...settings,exams:settings.exams,done:{...settings.done},tasks:{...settings.tasks}};
   if(task.kind==='chapter'){const d={...(next.done[task.examId]||{})};if(doneFlag)d[task.cat]=dayKey(now);else delete d[task.cat];next.done[task.examId]=d;}
   else{const t={...(next.tasks[dayKey(now)]||{})};if(doneFlag)t[task.id]=true;else delete t[task.id];next.tasks[dayKey(now)]=t;}
   return next;
  }
- return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived};
+ return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived,loadLive};
 });

@@ -21,7 +21,7 @@ test('data files keep the one-line D that Today, Lessons, Grades, Calendar, Stat
     assert.equal(D.key,c.key);assert.equal(D.markKey,c.mark);assert.ok(Array.isArray(D.cards)&&D.cards.length);
   }
   for(const p of ['index.html','study/practice.html','study/flashcards.html','pages/hub.html','pages/calendar.html','pages/grades.html','pages/stats.html']){
-    const s=R(p);assert.doesNotMatch(s,/fetch\((c|l|C)\.page/,p);assert.match(s,/fetch\((c|l|C)\.data/,p);
+    const s=R(p);assert.doesNotMatch(s,/fetch\((c|l|C)\.page/,p);assert.match(s,/fetch\((c|l|C)\.data|T\.loadLive\(data\)/,p);
   }
 });
 test('the engine is shared: course differences come from options, not from course names',()=>{

@@ -171,7 +171,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 </main>
 </div>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-today.js?v=6"></script>
+<script src="scripts/study-today.js?v=7"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
 <script src="scripts/study-pins.js?v=5"></script>
@@ -233,9 +233,10 @@ function applyFilter(){
 $('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PFS=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PFS);}catch(x){}applyFilter();};
 const _render=render;render=function(){_render();applyFilter();};
 render();
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{failed.push(c.key);}))).then(render);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
-addEventListener('studycloud:applied',()=>render());
+const pull=()=>T.loadLive(data).then(f=>{failed=f;render();});
+pull();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
+addEventListener('studycloud:applied',pull);
 })();
 
 /* ---------- practice notebook (studyos.notes.v1, keys practice:<book>; backed up) ---------- */
