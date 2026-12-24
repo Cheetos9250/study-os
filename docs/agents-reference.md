@@ -128,7 +128,7 @@ Not backed up: `studyos.inbox.url.v1` (the owner's Apps Script Web app URL, set 
 
 - Notion is retired (owner, 15 Nov 2026). Do not re-add Notion loading. New cards/questions would be edited in `data/*.json` or a future in-site editor.
 
-- Daily plan (`StudyToday.buildPlan`, 25 Dec 2026): counts only exams of subjects that have content. The next exam leads; in its last 3 days other exams wait, unless they are at most one day after it. More than 14 days before an exam, chapters start when about one week per chapter is left. An exam with no chapters gives one `scope` task (Choose → `pages/calendar.html?exam=<id>`). The final review never comes more than 7 days early.
+- Daily plan (`StudyToday.buildPlan`, 25 Dec 2026): counts only exams of subjects that have content. The next exam leads; in its last 3 days other exams wait, unless they are at most one day after it. More than 14 days before an exam, chapters start when about one week per chapter is left. An exam with no chapters gives one `scope` task in its last 35 days (Choose → `pages/calendar.html?exam=<id>`). The final review never comes more than 7 days early.
 - Pages that need only the subjects of this term call `StudyToday.loadLive(data)` (Home, Practice, Flashcards): it skips archived subjects and what is already loaded, and returns the keys that failed.
 - Exam mode (18 Nov 2026): in the last 3 days before an exam the Today plan puts **Redo missed questions** (`?tab=prac&cat=a,b&missed=1`) and up to two **Weak chapter** tasks first. Course pages read `?cat=` (comma list) and `&missed=1`.
 - Syllabi received (all six courses, 16 Nov 2026). Grade data goes to the owner as an import link, never committed.

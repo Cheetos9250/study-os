@@ -136,8 +136,8 @@
     scope.filter(p=>{const a=accuracy(p);return a!==null&&p.answered>=2&&a<0.7;}).sort((a,b)=>accuracy(a)-accuracy(b)).slice(0,2)
      .forEach(p=>tasks.push({id:e.id+':weak:'+p.id,kind:'weak',examId:e.id,course:e.course,cat:p.id,title:'Weak chapter: '+p.label,detail:Math.round(accuracy(p)*100)+'% correct · practise until it is above 70%',exam:e.title,days:e.days}));
    }
-   if(!e.cats.length&&e.days>3){ // no chapters chosen: nothing to spread yet, so ask (only for the subject's next exam)
-    if(live.find(x=>x.course===e.course)===e)tasks.push({id:e.id+':scope',kind:'scope',examId:e.id,course:e.course,title:'Choose chapters: '+e.title,detail:'Then this plan spreads them over the '+e.days+' days left'});return;
+   if(!e.cats.length&&e.days>3){ // no chapters chosen: nothing to spread yet, so ask, in the last five weeks and only for the subject's next exam
+    if(e.days<=35&&live.find(x=>x.course===e.course)===e)tasks.push({id:e.id+':scope',kind:'scope',examId:e.id,course:e.course,title:'Choose chapters: '+e.title,detail:'Then this plan spreads them over the '+e.days+' days left'});return;
    }
    const remaining=scope.filter(p=>!done[p.id]||done[p.id]===today).sort((a,b)=>priority(b)-priority(a));
    if(e.days===1||!remaining.length){

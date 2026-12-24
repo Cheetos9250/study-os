@@ -29,7 +29,8 @@ test('far from the exam: about one chapter a week, not one a day',()=>{
 });
 test('an exam with no chapters asks for them once, and Choose opens that exam in Calendar',()=>{
  const e=[ex('mid','bmath','2030-03-07',[]),ex('fin','bmath','2030-05-01',[])];
- const t=plan(e,'2030-01-10');assert.deepEqual(t.map(x=>[x.kind,x.examId]),[['scope','mid']]);
+ assert.deepEqual(plan(e,'2030-01-10'),[],'not months ahead: the scope is not known yet');
+ const t=plan(e,'2030-02-01');assert.deepEqual(t.map(x=>[x.kind,x.examId]),[['scope','mid']]);
  assert.deepEqual(kinds(plan(e,'2030-03-05'),'mid'),['final']);
  assert.match(R('index.html'),/t\.kind==='scope'\)acts='<a class="main" href="pages\/calendar\.html\?exam='\+encodeURIComponent\(t\.examId\)/);
  assert.match(R('pages/calendar.html'),/URLSearchParams\(location\.search\)\.get\('exam'\)[;,](const )?d=id&&openExam\(id\)/);
