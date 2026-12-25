@@ -59,8 +59,8 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </main>
 </div>
 <script src="scripts/study-formula-calc.js?v=2"></script>
-<script src="scripts/study-today.js?v=7"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-today.js?v=8"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -103,9 +103,9 @@ function autoPick(n){var H=document.documentElement;
  if(q.value.trim()||document.querySelector('#out details.pro-on'))return;
  var f=out.querySelector('summary');if(f)f.click();}
 fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j){
- DATA=j;var ks=Object.keys(j.courses),old=window.StudyToday?StudyToday.archived():new Set();ks.sort(function(a,b){return old.has(a)-old.has(b);});course=ks[0]; /* finished courses last */
+ DATA=j;var ks=Object.keys(j.courses).filter(function(k){return !(window.StudyToday&&StudyToday.waiting(k));}),old=window.StudyToday?StudyToday.archived():new Set();ks.sort(function(a,b){return old.has(a)-old.has(b);});course=ks[0]; /* finished courses last */
  ks.forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
- q.placeholder='Search '+Object.keys(j.courses).reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
+ q.placeholder='Search '+ks.reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
 }).catch(function(){out.textContent='Could not load formulas.';});
 q.addEventListener('input',render);
 var af=document.getElementById('addForm'),afN=document.getElementById('afName'),afF=document.getElementById('afFx');

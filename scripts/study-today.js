@@ -13,12 +13,13 @@
   {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',app:'language-os/?lang=en',mark:'eng-vocab-v1',name:'English'},
   {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',app:'language-os/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
  ]);
+ // `wait`: shown as a class with no lessons until the lecturer's slides come (owner, 25 Dec 2026); its data file, saved answers, exams and sync all stay.
  // Names as the registrar writes them (owner, 24 Dec 2026); `term` is the heading in Archive.
  const COURSES=Object.freeze([
   {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Foundations of Accounting',full:'ACC',term:'Year 1 · Term 1'},
   {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',mark:'econ-flashcards-v1',name:'Principles of Economics',full:'ECO',term:'Year 1 · Term 1'},
   {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'},
-  {key:'iacc',page:'subjects/iacc.html',data:'data/courses/iacc.js',mark:'iacc-flashcards-v1',name:'Intermediate Accounting 1',full:'IACC',term:'Year 1 · Term 2'},
+  {key:'iacc',page:'subjects/iacc.html',data:'data/courses/iacc.js',mark:'iacc-flashcards-v1',name:'Intermediate Accounting 1',full:'IACC',term:'Year 1 · Term 2',wait:true},
   {key:'bmath',page:'subjects/bmath.html',data:'data/courses/bmath.js',mark:'bmath-flashcards-v1',name:'Foundation Mathematics for Business',full:'BMATH',term:'Year 1 · Term 2'}
  ]);
  // Scopes marked unconfirmed are assumptions until the learner edits them.
@@ -168,8 +169,10 @@
    if(mine.some(e=>/final|ปลายภาค/i.test(String(e.title||''))&&daysUntil(e.date,now)<0)&&!mine.some(e=>daysUntil(e.date,now)>=0))out.add(c.key);}
   return out;
  }
- /* Reads the saved exam list (browser only). Empty set when nothing is saved. */
- function archived(now){try{return archivedKeys(loadSettings(localStorage.getItem(SETTINGS_KEY)).exams,now==null?Date.now():now);}catch(e){return new Set();}}
+ const waiting=key=>COURSES.some(c=>c.key===key&&c.wait);
+/* Keys that pages leave out of lists and counts: finished courses (from the saved exam list, browser only) and waiting ones. Archive itself shows only the finished. */
+ function archived(now){let out;try{out=archivedKeys(loadSettings(localStorage.getItem(SETTINGS_KEY)).exams,now==null?Date.now():now);}catch(e){out=new Set();}
+ for(const c of COURSES)if(c.wait)out.add(c.key);return out;}
  /* Downloads the course files a page still needs into `data` (finished subjects are skipped: they are only in Archive). → keys that failed */
  async function loadLive(data){
   const a=archived(),failed=[];
@@ -182,5 +185,5 @@
   else{const t={...(next.tasks[dayKey(now)]||{})};if(doneFlag)t[task.id]=true;else delete t[task.id];next.tasks[dayKey(now)]=t;}
   return next;
  }
- return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived,loadLive};
+ return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived,waiting,loadLive};
 });

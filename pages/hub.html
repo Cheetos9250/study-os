@@ -111,10 +111,10 @@ button.danger{color:var(--red)}
 <aside id="hubSide" hidden><h2>Language OS</h2><div id="hubLang"></div><h2>Accounting textbook</h2><div><a class="hs-row t-acc" href="subjects/textbook.html?tab=sum"><span class="jersey sm" aria-hidden="true">BOOK</span><span class="hs-t">Textbook lessons<small>Chapter by chapter</small></span><i aria-hidden="true">›</i></a></div><h2 id="hubRecH" hidden>Exam chapters</h2><div id="hubRec" hidden></div></aside>
 </main>
 </div>
-<script src="scripts/study-today.js?v=7"></script>
+<script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -131,7 +131,7 @@ function examFor(courseKey,catId,now){
 function subjects(now){
  $('#title').textContent='Lessons';$('#crumb').hidden=true;$('#secTitle').hidden=false;
  const wideKey=(settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0]||{}).course||'';
- const ne=settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0],nc=ne&&T.COURSES.find(x=>x.key===ne.course),box=$('#nextStep');
+ const ne=settings.exams.map(e=>({...e,d:T.daysUntil(e.date,now)})).filter(e=>e.d>=0).sort((a,b)=>a.d-b.d)[0],nc=ne&&T.COURSES.find(x=>x.key===ne.course&&!x.wait),box=$('#nextStep');
  if(nc&&summaries[nc.key]){const s=summaries[nc.key],ids=(ne.cats||[]).filter(x=>s.per[x]),first=ids[0]||Object.keys(s.per)[0],lab=x=>(s.per[x].label||x).replace(/^0?(\d+)\s*/,'Ch. $1 ');
   const done=Object.values(s.per).filter(p=>p.cards&&p.seen>=p.cards).length,tot=Object.keys(s.per).length;
   box.hidden=false;box.innerHTML='<div class="bub"><b>Up next: '+esc(nc.name)+(first?' · '+esc(lab(first)):'')+'</b><span>'+done+' of '+tot+' chapters completed · '+esc(ne.title)+(ne.d===0?' today':' in '+ne.d+(ne.d===1?' day':' days'))+'</span></div><a class="go" href="'+(first?link(nc,'sum',first):'#'+nc.key)+'">Start lesson</a>';}else box.hidden=true;
@@ -155,8 +155,8 @@ function subjects(now){
 /* classes in the saved timetable that have no lessons on this site (owner, 24 Dec 2026): one row per class name, opens Calendar */
 function termClasses(){
  const DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],by=new Map();
- const has=new Set((window.StudyToday?StudyToday.COURSES:[]).map(c=>c.name.toLowerCase())); /* a class typed without a subject but named like a course is already listed above */
- for(const x of settings.timetable){if(x.skip||x.course||has.has(x.name.trim().toLowerCase()))continue;by.set(x.name,(by.get(x.name)||[]).concat(DAY[x.day]+' '+x.start+'–'+x.end));}
+ const has=new Set((window.StudyToday?StudyToday.COURSES:[]).filter(c=>!c.wait).map(c=>c.name.toLowerCase())); /* a class typed without a subject but named like a course is already listed above */
+ for(const x of settings.timetable){if(x.skip||x.course&&!StudyToday.waiting(x.course)||has.has(x.name.trim().toLowerCase()))continue;by.set(x.name,(by.get(x.name)||[]).concat(DAY[x.day]+' '+x.start+'–'+x.end));}
  return [...by].map(([name,times])=>{const tag=(name.match(/\b[A-Z0-9]/g)||[]).slice(0,3).join('')||name.slice(0,2);
   return '<a class="card subj" href="pages/calendar.html" aria-label="Open '+esc(name)+' in Calendar"><h3><span class="jersey sm" aria-hidden="true">'+esc(tag)+'</span><span class="hs-t">'+esc(name)+'<small>'+esc(times.join(', '))+' · no lessons yet</small></span></h3><span class="go">Calendar →</span></a>';});
 }
@@ -193,7 +193,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset
 document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.noteText;if(k){clearTimeout(noteTimer);saveNote(k,e.target.value);}});
 function render(){
  settings=T.loadSettings(read(T.SETTINGS_KEY));
- const now=compute(),key=(location.hash||'').slice(1),c=T.COURSES.find(x=>x.key===key);
+ const now=compute(),key=(location.hash||'').slice(1),c=T.COURSES.find(x=>x.key===key&&!x.wait);
  document.title=(c?c.name+' — ':'')+'Lessons — Study OS';
  c?chapters(c,now):subjects(now);
 }
@@ -201,7 +201,7 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
 addEventListener('studycloud:applied',()=>{if(noteTimer)return;try{const o=JSON.parse(localStorage.getItem(NOTES_KEY)||'{}');if(o&&typeof o==='object'&&!Array.isArray(o))notes=o;}catch{}render();});
 render();
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();})
+Promise.all(T.COURSES.filter(c=>!c.wait).map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();})
  .then(html=>{data[c.key]=T.parseCourseData(html);}).catch(()=>{errors.push(c.key);}))).then(render);
 })();
 </script>

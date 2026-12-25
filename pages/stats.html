@@ -88,12 +88,12 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <section class="panel"><div class="sortbar"><label>Sort chapters <select id="sortCh"><option value="">Course order</option><option value="weak">Weakest first</option><option value="recent">Least recent first</option><option value="progress">Least progress first</option></select></label></div><ul class="subj" id="subj"><li class="note">Loading…</li></ul></section>
 </main>
 </div>
-<script src="scripts/study-today.js?v=7"></script>
+<script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-stats.js?v=1"></script>
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-motivation.js?v=2"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -206,7 +206,7 @@ function renderReady(){const M=window.StudyMotivation,el=$('#ready');if(!M||!el)
    +'<a class="go" href="'+esc(c.page+'?tab=prac')+'">Practice '+esc(c.name)+' →</a></div>');});
  el.innerHTML=out.length?out.join('')+'<div class="rkey" aria-hidden="true"><span><i style="background:var(--ink)"></i>Right now</span><span><i style="background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px)"></i>Wrong now</span><span><i></i>Not done</span><span>Bank: each subject\'s lesson questions</span></div>'
   :'<p class="note">Could not load the course data. Check your connection and reload.</p>';}
-Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{
+Promise.all(T.COURSES.filter(c=>!c.wait).map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{
  let A=0,C=0;
  const M=window.StudyMotivation,study={};T.COURSES.forEach(c=>{try{study[c.key]=JSON.parse(read('study-'+c.key)||'{}')||{};}catch(e){study[c.key]={};}});
  const accBy={};

@@ -45,7 +45,7 @@ test('engine and subjects/acc.html wire the topic filter; other courses stay unc
 test('summary: 21 new Ch5-9 sections after the short ones, plain text, two columns',()=>{
   const t=fs.readFileSync(path.join(ROOT,'data/courses/acc.js'),'utf8').split('\n'),D=JSON.parse(t.find(l=>l.startsWith('const D = ')).slice(10).replace(/;\s*$/,''));
   const added=D.sum.filter(s=>s.head&&s.head[0]==='Topic'); assert.equal(added.length,21);
-  for(const c of ['c5','c6','c7','c8','c9']){ const idx=D.sum.map((s,i)=>s.cat===c?i:-1).filter(i=>i>=0); const last=idx[idx.length-1]; assert.equal(D.sum[last].head[0],'Topic',c); assert.ok(D.sum[idx[0]].head[0]!=='Topic',c); }
+  for(const c of ['c5','c6','c7','c8','c9']){ const idx=D.sum.map((s,i)=>s.cat===c&&!s.lesson?i:-1).filter(i=>i>=0); const last=idx[idx.length-1]; assert.equal(D.sum[last].head[0],'Topic',c); assert.ok(D.sum[idx[0]].head[0]!=='Topic',c); }
   for(const s of added){ assert.ok(s.rows.length>=2); for(const r of s.rows){ assert.equal(r.length,2); assert.doesNotMatch(r.join(' '),/\\text|\$\$|\\frac|<br>/); } }
-  assert.equal(D.sum.length,37);
+  assert.equal(D.sum.filter(s=>!s.lesson).length,37);
 });
