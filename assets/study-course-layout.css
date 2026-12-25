@@ -44,6 +44,9 @@ body .wrap{padding-block-end:24px}
 .sum-card p{margin:4px 0;line-height:1.6}
 .sum-f{white-space:pre-line;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:14.5px;line-height:1.8;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .sum-ex .ex{border-left:3px solid var(--bad,#c8243c);padding:2px 0 2px 12px;margin:0 0 12px;line-height:1.6;overflow-wrap:anywhere}
+.jl{display:flex;justify-content:space-between;gap:12px;max-width:34em;font-variant-numeric:tabular-nums}
+.jl.cr{padding-left:1.5em}
+.jl>:last-child{white-space:nowrap}
 .sum-ex .ans,.sum-card .ans{color:var(--bad,#c8243c);font-weight:700}
 .sum-card ul{margin:4px 0;padding-left:20px;line-height:1.6}
 .sum-note{font-size:13.5px;color:var(--muted,inherit);opacity:.85}
