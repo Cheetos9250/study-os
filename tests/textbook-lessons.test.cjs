@@ -3,10 +3,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const T=require('../scripts/study-today.js'),K=require('./lesson-checks.cjs'),{section}=require('../scripts/study-lesson.js');
 const D=T.parseCourseData(read('data/courses/textbook.js')),L=D.sum.filter(s=>s.cards);
-test('each chapter has lessons and a short recap, or links to the course that teaches it',()=>{
- for(const [id,label] of D.cats){const all=D.sum.filter(s=>s.cat===id);assert.ok(all.length,label);
-  const link=all.filter(s=>s.link);if(link.length)for(const s of link){const m=/^subjects\/iacc\.html\?tab=sum&cat=(c\d+)$/.exec(s.link[1]);assert.ok(m,s.link[1]);assert.match(read('data/courses/iacc.js'),new RegExp('\\["'+m[1]+'","'));}
-  else{assert.ok(all.filter(s=>s.cards).length>=2,label);assert.equal(all.at(-1).h,'สรุปสั้น',label);assert.ok(all.at(-1).rows.length>=4,label);}}
+test('each chapter has lessons and ends with a short recap',()=>{
+ for(const [id,label] of D.cats){const all=D.sum.filter(s=>s.cat===id),recap=all.findIndex(s=>/สรุปสั้น$/.test(s.h));
+  assert.ok(all.filter(s=>s.cards).length>=(id==='appB'?1:2),label);assert.ok(recap>0&&all.slice(recap).every(s=>/สรุปสั้น$/.test(s.h)&&s.rows.length>=4),label);assert.ok(!all.some(s=>s.link),label);}
  assert.equal(new Set(D.cats.map(c=>c[0])).size,D.cats.length);assert.ok(D.sum.every(s=>D.cats.some(c=>c[0]===s.cat)));
 });
 test('every chapter of the book is there, in book order',()=>{

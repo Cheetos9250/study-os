@@ -50,11 +50,11 @@ test('loadLive downloads the live subjects only, once each, and reports what fai
  try{
   const data={};
   assert.deepEqual(await T.loadLive(data),['bmath']);
-  assert.deepEqual(got.sort(),['data/courses/bmath.js','data/courses/iacc.js']);
+  assert.deepEqual(got.sort(),T.COURSES.filter(c=>c.term==='Year 1 · Term 2'&&!c.wait).map(c=>c.data).sort());
   down=false;got.length=0;
   assert.deepEqual(await T.loadLive(data),[]);
   assert.deepEqual(got,['data/courses/bmath.js'],'only what is still missing');
-  assert.deepEqual(Object.keys(data).sort(),['bmath','iacc']);
+  assert.deepEqual(Object.keys(data).sort(),T.COURSES.filter(c=>c.term==='Year 1 · Term 2'&&!c.wait).map(c=>c.key).sort());
  }finally{if(def)Object.defineProperty(globalThis,'localStorage',def);else delete globalThis.localStorage;globalThis.fetch=old.f;}
 });
 test('Home, Flashcards and Practice use it on open, on return and after a sync',()=>{

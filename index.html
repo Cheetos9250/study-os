@@ -287,10 +287,10 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-today-extras.js?v=7"></script>
 <script src="scripts/study-last.js?v=3"></script>
 <script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
-<script src="scripts/study-today.js?v=7"></script>
+<script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script src="scripts/study-bento-today.js?v=8" defer></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script>
@@ -493,7 +493,7 @@ $('#taskLists').addEventListener('change',e=>{const id=e.target.dataset&&e.targe
 const delTask=e=>{const b=e.target.closest&&e.target.closest('[data-del]'),id=b&&b.dataset.del;if(!id)return;e.preventDefault();const t=st.tasks.find(x=>x.id===id);if(t&&confirm('Delete "'+t.title+'"?')){st.tasks=st.tasks.filter(x=>x.id!==id);save();renderAll();}};
 $('#taskLists').addEventListener('pointerdown',e=>{if(e.button===0)delTask(e);});$('#taskLists').addEventListener('click',e=>{if(e.detail===0)delTask(e);});
 $('#taskForm').onsubmit=e=>{e.preventDefault();const title=$('#tTitle').value.trim(),date=$('#tDate').value;if(!title||!date)return;
- const live=k=>LIVE().some(c=>c.key===k)?k:0,m=/(บัญชี|acc)/i.test(title)?live('acc')||live('iacc')||'acc':/(เศรษฐ|eco)/i.test(title)?'eco':/(คณิต|math)/i.test(title)?live('math')||live('bmath')||'math':undefined;
+ const live=k=>LIVE().some(c=>c.key===k)?k:0,m=/(บัญชี|acc)/i.test(title)?live('acc')||live('iacc')||(T.waiting('iacc')?'iacc':'acc'):/(เศรษฐ|eco)/i.test(title)?'eco':/(คณิต|math)/i.test(title)?live('math')||live('bmath')||'math':undefined;
  const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:title.slice(0,80),date,pri:$('#tPri').value,done:false};if(m)t.course=m;if($('#tRep').value)t.rep=$('#tRep').value;
  st.tasks.push(t);save();$('#tTitle').value='';renderAll();};
 $('#fDone').addEventListener('change',()=>{limit=8;renderTasks();});
@@ -521,7 +521,7 @@ function renderClasses(){
  const list=T.classesOn(settings.timetable,today).filter(x=>!x.skip);
  if(!settings.timetable.length){$('#classes').innerHTML='';return;}
  const d=new Date(now+7*3600000),hm=String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
- $('#classes').innerHTML=list.length?list.map(x=>{const c=x.course&&(T.COURSES.concat(T.LANGS).find(k=>k.key===x.course));const href=c?(c.app||link(c,FOCUS?'prac':'sum')):'pages/calendar.html';
+ $('#classes').innerHTML=list.length?list.map(x=>{const c=x.course&&(T.COURSES.concat(T.LANGS).find(k=>k.key===x.course));const href=c&&!c.wait?(c.app||link(c,FOCUS?'prac':'sum')):'pages/calendar.html';
   return '<a class="cls'+(hm>=x.start&&hm<x.end?' now':hm>=x.end?' done':'')+(c?' t-'+c.key:'')+'" href="'+href+'">'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full||c.key.toUpperCase())+'</span>':'')+'<b>'+x.start+'–'+x.end+'</b>'+esc(x.name)+(x.code?'<span>'+esc(x.code)+'</span>':'')+'</a>';}).join('')
   :'<span class="cls"><span>No classes today</span></span>';
 }
@@ -602,7 +602,7 @@ function ago(t){const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?
 function renderContinue(){
  const el=$('#continue');if(!el)return;
  const L=window.StudyLast&&StudyLast.get(),ex0=upcoming()[0];
- if(ex0){const c=course(ex0.course);el.className='cont eb-mode';el.hidden=false;el.href=c?link(c,'prac'):'study/practice.html';el.setAttribute('aria-label','Practice for '+ex0.title+(ex0.d===0?', today':', in '+ex0.d+' day'+(ex0.d===1?'':'s')));el.innerHTML='<span class="ct"><b>'+esc(ex0.title)+'</b><span class="eb">'+(ex0.d===0?'Today':ex0.d+(ex0.d===1?' day':' days'))+' · '+esc(shortDay(ex0.date))+'</span></span>';return;}
+ if(ex0){const c=course(ex0.course);el.className='cont eb-mode';el.hidden=false;el.href=c&&!c.wait?link(c,'prac'):'study/practice.html';el.setAttribute('aria-label','Practice for '+ex0.title+(ex0.d===0?', today':', in '+ex0.d+' day'+(ex0.d===1?'':'s')));el.innerHTML='<span class="ct"><b>'+esc(ex0.title)+'</b><span class="eb">'+(ex0.d===0?'Today':ex0.d+(ex0.d===1?' day':' days'))+' · '+esc(shortDay(ex0.date))+'</span></span>';return;}
  el.className='cont';
  if(!L||Date.now()-L.t>21*864e5||T.archived().has(L.course)){el.hidden=true;return;} /* finished subjects are opened from Archive (owner, 24 Dec 2026) */
  const ex=upcoming(),mine=ex.find(e=>e.course===L.course),ne=mine||ex[0];

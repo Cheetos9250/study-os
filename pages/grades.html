@@ -194,9 +194,9 @@ body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 </main>
 </div>
 <script src="scripts/study-grades.js?v=4"></script>
-<script src="scripts/study-today.js?v=7"></script>
+<script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -266,7 +266,7 @@ function finalHtml(c){
 const T=window.StudyToday,WEAK={},LOADING={};
 function courseKey(name){const n=String(name).toLowerCase();return /spreadsheet|excel/.test(n)?'xls':/intermediate accounting|บัญชีขั้นกลาง/.test(n)?'iacc':/foundation mathematics|คณิตศาสตร์พื้นฐานสำหรับธุรกิจ/.test(n)?'bmath':/english|อังกฤษ/.test(n)?'eng':/chinese|จีน/.test(n)?'zh':/account|บัญชี/.test(n)?'acc':/econ|เศรษฐ/.test(n)?'eco':/math|คณิต/.test(n)?'math':'';}
 function weakest(key){
- const C=T&&T.COURSES.find(x=>x.key===key);if(!C)return null;
+ const C=T&&T.COURSES.find(x=>x.key===key&&!x.wait);if(!C)return null;
  if(WEAK[key]!==undefined)return WEAK[key];
  if(!LOADING[key]){LOADING[key]=fetch(C.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{
    const D=T.parseCourseData(h),s=T.summarize(D,localStorage.getItem(C.mark+'-srs'),localStorage.getItem('study-'+key),Date.now());

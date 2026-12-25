@@ -60,9 +60,9 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
 </div>
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-matrix.js?v=1"></script>
-<script src="scripts/study-today.js?v=7"></script>
+<script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -71,7 +71,7 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
 const T=window.StudyToday,$=s=>document.querySelector(s),RUN='studyos.mock.v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>{const h=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');return window.StudyMatrix?StudyMatrix(h):h;};
-const COURSES=T.COURSES,data={};
+const COURSES=T.COURSES.filter(c=>!c.wait),data={};
 let st=null,timer=null;
 function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function getS(){try{return JSON.parse(sessionStorage.getItem(RUN)||'null');}catch(e){return null;}}

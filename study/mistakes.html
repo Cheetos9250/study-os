@@ -49,8 +49,8 @@ h2{font-size:20px;margin:0 0 8px}
 </div>
 <script src="scripts/study-je-drill.js?v=2"></script>
 <script src="scripts/study-matrix.js?v=1"></script>
-<script src="scripts/study-today.js?v=7"></script>
-<script src="scripts/study-nav.js?v=32"></script>
+<script src="scripts/study-today.js?v=8"></script>
+<script src="scripts/study-nav.js?v=34"></script>
 <script>
 (function(){
 'use strict';
@@ -65,7 +65,7 @@ async function load(c){if(data[c.key])return data[c.key];const r=await fetch(c.d
 function mistakes(D,st){const ans=(st&&st.ans)||{},ats=(st&&st.ats)||{},rst=Number(st&&st.rst)||0,out=[];
  (D.quiz||[]).forEach((q,i)=>{const a=ans[i];if(a===undefined||a===null||a===q[3])return;const t=Number(ats[i])||0;if(rst&&t&&t<rst)return;out.push({i,q,a,t});});
  return out.sort((p,r)=>r.t-p.t);}
-const LIST=T.COURSES.slice().sort((a,b)=>T.archived().has(a.key)-T.archived().has(b.key)); /* finished courses last */
+const LIST=T.COURSES.filter(c=>!c.wait).sort((a,b)=>T.archived().has(a.key)-T.archived().has(b.key)); /* finished courses last */
 function chips(){$('#subs').innerHTML=[['all','All']].concat(LIST.map(c=>[c.key,c.name])).map(([k,l])=>'<button type="button" class="chip" data-k="'+k+'" aria-pressed="'+(sub===k)+'">'+esc(l)+'</button>').join('');
  $('#subs').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;sub=b.dataset.k;chips();paint();};}
 async function paint(){
