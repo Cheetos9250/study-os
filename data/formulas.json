@@ -1218,245 +1218,245 @@
      "title": "Current ratio",
      "formula": "Current ratio = Current assets ÷ Current liabilities",
      "src": "sum",
-     "ref": "สินทรัพย์ใน Classified balance sheet"
+     "ref": "สินทรัพย์ใน Classified balance sheet · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Realizable value",
      "formula": "Realizable value = Accounts receivable − Allowance",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Percent of sales",
      "formula": "Bad debts expense = Credit sales × Rate (ไม่ดูยอดเดิม)",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Percent of receivables",
      "formula": "Required allowance = Accounts receivable × Rate",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Aging of receivables",
      "formula": "Required allowance = ผลรวมของ (ยอดแต่ละช่วงอายุ × Rate)",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Adjustment to the allowance",
      "formula": "Adjustment = Required allowance − Credit balance เดิม (หรือ + Debit balance เดิม)",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c3",
      "title": "Credit card sales",
      "formula": "Cash = Sales − Card fee",
      "src": "sum",
-     "ref": "ลูกหนี้และหนี้สูญ"
+     "ref": "ลูกหนี้และหนี้สูญ · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Note interest",
      "formula": "Interest = Principal × Annual rate × Days ÷ 360",
      "src": "sum",
-     "ref": "Notes receivable"
+     "ref": "Notes receivable · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Note maturity value",
      "formula": "Maturity value = Principal + Interest",
      "src": "sum",
-     "ref": "Notes receivable"
+     "ref": "Notes receivable · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Present value of a single amount",
      "formula": "PV = FV ÷ (1 + i)ⁿ",
      "src": "sum",
-     "ref": "Time value of money (Appendix B)"
+     "ref": "Time value of money (Appendix B) · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Future value of a single amount",
      "formula": "FV = PV × (1 + i)ⁿ",
      "src": "sum",
-     "ref": "Time value of money (Appendix B)"
+     "ref": "Time value of money (Appendix B) · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Present value of an ordinary annuity",
      "formula": "PV = Payment × (1 − (1 + i)⁻ⁿ) ÷ i",
      "src": "sum",
-     "ref": "Time value of money (Appendix B)"
+     "ref": "Time value of money (Appendix B) · สรุปสั้น"
     },
     {
      "ch": "c4",
      "title": "Future value of an ordinary annuity",
      "formula": "FV = Payment × ((1 + i)ⁿ − 1) ÷ i",
      "src": "sum",
-     "ref": "Time value of money (Appendix B)"
+     "ref": "Time value of money (Appendix B) · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Cost",
      "formula": "Inventory cost = Invoice cost − Discount + Costs to make it ready for sale",
      "src": "sum",
-     "ref": "Inventories: ต้นทุนและวิธีคิด"
+     "ref": "Inventories: ต้นทุนและวิธีคิด · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Weighted average",
      "formula": "Average cost = Cost of goods available ÷ Units available",
      "src": "sum",
-     "ref": "Inventories: ต้นทุนและวิธีคิด"
+     "ref": "Inventories: ต้นทุนและวิธีคิด · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Inventory turnover",
      "formula": "Turnover = Cost of goods sold ÷ Average inventory",
      "src": "sum",
-     "ref": "Inventories: errors, ratios, การประมาณ"
+     "ref": "Inventories: errors, ratios, การประมาณ · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Days’ sales in inventory",
      "formula": "Days = Ending inventory ÷ Cost of goods sold × 365",
      "src": "sum",
-     "ref": "Inventories: errors, ratios, การประมาณ"
+     "ref": "Inventories: errors, ratios, การประมาณ · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Retail inventory method",
      "formula": "Ending at cost = Ending at retail × (Goods available at cost ÷ Goods available at retail)",
      "src": "sum",
-     "ref": "Inventories: errors, ratios, การประมาณ"
+     "ref": "Inventories: errors, ratios, การประมาณ · สรุปสั้น"
     },
     {
      "ch": "c5",
      "title": "Gross profit method",
      "formula": "Ending inventory = Goods available − Net sales × (1 − Gross profit ratio)",
      "src": "sum",
-     "ref": "Inventories: errors, ratios, การประมาณ"
+     "ref": "Inventories: errors, ratios, การประมาณ · สรุปสั้น"
     },
     {
      "ch": "c6",
      "title": "Equity method (20–50%)",
      "formula": "Balance = Cost + Share of earnings − Share of dividends",
      "src": "sum",
-     "ref": "Investments"
+     "ref": "Investments · สรุปสั้น"
     },
     {
      "ch": "c6",
      "title": "Gain on sale of a security",
      "formula": "Gain = Net proceeds − Cost",
      "src": "sum",
-     "ref": "Investments"
+     "ref": "Investments · สรุปสั้น"
     },
     {
      "ch": "c6",
      "title": "Fair value adjustment",
      "formula": "Adjustment = ยอดที่ควรมี (Fair value − Cost) − ยอดเดิม",
      "src": "sum",
-     "ref": "Investments"
+     "ref": "Investments · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Lump-sum purchase",
      "formula": "Cost share = Total price × Appraised value ÷ Total appraised value",
      "src": "sum",
-     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Straight-line",
      "formula": "Depreciation = (Cost − Salvage value) ÷ Useful life",
      "src": "sum",
-     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Units-of-production",
      "formula": "Depreciation = (Cost − Salvage value) ÷ Total units × Units produced",
      "src": "sum",
-     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Double-declining-balance",
      "formula": "Depreciation = 2 ÷ Useful life × Beginning book value",
      "src": "sum",
-     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Change in estimate",
      "formula": "New depreciation = (Book value − New salvage value) ÷ Remaining life",
      "src": "sum",
-     "ref": "Plant assets: ต้นทุนและค่าเสื่อม"
+     "ref": "Plant assets: ต้นทุนและค่าเสื่อม · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Book value",
      "formula": "Book value = Cost − Accumulated depreciation",
      "src": "sum",
-     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้ · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Gain or loss on disposal",
      "formula": "Gain = Cash received − Book value",
      "src": "sum",
-     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้ · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Exchange gain or loss",
      "formula": "Gain = Trade-in allowance − Book value of old asset",
      "src": "sum",
-     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้ · สรุปสั้น"
     },
     {
      "ch": "c7",
      "title": "Total asset turnover",
      "formula": "Turnover = Net sales ÷ Average total assets",
      "src": "sum",
-     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้"
+     "ref": "Plant assets: รายจ่ายเพิ่ม และการเลิกใช้ · สรุปสั้น"
     },
     {
      "ch": "c8",
      "title": "Depletion per unit",
      "formula": "Depletion per unit = (Cost − Salvage value) ÷ Total units of capacity",
      "src": "sum",
-     "ref": "Natural resources"
+     "ref": "Natural resources · สรุปสั้น"
     },
     {
      "ch": "c8",
      "title": "Depletion for the period",
      "formula": "Depletion = Depletion per unit × Units extracted",
      "src": "sum",
-     "ref": "Natural resources"
+     "ref": "Natural resources · สรุปสั้น"
     },
     {
      "ch": "c8",
      "title": "Book value of the resource",
      "formula": "Book value = Cost − Accumulated depletion",
      "src": "sum",
-     "ref": "Natural resources"
+     "ref": "Natural resources · สรุปสั้น"
     },
     {
      "ch": "c9",
      "title": "Goodwill",
      "formula": "Goodwill = Purchase price − Market value of net assets",
      "src": "sum",
-     "ref": "Intangible assets"
+     "ref": "Intangible assets · สรุปสั้น"
     },
     {
      "ch": "c11",

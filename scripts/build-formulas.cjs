@@ -38,7 +38,7 @@ for (const [c, name] of COURSES) {
     add({ ch, title: clean(q).replace(/\s*(คำนวณอย่างไร|คืออะไร)?\s*\??$/, '').replace(/^สูตร\s*/, '') || clean(q), formula: lines.join('\n'), src: /slide/i.test(src || '') ? 'slide' : 'card', ref: src || '', id });
   });
   D.sum.forEach(s => {
-    if (BAD_HEAD.test(s.h)) return;
+    if (s.lesson || BAD_HEAD.test(s.h)) return; /* lesson: full lesson text; its formulas are in the chapter's recap table */
     (s.rows || []).forEach(r => {
       const label = clean(r[0]), f = clean(r[1] || '');
       if (BAD_LABEL.test(label) || f.startsWith('•') || f.length > 170 || !OPS.test(f) || !/[=÷×]/.test(f)) return;

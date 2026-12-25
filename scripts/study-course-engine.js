@@ -151,7 +151,9 @@ function renderSum(){
     /* note-style summary in cards (owner, 30 Nov 2026), same content as the study sheet Claude made:
        s.cards = [{t:title, items:[[kind,text]]}] with kind p (text), li (bullet), f (formula, monospace), note (small);
        s.ex = worked examples, a string (==answer== shows red) or [question, answer]. Older s.p / s.f still work. */
-    const ans=x=>rich(x).replace(/==(.+?)==/g,'<span class="ans">$1</span>');
+    /* a line "Dr Cash 500" or "   Cr Sales 500" (3 no-break spaces) = journal entry: the amount gets its own column */
+    const ans=x=>rich(x).replace(/==(.+?)==/g,'<span class="ans">$1</span>')
+      .replace(/(?:^|<br>)(\u00a0{3})?((?:Dr|Cr) [^<]+) ([\d,.]+)(?=<br>|$)/g,(m,cr,acct,amt)=>'<span class="jl'+(cr?' cr':'')+'"><span>'+acct+'</span> <span>'+amt+'</span></span>').replace(/(class="jl.*?<\/span><\/span>)<br>/g,'$1');
     let cards=s.cards||[];
     if(!s.cards&&(s.p||s.f)) cards=(s.p?[{t:'Key idea',items:s.p.map(x=>['p',x])}]:[]).concat(s.f?[{t:'Formula',items:s.f.map(x=>['f',x])}]:[]);
     if(s.intro) h+='<div class="sum-intro">'+s.intro.map(x=>'<p>'+ans(x)+'</p>').join('')+'</div>';

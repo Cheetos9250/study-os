@@ -15,7 +15,7 @@ test('content is complete: every chapter has a summary, cards and 10+ questions,
   for(const id of ids){assert.ok(D.sum.some(s=>s.cat===id),id);assert.ok(D.cards.filter(x=>x[0]===id).length>=5,id);assert.ok(D.quiz.filter(q=>q[0]===id).length>=10,c.key+id);}
   D.quiz.forEach((q,i)=>{assert.ok(ids.has(q[0]));assert.equal(new Set(q[2]).size,4,'options '+i);assert.ok(q[2][q[3]]!==undefined&&q[4],'answer '+i);assert.ok(!seen.has(q[1]),q[1]);seen.add(q[1]);});
   assert.equal(new Set(D.cards.map(x=>x[4])).size,D.cards.length);
-  D.sum.forEach(s=>s.rows.forEach(r=>assert.equal(r.length,2,s.h+': the page shows two columns')));}
+  D.sum.forEach(s=>(s.rows||[]).forEach(r=>assert.equal(r.length,2,s.h+': the page shows two columns')));}
 });
 test('sync: a Worker without the new courses is skipped, the other subjects still sync',async()=>{
  const store=new Map([['study-iacc','{"ans":{"0":0},"ats":{"0":5}}']]),hit=[],put=[];
