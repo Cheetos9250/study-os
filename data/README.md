@@ -5,6 +5,7 @@ Nothing here is personal data (rule 1 in `AGENTS.md`). The site reads these file
 | Path | What | Edit how |
 |---|---|---|
 | `courses/<course>.js` | Everything one course page needs, as `const D = {...};` on one line (cards, summaries, quiz). Read by the course pages and by Today, Lessons, Grades, Calendar, Stats and search. | Never rewrite with regex. |
+| `courses/textbook.js` | Lessons for the whole accounting textbook (`subjects/textbook.html`): lessons only, not a course. | Same one-line format. |
 | `courses/acc.js` (quiz part), `courses/acc-extra.js` | **Generated** from `acc-questions/` by `node scripts/build-acc-questions.cjs`. | Edit `acc-questions/`, then rebuild. |
 | `courses/acc-snapshot.js`, `courses/eco-snapshot.js` | Saved Notion quiz rows (Notion retired 15 Nov 2026). Frozen. | Do not edit. |
 | `acc-questions/` | **Source** of the accounting question bank, one JSON line per question per chapter. See `acc-questions/README.md`. | Append only; never change or reorder ids. |
