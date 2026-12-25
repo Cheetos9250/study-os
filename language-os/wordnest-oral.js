@@ -57,14 +57,16 @@
   quiet();drop();const run=O.run;O.step='speak';
   const go=()=>{clock(O.list[O.i].secs,finish);paint();};
   if(O.mic===false){go();return;}
-  media().then(stream=>{
+  let stream=null;
+  media().then(got=>{
+   stream=got;
    if(run!==O.run){free(stream);return;}
    O.mic=true;
    const rec=O.rec=new MediaRecorder(stream),parts=[],i=O.i;
    rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data);};
    rec.onstop=()=>{free(stream);if(!parts.length||!O.list||O.i!==i||O.step!=='done')return;O.url=URL.createObjectURL(new Blob(parts,{type:rec.mimeType}));paint();};
    rec.start();go();
-  }).catch(()=>{if(run===O.run){O.mic=false;O.rec=null;go();}});
+  }).catch(()=>{if(stream)free(stream);if(run===O.run){O.mic=false;O.rec=null;go();}});
  }
  function finish(){quiet();O.step='done';paint();}
  function next(){quiet();drop();O.i++;O.step='ready';paint();window.scrollTo({top:0,behavior:'instant'});}
