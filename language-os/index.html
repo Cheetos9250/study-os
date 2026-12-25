@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="color-scheme" content="light dark"><meta name="darkreader-lock">
   <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="Language OS — English and Chinese vocabulary with pictures, audio, games and spaced repetition." />
   <title>Language OS</title>
@@ -50,7 +50,7 @@ body.dark .path-foot b {color:#bfb4ff;}
   <link rel="stylesheet" href="./wordnest-ink.css?v=4">
   <link rel="stylesheet" href="../assets/study-bento.css?v=49">
   <link rel="stylesheet" href="./wordnest-bento.css?v=17">
-  <link rel="stylesheet" href="./wordnest-duo.css?v=31" />
+  <link rel="stylesheet" href="./wordnest-duo.css?v=32" />
 <style>
 .wn-dict{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:6px 0;margin:-6px 0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 .wn-dict-box{max-height:85vh;overflow-y:auto;text-align:left;background:var(--panel,#fff);color:var(--ink,#1d1f2b)}
@@ -301,9 +301,68 @@ function topics(){return CATEGORIES.concat({id:'personal',name:'My words'}).map(
 const plural=n=>`${n} word${n===1?'':'s'}`;
 const panda=(state,cls)=>window.WordNestPanda?WordNestPanda.svg(state,cls):'';
 const mixUp=w=>window.WordNestConfuse?WordNestConfuse.enLine(w):'';
-/* 📰 stands on every word of the Study OS list and 💡 on every own word without a picture: these say nothing, so the Thai is shown instead, also when Thai is switched off */
-const hasPicture=w=>w.emoji&&w.category!=='notion'&&!(w.category==='personal'&&w.emoji==='💡');
-const pictureHTML=w=>hasPicture(w)?`<div class="zg-emoji" aria-hidden="true">${h(w.emoji)}</div>`:'';
+/* a picture is a real photo of the thing (pics/scene/<word>.jpg) or the emoji the owner chose for an own word (owner, 25 Dec 2026). A word nobody can photograph, like "opportunity", shows the Thai instead, also when Thai is switched off */
+const PHOTOS=new Set('apple bicycle umbrella luggage headphones sunrise bakery passport groceries conversation lecture presentation library certificate airport hotel ticket map platform island souvenir bridge mountain beach camera taxi ferry museum tent traffic breakfast vegetable noodles rice seafood dessert spicy coffee cook knife spoon key bathroom furniture garbage clean candle plant soap interview signature printer office keyboard laptop elevator calculate folder repair'.split(' '));
+/* only the words of the list above: an own "platform" may mean an app, not a railway */
+const photoOf=w=>w.id.startsWith('base-')&&PHOTOS.has(w.en)?w.en:'';
+const hasPicture=w=>!!photoOf(w)||w.category==='personal'&&!!w.emoji&&w.emoji!=='💡';
+const pictureHTML=w=>photoOf(w)?`<img class="zg-scene" src="./pics/scene/${photoOf(w)}.jpg" alt="${h(w.th)}" width="480" height="320">`:hasPicture(w)?`<div class="zg-emoji" aria-hidden="true">${h(w.emoji)}</div>`:'';
+/* words that could also name the photo of the first word of a line are never wrong choices next to it */
+const NEAR=`apple vegetable groceries ingredient breakfast
+luggage journey souvenir destination
+sunrise beach island journey explore
+bakery cook breakfast groceries market dessert customer ingredient recipe
+passport journey attachment
+groceries vegetable market ingredient customer inventory
+conversation interview colleague collaborate customer opportunity
+lecture presentation seminar scholarship attendance campus syllabus semester assignment
+presentation seminar lecture announcement campus manager
+library campus research revision semester
+certificate achievement scholarship transcript announcement
+airport journey destination announcement platform
+hotel reservation furniture bathroom destination
+ticket transcript transaction reservation journey invoice
+map direction destination journey explore
+platform journey destination ticket
+island beach mountain journey destination explore
+souvenir inventory market
+bridge island ferry
+mountain explore journey
+beach island destination
+taxi traffic journey customer
+ferry journey island
+museum explore destination campus
+tent explore journey
+traffic journey taxi neighborhood
+breakfast coffee dessert ingredient recipe routine
+vegetable ingredient recipe market spicy
+noodles recipe breakfast ingredient
+rice ingredient recipe breakfast
+seafood ingredient recipe market
+dessert recipe ingredient breakfast
+spicy ingredient recipe vegetable
+coffee breakfast
+cook recipe ingredient bakery colleague breakfast
+knife cook
+spoon breakfast
+key password
+bathroom hotel soap clean furniture
+furniture hotel neighborhood office
+garbage clean
+clean laundry bathroom routine
+plant neighborhood
+soap clean bathroom
+interview conversation appointment opportunity colleague manager customer internship collaborate seminar
+signature contract certificate
+printer office attachment
+office colleague manager furniture internship deadline laptop
+keyboard laptop office password email
+laptop keyboard email office notification
+elevator hotel office platform
+calculate budget expense profit balance revenue interest forecast
+folder attachment transcript syllabus assignment contract research
+repair challenge improve`.split('\n').map(l=>l.split(' '));
+const near=(a,b)=>NEAR.some(l=>l.includes(b)&&l[0]===a||l.includes(a)&&l[0]===b);
 const thaiHTML=w=>data.settings.thai||!hasPicture(w)?`<p class="zg-py" lang="th">${h(w.th)}</p>`:'';
 /* "word: 5 letters", "phrase: 3 words, 18 letters" */
 const sizeOf=w=>{const n=w.en.split(' ').length;return (n>1?`phrase: ${n} words, `:'word: ')+w.en.replace(/[^a-z]/gi,'').length+' letters'};
@@ -331,12 +390,12 @@ function learnContinue(){const l=ui.learn;if(!l||l.done||l.stage>0&&!l.feedback)
  if(l.stage<2)l.stage++;
  else{const id=l.ids[l.index];recordAnswer(id,!l.hadError&&l.feedback.ok);if(l.hadError)l.missed.push(id);l.index++;l.stage=0;l.hadError=false;if(l.index>=l.ids.length){l.done=true;l.secs=Math.round((Date.now()-l.t0)/1000)}}
  l.feedback=null;l.typed='';showQuestion()}
-function startGame(mode='picture',forceReview=false){let pool=forceReview?dueWords():mode==='mistakes'?mistakeWords():allWords();if(forceReview&&mode==='picture')mode='type';if(mode==='picture')pool=pool.filter(w=>w.category!=='notion');if(!pool.length){toast('No words in this set yet. Learn or practice first.');return}if(mode==='mistakes')mode='type';pool=shuffled(pool);
+function startGame(mode='picture',forceReview=false){let pool=forceReview?dueWords():mode==='mistakes'?mistakeWords():allWords();if(forceReview&&mode==='picture')mode='type';if(mode==='picture')pool=pool.filter(hasPicture);if(!pool.length){toast('No words in this set yet. Learn or practice first.');return}if(mode==='mistakes')mode='type';pool=shuffled(pool);
  if(mode==='match'){const seen=new Set();pool=pool.filter(w=>!seen.has(w.th)&&seen.add(w.th))}/* two words with the same Thai could not be told apart */
  openGame({mode,ids:pool.slice(0,mode==='match'?6:10).map(w=>w.id)})}
 /* the inside of one question; practiceHTML puts it on the lesson screen */
 function gameQuestionHTML(){const g=ui.game,w=getWord(g.ids[g.index]);if(!w)return '<div class="empty-state">This word could not be found.</div>';const found=g.answer!==null;let main;
- if(g.mode==='picture'){const choices=g.choices||(g.choices=shuffled([w,...shuffled(allWords().filter(x=>x.th!==w.th)).slice(0,3)]).map(x=>x.id));
+ if(g.mode==='picture'){const choices=g.choices||(g.choices=shuffled([w,...shuffled(allWords().filter(x=>x.th!==w.th&&!near(w.en,x.en))).slice(0,3)]).map(x=>x.id));
   main=`<div class="zg-q">${pictureHTML(w)}${thaiHTML(w)}<p class="subheading">Pick the word</p></div>${choices.map((id,k)=>{const cls=found?(id===w.id?' right':id===g.answer?' wrong':''):id===g.sel?' zg-sel':'';return `<button type="button" class="u-option${cls}" data-action="answer-choice" data-choice="${h(id)}" aria-pressed="${id===(found?g.answer:g.sel)}" ${found?'disabled':''}>${k+1}. ${h(getWord(id)?.en)}</button>`}).join('')}${found?'':`<button type="button" class="btn btn-primary zg-check" data-action="answer-check" ${g.sel?'':'disabled'}>Check</button>`}`}
  else{const play=action=>`<button type="button" class="btn btn-primary btn-lg" data-action="${action}" data-word="${h(w.id)}">♫ Play again</button>`;
   const [ask,label]=g.mode==='sentence'?[gapHTML(w,found),'Type the missing word']:g.mode==='dictation'?[play('speak'),'Type the word you hear']:g.mode==='sdict'?[play('speak-example'),'Type the sentence you hear. Capitals and punctuation do not matter.']:[pictureHTML(w)+thaiHTML(w),data.settings.thai?'Type the word':`Type the ${sizeOf(w)}`];
@@ -360,7 +419,7 @@ function matchClick(side,id){const g=ui.game,m=g?.match;if(!m||m.matched.include
 function reviewHTML(){const due=dueWords(),mistakes=mistakeWords(),todayAnswers=dayData().answered;return heading('Daily review','Review words at spaced intervals to strengthen your memory.')+`<div class="stats-grid mb24"><div class="stat-card"><div class="stat-icon purple">↻</div><div><strong>${due.length}</strong><small>Due for review</small></div></div><div class="stat-card"><div class="stat-icon orange">🎯</div><div><strong>${mistakes.length}</strong><small>Mistake words</small></div></div><div class="stat-card"><div class="stat-icon green">✓</div><div><strong>${todayAnswers}</strong><small>Answers today</small></div></div></div><div class="row-grid"><div class="panel"><span class="badge">Spaced repetition</span><h2 class="mt20">Review what you've learned</h2><p>Words come back after 1, 3, 7, 14 or 30 days. Wrong answers are rescheduled sooner.</p><button class="btn btn-primary mt10" data-action="start-review" ${due.length?'':'disabled'}>Review ${due.length} due word${due.length===1?'':'s'} →</button>${!due.length?`<p class="footnote mt20">No words due right now. Learn new words or play a game to build your review schedule.</p>`:''}</div><div class="panel"><span class="badge badge-orange">TARGET YOUR WEAK SPOTS</span><h2 class="mt20">Practice mistakes</h2><p>Get extra practice on words you've answered incorrectly, until you're confident.</p><button class="btn btn-outline mt10" data-action="start-game" data-mode="mistakes" ${mistakes.length?'':'disabled'}>Practice ${mistakes.length} mistake words →</button><div class="spaced-line"></div><p class="footnote">Words are saved only in this browser. Back them up from Study OS to keep them safe.</p></div></div>`}
 function filteredWords(){let words=allWords();if(ui.libraryCategory!=='all')words=words.filter(w=>w.category===ui.libraryCategory);if(ui.libraryFavorites)words=words.filter(w=>progressFor(w.id).favorite);if(ui.libraryFilter.trim()){const q=ui.libraryFilter.toLowerCase().trim();words=words.filter(w=>`${w.en} ${w.th} ${w.example}`.toLowerCase().includes(q))}return words}
 let dictName=w=>h(w.en); /* wordnest-dict.js makes English words tappable */
-function libraryRowsHTML(){const words=filteredWords();if(!words.length)return `<div class="empty-state">No matching words found.<p>Try a different search or category.</p></div>`;return `<h2 class="list-head">Your words (${words.length})</h2>`+words.slice(0,ui.libraryLimit).map(w=>{const p=progressFor(w.id);return `<div class="word-row"><span class="word-thumb">${h(w.emoji)}</span><div class="word-meta"><h3>${dictName(w)} <small>${h(w.level||'B1')}${p.mastered?' · Mastered':p.seen?' · Learning':''}</small></h3><p>${h(w.th)} · ${h(w.example)}</p></div><div class="word-trail"><button class="icon-small ${p.favorite?'fav':''}" data-action="favorite" data-word="${h(w.id)}" aria-label="${p.favorite?'Remove favorite':'Add favorite'}">${p.favorite?'★':'☆'}</button><button class="icon-small" data-action="speak" data-word="${h(w.id)}" aria-label="Listen">♫</button></div></div>`}).join('')+(words.length>ui.libraryLimit?`<button class="btn btn-outline" data-action="lib-more">Show more (${words.length-ui.libraryLimit})</button>`:'')}
+function libraryRowsHTML(){const words=filteredWords();if(!words.length)return `<div class="empty-state">No matching words found.<p>Try a different search or category.</p></div>`;return `<h2 class="list-head">Your words (${words.length})</h2>`+words.slice(0,ui.libraryLimit).map(w=>{const p=progressFor(w.id);return `<div class="word-row"><span class="word-thumb">${photoOf(w)?`<img src="./pics/scene/${photoOf(w)}.jpg" alt="" loading="lazy">`:hasPicture(w)?h(w.emoji):h(w.en[0].toUpperCase())}</span><div class="word-meta"><h3>${dictName(w)} <small>${h(w.level||'B1')}${p.mastered?' · Mastered':p.seen?' · Learning':''}</small></h3><p>${h(w.th)} · ${h(w.example)}</p></div><div class="word-trail"><button class="icon-small ${p.favorite?'fav':''}" data-action="favorite" data-word="${h(w.id)}" aria-label="${p.favorite?'Remove favorite':'Add favorite'}">${p.favorite?'★':'☆'}</button><button class="icon-small" data-action="speak" data-word="${h(w.id)}" aria-label="Listen">♫</button></div></div>`}).join('')+(words.length>ui.libraryLimit?`<button class="btn btn-outline" data-action="lib-more">Show more (${words.length-ui.libraryLimit})</button>`:'')}
 function libraryHTML(){return heading('Words','','<button class="btn btn-outline" data-action="open-add">+ Add word</button>')+`<input type="search" class="search-input" id="librarySearch" placeholder="Search English, Thai or example" value="${h(ui.libraryFilter)}" aria-label="Search words" autocomplete="off" autocapitalize="off" spellcheck="false"/><div class="library-controls"><select class="select-input" id="libraryCategory" aria-label="Choose a category"><option value="all">All categories</option>${topics().map(c=>`<option value="${c.id}" ${ui.libraryCategory===c.id?'selected':''}>${c.name}</option>`).join('')}</select><div class="u-cats"><button class="${ui.libraryFavorites?'on':''}" data-action="filter-fav" aria-pressed="${ui.libraryFavorites}">★ Favorites</button></div></div><div class="word-list" id="wordList">${libraryRowsHTML()}</div>`}
 function progressHTML(){if(isZh())return heading('My progress','')+(window.WordNestZhMenuExtra?WordNestZhMenuExtra():'');const days=Object.keys(data.days).sort().reverse();const answered=days.reduce((sum,k)=>sum+(data.days[k].answered||0),0);const correct=days.reduce((sum,k)=>sum+(data.days[k].correct||0),0);const percent=answered?Math.round(correct/answered*100):0;const dates=Array.from({length:56},(_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-55+i);return localDate(d)});return heading('My progress','Small efforts add up. Your learning activity at a glance.')+`<div class="stats-grid mb24"><div class="stat-card"><div class="stat-icon purple">✦</div><div><strong>${learnedCount()}</strong><small>Words practiced</small></div></div><div class="stat-card"><div class="stat-icon orange">♨</div><div><strong>${streakCount()}</strong><small>Day streak</small></div></div><div class="stat-card"><div class="stat-icon green">◎</div><div><strong>${percent}%</strong><small>Answer accuracy</small></div></div></div><div class="split-panel"><div class="panel"><h3>Learning activity · last 56 days</h3><p>Deeper colour means more answers completed.</p><div class="activity-grid">${dates.map(date=>{const n=dayData(date).answered;return `<div title="${date}: ${n} answers" class="day-cell ${n>=10?'has-3':n>=4?'has-2':n?'has-1':''} ${date===today()?'today':''}"></div>`}).join('')}</div><p class="footnote mt20">Each square represents one day.</p></div><div class="panel"><h3>Learning overview</h3><div class="progress-tiles mt20"><div class="mini-metric"><strong>${masteredCount()}</strong><small>Mastered words</small></div><div class="mini-metric"><strong>${answered}</strong><small>Total answers</small></div><div class="mini-metric"><strong>${days.filter(d=>dayData(d).answered).length}</strong><small>Active days</small></div><div class="mini-metric"><strong>${dueWords().length}</strong><small>Words due</small></div></div></div></div><div class="section-header"><h2>Your word collections</h2></div><div class="path-grid">${CATEGORIES.map(c=>{const words=allWords().filter(w=>w.category===c.id);const learned=words.filter(w=>progressFor(w.id).seen).length;return `<div class="panel"><h3>${c.name}</h3><p>${learned}/${words.length} words practiced</p><div class="track"><span style="width:${words.length?learned/words.length*100:0}%"></span></div></div>`}).join('')}</div>`}
 function settingsHTML(){return heading('Settings','Customize your learning and manage the data stored on this device.')+`<div class="split-panel"><div class="panel"><span class="section-kicker">LEARNING PREFERENCES</span><div class="settings-group mt20"><h3>Daily answer goal</h3><p>Choose how many questions to answer each day.</p><select class="select-input" id="goalSetting">${[5,10,15,20,30].map(x=>`<option value="${x}" ${Number(data.settings.goal)===x?'selected':''}>${x} answers / day</option>`).join('')}</select></div><div class="spaced-line"></div><div class="setting-line"><div><h3>Show Thai meanings</h3><p style="margin:0">Get extra support while studying.</p></div><button data-action="toggle-thai" class="toggle ${data.settings.thai?'on':''}" aria-label="Toggle Thai meanings"><span></span></button></div></div><div class="panel"><span class="section-kicker">YOUR DATA</span><div class="settings-group mt20"><h3>Backup and restore</h3><p>Your progress is saved in this browser. With Cloud sync on (below), it also follows you to your other devices. You can export a backup too.</p><div class="pill-row"><button class="btn btn-primary" data-action="export-data">↓ Export JSON</button><button class="btn btn-outline" data-action="import-data">↑ Import backup</button><input type="file" accept=".json,application/json" id="importInput" hidden /></div></div><div class="spaced-line"></div><div class="settings-group"><h3>Reset progress</h3><p>This permanently clears your study history and custom words on this device only.</p><button class="btn btn-danger" data-action="reset-data">Clear local data</button></div></div></div><div class="panel mt20"><span class="section-kicker">NOTION · STUDY OS</span><h3 class="mt10">Verified English vocabulary</h3><p>Read-only import from the saved Study OS word list. The vocabulary game accepts only cards with a usable word example, so its count can be smaller than English flashcards.</p><p><b>${(data.notion||[]).length}</b> cards · ${data.notionMeta?.updated?h(data.notionMeta.updated):'not yet synced'}</p><button class="btn btn-primary" data-action="sync-notion" ${notionBusy?'disabled':''}>↻ ${notionBusy?'Refreshing...':'Refresh from Study OS'}</button> <p class="footnote mt20">Review history remains local. The word list is a saved snapshot and no longer updates on its own.</p></div>`}
@@ -432,8 +491,8 @@ if((data.notion||[]).some(w=>!/[\u0E00-\u0E7F]/.test(w.th)))syncNotionWords();
 <script src="./wordnest-topics.js?v=1"></script>
 <script src="./wordnest-fx.js?v=2"></script>
 <script src="./wordnest-panda.js?v=3"></script>
-<script src="./wordnest-emoji.js?v=3"></script>
-<script src="./wordnest-zh-games.js?v=76"></script>
+<script src="./wordnest-emoji.js?v=4"></script>
+<script src="./wordnest-zh-games.js?v=77"></script>
 <script src="./wordnest-zh-dict.js?v=9"></script>
 <script src="./wordnest-hsk.js?v=13"></script>
 <script src="./wordnest-board.js?v=5"></script>

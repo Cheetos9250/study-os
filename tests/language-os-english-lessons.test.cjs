@@ -106,7 +106,7 @@ test('a word without a picture of its own shows its Thai, also when Thai is swit
  const a=open();a.js("data.settings.thai=false;data.notion=[{id:'notion-a',en:'consumer price index',th:'ดัชนีราคาผู้บริโภค',example:'The consumer price index rose.',emoji:'📰',category:'notion',level:'B1'}]");
  a.js("openLesson('notion',['notion-a'])");assert.doesNotMatch(a.page(),/📰/);assert.match(a.text(),/ดัชนีราคาผู้บริโภค/);
  a.press('learn-continue');assert.match(a.text(),/ดัชนีราคาผู้บริโภค/);assert.match(a.text(),/Type the phrase: 3 words, 18 letters, starts with C/);
- a.js("openLesson('everyday',['base-1'])");a.press('learn-continue');assert.match(a.page(),/zg-emoji/);assert.doesNotMatch(a.text(),/[\u0E00-\u0E7F]/);
+ a.js("openLesson('everyday',['base-1'])");a.press('learn-continue');assert.match(a.page(),/zg-scene" src="\.\/pics\/scene\/apple\.jpg/);assert.doesNotMatch(a.text(),/[\u0E00-\u0E7F]/);
 });
 
 test('reading the word list again keeps the known words in place, so finished lessons stay finished',async()=>{

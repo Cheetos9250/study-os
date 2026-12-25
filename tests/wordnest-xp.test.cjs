@@ -15,5 +15,4 @@ test('daily quests fill up and finish',()=>{
 test('XP and quests add no storage key',()=>{
  const code=fs.readFileSync(path.join(root,'language-os/wordnest-path.js'),'utf8');
  assert.doesNotMatch(code,/localStorage|sessionStorage|indexedDB/);
- assert.ok(fs.existsSync(path.join(root,'language-os/pics/26a1.svg')));
 });

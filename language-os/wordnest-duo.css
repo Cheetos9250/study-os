@@ -33,7 +33,7 @@ body:is(.wn-en,.wn-zh) .zg-ruby{display:inline-flex;flex-wrap:wrap;gap:2px 8px;v
  body.wn-zh #zdOut{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}body.wn-zh #zdOut>h2,body.wn-zh #zdOut>p{grid-column:1/-1}body.wn-zh #zdOut>.panel{margin:0}
 }
 .zg-chat{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}body:is(.wn-en,.wn-zh) .zg-said{align-self:flex-start;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--text);font:inherit;cursor:pointer}.zg-reply{align-self:flex-end;display:flex;align-items:center;justify-content:center;min-width:130px;min-height:58px;padding:8px 14px;border:1px dashed var(--line);border-radius:var(--r)}
-.zg-fill{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-bottom:18px;font-size:22px;font-weight:700}.zg-word{display:flex;flex-direction:column;align-items:center}.zg-word small{font-size:12px;font-weight:600;color:var(--muted)}.zg-slot{display:inline-block;width:64px;height:40px;border-bottom:3px solid var(--muted)}
+.zg-fill{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-bottom:18px;font-size:22px;font-weight:700}.zg-word{display:flex;flex-direction:column;align-items:center}.zg-word small{font-size:12px;font-weight:600;color:var(--muted)}.zg-slot{display:inline-block;width:64px;height:52px;box-sizing:border-box;border-bottom:3px solid var(--muted)}
 .zg-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 body:is(.wn-en,.wn-zh) .zg-quit{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:24px;font-weight:600;cursor:pointer}
 .zg-bar{flex:1;height:8px;border-radius:99px;background:var(--panel-2);overflow:hidden}
@@ -59,7 +59,7 @@ body:is(.wn-en,.wn-zh) .zg-fb .btn-primary{flex:1}
 .zg-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
 body:is(.wn-en,.wn-zh) .zg-pic{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:14px;text-align:left;cursor:pointer}
 .zg-pic-img{display:grid;place-items:center;flex:1;font-size:64px;line-height:1.1}.zg-pic-img img{width:96px;height:96px}
-body:is(.wn-en,.wn-zh) .zg-photo .zg-pic-img{align-self:stretch;margin:-14px -14px 10px}body:is(.wn-en,.wn-zh) .zg-photo .zg-pic-img img{width:100%;height:130px;object-fit:cover;border-radius:var(--r) var(--r) 0 0}
+body:is(.wn-en,.wn-zh) .zg-photo .zg-pic-img{flex:none;align-self:stretch;margin:-14px -14px 10px}body:is(.wn-en,.wn-zh) .zg-photo .zg-pic-img img{width:100%;height:130px;object-fit:cover;border-radius:var(--r) var(--r) 0 0}
 .zg-ask-word{display:flex;align-items:center;gap:14px;margin:0 0 18px}.zg-ask-word span{display:flex;flex-direction:column;align-items:center;line-height:1.2}.zg-ask-word small{color:var(--muted);font-weight:700;font-size:16px}.zg-ask-word b{font-size:38px}
 .zg-scene{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0 auto 12px;border-radius:var(--r)}
 body:is(.wn-en,.wn-zh) .zg-new.zg-again{color:var(--no)}
@@ -116,7 +116,7 @@ body:is(.wn-en,.wn-zh) .zg-lesson:has(.zg-fb){padding-bottom:300px}body:is(.wn-e
 body:is(.wn-en,.wn-zh) .zg-line [data-action=zg-untile]:not(:disabled){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body:is(.wn-en,.wn-zh) .zg-line .zg-tile.zg-drag{cursor:grabbing;position:relative;z-index:5;pointer-events:none;opacity:.92;transition:none!important;}
 
 /* English: words are longer and a matching round has six pairs, so three cards in a row */
-.zg-emoji{margin:0 0 8px;font-size:96px;line-height:1.15}
+.zg-emoji{margin:0 0 8px;font-size:96px;line-height:1.15}.word-thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 body .zg-big .wn-dict:not(#x){font-size:inherit!important;line-height:inherit}
 body.wn-en .zg-lesson .zg-eg{margin:0;line-height:1.5;color:var(--text)}
 .zg-type textarea{flex:1 1 100%;min-height:84px;padding:10px 12px;line-height:1.5;resize:none}.zg-type textarea~.btn{flex:1 1 100%}
