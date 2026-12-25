@@ -134,10 +134,10 @@
 function hush(){clearTimeout(sayTimer);if('speechSynthesis' in window)speechSynthesis.cancel();}
 function chime(ms){hush();quietUntil=Date.now()+ms;}
  /* done(true) when the text was read to the end, done(false) when the voice failed or was stopped */
- function say(text,rate,done){
+ function say(text,rate,done,pitch){
   if(!('speechSynthesis' in window)){toast('This browser cannot read aloud');return;}
   clearTimeout(sayTimer);speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;said=u;
+  const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=rate||.8;if(pitch)u.pitch=pitch;said=u;
   if(done){u.onend=()=>done(true);u.onfail=()=>done(false);}          // onfail: also called by useVoice when its second try fails
   if(typeof useVoice==='function')useVoice(u);
   if(done&&!u.onerror)u.onerror=u.onfail;
