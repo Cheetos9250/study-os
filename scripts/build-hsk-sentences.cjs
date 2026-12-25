@@ -13,6 +13,8 @@ const han=t=>[...t].filter(c=>HAN.test(c)).join(''),rude=x=>RUDEZH.test(x.chines
 const SECOND=new Set([...fs.readFileSync(path.join(L,'wordnest-zh-games.js'),'utf8').match(/const SECOND=\{(.*?)\};/)[1].matchAll(/'([^' ]+ [^']+)':/g)].map(m=>m[1]));
 /* the characters are often two words (这个 人), so the example must have what follows the real word */
 const MUST={个人:/个人(信息|经历|意见|隐私|资料|观点|财产|特点|能力|问题)/};
+/* the English says something else than the Chinese (read by hand on 25 Dec 2026): 通道很长 "narrow" */
+const WRONG=new Set('hsk4-0089 hsk4-0223 hsk4-0337 hsk4-0422 hsk6-0421 hsk6-0764 hsk6-0954'.split(' '));
 /* same letters, and the same tones except a neutral one and the changing tones of 一 and 不 */
 const same=(w,a,b)=>{const [x,s]=flat(a),[y,t]=flat(b);return x===y&&(s===t||s.length!==t.length||/[一不]/.test(w));};
 /* the words of a sentence with the text between them; null when they do not fit the text */
@@ -28,6 +30,7 @@ const sure=(x,p)=>p.every(([w,py,i])=>{if(!py||!READ[w])return true;const want=s
 function build(all,words,had){
  const lines=[],drop={},no=k=>{drop[k]=(drop[k]||0)+1;},by=new Map(),want=new Set(words.map(w=>w[0])),add=(w,x,py)=>{if(!by.has(w))by.set(w,[]);by.get(w).push([x,py]);};
  for(const x of all){
+  if(WRONG.has(x.id)){no('wrong English');continue;}
   const p=parts(x);if(!p){no('words do not fit the text');continue;}
   if(!sure(x,p)){no('reading not certain');continue;}
   x.p=p;
@@ -47,7 +50,7 @@ function build(all,words,had){
  }
  return {lines,ex,none,drop};
 }
-module.exports={parts,sure,same,build};
+module.exports={WRONG,parts,sure,same,build};
 if(require.main===module){
  const src=process.argv[2];if(!src)throw Error('Usage: node scripts/build-hsk-sentences.cjs <sentences.json>');
  const had=new Set(),text=l=>han(l.split(/ (?=[^\u0000-\u024f])/).map(x=>x.split(':')[0]).join(''));
