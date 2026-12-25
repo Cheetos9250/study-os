@@ -28,10 +28,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}}
+  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --dim:invert(.85); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; color-scheme:dark}
+  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --dim:invert(.85); color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16.5px;line-height:1.65}
 .wrap{max-width:800px;margin:0 auto;padding-block:26px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -54,6 +54,70 @@ th,td{border:1px solid var(--line);padding:7px 11px;text-align:left;vertical-ali
 th{background:var(--accent-soft);font-weight:700;white-space:nowrap}
 td:first-child{font-weight:500;min-width:7.5em}
 .tip{background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+/* slides */
+#slView{min-height:44px;margin:0 0 12px}
+#readAloud{margin-right:8px!important}
+.sl-secs,.sl-nav{display:none}
+body.slides .bk-nav{display:none}
+body.slides header h1{font-size:20px;font-weight:600}
+body.slides header h1::before{display:none}
+body.slides header>span{display:none}
+body.slides header{margin-bottom:8px}
+body.slides .sl-secs{display:flex;gap:4px;margin:0 0 10px}
+.sl-secs button{flex:1;min-width:0;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.sl-secs i{display:block;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--panel-2,var(--line)) var(--p,0%))}
+.sl-secs button[aria-current]{outline-offset:-2px}
+body:not(#_) #slView{border-radius:6px!important;padding:1px 12px}
+body.slides .wrap:has(#sumBody){padding-bottom:12px}
+body.slides #sumBody{min-height:calc(100vh - 290px);min-height:calc(100dvh - 290px);touch-action:pan-y pinch-zoom}
+body.slides .sec{margin:0}
+body.slides .sec h2{font-size:27px;margin-bottom:20px;text-wrap:balance}
+body.slides .sec .chtag{font-size:14px}
+body.slides .sum-grid{gap:20px;margin:0}
+body.slides:not(#_) :is(.sum-card p,.sum-card li,.sum-ex .ex,.sum-f){font-size:20px!important;line-height:1.7!important}
+body.slides:not(#_) .sum-card .sum-note{font-size:17px!important}
+body.slides:not(#_) .sum-k{font-size:22px!important}
+body.slides .sum-grid.one .sum-l{grid-template-columns:minmax(0,1fr);gap:16px}
+body.slides .sum-card{padding:20px 22px}
+body.slides .sum-card.has-pic{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:22px;align-content:center}
+.sum-card.has-pic>*{grid-column:2}
+.sum-card.has-pic>img{grid-column:1;grid-row:1/span 12;align-self:center}
+body.slides:not(#_) .sum-ex .ex{padding:18px 22px;margin:0 0 16px;background:var(--panel,var(--surface));border:1px solid var(--line);border-radius:var(--r,8px)}
+body.slides:not(#_) :is(td,th){font-size:18px!important}
+.sl-pic{display:flex;justify-content:center;align-items:center;gap:20px 14px;padding:32px 20px;background:var(--panel,var(--surface));border:1px solid var(--line);border-radius:var(--r,8px)}
+.sl-pic figure{margin:0;flex:0 1 170px;min-width:0;text-align:center}
+.sl-pic img{width:112px;max-width:100%;height:auto;aspect-ratio:1}
+body.slides:not(#_) .sl-pic figcaption{margin-top:8px;font-size:18px!important;font-weight:600;line-height:1.4;text-wrap:balance}
+/* pictures that are nearly black: lighter on the dark theme */
+#sumBody img:is([src*="silhouette"],[src*="footprints"],[src*="copyright"]){filter:var(--dim,none)}
+.sl-op{flex:none;margin-bottom:36px;font-size:32px;line-height:1;color:var(--muted)}
+.sl-op.gap{width:12px}
+body.slides .sl-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:var(--sl-b,0px);z-index:5;margin-top:20px;padding:10px 0;background:var(--bg,var(--paper))}
+.sl-nav button{touch-action:manipulation;min-height:48px;min-width:112px;padding:0 20px;font:inherit;font-weight:600;border:1px solid var(--line);border-radius:8px;background:var(--panel,var(--surface));color:var(--ink);cursor:pointer}
+.sl-nav button:disabled{opacity:.4;cursor:default}
+.sl-nav #slNext{background:var(--acc,var(--accent));border-color:transparent;color:var(--acc-ink,#fff)}
+.sl-nav span{color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ body.slides .sec h2{font-size:23px;margin-bottom:14px}
+ body.slides .sec .chtag{display:none}
+ body.slides #sumCats{margin-bottom:4px!important}
+ body.slides:not(#_) .sum-ex .ex{padding:14px 16px}
+ body.slides header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body.slides:not(#_) :is(.sum-card p,.sum-card li,.sum-ex .ex,.sum-f){font-size:18px!important}
+ body.slides:not(#_) .sum-k{font-size:20px!important}
+ body.slides:not(#_) :is(td,th){font-size:16px!important}
+ body.slides .sum-card{padding:16px}
+ body.slides .sum-card.has-pic{grid-template-columns:56px minmax(0,1fr);column-gap:14px}
+ .sum-card.has-pic>img{width:56px;height:56px;align-self:start}
+ .sl-pic{flex-direction:column;align-items:stretch;gap:8px;padding:20px}
+ .sl-pic figure{flex:none;display:flex;align-items:center;gap:18px;text-align:left}
+ .sl-pic img{width:72px;height:72px}
+ body.slides:not(#_) .sl-pic figcaption{margin:0}
+ .sl-op{width:72px;margin:0;text-align:center;font-size:24px}
+ .sl-op.arrow{transform:rotate(90deg)}
+ .sl-op.gap{display:none}
+ .sl-nav button{min-width:96px}
+}
 .bk-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
 .bk-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 </style>
@@ -61,32 +125,72 @@ td:first-child{font-weight:500;min-width:7.5em}
 <main class="wrap">
   <header><div class="course-crumb"><a href="pages/hub.html">← Courses</a>/<span class="course-tag" style="--sc:#3f9b7c">BOOK</span></div><h1 class="course-title course-acc">Accounting textbook</h1><span>Lessons</span></header>
   <section id="tab-sum">
+    <button type="button" class="btn" id="slView">Full page</button>
     <div class="row" id="sumCats" style="margin-bottom:18px"></div>
+    <div class="sl-secs" id="slSecs" role="group" aria-label="Sections"></div>
     <div id="sumBody"></div>
+    <div class="sl-nav"><button type="button" id="slPrev">Back</button><span id="slN" role="status"></span><button type="button" id="slNext">Next</button></div>
     <nav class="bk-nav" id="bkNav" aria-label="Chapters"></nav>
   </section>
 </main>
 <script src="scripts/study-lesson.js?v=1"></script>
-<script src="data/courses/textbook.js?v=3"></script>
+<script src="scripts/study-slides.js?v=1"></script>
+<script src="data/courses/textbook.js?v=4"></script>
 <script>
-/* Read-only lessons for the whole accounting textbook, one chapter at a time (?tab=sum&cat=ch11). Not a course: it
-   stores nothing and is not in StudyToday.COURSES, so it stays out of the plan, grades, practice and sync. */
+/* Read-only lessons for the whole accounting textbook, one chapter at a time. Not a course: it stores nothing and is
+   not in StudyToday.COURSES, so it stays out of the plan, grades, practice and sync.
+   Address: ?tab=sum&cat=ch11, then &s=5 = slide 5, &view=page = full page. */
 (function(){
- var $=function(id){return document.getElementById(id);},cur='';
- function pick(){var c=new URLSearchParams(location.search).get('cat');return D.cats.some(function(x){return x[0]===c;})?c:D.cats[0][0];}
- function href(id){return 'subjects/textbook.html?tab=sum&cat='+id;}
+ var $=function(id){return document.getElementById(id);},cur='',page=false,secs=[],list=[],at=0;
+ function q(k){return new URLSearchParams(location.search).get(k);}
+ function has(id){return D.cats.some(function(x){return x[0]===id;});}
+ function href(id,s){return 'subjects/textbook.html?tab=sum&cat='+id+(page?'&view=page':s?'&s='+s:'');}
+ function url(s){return location.pathname+href(cur,s).replace(/^[^?]*/,'');}
+ function near(d){var c=D.cats[D.cats.findIndex(function(x){return x[0]===cur;})+d];return c&&c[0];}
+ function label(){return D.cats.find(function(x){return x[0]===cur;})[1];}
+ function quiet(){if(window.StudySpeak&&StudySpeak.stop)StudySpeak.stop();}
+ function slide(n){
+  at=Math.max(0,Math.min(list.length-1,n));var s=list[at],now=list.filter(function(x){return x.sec===s.sec;}),k=now.indexOf(s)+1;
+  $('sumBody').innerHTML=StudySlides.html(s,label());
+  $('slN').textContent=(at+1)+' / '+list.length;
+  [].forEach.call($('slSecs').children,function(b,i){b.firstChild.style.setProperty('--p',i<s.sec?'100%':i>s.sec?'0%':100*k/now.length+'%');if(i===s.sec)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  $('slPrev').disabled=!at&&!near(-1);$('slNext').textContent=at<list.length-1?'Next':'Next chapter';$('slNext').disabled=at===list.length-1&&!near(1);
+  var nx=list[at+1];if(nx)(nx.pic||[]).concat((nx.cards||[]).map(function(c){return [c.pic];})).forEach(function(x){if(Array.isArray(x)&&x[0])new Image().src='assets/pics/'+x[0]+'.webp';});
+ }
+ function go(d){
+  quiet();var n=at+d,to=near(d);if(n<0||n>=list.length){if(to)chapter(to,d<0);return;}
+  slide(n);history.replaceState(null,'',url(at+1));if(scrollY>0)scrollTo(0,0);
+ }
  function draw(){
-  cur=pick();var i=D.cats.findIndex(function(x){return x[0]===cur;}),nav=$('bkNav');
+  cur=has(q('cat'))?q('cat'):D.cats[0][0];page=q('view')==='page';document.body.classList.toggle('slides',!page);$('slView').textContent=page?'Slides':'Full page';
   [].forEach.call($('sumCats').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===cur));});
   var on=$('sumCats').querySelector('[aria-pressed="true"]');if(on&&$('sumCats').scrollWidth>$('sumCats').clientWidth)$('sumCats').scrollLeft=on.offsetLeft-60;
-  $('sumBody').innerHTML=D.sum.filter(function(s){return s.cat===cur;}).map(function(s){return StudyLesson.section(s,D.cats[i][1]);}).join('');
-  nav.innerHTML='';[[i-1,'‹ '],[i+1,'']].forEach(function(x){var c=D.cats[x[0]],a=document.createElement(c?'a':'span');if(c){a.href=href(c[0]);a.textContent=x[1]+c[1]+(x[1]?'':' ›');}nav.appendChild(a);});
+  secs=D.sum.filter(function(s){return s.cat===cur;});list=StudySlides.split(secs);
+  var nav=$('bkNav');nav.innerHTML='';[[near(-1),'‹ '],[near(1),'']].forEach(function(x){var c=D.cats.find(function(y){return y[0]===x[0];}),a=document.createElement(c?'a':'span');if(c){a.href=href(c[0]);a.textContent=x[1]+c[1]+(x[1]?'':' ›');}nav.appendChild(a);});
+  if(page){$('sumBody').innerHTML=secs.map(function(s){return StudyLesson.section(s,label());}).join('');return;}
+  $('slSecs').innerHTML='';secs.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.title=s.h;b.setAttribute('aria-label',s.h);b.appendChild(document.createElement('i'));b.onclick=function(){go(list.findIndex(function(x){return x.sec===i;})-at);};$('slSecs').appendChild(b);});
+  slide((parseInt(q('s'),10)||1)-1);
  }
+ function chapter(id,last){quiet();cur=id;at=0;history.pushState(null,'',url(last?999:0));draw();if(last)history.replaceState(null,'',url(at+1));show();scrollTo(0,0);}
  /* wide screens: the list sits in the side panel; bring the open chapter into view there */
  function show(){var on=$('sumCats').querySelector('[aria-pressed="true"]'),box=on&&on.closest('.pro-side');if(!box)return;var a=on.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top-b.top-b.height/2;}
  D.cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.cat=c[0];b.textContent=c[1];
-  b.onclick=function(){if(c[0]===cur)return;history.pushState(null,'',location.pathname+'?tab=sum&cat='+c[0]);draw();show();scrollTo(0,0);};$('sumCats').appendChild(b);});
- addEventListener('popstate',function(){draw();show();});addEventListener('load',show);draw();
+  b.onclick=function(){if(c[0]!==cur)chapter(c[0]);};$('sumCats').appendChild(b);});
+ $('slView').onclick=function(){quiet();var sec=page?null:list[at].sec;page=!page;history.pushState(null,'',url(page||!at?0:at+1));draw();var h=sec&&$('sumBody').children[sec];if(h)h.scrollIntoView();else scrollTo(0,0);};
+ $('slPrev').onclick=function(){go(-1);};$('slNext').onclick=function(){go(1);};
+ addEventListener('keydown',function(e){
+  if(page||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+  if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],dialog')||document.querySelector('dialog[open]'))return;
+  go(e.key==='ArrowRight'?1:-1);
+ });
+ /* swipe left or right; a table that is wider than the screen keeps its own sideways scroll */
+ var x0=null,y0=0,body=$('sumBody');
+ body.addEventListener('touchstart',function(e){var w=e.target.closest('.tbl-wrap');x0=page||e.touches.length!==1||(w&&w.scrollWidth>w.clientWidth)?null:e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+ body.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&!String(getSelection()))go(dx<0?1:-1);},{passive:true});
+ /* keep Back and Next above the bar at the bottom of phones */
+ function lift(){var n=document.getElementById('studyNav'),r=n&&getComputedStyle(n).position==='fixed'&&n.getBoundingClientRect();document.body.style.setProperty('--sl-b',r&&r.top>innerHeight/2&&r.height?Math.round(innerHeight-r.top)+'px':'0px');}
+ addEventListener('load',lift);addEventListener('resize',lift);
+ addEventListener('popstate',function(){quiet();draw();show();});addEventListener('load',show);draw();
 })();
 </script>
 <script src="scripts/study-speak.js?v=3"></script>
