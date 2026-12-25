@@ -5,13 +5,14 @@ const games=read('language-os/wordnest-zh-games.js'),pathJs=read('language-os/wo
 const lines=JSON.parse(read('language-os/sentences.json'));
 
 test('every lesson photo exists and is credited',()=>{
- const credits=read('language-os/pics/scene/CREDITS.md');
- const photo=/const PHOTO=\{([^}]+)\}/.exec(games)[1];
- const used=new Set([...lines.map(l=>l[3]).filter(Boolean),...[...photo.matchAll(/:'([a-z]+)'/g)].map(m=>m[1])]);
+ const credits=read('language-os/pics/scene/CREDITS.md'),{pictures}=require('../language-os/wordnest-emoji.js');
+ const english=/const PHOTOS=new Set\('([^']+)'/.exec(read('language-os/index.html'))[1].split(' ');
+ const used=new Set([...lines.map(l=>l[3]).filter(Boolean),...Object.values(pictures).filter(e=>e.startsWith('p:')).map(e=>e.slice(2)),...english]);
  for(const name of used){
   assert.ok(fs.existsSync(path.join(root,'language-os/pics/scene',name+'.jpg')),name);
-  assert.match(credits,new RegExp('\\| '+name+'\\.jpg \\|[^\\n]*\\| (CC0|PDM) \\|'),name);
+  assert.match(credits,new RegExp('\\| '+name+'\\.jpg \\| [^|\\n]+ \\| [^|\\n]+ \\| (CC0|PDM|Public domain|CC BY(-SA)? \\d\\.\\d)[^|\\n]* \\| https://'),name);
  }
+ for(const file of fs.readdirSync(path.join(root,'language-os/pics/scene')).filter(x=>x.endsWith('.jpg')))assert.ok(used.has(file.slice(0,-4)),file+' is not used');
 });
 test('each of the first eight 5-word lessons has sentences made only of words met so far',()=>{
  const core=/const CORE='([^']+)'/.exec(pathJs)[1].split(' ');
