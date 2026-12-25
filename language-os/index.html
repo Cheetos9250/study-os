@@ -303,9 +303,10 @@ const panda=(state,cls)=>window.WordNestPanda?WordNestPanda.svg(state,cls):'';
 const mixUp=w=>window.WordNestConfuse?WordNestConfuse.enLine(w):'';
 /* a picture is a real photo of the thing (pics/scene/<word>.jpg) or the emoji the owner chose for an own word (owner, 25 Dec 2026). A word nobody can photograph, like "opportunity", shows the Thai instead, also when Thai is switched off */
 const PHOTOS=new Set('apple bicycle umbrella luggage headphones sunrise bakery passport groceries conversation lecture presentation library certificate airport hotel ticket map platform island souvenir bridge mountain beach camera taxi ferry museum tent traffic breakfast vegetable noodles rice seafood dessert spicy coffee cook knife spoon key bathroom furniture garbage clean candle plant soap interview signature printer office keyboard laptop elevator calculate folder repair'.split(' '));
-const photoOf=w=>PHOTOS.has(w.en.toLowerCase())?w.en.toLowerCase():'';
+/* only the words of the list above: an own "platform" may mean an app, not a railway */
+const photoOf=w=>w.id.startsWith('base-')&&PHOTOS.has(w.en)?w.en:'';
 const hasPicture=w=>!!photoOf(w)||w.category==='personal'&&!!w.emoji&&w.emoji!=='💡';
-const pictureHTML=w=>photoOf(w)?`<img class="zg-scene" src="./pics/scene/${photoOf(w)}.jpg" alt="" width="480" height="320">`:hasPicture(w)?`<div class="zg-emoji" aria-hidden="true">${h(w.emoji)}</div>`:'';
+const pictureHTML=w=>photoOf(w)?`<img class="zg-scene" src="./pics/scene/${photoOf(w)}.jpg" alt="${h(w.th)}" width="480" height="320">`:hasPicture(w)?`<div class="zg-emoji" aria-hidden="true">${h(w.emoji)}</div>`:'';
 /* words that could also name the photo of the first word of a line are never wrong choices next to it */
 const NEAR=`apple vegetable groceries ingredient breakfast
 luggage journey souvenir destination
