@@ -8,6 +8,8 @@
  /* warm = the light theme with warm paper colours (class .warm), so every light-mode rule still applies */
  function apply(m){root.classList.toggle('warm',m==='warm');if(m==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',m==='warm'?'light':m);}
  var mode=read();apply(mode);
+ /* the pages have their own dark colours: the Dark Reader extension must not paint over them, it hides thin lines (owner, 25 Dec 2026) */
+ if(!document.querySelector('meta[name="darkreader-lock"]')){var lock=document.createElement('meta');lock.name='darkreader-lock';document.head.appendChild(lock);}
  /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
  /* not on subject pages: WebKit crashes while the transition runs into the Accounting quiz on landscape tablets (23 Dec 2026) */
  try{if(!/\/subjects\//.test(location.pathname)){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}}catch(e){}
