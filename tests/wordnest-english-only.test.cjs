@@ -8,7 +8,7 @@ test('the Chinese side has no Thai: lesson cards, HSK cards, stories, practice t
  const deck=merge(zh(),JSON.parse(read('language-os/hsk-cards.json')));
  for(const c of deck.cards)assert.doesNotMatch(JSON.stringify(c),THAI,c[1]);
  assert.doesNotMatch(JSON.stringify(deck),THAI);
- for(const f of ['stories.json','hsk3-mock.json'])assert.doesNotMatch(read('language-os/'+f),THAI,f);
+ for(const f of ['stories.json','hsk3-mock.json','hsk3-mock-2.json'])assert.doesNotMatch(read('language-os/'+f),THAI,f);
 });
 
 test('lesson card ids did not change, so review progress is kept',()=>{
