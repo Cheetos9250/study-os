@@ -1,9 +1,9 @@
 "use strict";
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),E=require('../language-os/wordnest-emoji.js');
+const root=path.resolve(__dirname,'..'),{pictures:E}=require('../language-os/wordnest-emoji.js');
 const hex=e=>[...e].map(c=>c.codePointAt(0).toString(16)).filter(x=>x!=='fe0f').join('-');
-test('every picture word has its flat picture file',()=>{
- const missing=[...new Set(Object.values(E))].filter(e=>!fs.existsSync(path.join(root,'language-os/pics',hex(e)+'.svg')));
+test('every drawn word has its flat picture file',()=>{
+ const missing=[...new Set(Object.values(E))].filter(e=>!e.startsWith('p:')).filter(e=>!fs.existsSync(path.join(root,'language-os/pics',hex(e)+'.svg')));
  assert.deepEqual(missing,[]);
 });
 test('picture files are plain SVG with no scripts or outside links, and the license note is kept',()=>{

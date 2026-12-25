@@ -197,7 +197,7 @@
 ["她 很 好 。","She is very well.",[],"smile"],
 ["爸爸 喝 茶 。","Dad drinks tea.",[],"dadtea"],
 ["妈妈 喝 水 。","Mom drinks water.",[],"water"],
-["爸爸 不 喝 茶 。","Dad does not drink tea.",[],"dadtea"],
+["爸爸 不 喝 茶 。","Dad does not drink tea.",[]],
 ["我 喜欢 吃 米饭 。","I like eating rice.",[],"rice"],
 ["我们 是 朋友 。","We are friends.",[],"friends"],
 ["我们 喜欢 喝 茶 。","We like drinking tea.",[],"tea"],

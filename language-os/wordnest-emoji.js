@@ -1,27 +1,102 @@
-/* Language OS Chinese: a picture (emoji) for words that are things you can see, used by the "which one is …?" picture
-   questions on the learning path. Keyed by the Chinese word as it is written in the deck; words that are not here
-   simply get the normal text question. Plain data, nothing is stored. */
+/* Language OS Chinese: the picture of a word, used by the picture questions on the learning path. Keyed by the Chinese
+   word as it is written in the deck. Only things and actions a photo can show without doubt are here (owner, 25 Dec 2026);
+   words like 想要 or 名字 in the abstract, 我, 是 and 很 simply get the normal text question. Nothing is stored. */
 'use strict';
 (function(){
- /* \ue001 is our own table drawing (pics/e001.svg): there is no table emoji */
- const E={
-  茶:'🍵',咖啡:'☕',水:'💧',牛奶:'🥛',果汁:'🧃',啤酒:'🍺',酒:'🍷',饮料:'🥤',米饭:'🍚',饭:'🍚',面条:'🍜',面包:'🍞',鸡蛋:'🥚',蛋:'🥚',
-  苹果:'🍎',香蕉:'🍌',西瓜:'🍉',葡萄:'🍇',橙子:'🍊',梨:'🍐',桃:'🍑',草莓:'🍓',水果:'🍒',蔬菜:'🥦',菜:'🥬',肉:'🥩',鱼:'🐟',鸡肉:'🍗',牛肉:'🥩',
-  蛋糕:'🍰',糖:'🍬',饺子:'🥟',汤:'🍲',冰淇淋:'🍦',盐:'🧂',
-  狗:'🐶',猫:'🐱',鸟:'🐦',马:'🐴',牛:'🐮',羊:'🐑',猪:'🐷',鸡:'🐔',熊猫:'🐼',老虎:'🐯',兔子:'🐰',猴子:'🐵',龙:'🐉',蛇:'🐍',老鼠:'🐭',大象:'🐘',
-  苹:'🍎',花:'🌸',树:'🌳',草:'🌱',山:'⛰️',海:'🌊',河:'🏞️',太阳:'☀️',月亮:'🌙',星星:'⭐',云:'☁️',雨:'🌧️',雪:'❄️',风:'💨',火:'🔥',天:'🌤️',
-  手:'✋',脚:'🦶',眼睛:'👁️',耳朵:'👂',嘴:'👄',鼻子:'👃',头:'🗣️',心:'❤️',牙:'🦷',头发:'💇',
-  书:'📖',笔:'🖊️',本子:'📓',纸:'📄',桌子:'\ue001',椅子:'🪑',门:'🚪',窗户:'🪟',床:'🛏️',灯:'💡',钟:'🕐',表:'⌚',
-  手机:'📱',电话:'☎️',电脑:'💻',电视:'📺',电影:'🎬',照片:'🖼️',相机:'📷',钱:'💰',钥匙:'🔑',伞:'☂️',雨伞:'☂️',包:'👜',箱子:'🧳',行李:'🧳',
-  衣服:'👕',裤子:'👖',裙子:'👗',鞋:'👟',帽子:'🧢',眼镜:'👓',
-  车:'🚗',汽车:'🚗',出租车:'🚕',公共汽车:'🚌',火车:'🚆',飞机:'✈️',自行车:'🚲',船:'🚢',地铁:'🚇',机场:'🛫',火车站:'🚉',
-  学校:'🏫',医院:'🏥',商店:'🏪',饭店:'🍽️',银行:'🏦',家:'🏠',房子:'🏠',公园:'🏞️',教室:'🏫',
-  老师:'🧑‍🏫',学生:'🧑‍🎓',医生:'🧑‍⚕️',警察:'👮',孩子:'🧒',男孩:'👦',女孩:'👧',妈妈:'👩',爸爸:'👨',宝宝:'👶',婴儿:'👶',
-  足球:'⚽',篮球:'🏀',音乐:'🎵',歌:'🎵',游戏:'🎮',跑步:'🏃',游泳:'🏊',睡觉:'😴',笑:'😄',哭:'😢',
-  新年:'🧨',生日:'🎂',礼物:'🎁',信:'✉️',报纸:'📰',地图:'🗺️',刀:'🔪',筷子:'🥢',杯子:'🥛',碗:'🥣',盘子:'🍽️',
-  /* the first lessons' words and other HSK 1 words, so their meaning questions are picture cards too (owner, 13 Dec 2026) */
-  我:'🙋',你:'🫵',他:'🚹',她:'🚺',人:'🧍',是:'✅',很:'💯',好:'👍',不:'❌',吗:'❓',呢:'🤔',喝:'🧋',吃:'😋',喜欢:'🥰',我们:'👥',你们:'👭',这:'👇',那:'👉',的:'🔗',叫:'📣',什么:'⁉️',名字:'📛',想:'💭',要:'🫴',有:'🤲',没有:'🚫',谢谢:'🙏',学习:'📚',汉语:'🀄',哪:'📍',一:'1️⃣',二:'2️⃣',三:'3️⃣',四:'4️⃣',五:'5️⃣',六:'6️⃣',七:'7️⃣',八:'8️⃣',九:'9️⃣',十:'🔟',零:'0️⃣',上:'⬆️',下:'⬇️',左:'⬅️',右:'➡️',早:'🌅',晚上:'🌃',今天:'📅',现在:'⏰',看:'👀',听:'🎧',说:'💬',写:'✍️',去:'🚶',买:'🛒',打电话:'📲',工作:'💼',再见:'👋',对不起:'🙇',高兴:'😊',大:'🐳',小:'🐜',多:'🔢',谁:'🕵️',年:'🗓️',坐:'🧎',住:'🏡',开:'🔓',关:'🔒',爱:'💕',认识:'🤝',会:'🧠',能:'💪',请:'🤗',做:'🛠️',回:'↩️',
-  冷:'🥶',热:'🥵',红色:'🟥',绿色:'🟩',蓝色:'🟦',黄色:'🟨',白色:'⬜',黑色:'⬛'
+ /* real photos: pics/scene/<name>.jpg, credits in pics/scene/CREDITS.md */
+ const PHOTO={
+  茶:'tea',咖啡:'coffee',水:'water',牛奶:'milk',果汁:'juice',啤酒:'beer',酒:'wine',饮料:'drink',米饭:'rice',饭:'rice',面条:'noodles',面包:'bread',鸡蛋:'egg',蛋:'egg',
+  苹果:'apple',香蕉:'banana',西瓜:'watermelon',水果:'fruit',菜:'dish',肉:'meat',鱼:'fish',蛋糕:'cake',糖:'sugar',饺子:'dumpling',汤:'soup',
+  狗:'dog',猫:'cat',鸟:'bird',马:'horse',牛:'cow',羊:'sheep',猪:'pig',鸡:'hen',熊猫:'panda',龙:'dragon',
+  花:'flower',树:'tree',草:'grass',山:'mountain',海:'sea',河:'river',太阳:'sun',月亮:'moon',星星:'stars',云:'cloud',雨:'rain',雪:'snow',火:'fire',
+  手:'hand',脚:'foot',眼睛:'eye',耳朵:'ear',嘴:'mouth',牙:'tooth',
+  书:'book',笔:'pen',本子:'notebook',纸:'paper',桌子:'table',椅子:'chair',门:'door',床:'bed',灯:'lamp',钟:'clock',表:'watch',手机:'phone',电话:'telephone',电脑:'computer',
+  电视:'television',电影:'cinema',相机:'camera',钱:'money',伞:'umbrella',包:'bag',箱子:'suitcase',行李:'luggage',裤子:'trousers',裙子:'skirt',鞋:'shoe',
+  车:'car',汽车:'car',出租车:'taxi',公共汽车:'bus',火车:'train',飞机:'airplane',自行车:'bicycle',船:'boat',地铁:'subway',
+  机场:'airport',学校:'school',医院:'hospital',商店:'store',饭店:'restaurant',家:'house',房子:'house',公园:'park',教室:'classroom',中国:'china',
+  老师:'teacher',学生:'student',医生:'doctor',警察:'police',孩子:'child',朋友:'friends',妈妈:'mom',爸爸:'dad',
+  足球:'soccer',篮球:'basketball',音乐:'music',歌:'song',游戏:'game',新年:'newyear',生日:'birthday',礼物:'gift',信:'letter',报纸:'newspaper',地图:'map',
+  刀:'knife',筷子:'chopsticks',杯子:'cup',碗:'bowl',盘子:'plate',晚上:'night',名字:'nametag',
+  喝:'drinking',吃:'eating',听:'listen',说:'speak',写:'write',坐:'sit',学习:'study',工作:'work',买:'shopping',打电话:'phonecall',想:'thinking',睡觉:'sleep',跑步:'run',游泳:'swim',笑:'laugh',哭:'cry',高兴:'smile',你好:'hello',
  };
- if(typeof module==='object'&&module.exports)module.exports=E;else window.WordNestEmoji=E;
+ /* flat drawings where a drawing is the clearest picture: digits, arrows, colours (pics/<code points>.svg) */
+ const E={
+  零:'0️⃣',一:'1️⃣',二:'2️⃣',三:'3️⃣',四:'4️⃣',五:'5️⃣',六:'6️⃣',七:'7️⃣',八:'8️⃣',九:'9️⃣',十:'🔟',上:'⬆️',下:'⬇️',左:'⬅️',右:'➡️',
+  红色:'🟥',绿色:'🟩',蓝色:'🟦',黄色:'🟨',白色:'⬜',黑色:'⬛'
+ };
+ for(const [hz,name] of Object.entries(PHOTO))E[hz]='p:'+name;
+ /* a photo of the first word of a line also shows, or could be taken for, the other words of the line: never choices in the same question */
+ const NEAR=[
+  '饮料 水 茶 咖啡 牛奶 果汁 啤酒 酒 喝 杯子',
+  '杯子 水 茶 咖啡 牛奶 果汁 啤酒 酒 喝',
+  '喝 水 茶 咖啡 牛奶 果汁 啤酒 酒',
+  '酒 啤酒',
+  '水果 苹果 香蕉 西瓜 果汁',
+  '吃 米饭 饭 面条 面包 菜 肉 鱼 饺子 汤 蛋糕 水果 饭店 筷子 碗 嘴',
+  '菜 米饭 饭 面条 肉 鱼 饺子 汤 碗 盘子 筷子 饭店',
+  '碗 米饭 饭 面条 汤 饺子 筷子',
+  '筷子 米饭 饭 面条 饺子 手',
+  '盘子 蛋糕 饺子 面包 肉',
+  '生日 蛋糕 礼物',
+  '蛋糕 糖',
+  '鸡 鸡蛋 蛋 肉',
+  '牛 肉 草',
+  '羊 肉 草',
+  '猪 肉',
+  '草 树 花 公园 山 马',
+  '公园 树 花 山',
+  '山 雪 树 云 河',
+  '海 河 水 船 太阳 云',
+  '河 水 船 树',
+  '船 水',
+  '太阳 火 星星',
+  '晚上 月亮 星星 灯',
+  '月亮 星星',
+  '雨 伞 水 跑步 车 汽车',
+  '雪 树 公园',
+  '手 写 筷子 游戏 手机',
+  '嘴 牙 笑 吃 说',
+  '牙 笑',
+  '书 学习 本子 纸',
+  '学习 学生 本子 笔 写 教室',
+  '写 笔 本子 纸 学生 信',
+  '笔 本子 纸',
+  '纸 本子 信 报纸',
+  '桌子 椅子 教室 饭店 工作',
+  '椅子 教室 坐',
+  '床 睡觉 灯 医院',
+  '手机 电话 打电话 地图',
+  '电话 打电话',
+  '电脑 工作 游戏 电视',
+  '听 音乐 歌 学生 孩子',
+  '歌 音乐 说 听',
+  '说 老师 高兴',
+  '相机 电影',
+  '买 商店 钱 水果 菜 包',
+  '包 箱子 行李',
+  '箱子 行李',
+  '行李 机场',
+  '裤子 裙子 鞋',
+  '脚 鞋',
+  '车 汽车 出租车 公共汽车',
+  '汽车 出租车',
+  '地铁 火车',
+  '机场 飞机',
+  '学校 教室 学生 老师 房子 家 学习',
+  '教室 学生 老师',
+  '房子 门 公园',
+  '家 门 公园 妈妈 爸爸 孩子',
+  '医院 医生',
+  '孩子 学生 妈妈 爸爸 哭 笑 高兴 睡觉',
+  '朋友 高兴 笑 你好',
+  '爸爸 妈妈 朋友 高兴',
+  '妈妈 高兴 笑 朋友',
+  '高兴 笑 你好',
+  '新年 龙',
+  '想 工作 学习 听',
+  '名字 工作 纸',
+  '打电话 说 听',
+ ].map(l=>l.split(' '));
+ const near=(a,b)=>NEAR.some(l=>l[0]===a&&l.includes(b)||l[0]===b&&l.includes(a));
+ if(typeof module==='object'&&module.exports)module.exports={pictures:E,near};else{window.WordNestEmoji=E;window.WordNestNear=near;}
 })();

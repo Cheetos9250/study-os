@@ -161,16 +161,15 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   for(const [,x] of ranked){if(out.length>=4)break;const v=val(x);if(!v||seen.has(v)||!fresh(sense(x)))continue;seen.add(v);out.push(v);}
   return shuffle(out);
  }
- /* picture questions: the right word and two other words that have a picture (emoji from wordnest-emoji.js) */
- /* words with a lesson photo (language-os/pics/scene, credits there) show it instead of the flat picture */
- const PHOTO={'老师':'teacher','学生':'student','中国':'china','你好':'hello','朋友':'friends','妈妈':'mom','爸爸':'dadtea','茶':'tea','水':'water','米饭':'rice'};
- const pic=hz=>PHOTO[hz]?'p:'+PHOTO[hz]:(window.WordNestEmoji||{})[hz]||'';
+ /* picture questions: the right word and two other words that have a picture (wordnest-emoji.js) */
+ /* every pictured word has a real photo ('p:name', language-os/pics/scene); only digits, arrows and colours are drawings (owner, 25 Dec 2026) */
+ const pic=hz=>(window.WordNestEmoji||{})[hz]||'';
  const picSrc=e=>e.startsWith('p:')?'./pics/scene/'+e.slice(2)+'.jpg':'./pics/'+[...e].map(c=>c.codePointAt(0).toString(16)).filter(x=>x!=='fe0f').join('-')+'.svg';      // a photo, or the flat picture for an emoji
  function pictureOptions(w,list){
   if(!pic(w.hz))return null;
-  const seen=new Set([w.hz,pic(w.hz)]),pick=[],fresh=distinct(),isPhoto=x=>pic(x.hz).startsWith('p:'),alike=list.filter(x=>pic(x.hz)&&isPhoto(x)===isPhoto(w));          // a photo stands among photos, a drawing among drawings: the odd one would give itself away
+  const near=window.WordNestNear||(()=>false),seen=new Set([w.hz,pic(w.hz)]),pick=[],fresh=distinct(),isPhoto=x=>pic(x.hz).startsWith('p:'),alike=list.filter(x=>pic(x.hz)&&isPhoto(x)===isPhoto(w));          // a photo stands among photos, a drawing among drawings: the odd one would give itself away
   fresh(sensesOf(w));
-  for(const x of shuffle(alike.filter(x=>x.cat===w.cat)).concat(shuffle(alike),shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz))||!fresh(sensesOf(x)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
+  for(const x of shuffle(alike.filter(x=>x.cat===w.cat)).concat(shuffle(alike),shuffle(list))){if(pick.length>=2)break;if(x.hz===w.hz||!pic(x.hz)||seen.has(x.hz)||seen.has(pic(x.hz))||near(w.hz,x.hz)||pick.some(p=>near(p,x.hz))||!fresh(sensesOf(x)))continue;seen.add(x.hz);seen.add(pic(x.hz));pick.push(x.hz);}
   return pick.length===2?shuffle([w.hz].concat(pick)):null;
  }
  /* "Select the word that matches the picture" (owner, 13 Dec 2026): the picture is the question, the choices are words with their pinyin */
@@ -221,7 +220,7 @@ function revHTML(it,w,found,head){
   return out;
  }
  function fetchSentences(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
-  return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=4').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
+  return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=5').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
  /* Tatoeba sentences (24 Dec 2026; tatoeba.json, built by scripts/build-tatoeba.cjs): a big file, so it comes after the hand-written lines and nothing waits for it.
     w.src = [Chinese id, its author, English id, its author] marks them: written by many people, so they are never the wrong choices next to a right one
     (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too).
@@ -648,7 +647,7 @@ function revHTML(it,w,found,head){
    if(G.mix&&G.i>=G.items.length&&window.WordNestFx)WordNestFx.done();G.answer=null;G.sel=null;G.typed='';G.heard='';G.picked=[];syncMode();paint();const it=G.items[G.i];if(speaksOnShow(it))setTimeout(()=>say(it.w.hz),200);return true;}
   if(a==='zg-left'){const b=G.board;b.sel=b.sel===el.dataset.id?null:el.dataset.id;b.flash=null;const w=b.left.find(x=>x.mid===b.sel);if(w)say(w.hz);paint();return true;}
   if(a==='zg-right'){
-   const b=G.board;if(!b.sel){toast('Tap a word on the left first');return true;}
+   const b=G.board;if(!b.sel){toast('Tap a word first');return true;}
    const w=b.left.find(x=>x.mid===b.sel);
    if(el.dataset.id===b.sel){b.done[b.sel]=1;if(!b.wrong[b.sel]&&!G.mix)G.score++;record(w,!b.wrong[b.sel]);chime(350);fxp('match');b.sel=null;b.flash=null;
     if(G.mix&&Object.keys(b.done).length===b.left.length&&!Object.keys(b.wrong).length)G.score++;}          // in a lesson the whole round is one question
