@@ -1,6 +1,11 @@
 /* Language OS in the Study OS Bento look (owner, 1 Dec 2026; matched to Study OS Today on 10 Dec 2026).
    Loaded after ../assets/study-bento.css. Colours come from its tokens, so light and dark follow Study OS. */
-/* The same look as Study OS (owner, 24 Dec 2026: one app, one style): its tokens as they are, coral main action. Only right / wrong colours are added, the ones Practice uses. */
+/* The same look as Study OS, but its own colour: the sky blue of the app icon (#38bdf8) instead of coral (owner, 25 Dec 2026).
+   Light mode needs a deeper shade of it: white text on #38bdf8 cannot be read. The selectors are as strong as those in study-bento.css. */
+html:root:root:root{--a10:#0278b5;--a10-ink:#ffffff;--a10-soft:#e0f2fe;--acc:#0278b5;--acc-ink:#ffffff;--acc-t:#036799;--acc-soft:#e0f2fe;--blue:#0278b5;--link:#036799;--focus:#0278b5;--hi:#d3edfd;--hi-t:#075078;--splash:var(--a10)}
+@media(prefers-color-scheme:dark){html:root:root:root:not([data-theme="light"]){--a10:#38bdf8;--a10-ink:#06202e;--a10-soft:#12303f;--acc:#38bdf8;--acc-ink:#06202e;--acc-t:#5cc9fa;--acc-soft:#12303f;--blue:#5cc9fa;--link:#5cc9fa;--focus:#5cc9fa;--hi:#12303f;--hi-t:#a5e0fc}}
+html:root:root:root[data-theme="dark"]{--a10:#38bdf8;--a10-ink:#06202e;--a10-soft:#12303f;--acc:#38bdf8;--acc-ink:#06202e;--acc-t:#5cc9fa;--acc-soft:#12303f;--blue:#5cc9fa;--link:#5cc9fa;--focus:#5cc9fa;--hi:#12303f;--hi-t:#a5e0fc}
+/* right / wrong colours, the ones Practice uses */
 :root{--ok:#10a56f;--ok-t:#067a50;--no:#dc3c3c;--no-t:#b42323;--lo-blue:var(--blue)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#34d399;--ok-t:#34d399;--no:#f87171;--no-t:#f87171}}
 :root[data-theme="dark"]{--ok:#34d399;--ok-t:#34d399;--no:#f87171;--no-t:#f87171}

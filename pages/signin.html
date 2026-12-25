@@ -17,7 +17,7 @@
 (function(){
  var from=new URLSearchParams(location.search).get('next')||new URLSearchParams(location.hash.slice(1)).get('state')||'',l=/^(?:language-os|vocabloom)\//.test(from),m=document.createElement('link');
  function set(q,k,v){document.querySelector(q)[k]=v;}
- if(l){set('link[rel="apple-touch-icon"]','href','language-os/icon-180.png');set('link[rel="icon"][type="image/svg+xml"]','href','language-os/favicon.svg');set('link[rel="icon"][type="image/x-icon"]','href','language-os/favicon.svg');set('meta[name="apple-mobile-web-app-title"]','content','Language OS');}
+ if(l){set('link[rel="apple-touch-icon"]','href','language-os/icon-180.png');set('link[rel="icon"][type="image/svg+xml"]','href','language-os/favicon.svg');set('link[rel="icon"][type="image/x-icon"]','href','language-os/favicon.svg');set('meta[name="apple-mobile-web-app-title"]','content','Language OS');set('html','style','--splash:#0278b5');}
  m.rel='manifest';m.href=l?'language-os/manifest.webmanifest':'manifest.webmanifest';document.head.appendChild(m);
 })();
 </script>
@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--ui)}
 #studyThemeBtn{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=12">
-<script src="scripts/study-theme.js?v=14"></script>
+<script src="scripts/study-theme.js?v=15"></script>
 <link rel="stylesheet" href="assets/study-bento.css?v=49">
 </head>
 <body>

@@ -16,10 +16,11 @@
  try{if(window.top===window.self){
   var dk=mode==='dark'||(mode==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
   var st=document.createElement('style');
-  st.textContent='#studySplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--bg,'+(dk?'#0f1117':'#f6f6f6')+');pointer-events:none;opacity:0;animation:ssIn .2s .15s forwards;transition:opacity .25s}#studySplash.off{opacity:0!important;animation:none}#studySplash img{width:64px;height:64px;border-radius:14px}#studySplash i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(128,128,128,.3);border-top-color:#f46e58;animation:ssSpin .8s linear infinite}@keyframes ssIn{to{opacity:1}}@keyframes ssSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#studySplash i{animation:none;border-color:#f46e58}}@media print{#studySplash{display:none}}';
+  st.textContent='#studySplash{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:22px;background:var(--bg,'+(dk?'#0f1117':'#f6f6f6')+');pointer-events:none;opacity:0;animation:ssIn .2s .15s forwards;transition:opacity .25s}#studySplash.off{opacity:0!important;animation:none}#studySplash img{width:64px;height:64px;border-radius:14px}#studySplash i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(128,128,128,.3);border-top-color:var(--splash,#f46e58);animation:ssSpin .8s linear infinite}@keyframes ssIn{to{opacity:1}}@keyframes ssSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#studySplash i{animation:none;border-color:var(--splash,#f46e58)}}@media print{#studySplash{display:none}}';
   document.head.appendChild(st);
   var sp=document.createElement('div');sp.id='studySplash';sp.setAttribute('role','status');sp.setAttribute('aria-label','Loading');
-  var me=document.currentScript,ic=me&&me.src?new URL('../assets/apple-touch-icon.png',me.src).href:'assets/apple-touch-icon.png';
+  /* the page's own app icon: Language OS shows its own */
+  var own=document.querySelector('link[rel="apple-touch-icon"]'),me=document.currentScript,ic=own?own.href:me&&me.src?new URL('../assets/apple-touch-icon.png',me.src).href:'assets/apple-touch-icon.png';
   sp.innerHTML='<img src="'+ic+'" alt=""><i></i>';
   root.appendChild(sp);
   var gone=false,hide=function(){if(gone)return;gone=true;sp.classList.add('off');setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},300);};
@@ -47,7 +48,7 @@
   if(/\/language-os\//.test(path)||/^(desk|signin)\.html$/.test(file)||/[?&]sheet=1\b/.test(q))return c;
   c.push('sn-on');
   var cram=/[?&]cram=1\b/.test(q),prac=/[?&]tab=prac\b/.test(q),sum=/[?&]tab=sum\b/.test(q),panel=PANEL.test(file);
-  if(/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/.test(file)){
+  if(/^(acc|eco|math|iacc|bmath|eng|zh|textbook)\.html$/.test(file)){
    if(sum||(!prac&&!cram)){c.push('cardpage');panel=true;}
    else if(prac&&!cram&&!/^(eng|zh)/.test(file)){c.push('runner');panel=true;}
   }
