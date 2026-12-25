@@ -37,7 +37,7 @@
   const fb=document.querySelector('.zg-fb'),lesson=document.querySelector('.zg-lesson');
   if(fb&&lesson){
    if(fb.offsetHeight>276)lesson.style.paddingBottom=fb.offsetHeight+24+'px';          // the stylesheet leaves 300px
-   if(!sheet)for(const el of [...lesson.querySelectorAll('.wrong,.zg-line,.zg-fill,.zg-answer'),...lesson.querySelectorAll('.right')]){el.style.scrollMarginBottom=fb.offsetHeight+12+'px';el.scrollIntoView({block:'nearest',behavior:'instant'});}
+   if(!sheet)for(const el of [...lesson.querySelectorAll('.wrong,.zg-line,.zg-fill,.zg-answer,.zg-type'),...lesson.querySelectorAll('.right')]){el.style.scrollMarginBottom=fb.offsetHeight+12+'px';el.scrollIntoView({block:'nearest',behavior:'instant'});}
   }else if(sheet&&lesson)window.scrollTo({top:0,behavior:'instant'});
   sheet=!!fb;
  }).observe(document.getElementById('mainContent'),{childList:true});
