@@ -146,6 +146,7 @@ function autogenNow() {
     catch (e) { log.push(entry + ': ' + String(e && e.message || e)); }
   }
   if (saved) rebuild_();
+  else if (log.every(function (l) { return /Gemini HTTP 4\d\d/.test(l); })) props.setProperty('AUTOGEN_NEXT', String(next));   // key or limit refused: these chapters are still to do (a new key can take a minute)
   log.forEach(function (l) { Logger.log(l); });
   return log;
 }
