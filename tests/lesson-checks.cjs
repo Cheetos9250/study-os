@@ -12,8 +12,9 @@ function entries(L){let n=0;
 /* "a × b ÷ c = d" written in a line is right (to the rounding shown); returns how many were checked */
 function sums(L){let n=0;
  for(const s of L)for(const t of text(s))for(const line of t.split('\n'))
-  for(const m of line.matchAll(/([(\d−][\d,.%()+−×÷ ]*) (?=(?:=|→) (?:[ก-๙ ]*)(?:==)?(−?[\d,]+(?:\.\d+)?)(%?))/g)){
+  for(const m of line.matchAll(/([(\d−][\d,.%()+−×÷ ]*) (?=(?:=|→) (?:[ก-๙ ]*)(?:==)?(−?[\d,]+(?:\.\d+)?)(%?)(?![\d/a-zA-Zπ√(]| [+−×÷]))/g)){
    if(!/[+−×÷]/.test(m[1].slice(1)))continue;
+   if((m[1][0]==='−'?/[A-Za-z²³⁴-⁹ⁿ)] ?$/:/[A-Za-z²³⁴-⁹ⁿ] ?[+−×÷] ?$|[A-Za-z′⁻¹]$/).test(line.slice(0,m.index)))continue; /* the tail of an algebra line such as "9k − 15 + 6 = 0" or "f(−1) = 18" */
    const e=m[1].replace(/,/g,'').replace(/([\d.]+)%/g,'($1/100)').replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/');let v;try{v=Function('return '+e)();}catch(_){continue;}
    const want=num(m[2].replace('−','-'))/(m[3]?100:1),dec=(m[2].split('.')[1]||'').length,unit=Math.pow(10,-dec)*(m[3]?.01:1);
    assert.ok(Math.abs(v-want)<=Math.max(unit*.51,Math.abs(want)*1e-4),s.cat+' '+line+' → '+v);n++;}
