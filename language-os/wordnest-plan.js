@@ -10,6 +10,8 @@
  const between=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000);
  /* the first test day that still leaves about two months */
  const defaultExam=today=>DATES.find(d=>between(today,d)>=60)||DATES[DATES.length-1];
+/* registration ends 27 days (paper) and 10 days (computer) before a test day, on every date of the 2026 calendar of chinesetest.cn */
+ const signUp=exam=>({paper:add(exam,-27),computer:add(exam,-10)});
  function stages(exam){
   return [
    {id:'review',title:'Review HSK 1–2',from:add(exam,-90),to:add(exam,-70),levels:[1,2]},
@@ -34,7 +36,7 @@
   const open=all.filter(r=>!(cards.get(r[1])||[]).some(w=>seen[w.mid]));
   return {done:all.length-open.length,of:all.length,todo:open.map(r=>(cards.get(r[1])||[])[0]).filter(Boolean)};
  }
- if(typeof module==='object'&&module.exports){module.exports={DATES,defaultExam,stages,weeks,current,count};return;}
+ if(typeof module==='object'&&module.exports){module.exports={signUp,DATES,defaultExam,stages,weeks,current,count};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh'||!window.WordNestZhGames)return;
  const ZG=window.WordNestZhGames;
  let rows=null,error=false;
@@ -83,6 +85,7 @@
   const options=DATES.filter(d=>d>=today||d===exam).map(d=>'<option value="'+d+'"'+(d===exam?' selected':'')+'>'+nice(d)+' '+d.slice(0,4)+'</option>').join('');
   return heading('HSK 3 plan',sub,back)
    +'<div class="zp"><label class="zp-date">Test date <select id="zpDate">'+options+'</select></label>'
+   +(today<=signUp(exam).computer?'<p class="zp-sign">Sign-up closes about '+nice(signUp(exam).paper)+' (paper) or '+nice(signUp(exam).computer)+' (computer). Your test center may close earlier, and may ask for the HSK 3 speaking test too: check with them.</p>':'')
    +list.map((s,i)=>unit(s,i,today,words,seen,n)).join('')+'</div>';
  }
  function paint(){
@@ -93,7 +96,7 @@
  }
  document.addEventListener('change',e=>{if(e.target.id==='zpDate'&&DATES.includes(e.target.value)){save(e.target.value);paint();}});
  const css=document.createElement('style');
- css.textContent='.zp{max-width:620px;margin:0 auto}.zp-date{display:flex;align-items:center;gap:10px;font-weight:700}.zp-date select{min-height:44px;font:inherit;padding:0 10px;border-radius:var(--r-s);background:var(--panel);color:var(--text);border:1px solid var(--line)}'
+ css.textContent='.zp{max-width:620px;margin:0 auto}.zp-sign{margin:10px 0 0;color:var(--muted)}.zp-date{display:flex;align-items:center;gap:10px;font-weight:700}.zp-date select{min-height:44px;font:inherit;padding:0 10px;border-radius:var(--r-s);background:var(--panel);color:var(--text);border:1px solid var(--line)}'
   +'.zp .zp-banner{margin:22px 0 6px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}'
   +'.zp .zp-banner h3{margin:2px 0;font-size:18px;font-weight:600}.zp .zp-banner small,.zp .zp-banner span{color:var(--muted)}'
   +'.zp-trail{position:relative}.zp-trail ol{list-style:none;margin:0;padding:12px 0 4px}'
