@@ -9,7 +9,10 @@ test('each chapter has lessons and a short recap, or links to the course that te
   else{assert.ok(all.filter(s=>s.cards).length>=2,label);assert.equal(all.at(-1).h,'สรุปสั้น',label);assert.ok(all.at(-1).rows.length>=4,label);}}
  assert.equal(new Set(D.cats.map(c=>c[0])).size,D.cats.length);assert.ok(D.sum.every(s=>D.cats.some(c=>c[0]===s.cat)));
 });
-test('journal entries balance, written sums are right, marks are paired',()=>{assert.ok(K.entries(L)>=60);assert.ok(K.sums(L)>=58);K.marks(D.sum);});
+test('every chapter of the book is there, in book order',()=>{
+ assert.deepEqual(D.cats.map(c=>c[0]),[...Array(26)].map((_,i)=>'ch'+String(i+1).padStart(2,'0')).concat('appB','appC','appD','appE','appF'));
+});
+test('journal entries balance, written sums are right, marks are paired',()=>{assert.ok(K.entries(L)>=148);assert.ok(K.sums(L)>=330);K.marks(D.sum);});
 test('tables have one cell per column and draw with numbers on the right',()=>{
  for(const s of L)for(const t of s.tables||[])for(const r of t.rows)assert.equal(r.length,t.head.length,s.h+' '+r[0]);
  const h=section({h:'x',tables:[{t:'t',head:['a','b','c'],rows:[['x','1,200','(300)'],['**sum**','–','5%']]}]},'ch');

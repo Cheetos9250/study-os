@@ -67,7 +67,7 @@ td:first-child{font-weight:500;min-width:7.5em}
   </section>
 </main>
 <script src="scripts/study-lesson.js?v=1"></script>
-<script src="data/courses/textbook.js?v=1"></script>
+<script src="data/courses/textbook.js?v=2"></script>
 <script>
 /* Read-only lessons for the whole accounting textbook, one chapter at a time (?tab=sum&cat=ch11). Not a course: it
    stores nothing and is not in StudyToday.COURSES, so it stays out of the plan, grades, practice and sync. */
@@ -82,9 +82,11 @@ td:first-child{font-weight:500;min-width:7.5em}
   $('sumBody').innerHTML=D.sum.filter(function(s){return s.cat===cur;}).map(function(s){return StudyLesson.section(s,D.cats[i][1]);}).join('');
   nav.innerHTML='';[[i-1,'‹ '],[i+1,'']].forEach(function(x){var c=D.cats[x[0]],a=document.createElement(c?'a':'span');if(c){a.href=href(c[0]);a.textContent=x[1]+c[1]+(x[1]?'':' ›');}nav.appendChild(a);});
  }
+ /* wide screens: the list sits in the side panel; bring the open chapter into view there */
+ function show(){var on=$('sumCats').querySelector('[aria-pressed="true"]'),box=on&&on.closest('.pro-side');if(!box)return;var a=on.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top-b.top-b.height/2;}
  D.cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.dataset.cat=c[0];b.textContent=c[1];
-  b.onclick=function(){if(c[0]===cur)return;history.pushState(null,'',location.pathname+'?tab=sum&cat='+c[0]);draw();scrollTo(0,0);};$('sumCats').appendChild(b);});
- addEventListener('popstate',draw);draw();
+  b.onclick=function(){if(c[0]===cur)return;history.pushState(null,'',location.pathname+'?tab=sum&cat='+c[0]);draw();show();scrollTo(0,0);};$('sumCats').appendChild(b);});
+ addEventListener('popstate',function(){draw();show();});addEventListener('load',show);draw();
 })();
 </script>
 <script src="scripts/study-speak.js?v=3"></script>
