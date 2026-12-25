@@ -94,7 +94,7 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 ## Overview
 
 - White ground, soft blue-grey tiles, 22px corners, 1px hairlines (`--line`). No shadows (the clean pass removes them everywhere).
-- **One app, one style** (owner, 24 Dec 2026): Language OS uses the same tokens, coral main action, line icons, white side menu, 6-8px corners and hairlines as every other page; only its layouts are its own. The blue accent, the coloured menu icons and the chunky green buttons it had before are gone.
+- **One app, one style** (owner, 24 Dec 2026): Language OS uses the same tokens, line icons, white side menu, 6-8px corners and hairlines as every other page; its layouts are its own, and since 25 Dec 2026 its accent colour too (see Language OS below). The coloured menu icons and the chunky green buttons it had before are gone.
 - **One coral accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use neutral grey (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
 - **Page title:** direct child of `.page` / `.container > main`, 30px from 1100px wide, first line at the same height (pages with a back link: one row lower; JE Drill, Cycle and Excel are centred without a side panel; Home sits 6px lower) (rules at the end of `assets/study-bento.css`). With the menu collapsed, keep the top 72px free: the account button, the menu pill and the "…" button float there.
@@ -179,10 +179,12 @@ Don't:
 - `study-bento.css` still carries `.warm` tokens that nothing turns on; safe to remove in a cleanup.
 - Older stylesheets (`study-world.css`, `study-eink*.css`) are still loaded under Bento; folding them in would make pages lighter but needs careful screenshot checks.
 
-## Language OS (owner, 24 Dec 2026: one app, one style)
+## Language OS (owner, 24 Dec 2026: one style; 25 Dec 2026: its own colour)
 
-Replaces the 11 Dec 2026 exception (game-style look). Language OS looks like the rest of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons, decorative emoji or text heavier than 600.
+Replaces the 11 Dec 2026 exception (game-style look). Language OS has the shapes, lines and font of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons, decorative emoji or text heavier than 600.
 
+- **Its one accent is the sky blue of its icon, not coral** (owner, 25 Dec 2026): `#38bdf8` with dark text in dark mode; `#0278b5` with white text in light mode, because white on `#38bdf8` is only 2.1:1. The tokens (`--a10`, `--acc`, `--blue`, `--link`, `--focus`, `--hi`) are set again at the top of `language-os/wordnest-bento.css`; write `var(--a10)` as everywhere else. Red is only for wrong answers and deleting.
+- **Loading screen**: `scripts/study-theme.js` shows the `apple-touch-icon` of the page and a ring in `--splash`, so Language OS (and the sign-in page opened from it) shows its own icon and blue.
 - What stays its own is **layout and content**: Home as a one-chapter vertical timeline with round step icons, Read with a player fixed at the bottom, one question per screen with a progress bar, pick then Check, and an answer sheet at the bottom. Picture choices are three cards side by side at every width, matching is a row of cards on top and a row below (English: six pairs, three cards in a row), and word tiles show their number key when there is a mouse (owner, 13 Dec 2026). Word pictures and the panda in lessons and the HSK 3 plan are content and stay.
 - Green and red (`--ok`, `--no`, text `--ok-t`, `--no-t` in `language-os/wordnest-bento.css`, the values Practice uses) mean right / done and wrong only.
 - On wide screens the pinyin switch and the theme button sit at the bottom of the side menu; on phones they are in the top bar.
