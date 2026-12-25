@@ -118,6 +118,8 @@ body.slides .sl-nav{display:flex;align-items:center;justify-content:space-betwee
  .sl-op.gap{display:none}
  .sl-nav button{min-width:96px}
 }
+/* phone on its side: the slide comes first */
+@media(max-height:500px){body.slides :is(#readAloud,#slView,#sumCats,header h1){display:none!important}body.slides #sumBody{min-height:0}body.slides .sl-nav{position:static}}
 .bk-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
 .bk-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 </style>
@@ -129,7 +131,7 @@ body.slides .sl-nav{display:flex;align-items:center;justify-content:space-betwee
     <div class="row" id="sumCats" style="margin-bottom:18px"></div>
     <div class="sl-secs" id="slSecs" role="group" aria-label="Sections"></div>
     <div id="sumBody"></div>
-    <div class="sl-nav"><button type="button" id="slPrev">Back</button><span id="slN" role="status"></span><button type="button" id="slNext">Next</button></div>
+    <div class="sl-nav"><button type="button" id="slPrev">Previous</button><span id="slN" role="status"></span><button type="button" id="slNext">Next</button></div>
     <nav class="bk-nav" id="bkNav" aria-label="Chapters"></nav>
   </section>
 </main>
@@ -187,7 +189,7 @@ body.slides .sl-nav{display:flex;align-items:center;justify-content:space-betwee
  var x0=null,y0=0,body=$('sumBody');
  body.addEventListener('touchstart',function(e){var w=e.target.closest('.tbl-wrap');x0=page||e.touches.length!==1||(w&&w.scrollWidth>w.clientWidth)?null:e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
  body.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)&&!String(getSelection()))go(dx<0?1:-1);},{passive:true});
- /* keep Back and Next above the bar at the bottom of phones */
+ /* keep Previous and Next above the bar at the bottom of phones */
  function lift(){var n=document.getElementById('studyNav'),r=n&&getComputedStyle(n).position==='fixed'&&n.getBoundingClientRect();document.body.style.setProperty('--sl-b',r&&r.top>innerHeight/2&&r.height?Math.round(innerHeight-r.top)+'px':'0px');}
  addEventListener('load',lift);addEventListener('resize',lift);
  addEventListener('popstate',function(){quiet();draw();show();});addEventListener('load',show);draw();
