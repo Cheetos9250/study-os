@@ -17,7 +17,7 @@ test('every topic of the slides is taught in its chapter',()=>{
   c4:['Work sheet','Income Summary','Post-closing','Intangible assets','Current ratio','Reversing entries'],
   c5:['Operating cycle','Trade discount','Debit memorandum','FOB destination','Sales Returns and Allowances','Shrinkage','Acid-test','Gross margin ratio','Transportation-In','Appendix 5B'],
   c6:['Consignment','Physical count','Specific identification','FIFO','Weighted average','Consistency','Lower of cost and NRV','Inventory turnover','Retail inventory method','Gross profit method','LIFO'],
-  c7:['Compatibility','ERP','Batch','Controlling account','Schedule of accounts receivable','Sales tax','Crossfoot','Cash payments journal','Segment return on assets','Appendix 7A'],
+  c7:['Compatibility','ERP','Batch','Controlling account','Schedule of accounts receivable','Sales tax','Crossfoot','Cash payments journal','Segment return on assets','Days’ payable outstanding','Appendix 7A'],
   c8:['bond key employees','Human error','Cash equivalents','Cash Over and Short','Voucher system','Petty Cash','Outstanding check','NSF','Days’ sales uncollected','Discounts Lost'],
   c9:['Credit Card Expense','Installment','Direct write-off','Realizable value','Aging','Individual','Maturity value','Dishonored','Interest Receivable','Factor','Pledging','Accounts receivable turnover']};
  for(const c in topics)for(const t of topics[c])assert.ok(of(c).includes(t),c+' '+t);
