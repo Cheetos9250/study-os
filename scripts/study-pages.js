@@ -6,7 +6,7 @@
  var FOLDERS={
   pages:['archive','calendar','classroom','desk','feedback','gemini','grades','hub','progress-backup','progress-restore','signin','stats'],
   study:['flashcards','formulas','mistakes','mock','pdf-sets','practice'],
-  subjects:['acc','accounting-textbook','bmath','cycle','eco','eng','excel','iacc','je-drill','math','zh']
+  subjects:['acc','accounting-textbook','bmath','cycle','eco','eng','excel','iacc','je-drill','math','textbook','zh']
  };
  var MAP={};
  Object.keys(FOLDERS).forEach(function(d){FOLDERS[d].forEach(function(n){MAP[n+'.html']=d+'/'+n+'.html';});});

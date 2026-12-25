@@ -1,5 +1,6 @@
 /* Study OS course engine, shared by subjects/acc.html, subjects/eco.html, subjects/math.html, subjects/eng.html and subjects/zh.html (18 Nov 2026).
    Before this file a course page loads:
+     scripts/study-lesson.js            draws the lesson sections
      data/courses/<course>.js           const D = {...};  cards, summaries, quiz, chapters (one line, parsed as JSON elsewhere)
      data/courses/<course>-snapshot.js  const EMBQ=[...]; saved Notion "Quiz" rows (acc, eco only)
      data/courses/<course>-extra.js     window.StudyCourseExtra = {hide, sets}  (acc only)
@@ -145,31 +146,7 @@ document.addEventListener('keydown',e=>{
 let scat=URL_CATS.length===1?URL_CATS[0]:'all';
 function renderSum(){
   chipRow($('#sumCats'), scat, id=>{scat=id;renderSum()}, id=>id==='all'?D.sum.length:D.sum.filter(s=>s.cat===id).length);
-  $('#sumBody').innerHTML = D.sum.filter(s=>scat==='all'||s.cat===scat).map(s=>{
-    let h='<div class="sec"><h2><span class="chtag">'+esc(catLabel(s.cat))+'</span>'+esc(s.h)+'</h2>';
-    /* note-style summary (owner, 30 Nov 2026): p = lines of text, f = formula box, ex = worked examples [question, answer] */
-    /* note-style summary in cards (owner, 30 Nov 2026), same content as the study sheet Claude made:
-       s.cards = [{t:title, items:[[kind,text]]}] with kind p (text), li (bullet), f (formula, monospace), note (small);
-       s.ex = worked examples, a string (==answer== shows red) or [question, answer]. Older s.p / s.f still work. */
-    /* a line "Dr Cash 500" or "   Cr Sales 500" (3 no-break spaces) = journal entry: the amount gets its own column */
-    const ans=x=>rich(x).replace(/==(.+?)==/g,'<span class="ans">$1</span>')
-      .replace(/(?:^|<br>)(\u00a0{3})?((?:Dr|Cr) [^<]+) ([\d,.]+)(?=<br>|$)/g,(m,cr,acct,amt)=>'<span class="jl'+(cr?' cr':'')+'"><span>'+acct+'</span> <span>'+amt+'</span></span>').replace(/(class="jl.*?<\/span><\/span>)<br>/g,'$1');
-    let cards=s.cards||[];
-    if(!s.cards&&(s.p||s.f)) cards=(s.p?[{t:'Key idea',items:s.p.map(x=>['p',x])}]:[]).concat(s.f?[{t:'Formula',items:s.f.map(x=>['f',x])}]:[]);
-    if(s.intro) h+='<div class="sum-intro">'+s.intro.map(x=>'<p>'+ans(x)+'</p>').join('')+'</div>';
-    if(cards.length||s.ex){
-      const card=c=>{let h='<div class="sum-card">'+(c.t?'<div class="sum-k">'+ans(c.t)+'</div>':''),ul='';
-        (c.items||[]).forEach(([k,v])=>{ if(k==='li'){ul+='<li>'+ans(v)+'</li>';return;} if(ul){h+='<ul>'+ul+'</ul>';ul='';}
-          h+=k==='f'?'<div class="sum-f">'+ans(v)+'</div>':k==='note'?'<p class="sum-note">'+ans(v)+'</p>':'<p>'+ans(v)+'</p>'; });
-        return h+(ul?'<ul>'+ul+'</ul>':'')+'</div>';};
-      const left=cards.map(card).join('');
-      const right=(s.ex||[]).map(e=>Array.isArray(e)?'<div class="ex"><div>'+ans(e[0])+'</div>'+(e[1]?'<div class="ans">= '+ans(e[1])+'</div>':'')+'</div>':'<div class="ex">'+ans(e)+'</div>').join('');
-      h+='<div class="sum-grid'+(left&&right?'':' one')+'">'+(left?'<div class="sum-l">'+left+'</div>':'')+(right?'<div class="sum-ex">'+right+'</div>':'')+'</div>';
-    }
-    if(s.rows){ h+='<div class="tbl-wrap"><table>'+(s.head?'<tr><th>'+esc(s.head[0])+'</th><th>'+esc(s.head[1])+'</th></tr>':'')+s.rows.map(r=>'<tr><td>'+rich(r[0])+'</td><td>'+rich(r[1])+'</td></tr>').join('')+'</table></div>'; }
-    if(s.tip) h+='<div class="tip">'+rich(s.tip)+'</div>';
-    return h+'</div>';
-  }).join('');
+  $('#sumBody').innerHTML = D.sum.filter(s=>scat==='all'||s.cat===scat).map(s=>StudyLesson.section(s,catLabel(s.cat))).join(''); /* scripts/study-lesson.js */
 }
 
 /* ---------- practice ---------- */

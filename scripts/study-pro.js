@@ -24,7 +24,7 @@ var PAGES={
 var CRUMB={'je-drill.html':'ACC','cycle.html':'ACC','mock.html':'','mistakes.html':'','pdf-sets.html':''};
 var pick=PAGES[file];
 /* Lessons (summary) mode of a course page: the chapter filter goes in the side panel. */
-var sum=/^(acc|eco|math|iacc|bmath|eng|zh)\.html$/.test(file)&&/[?&]tab=sum\b/.test(location.search);
+var sum=/^(acc|eco|math|iacc|bmath|eng|zh|textbook)\.html$/.test(file)&&/[?&]tab=sum\b/.test(location.search);
 if(sum)pick=function(){return [$('#sumCats')];};
 var mq=matchMedia('(min-width:1100px)'),side=null,moved=[],detail=null;
 /* Flashcards mode of a course page: today's counts, chapters and the card settings go in the side panel. */

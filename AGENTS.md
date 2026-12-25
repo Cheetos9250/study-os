@@ -43,7 +43,7 @@ index.html            Today (must stay at the root: GitHub Pages start page, Hom
 pages/                app pages: hub (Lessons), calendar, grades, stats, archive, gemini, classroom,
                       feedback, desk, progress-backup, progress-restore
 study/                study modes: flashcards, practice, mock, mistakes, formulas, pdf-sets
-subjects/             subject pages: acc, eco, math, iacc, bmath, eng, zh (course engine), excel, je-drill, cycle,
+subjects/             subject pages: acc, eco, math, iacc, bmath, eng, zh (course engine), textbook (read-only lessons), excel, je-drill, cycle,
                       accounting-textbook (old redirect to study/pdf-sets.html, moved here 5 Dec 2026)
 today.html            old redirect, stays at the root
 404.html              sends old root addresses (e.g. flashcards.html?x#y) to the new folder
@@ -60,9 +60,10 @@ assets/ scripts/ data/ language-os/ tests/ workers/ experiments/ docs/ changelog
 
 Read the matching section of **`docs/agents-reference.md`** before you change a page, a storage key or sync. It has the full page table, every localStorage key, the sync/Worker status and the open items.
 
-- Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `iacc` `bmath` `eng` `zh` `excel` `je-drill` `cycle` `accounting-textbook` (redirect) (.html) · `language-os/` Language OS (was WordNest; the folder moved from `vocabloom/` on 10 Dec 2026, `vocabloom/index.html` only redirects; storage keys keep the `vocabloom` name on purpose, never rename them).
+- Pages: `index.html` Today (root) · `study/`: `flashcards.html` · `practice.html` · `mock.html` · `mistakes.html` · `formulas.html` · `pdf-sets.html` · `pages/`: `hub.html` Lessons · `calendar.html` · `grades.html` · `stats.html` · `archive.html` · `gemini.html` · `classroom.html` · `feedback.html` · `desk.html` · `progress-backup.html` / `progress-restore.html` · `subjects/`: `acc` `eco` `math` `iacc` `bmath` `eng` `zh` `excel` `je-drill` `cycle` `textbook` (lessons for the whole accounting book, stores nothing) `accounting-textbook` (redirect) (.html) · `language-os/` Language OS (was WordNest; the folder moved from `vocabloom/` on 10 Dec 2026, `vocabloom/index.html` only redirects; storage keys keep the `vocabloom` name on purpose, never rename them).
 - Menu (18 Dec 2026): Home, Practice, Lessons, Flashcards; Workspace (More on phones): Calendar, Grades, Formulas, Archive. Other pages open by link only.
 - Course pages `subjects/acc|eco|math|iacc|bmath|eng|zh.html` = small shell + one shared engine `scripts/study-course-engine.js`; data in `data/courses/<course>.js` as `const D = {...};` on one line (never rewrite it with regex; never reorder rows in `acc-extra.js`). Layout of `data/`: `data/README.md`.
+- Lesson sections (`sum` rows) are drawn by `scripts/study-lesson.js`, for the course engine and `subjects/textbook.html`.
 - Shared: `scripts/study-nav.js` (nav, loads search/usage/storage helpers), `scripts/study-theme.js` (theme + `sw.js`), `scripts/study-today.js` (`StudyToday`), `scripts/study-cloud.js` (cloud sync), `assets/study-bento.css` loaded last on every page (site theme, see `DESIGN.md`; older `study-world.css` / `study-eink-*.css` still load underneath).
 - Every localStorage key that holds progress is in `scripts/study-progress-backup.js` `KEYS` (rule 2). Key list with meanings: `docs/agents-reference.md`.
 - Workers (`workers/`, `experiments/prod-progress-cas/`) are live services: deploy only through their workflows and only after the owner says yes (rule 5).
