@@ -79,6 +79,10 @@ const PUNCT={',':'，','.':'。','?':'？','!':'！',';':'；',':':'：','，':'
 const RUDE=/\b(sex\w*|rap(e|ed|ist|ing)|porn\w*|naked|nude|penis\w*|vagina\w*|breasts?|orgasm\w*|masturbat\w*|condoms?|prostitut\w*|whore\w*|slut\w*|bitch\w*|fuck\w*|shit\w*|bastard\w*|asshole|ass|dick|damn\w*|hell|suicide|kill\w*|murder\w*|stab\w*|torture\w*|hang(ed)? (himself|herself|myself)|nazi\w*|hitler|terroris\w*|bomb\w*|gun|guns|shoot\w*|shot (him|her|me|dead)|corpse\w*|virgin\w*|gay|lesbian\w*|homosexual\w*|jew\w*|muslim\w*|islam\w*|nigg\w*|fag\w*|retard\w*|drunk\w*|drugs|heroin|cocaine|marijuana|make love|made love|making love|sleep with|slept with|intercourse|menstruat\w*|period cramps|abortion|idiots?|moron\w*|piss\w*|fart(s|ed|ing)?|crap|crappy|sucks|tits|erotic\w*|horny|cunt|testic\w*|semen|sperm|genital\w*|diarrh\w*|communis\w*|tibet\w*|taiwan\w*|dictator\w*|war|massacre\w*|behead\w*|execut(ed|ion)|slave\w*|racis\w*|die in|want to die|go die|drop dead)\b/i;
 const RUDEZH=/性交|做过?爱|想死|(?<!妈)妈的|他妈(?!妈)|操你|去死|婊|妓|屁|傻[Bb逼]|混蛋|王八|自杀|杀|强奸|尸|裸|处女|性感|性生活|性爱|鬼子/;
 
+/* read by hand on 25 Dec 2026: ids of Chinese sentences with a mistake (我的马马, 你是哪国家) and of English ones that say something else than their Chinese (我不能 "I can") */
+const WRONG=new Set('2301 2323 24932 31585 41464 63597 288678 308837 312843 317428 328706 335846 336495 341839 391115 419948 425598 432905 437150 456373 465862 465863 484984 679860 842230 858948 861589 899603 1020093 1041694 1213517 1345857 1351564 1488089 1490796 1494685 1774642 1956085 2051764 2062916 2252171 2276505 2301273 2333760 2383452 2398222 2410920 2431100 2456025 2518631 2546603 2679242 2757042 3011079 3170677 3312061 3312380 3408800 3534651 3693814 3703482 3783437 4736966 4844986 4846786 4846804 5102300 5136396 5569528 5574453 5617262 5870608 5967743 5981469 6051007 6343838 6452020 8303970 8500212 8851871 8928634 8931967 8932444 9401910 9415034 9956621 10086489 10533266 10540384 10696113 10855059 10900104 12568752 13850774 13943785 13949853 14023289'.split(' '));
+/* both languages ask, or neither does: 你在家吗。 has no question mark, so another copy of it is used */
+const asks=t=>/[?？]["'”’]?$/.test(t.trim());
 const wordy=new Intl.Segmenter('zh',{granularity:'word'}),MX=6;
 /* cut the characters into words: words of the app; a dictionary word that is not in the app is kept whole when its parts would mean something else (鞋子, 加拿大) */
 /* two-character words that only one of the two sources (Tatoeba's pinyin, Intl.Segmenter) keeps together; checked by hand. Without this they fall apart; others (花 都, 借 支) must stay apart */
@@ -130,12 +134,12 @@ function line(text,latn,why){
  if(!/[。？！”…]$/.test(out[out.length-1]))out.push('。');
  return out.join(' ');
 }
-module.exports={line,flat,syll,mark,READ,DECK,DICT,RUDE,RUDEZH};
+module.exports={asks,WRONG,line,flat,syll,mark,READ,DECK,DICT,RUDE,RUDEZH};
 if(require.main===module)(async()=>{
  const dir=process.argv[2];if(!dir)throw Error('Usage: node scripts/build-tatoeba.cjs <folder with the Tatoeba exports>');
  const rows=async(f,fn)=>{for await(const l of rl.createInterface({input:fs.createReadStream(path.join(dir,f))}))fn(l.split('\t'));};
  const drop={},no=k=>{drop[k]=(drop[k]||0)+1;return null;};
- const links=new Map(),zh=new Map(),en=new Map(),bad=new Set(),good=new Set(),latn=new Map();
+ const links=new Map(),zh=new Map(),en=new Map(),bad=new Set(WRONG),good=new Set(),latn=new Map();
  await rows('cmn-eng_links.tsv',([a,b])=>{links.has(a)?links.get(a).push(b):links.set(a,[b]);});
  const chars=new Set([...DECK.keys()].filter(w=>w.length===1)),cover=h=>{const d=[1];for(let i=0;i<h.length;i++)if(d[i])for(let k=1;k<=MX;k++)if(DECK.has(h.slice(i,i+k)))d[i+k]=1;return d[h.length];};
  await rows('cmn_sentences_detailed.tsv',([id,,t,u])=>{if(!t||!links.has(id))return;const h=[...t].filter(c=>HAN.test(c)).join('');if(/[A-Za-z0-9０-９Ａ-Ｚａ-ｚ]/.test(t)||h.length<3||h.length>18||!cover(h))return;zh.set(id,{t,u,h});});
@@ -147,7 +151,7 @@ if(require.main===module)(async()=>{
  for(const [id,c] of [...zh].sort((a,b)=>a[1].h.length-b[1].h.length||a[0]-b[0])){
   if(bad.has(id)||!c.u||c.u==='\\N'){no('marked wrong or no author');continue;}
   if(had.has(c.h)){no('same sentence twice');continue;}
-  const es=links.get(id).filter(i=>en.has(i)&&!bad.has(i)&&en.get(i).u&&en.get(i).u!=='\\N').sort((a,b)=>good.has(b)-good.has(a)||en.get(a).t.length-en.get(b).t.length||a-b);
+  const es=links.get(id).filter(i=>en.has(i)&&!bad.has(i)&&en.get(i).u&&en.get(i).u!=='\\N'&&asks(en.get(i).t)===asks(c.t)).sort((a,b)=>good.has(b)-good.has(a)||en.get(a).t.length-en.get(b).t.length||a-b);
   if(!es.length){no('no usable English');continue;}
   if(RUDEZH.test(c.t)||es.every(i=>RUDE.test(en.get(i).t))){no('not for a study app');continue;}
   const e=es.find(i=>{const t=en.get(i).t;return !RUDE.test(t)&&t.split(/\s+/).length<=16&&/^[A-Za-z"'“0-9]/.test(t)&&!/[^\x20-\x7e’‘“”—–…éñ]/.test(t);});

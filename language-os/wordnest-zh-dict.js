@@ -49,7 +49,7 @@
  const bank=()=>rows?bankWords(rows,ZG.words()):[];
  const levelWords=()=>{if(level>3)return bank().filter(x=>x.level===level).map(x=>x.w);const of=(uDeck('zh')||{}).level||{};return ZG.words().filter(w=>of[w.hz]===level);};
  let examples=null;
- const loadExamples=()=>examples=examples||fetch('./zh-examples.json?v=1').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).catch(e=>{examples=null;throw e;});
+ const loadExamples=()=>examples=examples||fetch('./zh-examples.json?v=2').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).catch(e=>{examples=null;throw e;});
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function load(n){
   if(!cache.has(n)){

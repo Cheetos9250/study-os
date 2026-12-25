@@ -226,8 +226,8 @@ function revHTML(it,w,found,head){
     (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too).
     HSK sentences (25 Dec 2026; hsk-sentences.json, built by scripts/build-hsk-sentences.cjs) follow the same rules; their w.src is only [id]. */
  const TT={},FILES={
-  './hsk-sentences.json?v=1':j=>j.map(r=>[r[0],r[1],null,null,[r[2]]]),
-  './tatoeba.json?v=1':j=>j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])
+  './hsk-sentences.json?v=2':j=>j.map(r=>[r[0],r[1],null,null,[r[2]]]),
+  './tatoeba.json?v=2':j=>j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])
  };
  function moreSentences(get){for(const [u,rows] of Object.entries(FILES)){if(TT[u])continue;TT[u]=true;
   get(u).then(j=>{RAW=RAW.concat({level:1,lines:rows(j)});SENN=words().length;SEN=buildSentences(RAW);},()=>{TT[u]=false;});}}
@@ -282,8 +282,15 @@ function revHTML(it,w,found,head){
   for(const x of shuffle([...few(pool),...few(SEN||[])].flatMap(o=>enWords(o.en)))){if(extra.length>=2)break;if(x.length>=2&&!have.has(x)){have.add(x);extra.push({t:x});}}
   return {w,opts:[],mode:'bank',dir:'enfill',eng:toks,blanks,target,tiles:shuffle(extra.concat(target.map(x=>({t:x}))))};
  }
+ /* the words of a sentence and the marks between them: without its ？ 你们是朋友？ reads "You are friends" (owner, 25 Dec 2026) */
+ function withMarks(w,word,mark){
+  let pos=0,out='';
+  w.toks.forEach((t,i)=>{const at=w.hz.indexOf(t.hz,pos);if(at>pos)out+=mark(w.hz.slice(pos,at));out+=word(t,i);pos=at+t.hz.length;});
+  return pos<w.hz.length?out+mark(w.hz.slice(pos)):out;
+ }
+ const wordHTML=t=>'<span class="zg-word"><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>',punctHTML=s=>'<span class="zg-punct">'+esc(s)+'</span>';
  function enFillHTML(it,w,found){
-  const zh=w.toks.map(x=>'<span class="zg-word"><small>'+esc(x.py)+'</small>'+esc(x.hz)+'</span>').join('');let k=0;
+  const zh=withMarks(w,wordHTML,punctHTML);let k=0;
   const en=it.eng.map((x,i)=>{if(!it.blanks.includes(i))return '<span class="zg-word zg-enw">'+esc(x)+'</span>';
    const n=k++,p=G.picked[n],tail=(x.match(/[^A-Za-z0-9']+$/)||[''])[0];
    return (p===undefined?'<span class="zg-slot"></span>':'<button type="button" class="zg-tile'+(found?(it.tiles[p].t===it.target[n]?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+n+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[p])+'</button>')+(tail?'<span class="zg-punct">'+esc(tail)+'</span>':'');}).join('');
@@ -291,12 +298,11 @@ function revHTML(it,w,found,head){
  }
  const FILL=d=>d==='fill'||d==='enfill';
  function fillHTML(it,w,found){
-  let pos=0,k=0,out='';
-  w.toks.forEach((t,i)=>{const at=w.hz.indexOf(t.hz,pos);if(at>pos)out+='<span class="zg-punct">'+esc(w.hz.slice(pos,at))+'</span>';pos=at+t.hz.length;
-   if(!it.blanks.includes(i)){out+='<span class="zg-word"><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>';return;}
+  let k=0;
+  return withMarks(w,(t,i)=>{
+   if(!it.blanks.includes(i))return wordHTML(t);
    const n=k++,p=G.picked[n];
-   out+=p===undefined?'<span class="zg-slot"></span>':'<button type="button" class="zg-tile'+(found?(it.tiles[p].t===it.target[n]?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+n+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[p])+'</button>';});
-  return out+'<span class="zg-punct">'+esc(w.hz.slice(pos))+'</span>';
+   return p===undefined?'<span class="zg-slot"></span>':'<button type="button" class="zg-tile'+(found?(it.tiles[p].t===it.target[n]?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+n+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[p])+'</button>';},punctHTML);
  }
  /* "Choose the correct sentence" and "Complete the chat", written by hand so only one answer is right: [question, right, its English, wrong, wrong]; no question = grammar */
  const DRILLS=[
@@ -319,7 +325,7 @@ function revHTML(it,w,found,head){
    return w&&ch.every(Boolean)&&(!q||chat)?{w,mode:'trans',toZh:true,ask:q?'Complete the chat':'Choose the correct sentence',chat,choices:shuffle([w,...ch]),opts:[]}:null;
   }).filter(Boolean);
  }
- const rubyHTML=w=>'<span class="zg-ruby" lang="zh">'+w.toks.map(t=>'<span><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>').join('')+'</span>';
+ const rubyHTML=w=>'<span class="zg-ruby" lang="zh">'+withMarks(w,t=>'<span><small>'+esc(t.py)+'</small>'+esc(t.hz)+'</span>',s=>'<span><small>&nbsp;</small>'+esc(s)+'</span>')+'</span>';
  function transHTML(it,w,found,head){
   const list=it.choices.map((x,k)=>{const cls=found?(x===w?' right':k===G.answer?' wrong':''):k===G.sel?' zg-sel':'';
    return '<button class="u-option'+cls+'" data-action="zg-pick" data-k="'+k+'" aria-pressed="'+(k===(found?G.answer:G.sel))+'" '+(found?'disabled':'')+'>'+(k+1)+'. '+(it.toZh?rubyHTML(x):esc(x.en))+'</button>';}).join('');

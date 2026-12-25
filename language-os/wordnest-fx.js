@@ -31,4 +31,14 @@
  };
  if(typeof module==='object'&&module.exports){module.exports=fx;return;}
  window.WordNestFx=fx;
+ /* the answer sheet covers the bottom of the screen (both languages): after Check the marked answer moves above it, and the next question starts at the top */
+ let sheet=false;
+ new MutationObserver(()=>{
+  const fb=document.querySelector('.zg-fb'),lesson=document.querySelector('.zg-lesson');
+  if(fb&&lesson){
+   if(fb.offsetHeight>276)lesson.style.paddingBottom=fb.offsetHeight+24+'px';          // the stylesheet leaves 300px
+   if(!sheet)for(const el of [...lesson.querySelectorAll('.wrong,.zg-line,.zg-fill,.zg-answer'),...lesson.querySelectorAll('.right')]){el.style.scrollMarginBottom=fb.offsetHeight+12+'px';el.scrollIntoView({block:'nearest',behavior:'instant'});}
+  }else if(sheet&&lesson)window.scrollTo({top:0,behavior:'instant'});
+  sheet=!!fb;
+ }).observe(document.getElementById('mainContent'),{childList:true});
 })();
