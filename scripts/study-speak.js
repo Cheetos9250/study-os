@@ -23,6 +23,7 @@
  function paint(){if(btn){btn.textContent=on?'■ Stop reading':'Read aloud';btn.setAttribute('aria-pressed',String(on));}}
  function start(){const body=document.getElementById('sumBody');if(!body)return;
   queue=[...body.querySelectorAll('.sec')].flatMap(sec=>{const h=sec.querySelector('h2'),rest=sec.cloneNode(true);const hh=rest.querySelector('h2');if(hh)hh.remove();
+   rest.querySelectorAll('br,li,p,div,td,th,.jl').forEach(e=>e.after('\n')); /* textContent joins lines: read each one as its own sentence */
    return chunks((h?h.textContent+'. ':'')+rest.textContent.replace(/\s*\n\s*/g,'. '));});
   if(!queue.length)return;on=true;paint();try{S.cancel();}catch(e){}next();}
  function mount(){
