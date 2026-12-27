@@ -12,7 +12,7 @@
  const ans=x=>rich(x).replace(/==(.+?)==/g,'<span class="ans">$1</span>')
   .replace(/(?:^|<br>)(\u00a0{3})?((?:Dr|Cr) [^<]+) ([\d,.]+)(?=<br>|$)/g,(m,cr,acct,amt)=>'<span class="jl'+(cr?' cr':'')+'"><span>'+acct+'</span> <span>'+amt+'</span></span>').replace(/(class="jl.*?<\/span><\/span>)<br>/g,'$1');
  /* s.tables = [{t:title, head:[…], rows:[[…]]}]: any number of columns; numbers line up on the right, a first cell in ** ** marks a total row */
- const num=x=>/^\(?[−–-]?[฿]?[\d,.]+[%x×]?\)?( [FU])?$|^[–—-]$/.test(String(x).replace(/\*\*|==/g,'').trim());
+ const num=x=>/^\(?[−–-]?[฿]?[\d,.]+[%x×]?\)?( ([FU]|Dr|Cr))?$|^[–—-]$/.test(String(x).replace(/\*\*|==/g,'').trim());
  const table=t=>(t.t?'<div class="sum-k">'+ans(t.t)+'</div>':'')+'<div class="tbl-wrap"><table class="lt"><tr>'+t.head.map((h,i)=>'<th'+(i&&t.rows.every(r=>!r[i]||num(r[i]))?' class="n"':'')+'>'+rich(h)+'</th>').join('')+'</tr>'
   +t.rows.map(r=>'<tr'+(/^\*\*/.test(r[0])?' class="tot"':'')+'>'+r.map((c,i)=>'<td'+(i&&num(c)?' class="n"':'')+'>'+ans(c)+'</td>').join('')+'</tr>').join('')+'</table></div>';
  /* note-style summary in cards (owner, 30 Nov 2026), same content as the study sheet Claude made:
@@ -37,5 +37,5 @@
   if(s.tip) h+='<div class="tip">'+rich(s.tip)+'</div>';
   return h+'</div>';
  }
- return {section};
+ return {section,ans,table};
 });
