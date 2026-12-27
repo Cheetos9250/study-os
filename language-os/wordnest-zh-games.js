@@ -244,11 +244,13 @@ function revHTML(it,w,found,head){
  /* Build (Duolingo style word tiles): read Chinese and build the English, read English and build the Chinese, or hear it and tap the words */
  const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
  function refreshSentences(){if(RAW&&words().length!==SENN){SENN=words().length;SEN=buildSentences(RAW);}}
+ /* extra word tiles: never the sound or a meaning of a word in the answer */
+ function other(right){
+  const deckW=new Map(words().map(x=>[x.hz,x])),snd=new Set(right.map(t=>normPy(t.py))),sense=distinct();right.forEach(t=>{const c=deckW.get(t.hz);if(c)sense(sensesOf(c));});
+  return x=>{if(snd.has(normPy(x.py)))return false;const c=deckW.get(x.hz);return !c||sense(sensesOf(c));};
+ }
  function bankItem(w,i,pool=[]){          // pool: sentences of met words, their words are offered first
   const way=['en','zh','gap','listen'][i%4],dir=w.src&&way==='zh'?'listen':way,others=few(SEN||[]).filter(x=>x!==w);pool=few(pool);
-  const deckW=new Map(words().map(x=>[x.hz,x]));
-  const other=right=>{const snd=new Set(right.map(t=>normPy(t.py))),sense=distinct();right.forEach(t=>{const c=deckW.get(t.hz);if(c)sense(meaning(c));});
-   return x=>{if(snd.has(normPy(x.py)))return false;const c=deckW.get(x.hz);return !c||sense(meaning(c));};};
   if(dir==='gap'){          // one word of the sentence is blank; pick it from four
    const once=w.toks.filter(t=>w.toks.filter(x=>x.hz.includes(t.hz)).length===1),from=once.length?once:w.toks,gap=from[Math.floor(Math.random()*from.length)],have=new Set(w.toks.map(x=>x.hz)),fits=other([gap]),extra=[];
    let at=0,pos=0;for(const t of w.toks){const k=w.hz.indexOf(t.hz,pos);if(t===gap){at=k;break;}pos=k+t.hz.length;}
@@ -272,8 +274,8 @@ function revHTML(it,w,found,head){
  }
  /* "Complete the sentence": two or three words are blank, the rest of the sentence stays */
  function fillItem(w,pool){
-  const n=w.toks.length>4?3:2,blanks=shuffle(w.toks.map((t,i)=>i)).slice(0,n).sort((a,b)=>a-b),target=blanks.map(i=>w.toks[i].hz),have=new Set(w.toks.map(t=>t.hz)),extra=[];
-  for(const x of shuffle(few(pool).flatMap(o=>o.toks)).concat(shuffle(few(SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
+  const n=w.toks.length>4?3:2,blanks=shuffle(w.toks.map((t,i)=>i)).slice(0,n).sort((a,b)=>a-b),target=blanks.map(i=>w.toks[i].hz),have=new Set(w.toks.map(t=>t.hz)),fits=other(blanks.map(i=>w.toks[i])),extra=[];
+  for(const x of shuffle(few(pool).flatMap(o=>o.toks)).concat(shuffle(few(SEN||[]).flatMap(o=>o.toks)))){if(extra.length>=2)break;if(!have.has(x.hz)&&fits(x)){have.add(x.hz);extra.push({t:x.hz,py:x.py});}}
   return {w,opts:[],mode:'bank',dir:'fill',blanks,target,tiles:shuffle(extra.concat(blanks.map(i=>({t:w.toks[i].hz,py:w.toks[i].py}))))};
  }
  /* "Complete the translation" (owner, 13 Dec 2026): the Chinese sentence with its pinyin, the English one with one or two words missing, English word chips */
