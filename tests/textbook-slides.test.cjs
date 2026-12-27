@@ -30,7 +30,7 @@ test('a slide is drawn with its photo and flow, and names are escaped',()=>{
  const sec={h:'A & B: High-low',key:'k',flow:['Cash','>','a < b'],photo:'shop@80',cover:'street',cards:[{t:'One',items:[['p','x']]},{t:'Two',items:[['p','y']]}],ex:['1 + 1 = ==2=='],prob:[{t:'P',g:['one'],s:[0]}],tip:'t'};
  const S=split([sec],['1','x']);assert.deepEqual(S.map(s=>s.type),['cover','idea','cards','prob','end']);const [o,a,b,c]=S.map(s=>html(s));
  assert.match(o,/<img class="dk-ph" src="assets\/photos\/street\.webp" alt="">/);assert.match(o,/Chapter 1</);
- assert.match(a,/src="assets\/photos\/shop\.webp" alt="" style="object-position:80% 50%"/);assert.match(a,/→<\/i> a &lt; b/);assert.match(a,/A &amp; B/);assert.match(a,/High\u2060-\u2060low/);
+ assert.match(a,/src="assets\/photos\/shop\.webp" alt="" style="object-position:80% 50%"/);assert.match(a,/→<\/i> a &lt; b/);assert.match(a,/A &amp; B/);assert.match(a,/<span class="nb">High-low<\/span>/);
  assert.doesNotMatch(b,/<img/);assert.match(c,/class="ans">2/);assert.match(c,/dk-tip/);
  const same=split([{...sec,key:'Cash, then a < b',photo:undefined}],['1','x']).map(s=>html(s))[1];assert.doesNotMatch(same,/dk-flow|<img/);
 });

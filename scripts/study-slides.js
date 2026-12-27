@@ -98,7 +98,7 @@
  /* journal lines as a journal: account, debit, credit */
  const text=e=>ans(e).replace(/(?:<span class="jl.*?<\/span><\/span>)+/g,m=>'<div class="je"><span class="jh"><span>Account</span> <span>Debit</span> <span>Credit</span></span>'+m.replace(/<span>(?:Dr|Cr) /g,'<span>')+'</div>');
  /* headings never break inside "High-low", and a " · " stays at the end of a line */
- const head=t=>esc(t).replace(/(\w)-(?=\w)/g,'$1\u2060-\u2060').replace(/ · /g,'\u00a0· ');
+ const head=t=>esc(t).replace(/\w+(?:-\w+)+/g,'<span class="nb">$&</span>').replace(/ · /g,'\u00a0· ');
  const card=c=>{let h='<div class="dk-card"><h3>'+ans(c.t)+'</h3><div>',ul='';
   c.items.forEach(([k,v])=>{if(k==='li'){ul+='<li><div>'+text(v)+'</div></li>';return;}if(ul){h+='<ul>'+ul+'</ul>';ul='';}h+='<div class="'+(k==='f'?'fx':k==='note'?'nt':'tx')+'">'+text(v)+'</div>';});
   return h+(ul?'<ul>'+ul+'</ul>':'')+'</div></div>';};

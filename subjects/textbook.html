@@ -112,6 +112,7 @@ body.slides:not(#_) .dk-cover h2{font-size:2.15em;line-height:1.18;letter-spacin
 .dk-cover ol button{display:block;width:100%;min-height:44px;padding:.42em 0;border:0;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none;color:var(--ink);font:inherit;line-height:1.4!important;text-align:left;cursor:pointer}
 @media(hover:hover){.dk-cover ol button:hover{background:var(--soft)!important}}
 /* the main point of a section */
+.dk h2 .nb{white-space:nowrap}
 .dk-idea>div{display:grid;gap:1.1em;align-content:center;min-width:0}
 .dk-idea.has{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2em;align-items:center}
 body.slides:not(#_) .dk-idea h2{font-size:1.95em;text-wrap:balance;line-height:1.22;letter-spacing:-.015em}
@@ -126,6 +127,7 @@ body.slides:not(#_) .dk-idea:not(.has) h2{font-size:2.6em}
 /* explanations: heading on the left, text on the right; two short ones stand side by side */
 .dk-cards{display:grid;gap:1.6em 3em}
 .dk-cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(orientation:portrait){.dk-cards.n2{grid-template-columns:minmax(0,1fr)}}
 .dk-cards.n1{font-size:1.12em}
 .dk-card{min-width:0;padding-top:.9em;border-top:1px solid var(--ink)}
 .dk-card>div,.dk-given{display:grid;gap:.7em;align-content:start;min-width:0}
