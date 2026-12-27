@@ -494,7 +494,7 @@ function revHTML(it,w,found,head){
   if(t==='点'){
    const p=hz(k-1),n=hz(k+1);
    if(/^(外卖|菜)/.test(n))return 'to order (food)';
-   if(p==='一')return /^[半钟整刻]/.test(n)||['在','现在','到','下午','晚上','中午','凌晨'].includes(hz(k-2))?null:'a little, a bit';
+   if(p==='一')return hz(k-2)==='十'||/^[半钟整刻]/.test(n)||['在','现在','到','下午','晚上','中午','凌晨'].includes(hz(k-2))?null:'a little, a bit';
    if(/^[二两三四五六七八九十几\d]+$/.test(p))return null;
    if(/^(我|我们|你|你们|咱们)$/.test(p)&&/^(了|两|菜|个)/.test(n))return 'to order (food)';
    if(p==='高'&&hz(k-2)==='最'||/^第/.test(p))return 'point';
