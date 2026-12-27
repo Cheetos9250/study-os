@@ -7,7 +7,7 @@ const of=(line,word)=>{const toks=line.split(' ').map(hz=>({hz}));return sense({
 
 test('点',()=>{
  for(const l of ['对 她 好 点 。','快 一 点 ！','给 我 一 点 钱 。','你 有 点 胖 。'])assert.equal(of(l,'点'),'a little, a bit',l);
- for(const l of ['你 几 点 起床 ？','现在 九 点 了 。','现在 一 点 半 。','让 我们 在 一 点 见面 。'])assert.equal(of(l,'点'),null,l);          // null: the card's "o'clock"
+ for(const l of ['你 几 点 起床 ？','现在 九 点 了 。','现在 一 点 半 。','我 十 一 点 上床 。','让 我们 在 一 点 见面 。'])assert.equal(of(l,'点'),null,l);          // null: the card's "o'clock"
  for(const l of ['我们 点 了 中餐 。','还是 点 外卖 吧 。'])assert.equal(of(l,'点'),'to order (food)',l);
 });
 
