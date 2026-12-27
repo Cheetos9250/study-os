@@ -1559,6 +1559,18 @@
     [
      "c19",
      "19 Integrals"
+    ],
+    [
+     "mid1",
+     "Midterm: Algebra"
+    ],
+    [
+     "mid2",
+     "Midterm: Systems and matrices"
+    ],
+    [
+     "mid3",
+     "Midterm: Functions and graphs"
     ]
    ],
    "items": [
@@ -2308,6 +2320,105 @@
      "formula": "s = ∫v dt · v = ∫a dt",
      "src": "sum",
      "ref": "อินทิกรัล"
+    },
+    {
+     "ch": "mid1",
+     "title": "Quadratic formula",
+     "formula": "x = (−b ± √(b² − 4ac)) / 2a",
+     "src": "card",
+     "ref": "Midterm",
+     "id": "M1-6"
+    },
+    {
+     "ch": "mid1",
+     "title": "Exponents",
+     "formula": "a⁻ⁿ = 1/aⁿ · a⁰ = 1 (a ≠ 0) · 0⁰ undefined",
+     "src": "sum",
+     "ref": "Midterm chapter 1: recap"
+    },
+    {
+     "ch": "mid1",
+     "title": "Roots",
+     "formula": "√(x²) = |x| · a^(m/n) = (ⁿ√a)ᵐ",
+     "src": "sum",
+     "ref": "Midterm chapter 1: recap"
+    },
+    {
+     "ch": "mid1",
+     "title": "Quadratic",
+     "formula": "b² − 4ac: > 0 two · = 0 one · < 0 none",
+     "src": "sum",
+     "ref": "Midterm chapter 1: recap"
+    },
+    {
+     "ch": "mid1",
+     "title": "Inequality",
+     "formula": "× or ÷ by a negative turns the sign",
+     "src": "sum",
+     "ref": "Midterm chapter 1: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "Solutions",
+     "formula": "one · none (0 = 5) · infinitely many (0 = 0)",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "Row moves",
+     "formula": "swap · × non-zero · add a multiple",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "Product size",
+     "formula": "(m × n)(n × k) = m × k",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "Transpose",
+     "formula": "(AB)ᵀ = BᵀAᵀ",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "Cofactor",
+     "formula": "(−1)^(i+j) × minor",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid2",
+     "title": "System",
+     "formula": "X = A⁻¹B when det A ≠ 0",
+     "src": "sum",
+     "ref": "Midterm chapter 2: recap"
+    },
+    {
+     "ch": "mid3",
+     "title": "Lines",
+     "formula": "y = mx + b · y − y₁ = m(x − x₁) · Ax + By = C",
+     "src": "sum",
+     "ref": "Midterm chapter 3: recap"
+    },
+    {
+     "ch": "mid3",
+     "title": "Business",
+     "formula": "P = R − C · break-even P = 0 · fixed cost C(0)",
+     "src": "sum",
+     "ref": "Midterm chapter 3: recap"
+    },
+    {
+     "ch": "mid3",
+     "title": "Vertex",
+     "formula": "h = −b/2a, k = f(h)",
+     "src": "sum",
+     "ref": "Midterm chapter 3: recap"
     }
    ]
   }
