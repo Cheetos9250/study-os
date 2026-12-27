@@ -78,7 +78,6 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | kitchen-staff.webp | Michael Browning | https://commons.wikimedia.org/wiki/File:Chefs_at_Work_(Unsplash).jpg |
 | laptop-notes.webp | JESHOOTS.COM | https://commons.wikimedia.org/wiki/File:Businessman_working_and_writing_notes_in_office_(Unsplash).jpg |
 | leather-pieces.webp | Ivars Krutainis | https://commons.wikimedia.org/wiki/File:Leather_on_cutting_board_(Unsplash).jpg |
-| leaving-office.webp | Bram Naus | https://commons.wikimedia.org/wiki/File:Businessman_leaving_the_office_(Unsplash).jpg |
 | library-hall.webp | Mike Wilson | https://commons.wikimedia.org/wiki/File:Impressive_library_collection_(Unsplash).jpg |
 | light-bulb.webp | Tomas Jasovsky | https://commons.wikimedia.org/wiki/File:Light_bulbs_in_a_coffee_shop_(Unsplash).jpg |
 | log-ends.webp | Sven Scheuermeier | https://commons.wikimedia.org/wiki/File:Log_pile_in_close-up_(Unsplash).jpg |
@@ -119,7 +118,6 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | seat-rows.webp | Alejandro Alvarez | https://commons.wikimedia.org/wiki/File:Chairs_of_yellow_(Unsplash).jpg |
 | sewing-machine.webp | Clem Onojeghuo | https://commons.wikimedia.org/wiki/File:Vintage_sewing_machine_(Unsplash).jpg |
 | sewing-needle.webp | Théotime | https://commons.wikimedia.org/wiki/File:Sewing_machine_(Unsplash).jpg |
-| share-prices.webp | William Iven | https://commons.wikimedia.org/wiki/File:Checking_stock_market_prices_(Unsplash).jpg |
 | shop-scale.webp | Maria Molinero | https://commons.wikimedia.org/wiki/File:Old_scales_at_a_store_(Unsplash).jpg |
 | shutters.webp | Evgeniy Galoshin | https://commons.wikimedia.org/wiki/File:Motorbike_with_store_shutters_(Unsplash).jpg |
 | signing-paper.webp | Olu Eletu | https://commons.wikimedia.org/wiki/File:Man_writing_on_paper_(Unsplash).jpg |
@@ -147,6 +145,8 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | typewriter.webp | Nirzar Pangarkar | https://commons.wikimedia.org/wiki/File:Blue_typewriter_and_doll_(Unsplash).jpg |
 | umbrella-rain.webp | freddie marriage | https://commons.wikimedia.org/wiki/File:Clear_Umbrella_Rain_Liverpool_(Unsplash).jpg |
 | vases.webp | Jessica Ruscello | https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg |
+| walking-away.webp | Farrel Nobel | https://commons.wikimedia.org/wiki/File:Feet_in_a_hotel_corridor_(Unsplash).jpg |
+| wall-street-sign.webp | Chris Li | https://commons.wikimedia.org/wiki/File:Monochrome_wall_street_sign_(Unsplash).jpg |
 | waterfall.webp | WestBoundary Photography chris gill | https://commons.wikimedia.org/wiki/File:Forked_waterfall_(Unsplash).jpg |
 | weaving.webp | Igor Ovsyannykov | https://commons.wikimedia.org/wiki/File:Factory_Worker_Making_Clothes_(Unsplash).jpg |
 | wind-farm.webp | Karsten Würth (@inf1783) | https://commons.wikimedia.org/wiki/File:Wind_turbines_at_sunrise_(Unsplash).jpg |
