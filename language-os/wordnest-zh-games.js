@@ -377,7 +377,7 @@ function revHTML(it,w,found,head){
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool; among: more words to take wrong answers from (word bank) */
  function start(mode,forced,among){
-  G.set=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  G.set=null;G.path=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
   if(mode==='set')return;
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
@@ -421,6 +421,12 @@ function revHTML(it,w,found,head){
    syncMode();
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);
   }
+ }
+ /* a path lesson left half way goes on (wordnest-resume.js): the same questions, answers and score */
+ function resume(old){
+  start('set');Object.assign(G,old,{cat:G.cat,miss:false,t0:Date.now()-old.t0});
+  if(G.answer===null)G.heard='';if(G.board)G.board.flash=null;
+  const it=G.items[G.i];if(G.answer===null&&speaksOnShow(it))setTimeout(()=>say(it.w.hz),250);
  }
  /* ---------- speech recognition (Speak game; Safari on iPad needs Dictation turned on) ---------- */
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -607,13 +613,14 @@ function revHTML(it,w,found,head){
   return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  function resultHTML(){
-  const total=G.items.filter(x=>!x.again).length,miss=[...new Set(G.missed.filter(w=>!w.sent))],secs=Math.round((Date.now()-G.t0)/1000);
+  const total=G.items.filter(x=>!x.again).length,miss=[...new Set(G.missed)],secs=Math.round((Date.now()-G.t0)/1000);
   const time=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
-  const list=miss.length?'<h3 class="mt20">Words to practise</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':'<p>No mistakes. 加油!</p>';
+  const list=miss.length?'<h3 class="mt20">'+(miss.some(w=>w.sent)?'To practise':'Words to practise')+'</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(w.sent?w.en:meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':G.score===total&&!G.mix?'<p>No mistakes. 加油!</p>':'';
   const btns='<div class="pill-row mt20">'+(G.back&&!G.mix?'':G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.set||(G.back?'Back to path':'All games'))+'</button></div>';
-  /* a path lesson ends on its own full screen with the way back first; the word list comes after */
-  return '<div class="panel"><h2>'+(G.mix?'Lesson complete · ':'')+(G.mix&&G.score===total?'Perfect lesson! ':'')+G.score+' / '+total+' correct</h2>'+(G.mix?'<div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div>'+WordNestPanda.svg('cheer','zg-pdbig')+'</div>':'')+(G.mix?btns+list:list+btns)+'</div>';
+  /* a lesson ends on its own full screen: the result, then what to practise; the way back stays at the bottom of the screen (owner, 27 Dec 2026) */
+  if(!G.mix)return '<div class="panel"><h2>'+G.score+' / '+total+' correct</h2>'+list+btns+'</div>';
+  return '<div class="panel zg-done"><div class="zg-sum">'+WordNestPanda.svg('cheer','zg-pdbig')+'<h2>'+(G.score===total?'Perfect lesson!':'Lesson complete')+'</h2><p class="subheading">'+G.score+' / '+total+' correct</p><div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div></div>'+list+'</div>'+btns+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
@@ -755,7 +762,7 @@ function revHTML(it,w,found,head){
   document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
   document.addEventListener('click',e=>{if(dropped){e.stopPropagation();e.preventDefault();}},true);   // the click after a drag must not remove the word
  }
- window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
+ window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,resume,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};
