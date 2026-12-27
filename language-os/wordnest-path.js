@@ -204,6 +204,8 @@
    if(b&&b.getClientRects().length)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
   const done=baseHandle(el);keep();return done;
  };
+ /* a typed or spoken answer comes without a tap: kept when the app goes to the background */
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)keep();});
  /* Enter on the path starts the lesson of the open card */
  document.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKey||ui.page!=='home'||/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test((e.target||{}).tagName))return;
