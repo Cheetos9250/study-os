@@ -9,20 +9,16 @@
 ## เริ่มเซสชันใหม่ — วางข้อความนี้
 > อ่าน AGENTS.md กับ HANDOFF.md ใน repo นี้ แล้วทำงานต่อจากหัวข้อ "สถานะล่าสุด" ตอบเป็นไทยสั้นๆ ห้ามใส่ความลับใน repo หรือแชต
 
-## สถานะล่าสุด (อัปเดต 1 ธ.ค. 2026)
+## สถานะล่าสุด (อัปเดต 28 ธ.ค. 2026)
 > **สถานะรวมทุกระบบอยู่ที่ไฟล์เดียว: `STATUS.md` ใน repo private `second-brain` ของเจ้าของ** — อ่านก่อนเริ่ม และอัปเดตที่นั่นเมื่อจบงาน. ที่นี่เก็บแค่รายละเอียดของ Study OS
 
-**1 ธ.ค. 2026: หน้าตาใหม่ทั้งเว็บ = Bento พาสเทลขาว** (`assets/study-bento.css`, อ่าน `DESIGN.md`) แล้วเจ้าของขอให้ "สะอาดที่สุด": ซ่อนของรก (ปก, Ask AI/AI tutor, Stats/Back up ในเมนู, Pinned formulas, เสียง Pomodoro, + New word ฯลฯ — ข้อมูลไม่หาย). รายการเต็ม: หัวข้อแรกของ `docs/agents-reference.md`
-- WordNest เปลี่ยนชื่อเป็น **Language OS** (#324; โฟลเดอร์ย้ายเป็น `language-os/` เมื่อ 10 ธ.ค. 2026 แต่ key ในเบราว์เซอร์ยังชื่อ vocabloom เหมือนเดิม)
-- วิชาที่สอบจบแล้วย้ายไป **Archive** (`archive.html`, #282/#318); `/digest` ส่ง `finished: true` (#281, Gemini MCP Worker deploy แล้ว 30 พ.ย.)
-- งาน Google Classroom ขึ้น Today/Calendar เอง (#299/#300): Apps Script → progress Worker `POST /classroom` (deploy แล้ว 1 ธ.ค.)
-- หน้าใหม่: Formulas (`formulas.html`), Cycle problem (`cycle.html`)
+- **Foundation Mathematics** (`bmath`): บท midterm 3 บท (`mid1`–`mid3`) ขึ้นเว็บแล้ว (#632) มีบทเรียน สไลด์ แบบฝึก การ์ด · บท 4–5 รอสไลด์อาจารย์ · คำถามอัตโนมัติรายวันยังไม่รวมบท midterm
+- หน้าตาปัจจุบัน: สี Raycast มุมคม (18 ธ.ค., อ่าน `DESIGN.md`)
+- รายละเอียดหน้า, key ที่เก็บข้อมูล, Worker: `docs/agents-reference.md`
+- Ask-Gemini Worker: deploy สำเร็จล่าสุด 23 ธ.ค.
 
-**เสร็จและใช้งานได้ก่อนหน้า:** Gemini อ่านข้อมูลแบบอ่านอย่างเดียว (Worker `study-os-gemini-mcp`, #216/#217), Drive question inbox (#233/#234)
-
-**ค้างอยู่ (ต้องให้ผู้ใช้ทำ):**
-- Ask-Gemini Worker `study-os-ask-gemini`: โค้ด merge แล้ว (#238–#240) แต่ **ยังไม่ deploy สำเร็จ** (รันล่าสุด 26 พ.ย. ล้ม 2 ครั้ง) — ถามผู้ใช้ก่อนรัน workflow **Deploy Ask-Gemini** อีกครั้ง. ตอนนี้ปุ่ม Ask AI ถูกซ่อนอยู่แล้ว จึงไม่เร่ง
-- PR ที่เปิดค้าง: #68 (เฉลยตำรา, รอเจ้าของตัดสินใจ), #218, #232, #257–#266 (ฟีเจอร์ก่อนเปลี่ยนเป็น Bento; ต้องเช็กว่ายังเข้ากับหน้าตาใหม่ไหม ก่อน merge หรือปิด — ถามเจ้าของ), #325 (หลักออกแบบใน AGENTS.md)
+**ค้างอยู่:**
+- PR #611 (คำถามรายวัน: key ถูกปฏิเสธแล้วไม่ข้ามบท) ยังเปิดอยู่
 
 ## การตัดสินใจ 29 พ.ย. 2026 (ระบบรวมของผู้ใช้)
 ยังไม่ได้แก้โค้ดตามนี้ — ถามผู้ใช้ก่อนเริ่มแต่ละข้อ
@@ -33,7 +29,7 @@
 - มี Apps Script ใหม่ในบัญชีมหาวิทยาลัยที่ copy ไฟล์จาก Google Classroom เข้าโฟลเดอร์วิชาใน Drive (ความถี่และวิธีติดตั้งดูหัวไฟล์ `tools/google/classroom-course-sync.gs` ใน `personal-life-os`) (อยู่นอก repo)
 
 ## งานที่เปิดอยู่
-ดู [TASKS.md](TASKS.md) (ค้าง: ข้อ 13 PR #68, ข้อ 26 แชร์ชุดควิซ — ทั้งคู่รอเจ้าของ) และหัวข้อ open items ท้าย `docs/agents-reference.md`
+ดู [TASKS.md](TASKS.md) (ค้าง: ข้อ 26 แชร์ชุดควิซ — รอเจ้าของ) และหัวข้อ open items ท้าย `docs/agents-reference.md`
 
 ## ปัญหาที่รู้แล้ว
 - Gemini API ช่วงที่คนใช้เยอะตอบ 429/5xx/524 → Worker retry/fallback ไว้แล้ว
