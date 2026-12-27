@@ -28,10 +28,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --dim:invert(.85); color-scheme:dark}}
+  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --photo:brightness(.88); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#12171a; --surface:#1b2226; --ink:#e7eeea; --muted:#9db0a8; --line:#2d3a40;
-  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --dim:invert(.85); color-scheme:dark}
+  --accent:#5eead4; --accent-soft:#17312f; --known:#26331c; --ok:#62d394; --ok-soft:#15301f; --bad:#ff8a80; --bad-soft:#3b1c1a; --photo:brightness(.88); color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16.5px;line-height:1.65}
 .wrap{max-width:800px;margin:0 auto;padding-block:26px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -87,50 +87,53 @@ body.slides .sl-nav{grid-area:nav;align-items:center;justify-content:space-betwe
 .dk-kick{color:var(--muted);font-size:.74em;font-weight:500}
 body.slides:not(#_) .dk h2{margin:0;padding:0;border:0;font-size:1.62em;font-weight:650;line-height:1.35;text-wrap:balance;letter-spacing:-.005em}
 body.slides:not(#_) .dk h2::before{display:none}
-.dk h2 small{display:block;margin-bottom:.35em;font-size:.46em;font-weight:600;color:var(--acc,var(--accent));letter-spacing:0}
+.dk h2 small{display:block;margin-bottom:.35em;font-size:.46em;font-weight:500;color:var(--muted);letter-spacing:0}
 .dk b{font-weight:650}
 .dk .ans{font-weight:650}
 .dk-key{font-size:1.12em;line-height:1.6;max-width:44em;text-wrap:pretty}
 .dk ul{margin:0;padding:0;list-style:none;display:grid;gap:.5em}
 .dk ul li{display:grid;grid-template-columns:.9em minmax(0,1fr)}
-.dk ul li::before{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--acc,var(--accent));margin-top:.64em}
+.dk ul li::before{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--muted);margin-top:.64em}
 .dk :is(li,button,td,th,p,select):not(#_):not(#_){font-size:inherit!important;line-height:inherit}
 .fx,.dk-step{font-variant-numeric:tabular-nums}
 .fx{padding:.55em .8em;border-radius:8px;background:var(--soft);font-weight:550}
 .nt{font-size:.82em;color:var(--muted)}
 .dk-tip{padding:.6em .9em;border-radius:8px;background:var(--soft);font-size:.92em}
-/* these change while you look at them: keep the heading still */
-:is(.is-prob,.is-check,.is-drill)>.dk-body{justify-content:flex-start;padding-top:4vh}
+/* every slide starts at the same height; only the photo slides sit in the middle */
+.dk:not(.is-cover,.is-idea)>.dk-body{justify-content:flex-start;padding-top:4vh}
+/* photographs: one on the cover, one beside the main point of a section */
+.dk-ph{display:block;width:100%;height:clamp(240px,68vh,680px);object-fit:cover;border-radius:6px;background:var(--soft);filter:var(--photo,none)}
 /* cover */
-.dk-cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.2em 3em;align-items:start}
-.dk-cover .no{grid-column:1;font-size:5.4em;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--acc,var(--accent))}
-body.slides:not(#_) .dk-cover h2{grid-column:1;font-size:1.9em}
-.dk-cover ol{grid-column:2;grid-row:1/span 3;margin:0;padding:0;list-style:none}
-.dk-cover ol button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:52px;padding:6px 4px;border:0;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.dk-cover ol img{width:36px;height:36px}
-.dk-cover ol i{width:8px;height:8px;margin:0 14px;border-radius:50%;background:var(--muted)}
+.dk-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3em;align-items:center}
+.dk-cover>div:only-child{grid-column:1/-1}
+.dk .dk-cover .no:not(#_){margin:0 0 .2em;color:var(--muted);font-size:1em!important}
+body.slides:not(#_) .dk-cover h2{font-size:2.15em;line-height:1.18;letter-spacing:-.02em}
+.dk-cover ol{margin:1.1em 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.dk-cover ol button{display:block;width:100%;min-height:44px;padding:.42em 0;border:0;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none;color:var(--ink);font:inherit;line-height:1.4!important;text-align:left;cursor:pointer}
 @media(hover:hover){.dk-cover ol button:hover{background:var(--soft)!important}}
-/* explanations */
-.dk-cards{display:grid;gap:1.2em 2.6em}
+/* the main point of a section */
+.dk h2 .nb{white-space:nowrap}
+.dk-idea>div{display:grid;gap:1.1em;align-content:center;min-width:0}
+.dk-idea.has{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3.2em;align-items:center}
+body.slides:not(#_) .dk-idea h2{font-size:1.95em;text-wrap:balance;line-height:1.22;letter-spacing:-.015em}
+body.slides:not(#_) .dk-idea:not(.has) h2{font-size:2.6em}
+.dk-idea:not(.has) .dk-key{font-size:1.3em;max-width:34em}
+.dk-idea:not(.has) .dk-flow{font-size:1.15em}
+.dk-flow{display:flex;flex-wrap:wrap;gap:.35em .6em;padding:.85em 0;border:solid var(--line);border-width:1px 0;font-weight:600;line-height:1.4}
+.dk-flow i{margin-right:.35em;font-style:normal;font-weight:400;color:var(--muted)}
+/* things side by side: a hairline before each, the first of every line is cut off */
+.dk-flow.side{gap:.35em 0;overflow:hidden}
+.dk-flow.side span{margin-left:calc(-1.1em - 1px);margin-right:2.2em;padding-left:1.1em;border-left:1px solid var(--line)}
+/* explanations: heading on the left, text on the right; two short ones stand side by side */
+.dk-cards{display:grid;gap:1.6em 3em}
 .dk-cards.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.dk-cards.n1{font-size:1.1em}
-body.slides .dk-cards.n1 .dk-card{grid-template-columns:7.5em minmax(0,40em);column-gap:2em;align-content:center}
-.dk-cards.n1 .dk-card>*{grid-column:2}
-.dk-cards.n1 h3{display:contents}
-.dk-cards.n1 h3>span{grid-column:2}
-.dk-cards.n1 h3 img{grid-column:1;grid-row:1/span 9;align-self:center;width:7em;height:7em}
-.dk-card{display:grid;gap:.7em;align-content:start}
-.dk-cards.n2 .dk-card+.dk-card{border-left:1px solid var(--line);padding-left:2.6em}
-.dk-card h3{display:flex;align-items:center;gap:.55em;margin:0;font-size:1.3em;font-weight:650;line-height:1.35}
-.dk-card h3 img{flex:none;width:1.7em;height:1.7em}
-/* pictures */
-.sl-pic{display:flex;justify-content:center;align-items:center;gap:20px 18px;padding:1.6em 1em;background:var(--card);border:1px solid var(--line);border-radius:var(--r,8px)}
-.sl-pic figure{margin:0;flex:0 1 200px;min-width:0;text-align:center}
-.sl-pic img{width:6em;max-width:100%;height:auto;aspect-ratio:1}
-.dk .sl-pic figcaption:not(#_):not(#_){margin-top:.5em;font-size:1em!important;font-weight:600;line-height:1.4;text-wrap:balance}
-#sumBody img:is([src*="silhouette"],[src*="footprints"],[src*="copyright"]){filter:var(--dim,none)}
-.sl-op{flex:none;margin-bottom:1.6em;font-size:1.4em;line-height:1;color:var(--muted)}
-.sl-op.gap{width:12px}
+@media(orientation:portrait){.dk-cards.n2{grid-template-columns:minmax(0,1fr)}}
+.dk-cards.n1{font-size:1.12em}
+.dk-card{min-width:0;padding-top:.9em;border-top:1px solid var(--ink)}
+.dk-card>div,.dk-given{display:grid;gap:.7em;align-content:start;min-width:0}
+.dk-card h3{margin:0 0 .6em;font-size:1.25em;font-weight:650;line-height:1.3;text-wrap:balance}
+.dk-cards.n1 .dk-card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2.6em}
+.dk-cards.n1 h3{margin:0}
 /* worked example: the question stays, the steps open one at a time */
 .dk-prob{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:1.6em;align-items:start}
 .dk-prob aside{display:grid;gap:.8em;padding:1em 1.1em;border-radius:var(--r,8px);background:var(--soft);font-variant-numeric:tabular-nums}
@@ -201,7 +204,7 @@ body.slides .dk table{font-size:.94em;background:none}
 .vz-col:is(:hover,:focus){background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .vz-col:first-child .vz-tip{left:0;transform:none}.vz-col:last-child .vz-tip{left:auto;right:0;transform:none}
 .vz-note{font-size:.82em;color:var(--muted)}
-.vz-xy{position:relative;height:clamp(230px,46vh,420px);margin:1.4em 0 1.6em 3.6em;font-size:.82em}
+.vz-xy{position:relative;height:clamp(230px,46vh,420px);margin:1.4em 1.9em 1.6em 3.6em;font-size:.82em}
 .vz-xy svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 .vz-xy line{stroke:var(--line);vector-effect:non-scaling-stroke}.vz-xy line.ax{stroke:var(--muted);stroke-width:1.5}
 .vz-xy polyline{fill:none;stroke:var(--s);stroke-width:2.5;vector-effect:non-scaling-stroke}
@@ -259,25 +262,21 @@ body.slides .dk table{font-size:.94em;background:none}
  .dk{--u:18px}
  .dk-body{justify-content:flex-start;gap:.8em}
  .dk h2{font-size:1.36em!important}
- .dk-cover,.dk-cards.n2,.dk-prob,.dk-opts{grid-template-columns:minmax(0,1fr)}
- .dk-cover ol{grid-column:1;grid-row:auto;margin-top:.6em}
- .dk-cover .no{font-size:3.6em}
- .dk-cards.n2 .dk-card+.dk-card{border-left:0!important;padding-left:0;border-top:1px solid var(--line);padding-top:1.1em}
- body.slides .dk-cards.n1 .dk-card{grid-template-columns:3.4em minmax(0,1fr);column-gap:.9em}
- .dk-cards.n1 h3 img{width:3.2em;height:3.2em;align-self:start}
+ .dk-cover,.dk-idea.has,.dk-cards.n2,.dk-cards.n1 .dk-card,.dk-prob,.dk-opts{grid-template-columns:minmax(0,1fr)}
+ .dk-cover,.dk-idea.has{gap:1em}
+ .dk-ph{height:auto;aspect-ratio:2/1;order:-1}
+ .dk-idea .dk-ph{aspect-ratio:3/2;max-height:32vh}
+ .dk-idea>div{gap:.8em}
+ .dk-cards.n1 .dk-card{gap:.6em}
  .dk-prob{gap:.8em}
  .dk-prob aside{padding:.7em .9em;font-size:.94em}
  .dk .je>span{grid-template-columns:minmax(0,1fr) 4.9em 4.9em;gap:0 .4em}
  .je{font-size:.88em}
- :is(.is-prob,.is-check,.is-drill)>.dk-body{padding-top:0}
+ .dk:not(.is-cover,.is-idea)>.dk-body{padding-top:.6em}
  .dk :is(td,th):not(#_):not(#_){padding:.4em .45em!important;white-space:normal;min-width:0}
- .sl-pic{flex-direction:column;align-items:stretch;gap:8px;padding:18px}
- .sl-pic figure{flex:none;display:flex;align-items:center;gap:18px;text-align:left}
- .sl-pic img{width:64px;height:64px}
- .dk .sl-pic figcaption:not(#_):not(#_){margin:0}
- .sl-op{width:64px;margin:0;text-align:center;font-size:22px}
- .sl-op.arrow{transform:rotate(90deg)}
- .sl-op.gap{display:none}
+ .dk-flow.side{display:grid}
+ .dk-flow.side span{margin:0;padding:0;border:0}
+ .dk-flow.side span+span{padding:.35em 0 0;border:0;border-top:1px solid var(--line)}
  .sl-nav button{min-width:96px;padding:0 14px}
  .sl-nav #slNext{min-width:140px}
  .vz-fall>div{grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em}
@@ -316,9 +315,9 @@ body.slides .dk table{font-size:.94em;background:none}
 </main>
 <script src="scripts/study-lesson.js?v=2"></script>
 <script src="scripts/study-matrix.js?v=1"></script>
-<script src="scripts/study-slides.js?v=4"></script>
-<link rel="x-offline" href="data/courses/textbook.js?v=7"><link rel="x-offline" href="data/courses/bmath.js?v=5">
-<script>document.write('<script src="data/courses/'+(/[?&]book=bmath\b/.test(location.search)?'bmath.js?v=5':'textbook.js?v=7')+'"><\/script>');</script>
+<script src="scripts/study-slides.js?v=5"></script>
+<link rel="x-offline" href="data/courses/textbook.js?v=8"><link rel="x-offline" href="data/courses/bmath.js?v=6">
+<script>document.write('<script src="data/courses/'+(/[?&]book=bmath\b/.test(location.search)?'bmath.js?v=6':'textbook.js?v=8')+'"><\/script>');</script>
 <script>
 /* Read-only lessons for the whole accounting textbook, one chapter at a time. Not a course: it stores nothing and is
    not in StudyToday.COURSES, so it stays out of the plan, grades, practice and sync. Answers to the check questions are
@@ -340,13 +339,17 @@ body.slides .dk table{font-size:.94em;background:none}
  function address(how,u){try{history[how+'State'](null,'',u);}catch(e){}}
  function near(d){var c=D.cats[D.cats.findIndex(function(x){return x[0]===cur;})+d];return c&&c[0];}
  function label(){return D.cats.find(function(x){return x[0]===cur;})[1];}
- function title(){if(maths)return ['M'+cur.slice(3),label().replace(/^Midterm: /,'')];var m=/^(App\. \w|\d+) (.+)$/.exec(label());return [m[1],m[2]];}
+ function title(){if(maths)return ['Midterm '+cur.slice(3),label().replace(/^Midterm: /,'')];var m=/^(App\. \w|\d+) (.+)$/.exec(label());return [m[1],m[2]];}
  function quiet(){if(window.StudySpeak&&StudySpeak.stop)StudySpeak.stop();}
  /* draw the open slide. A slide that is a little too tall gets smaller text (not on phones: there it scrolls) */
  function paint(fresh){
   var s=list[at],box=$('sumBody'),k=1;
   box.innerHTML=StudySlides.html(s,open,picks[s.sec],picks);var el=box.firstChild;if(fresh)el.classList.add('in');
-  if(innerWidth>760&&innerHeight>500)while(box.scrollHeight>box.clientHeight+1&&k>.74){k-=.04;el.style.setProperty('--k',k);}
+  if(innerWidth>760&&innerHeight>500){
+   /* a slide with little text gets bigger text, up to 1.32, and stops while a quarter of the screen is still free */
+   var part=el.querySelector('.dk-cards');if(part)while(k<1.3&&part.getBoundingClientRect().bottom<box.getBoundingClientRect().top+box.clientHeight*.66)el.style.setProperty('--k',k+=.04);
+   while(box.scrollHeight>box.clientHeight+1&&k>.74){k-=.04;el.style.setProperty('--k',k);}
+  }
   var more=open<s.open;$('slNext').textContent=more?'Show answer':at<list.length-1?'Next':'Next chapter';
   $('slNext').disabled=!more&&at===list.length-1&&!near(1);$('slPrev').disabled=!at&&!near(-1);
   if(!fresh){var last=box.querySelectorAll('.dk-step,.dk-why');last=last[last.length-1];if(last&&last.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)last.scrollIntoView({block:'end'});}
@@ -356,7 +359,7 @@ body.slides .dk table{font-size:.94em;background:none}
   $('sumBody').scrollTop=0;paint(true);
   $('slN').textContent=(at+1)+' / '+list.length;
   [].forEach.call($('slSecs').children,function(b,i){b.firstChild.style.setProperty('--p',i<s.sec?'100%':i>s.sec?'0%':100*k/now.length+'%');if(i===s.sec)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
-  var nx=list[at+1];if(nx)(nx.pic||[]).concat((nx.cards||[]).map(function(c){return [c.pic];})).forEach(function(x){if(Array.isArray(x)&&x[0])new Image().src='assets/pics/'+x[0]+'.webp';});
+  var nx=list.slice(at+1).find(function(x){return x.photo;});if(nx)new Image().src='assets/photos/'+nx.photo.split('@')[0]+'.webp';
  }
  function to(n,all){quiet();slide(n,all);address('replace',url(at+1));}
  function go(d){

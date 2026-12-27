@@ -4,7 +4,7 @@
    Every card, example, table and row is on a slide. html(slide, k): one slide with k steps open; what is still closed is
    not in the HTML, so Read aloud cannot say it. Pure: no storage.
    Fields used here and ignored by the full page (field list: docs/agents-reference.md, subjects/textbook.html):
-   key, pic, viz, prob, late, chk; c.pic. Pictures: assets/pics/<name>.webp (Fluent Emoji 3D, MIT, see assets/pics/LICENSE.md). */
+   key, flow, photo, cover, viz, prob, late, chk. Photographs: assets/photos/<name>.webp (CC0, see assets/photos/CREDITS.md). */
 (function(root,factory){
  'use strict';const api=factory(typeof require==='function'?require('./study-lesson.js'):root.StudyLesson);
  if(typeof module==='object'&&module.exports)module.exports=api;
@@ -31,11 +31,13 @@
   return pages.map((steps,i)=>{const o={type:'prob',t:p.t,given,done:done.slice(),steps,part:pages.length>1?[i+1,pages.length]:null,open:steps.length};
    done=done.concat(steps.filter(x=>results(x.e)).map(x=>[(/^\*\*(.+?)\*\*/.exec(x.e)||[0,x.ask])[1].replace(/\*\*/g,''),results(x.e)]));return o;});
  }
+ /* the takeaway already names every step of the flow: do not say it twice */
+ const words=x=>String(x).toLowerCase().match(/[a-z0-9]+/g)||[],said=s=>{const k=new Set(words(s.key));return s.flow.every((x,i)=>i%2||words(x).every(w=>k.has(w)));};
  function split(sections,title){
-  const out=[{type:'cover',sec:-1,title,list:sections.map(s=>[s.h,(s.pic||[['']])[0][0]])}];
+  const out=[{type:'cover',sec:-1,title,photo:(sections[0]||{}).cover,list:sections.map(s=>s.h)}];
   sections.forEach((s,sec)=>{
    const add=o=>out.push(Object.assign({sec,h:s.h,open:0},o)),used=new Set((s.prob||[]).flatMap(p=>(p.g||[]).filter(g=>/^[ct]\d+$/.test(g)))),viz=s.viz||[];
-   if(s.pic)add({type:'idea',key:s.key,pic:s.pic});
+   if(s.key)add({type:'idea',key:s.key,flow:s.flow&&!said(s)?s.flow:null,photo:s.photo});
    let last=null;(s.cards||[]).forEach((c,i)=>{if(used.has('c'+i))return;
     if(last&&last.cards.length<2&&len(last.cards[0])+len(c)<=560)last.cards.push(c);else{last={type:'cards',cards:[c]};add(last);last=out[out.length-1];}});
    viz.filter(v=>!v.post).forEach(v=>add({type:'viz',v}));
@@ -106,19 +108,24 @@
  };
  DRAW.line=DRAW.bar=DRAW.plot;
 
- const img=(n,w)=>'<img src="assets/pics/'+n+'.webp" alt="" width="'+w+'" height="'+w+'">',SIGN={'>':'→','<':'←','|':''};
- const picture=p=>'<div class="sl-pic">'+p.map(x=>typeof x==='string'?'<span class="sl-op'+(x==='|'?' gap':/[<>]/.test(x)?' arrow':'')+'">'+(x in SIGN?SIGN[x]:esc(x))+'</span>':'<figure>'+img(x[0],128)+'<figcaption>'+esc(x[1])+'</figcaption></figure>').join('')+'</div>';
+ /* "name" or "name@80" (80 = keep the part 80% from the left when the sides are cut);
+    a photograph shows the business of the lesson; it never carries information, so its alt is empty */
+ const photo=n=>{if(!n)return '';const [f,x]=n.split('@');return '<img class="dk-ph" src="assets/photos/'+f+'.webp" alt=""'+(x?' style="object-position:'+x+'% 50%"':'')+'>';},SIGN={'>':'→','<':'←'};
+ /* flow: [label, sign, label, …]; signs: > < + − = ÷, or | between things that only stand side by side */
+ const flow=f=>'<div class="dk-flow'+(f.includes('|')?' side':'')+'">'+f.map((x,i)=>i%2?'':'<span>'+(i&&f[i-1]!=='|'?'<i>'+(SIGN[f[i-1]]||esc(f[i-1]))+'</i> ':'')+esc(x)+'</span>').join(' ')+'</div>';
  /* journal lines as a journal: account, debit, credit */
  const text=e=>ans(e).replace(/(?:<span class="jl.*?<\/span><\/span>)+/g,m=>'<div class="je"><span class="jh"><span>Account</span> <span>Debit</span> <span>Credit</span></span>'+m.replace(/<span>(?:Dr|Cr) /g,'<span>')+'</div>');
- const card=c=>{let h='<div class="dk-card'+(c.pic==='warning'?' warn':'')+'"><h3>'+(c.pic?img(c.pic,48):'')+'<span>'+ans(c.t)+'</span></h3>',ul='';
+ /* headings never break inside "High-low", and a " · " stays at the end of a line */
+ const head=t=>esc(t).replace(/\w+(?:-\w+)+/g,'<span class="nb">$&</span>').replace(/ · /g,'\u00a0· ');
+ const card=c=>{let h='<div class="dk-card"><h3>'+ans(c.t)+'</h3><div>',ul='';
   c.items.forEach(([k,v])=>{if(k==='li'){ul+='<li><div>'+text(v)+'</div></li>';return;}if(ul){h+='<ul>'+ul+'</ul>';ul='';}h+='<div class="'+(k==='f'?'fx':k==='note'?'nt':'tx')+'">'+text(v)+'</div>';});
-  return h+(ul?'<ul>'+ul+'</ul>':'')+'</div>';};
- const given=g=>typeof g==='string'?'<div class="tx">'+text(g)+'</div>':g.table?Lesson.table(g.table):card(g.card).replace(/^<div class="dk-card[^>]*><h3>.*?<\/h3>/,'<div>');
+  return h+(ul?'<ul>'+ul+'</ul>':'')+'</div></div>';};
+ const given=g=>typeof g==='string'?'<div class="tx">'+text(g)+'</div>':g.table?Lesson.table(g.table):card(g.card).replace(/^<div class="dk-card"><h3>.*?<\/h3>/,'<div class="dk-given">');
  /* the right answer is written first in the data; its place on the slide depends on the question, always the same */
  function order(c){let x=2166136261;for(const ch of c.q)x=Math.imul(x^ch.charCodeAt(0),16777619);const o=c.o.map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){x^=x<<13;x^=x>>>17;x^=x<<5;const j=(x>>>0)%(i+1);[o[i],o[j]]=[o[j],o[i]];}return o;}
  const BODY={
-  cover:s=>'<div class="dk-cover"><div class="no">'+esc(s.title[0])+'</div><h2>'+esc(s.title[1])+'</h2><ol>'+s.list.map((x,i)=>'<li><button type="button" data-sec="'+i+'">'+(x[1]?img(x[1],40):'<i></i>')+'<span>'+esc(x[0])+'</span></button></li>').join('')+'</ol></div>',
-  idea:s=>'<h2>'+esc(s.h)+'</h2>'+(s.key?'<div class="dk-key">'+ans(s.key)+'</div>':'')+picture(s.pic),
+  cover:s=>'<div class="dk-cover">'+photo(s.photo)+'<div><p class="no">'+esc((/^\d/.test(s.title[0])?'Chapter ':'')+s.title[0])+'</p><h2>'+head(s.title[1])+'</h2><ol>'+s.list.map((x,i)=>'<li><button type="button" data-sec="'+i+'">'+esc(x)+'</button></li>').join('')+'</ol></div></div>',
+  idea:s=>'<div class="dk-idea'+(s.photo?' has':'')+'"><div><h2>'+head(s.h)+'</h2>'+(s.key?'<div class="dk-key">'+ans(s.key)+'</div>':'')+(s.flow?flow(s.flow):'')+'</div>'+photo(s.photo)+'</div>',
   cards:s=>'<div class="dk-cards n'+s.cards.length+'">'+s.cards.map(card).join('')+'</div>',
   viz:s=>'<h2>'+ans(s.v.t)+'</h2><div class="vz">'+DRAW[s.v.k](s.v)+'</div>'+(s.v.n?'<div class="vz-note">'+ans(s.v.n)+'</div>':''),
   table:s=>s.t?(s.t.t?'<h2>'+ans(s.t.t)+'</h2>':'')+Lesson.table(Object.assign({},s.t,{t:''})):Lesson.table({head:s.head,rows:s.rows}),
