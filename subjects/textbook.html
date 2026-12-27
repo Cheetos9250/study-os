@@ -204,6 +204,23 @@ body.slides .dk table{font-size:.94em;background:none}
 .vz-col:is(:hover,:focus){background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .vz-col:first-child .vz-tip{left:0;transform:none}.vz-col:last-child .vz-tip{left:auto;right:0;transform:none}
 .vz-note{font-size:.82em;color:var(--muted)}
+.vz-xy{position:relative;height:clamp(230px,46vh,420px);margin:1.4em 1.9em 1.6em 3.6em;font-size:.82em}
+.vz-xy svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.vz-xy line{stroke:var(--line);vector-effect:non-scaling-stroke}.vz-xy line.ax{stroke:var(--muted);stroke-width:1.5}
+.vz-xy polyline{fill:none;stroke:var(--s);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.vz-xy b,.vz-xy u{position:absolute;text-decoration:none;font-weight:400;color:var(--muted);line-height:1}
+.vz-xy b{transform:translate(-50%,3px)}.vz-xy u{transform:translate(-100%,-50%);margin-left:-5px}
+.vz-xy i{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--ink)}
+.vz-xy i span{position:absolute;left:12px;top:-1.25em;white-space:nowrap;font-style:normal;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg,var(--paper)) 82%,transparent);padding:0 3px;border-radius:4px}
+.vz-xy i.lf span{left:auto;right:12px}
+.vz-nl{display:grid;gap:.5em;margin:.6em 0}
+.vz-nl>div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:1.2em;align-items:center}
+.vz-nl em{position:relative;height:2.6em;font-style:normal}
+.vz-nl em::before{content:"";position:absolute;left:0;right:0;top:.8em;border-top:2px solid var(--line)}
+.vz-nl i{position:absolute;top:calc(.8em - 2px);height:6px;border-radius:3px;background:var(--c0)}
+.vz-nl s{position:absolute;top:calc(.8em - 6px);width:14px;height:14px;margin-left:-7px;border:3px solid var(--c0);border-radius:50%;background:var(--bg,var(--paper));text-decoration:none;box-sizing:border-box}
+.vz-nl s.in{background:var(--c0)}
+.vz-nl b{position:absolute;top:1.45em;transform:translateX(-50%);font-weight:600;font-size:.86em}
 .vz-fall{display:grid;gap:.35em}
 .vz-fall>div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6em;gap:.9em;align-items:center}
 .vz-fall em{position:relative;height:1.5em}
@@ -264,6 +281,7 @@ body.slides .dk table{font-size:.94em;background:none}
  .sl-nav #slNext{min-width:140px}
  .vz-fall>div{grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em}
  .vz-fall em{grid-column:1/-1;grid-row:2;height:.8em}
+ .vz-nl>div{grid-template-columns:minmax(0,1fr);gap:0}
  .vz-time{flex-direction:column;padding:0}
  .vz-time li{text-align:left;padding:0 0 1em 2em}
  .vz-time li:not(#_)::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}
@@ -296,24 +314,32 @@ body.slides .dk table{font-size:.94em;background:none}
   </section>
 </main>
 <script src="scripts/study-lesson.js?v=2"></script>
-<script src="scripts/study-slides.js?v=4"></script>
-<script src="data/courses/textbook.js?v=8"></script>
+<script src="scripts/study-matrix.js?v=1"></script>
+<script src="scripts/study-slides.js?v=5"></script>
+<link rel="x-offline" href="data/courses/textbook.js?v=8"><link rel="x-offline" href="data/courses/bmath.js?v=6">
+<script>document.write('<script src="data/courses/'+(/[?&]book=bmath\b/.test(location.search)?'bmath.js?v=6':'textbook.js?v=8')+'"><\/script>');</script>
 <script>
 /* Read-only lessons for the whole accounting textbook, one chapter at a time. Not a course: it stores nothing and is
    not in StudyToday.COURSES, so it stays out of the plan, grades, practice and sync. Answers to the check questions are
    kept only while the chapter is open.
+   Also the slides of the three midterm chapters of Foundation Mathematics (?book=bmath, data/courses/bmath.js).
    Address: ?tab=sum&cat=ch11, then &s=5 = slide 5, &view=page = full page. */
 (function(){
  var $=function(id){return document.getElementById(id);},cur='',page=false,secs=[],list=[],at=0,open=0,picks={};
+ /* ?book=bmath: only the midterm chapters of the maths course, with its own heading */
+ var maths=new URLSearchParams(location.search).get('book')==='bmath';
+ if(maths){D.cats=D.cats.filter(function(c){return /^mid/.test(c[0]);});document.title='Foundation Mathematics · Slides — Study OS';
+  document.querySelector('.course-title').textContent='Midterm maths';document.querySelector('.course-tag').textContent='BMATH';
+  [$('slBack'),document.querySelector('.course-crumb a')].forEach(function(a){a.href='subjects/bmath.html?tab=sum';a.textContent=a.id?'‹ Course':'← Course';});}
  function q(k){return new URLSearchParams(location.search).get(k);}
  function has(id){return D.cats.some(function(x){return x[0]===id;});}
- function href(id,s){return 'subjects/textbook.html?tab=sum&cat='+id+(page?'&view=page':s?'&s='+s:'');}
+ function href(id,s){return 'subjects/textbook.html?'+(maths?'book=bmath&':'')+'tab=sum&cat='+id+(page?'&view=page':s?'&s='+s:'');}
  function url(s){return location.pathname+href(cur,s).replace(/^[^?]*/,'');}
  /* Safari refuses more than 100 address changes in 10 seconds (an arrow key held down): the slide matters more */
  function address(how,u){try{history[how+'State'](null,'',u);}catch(e){}}
  function near(d){var c=D.cats[D.cats.findIndex(function(x){return x[0]===cur;})+d];return c&&c[0];}
  function label(){return D.cats.find(function(x){return x[0]===cur;})[1];}
- function title(){var m=/^(App\. \w|\d+) (.+)$/.exec(label());return [m[1],m[2]];}
+ function title(){if(maths)return ['Midterm '+cur.slice(3),label().replace(/^Midterm: /,'')];var m=/^(App\. \w|\d+) (.+)$/.exec(label());return [m[1],m[2]];}
  function quiet(){if(window.StudySpeak&&StudySpeak.stop)StudySpeak.stop();}
  /* draw the open slide. A slide that is a little too tall gets smaller text (not on phones: there it scrolls) */
  function paint(fresh){

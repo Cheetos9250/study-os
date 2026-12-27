@@ -37,7 +37,7 @@
   const out=[{type:'cover',sec:-1,title,photo:(sections[0]||{}).cover,list:sections.map(s=>s.h)}];
   sections.forEach((s,sec)=>{
    const add=o=>out.push(Object.assign({sec,h:s.h,open:0},o)),used=new Set((s.prob||[]).flatMap(p=>(p.g||[]).filter(g=>/^[ct]\d+$/.test(g)))),viz=s.viz||[];
-   if(s.flow)add({type:'idea',key:s.key,flow:said(s)?null:s.flow,photo:s.photo});
+   if(s.key)add({type:'idea',key:s.key,flow:s.flow&&!said(s)?s.flow:null,photo:s.photo});
    let last=null;(s.cards||[]).forEach((c,i)=>{if(used.has('c'+i))return;
     if(last&&last.cards.length<2&&len(last.cards[0])+len(c)<=560)last.cards.push(c);else{last={type:'cards',cards:[c]};add(last);last=out[out.length-1];}});
    viz.filter(v=>!v.post).forEach(v=>add({type:'viz',v}));
@@ -82,6 +82,24 @@
   t(v){
    const side=(l,b,on)=>'<div>'+(l||[]).map(x=>'<p><span>'+esc(x[0])+'</span><b>'+fmt(x[1])+'</b></p>').join('')+'</div>'+'';
    return '<div class="vz-t">'+v.a.map(a=>'<section><h3>'+esc(a.n)+'</h3><div class="tb">'+side(a.d)+side(a.c)+'</div>'+(a.b?'<div class="tb bal"><div>'+(a.b[0]==='d'?'<p><span>'+esc(a.b[1])+'</span><b>'+fmt(a.b[2])+'</b></p>':'')+'</div><div>'+(a.b[0]==='c'?'<p><span>'+esc(a.b[1])+'</span><b>'+fmt(a.b[2])+'</b></p>':'')+'</div></div>':'')+'</section>').join('')+'</div>';
+  },
+  /* {k:'xy', x:[from,to], y:[from,to], s:[[name,[a,b,c]]] = y = ax² + bx + c, p:[[x,y,label]]}: a graph */
+  xy(v){
+   const [x0,x1]=v.x,[y0,y1]=v.y,X=x=>(x-x0)/(x1-x0)*100,Y=y=>(y1-y)/(y1-y0)*100;
+   const step=span=>{const p=Math.pow(10,Math.floor(Math.log10(span/5)));return [1,2,5,10].map(m=>m*p).find(t=>span/t<=7);};
+   const ticks=(a,b)=>{const t=step(b-a),r=[];for(let n=Math.ceil(a/t)*t;n<=b;n+=t)r.push(n);return r;},tx=ticks(x0,x1),ty=ticks(y0,y1);
+   const line=(a,b,c,d,ax)=>'<line'+(ax?' class="ax"':'')+' x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'"/>';
+   const zx=Math.min(100,Math.max(0,X(0))),zy=Math.min(100,Math.max(0,Y(0)));
+   const svg=tx.map(x=>line(X(x),0,X(x),100)).join('')+ty.map(y=>line(0,Y(y),100,Y(y))).join('')+line(0,zy,100,zy,1)+line(zx,0,zx,100,1)
+    +v.s.map(([,[a,b,c]],j)=>'<polyline class="s'+j+'" points="'+Array.from({length:81},(_,i)=>{const x=x0+(x1-x0)*i/80;return (i*1.25)+','+Y(a*x*x+b*x+c).toFixed(2);}).join(' ')+'"/>').join('');
+   return legend(v)+'<div class="vz-xy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+svg+'</svg>'
+    +tx.filter(x=>x).map(x=>'<b style="left:'+X(x)+'%;top:'+zy+'%">'+fmt(x)+'</b>').join('')+ty.filter(y=>y).map(y=>'<u style="left:'+zx+'%;top:'+Y(y)+'%">'+fmt(y)+'</u>').join('')
+    +(v.p||[]).map(p=>'<i'+(X(p[0])>62?' class="lf"':'')+' style="left:'+X(p[0])+'%;top:'+Y(p[1])+'%"><span>'+esc(p[2])+'</span></i>').join('')+'</div>';
+  },
+  /* {k:'nline', x:[from,to], r:[[label, from|null, to|null, 1 = from included, 1 = to included]]}: intervals */
+  nline(v){
+   const [x0,x1]=v.x,X=x=>(x-x0)/(x1-x0)*100,end=(x,on)=>x===null?'':'<s'+(on?' class="in"':'')+' style="left:'+X(x)+'%"></s><b style="left:'+X(x)+'%">'+fmt(x)+'</b>';
+   return '<div class="vz-nl">'+v.r.map(([t,a,b,ia,ib])=>'<div><span>'+ans(t)+'</span><em role="img" aria-label="from '+(a===null?'minus infinity':a)+' to '+(b===null?'infinity':b)+'"><i style="left:'+(a===null?0:X(a))+'%;right:'+(b===null?0:100-X(b))+'%"></i>'+end(a,ia)+end(b,ib)+'</em></div>').join('')+'</div>';
   },
   /* {k:'time', p:[[when, what, 1 = the point to look at]]} */
   time(v){return '<ol class="vz-time">'+v.p.map(p=>'<li'+(p[2]?' class="on"':'')+'><b>'+ans(p[0])+'</b><span>'+ans(p[1])+'</span></li>').join('')+'</ol>';},

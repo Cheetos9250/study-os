@@ -170,7 +170,7 @@ Do:
 - Keep tap targets at least 44px on touch screens. iPad landscape is wider than the phone/iPad rules, so sizes for it go in the `@media(hover:none) and (pointer:coarse)` block at the end of `study-bento.css`. A small checkbox keeps its size and grows its tap area with `::before`.
 
 Don't:
-- Add shadows, gradients (other than the hero tile), decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook slides: `assets/photos/`, owner, 28 Dec 2026).
+- Add shadows, gradients (other than the hero tile), decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook and maths slides: `assets/photos/`, owner, 27 Dec 2026).
 - Bring back the ink-manga / e-ink look, Warm paper or Google web fonts.
 - Change stored data to change the look.
 

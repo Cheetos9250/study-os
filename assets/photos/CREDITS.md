@@ -13,6 +13,7 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | bike-brake.webp | Eric Crawford | https://commons.wikimedia.org/wiki/File:Bicycle_tire_wheel_brake_(Unsplash).jpg |
 | bike-river.webp | Clem Onojeghuo | https://commons.wikimedia.org/wiki/File:Bicycle_by_the_bridge_(Unsplash).jpg |
 | binoculars.webp | Clem Onojeghuo | https://commons.wikimedia.org/wiki/File:Binoculars_(Unsplash).jpg |
+| blackboard.webp | Roman Mager | https://commons.wikimedia.org/wiki/File:Formulas_on_an_old_blackboard_(Unsplash).jpg |
 | blood-orange.webp | Linh Pham | https://commons.wikimedia.org/wiki/File:Basket_of_blood_oranges_(Unsplash).jpg |
 | blueberries.webp | veeterzy | https://commons.wikimedia.org/wiki/File:Blueberries_at_the_Market_(Unsplash).jpg |
 | boardroom.webp | Benjamin Child | https://commons.wikimedia.org/wiki/File:Elegant_boardroom_(Unsplash).jpg |
@@ -50,14 +51,18 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | counting-cash.webp | Niels Steeman | https://commons.wikimedia.org/wiki/File:Well-earned_cash_(Unsplash).jpg |
 | crane-hook.webp | Alex Ronsdorf | https://commons.wikimedia.org/wiki/File:Industrial_crane_(Unsplash).jpg |
 | crop-rows.webp | Artur Pokusin | https://commons.wikimedia.org/wiki/File:Crop_rows_(Unsplash).jpg |
+| crossing-tracks.webp | Todd Diemer | https://commons.wikimedia.org/wiki/File:Top_view_of_a_Chicago_railway_junction_(Unsplash).jpg |
 | crossroads.webp | Ivan Akimenko | https://commons.wikimedia.org/wiki/File:Busy_crossroads_at_daytime_in_Budapest_(Unsplash).jpg |
+| curved-facade.webp | Samuel Zeller | https://commons.wikimedia.org/wiki/File:Abstract_spiral_pattern_(Unsplash).jpg |
 | custom-shoes.webp | Clem Onojeghuo | https://commons.wikimedia.org/wiki/File:Shoes_shoes_shoes_(Unsplash).jpg |
 | cut-fruit.webp | Luke Michael | https://commons.wikimedia.org/wiki/File:Collection_of_fruits_(Unsplash).jpg |
 | cutting-board.webp | Igor Miske | https://commons.wikimedia.org/wiki/File:Cook_(Unsplash).jpg |
 | delivery-truck.webp | Andrew Kambel | https://commons.wikimedia.org/wiki/File:Delivery_truck_at_sunrise_(Unsplash).jpg |
 | divider-bench.webp | Jeff Sheldon | https://commons.wikimedia.org/wiki/File:Workbench_and_tools_(Unsplash).jpg |
+| dot-grid.webp | Robert Haverly | https://commons.wikimedia.org/wiki/File:Minimalist_pattern_Las_Vegas_(Unsplash).jpg |
 | drafting-tools.webp | Jazmin Quaynor | https://commons.wikimedia.org/wiki/File:Math_tools_utensils_(Unsplash).jpg |
 | empty-room.webp | Breather | https://commons.wikimedia.org/wiki/File:Bright_conference_room_(Unsplash).jpg |
+| escalator.webp | Jordan Sanchez | https://commons.wikimedia.org/wiki/File:Steep_escalator_ascent_(Unsplash).jpg |
 | espresso-machine.webp | Jordan Whitt | https://commons.wikimedia.org/wiki/File:Industrial_coffee_machine_(Unsplash).jpg |
 | excavator.webp | Luke Besley | https://commons.wikimedia.org/wiki/File:Orange_excavator_(Unsplash).jpg |
 | factory-hall.webp | Samuel Zeller | https://commons.wikimedia.org/wiki/File:Assembly_Line_(Unsplash).jpg |
@@ -72,6 +77,8 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | greenhouse.webp | Jose Fontano | https://commons.wikimedia.org/wiki/File:Greenhouse_(Unsplash).jpg |
 | grocery-basket.webp | leonie wise | https://commons.wikimedia.org/wiki/File:Healthy_Grocery_Shopping_(Unsplash).jpg |
 | half-made-pot.webp | Quino Al | https://commons.wikimedia.org/wiki/File:Pottery_wheel_(Unsplash).jpg |
+| handmade-soap.webp | Kristina Balić | https://commons.wikimedia.org/wiki/File:Hand_crafted_soap_(Unsplash).jpg |
+| hanging-key.webp | Katy Belcher | https://commons.wikimedia.org/wiki/File:Engraved_key_on_a_branch_(Unsplash).jpg |
 | horse-race.webp | Noah Silliman | https://commons.wikimedia.org/wiki/File:Close_horse_race_(Unsplash).jpg |
 | ingredients.webp | Todd Quackenbush | https://commons.wikimedia.org/wiki/File:Chef%27s_Station_(Unsplash).jpg |
 | journal-pen.webp | Aaron Burden | https://commons.wikimedia.org/wiki/File:Fountain_pen_on_a_journal_(Unsplash).jpg |
@@ -100,6 +107,7 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | padlocks.webp | Sylwia Bartyzel | https://commons.wikimedia.org/wiki/File:Padlocks_and_red_ribbon.jpg |
 | paper-plane.webp | Andrey Larin | https://commons.wikimedia.org/wiki/File:Paper_plane_(Unsplash).jpg |
 | pencil-drawer.webp | Mike Petrucci | https://commons.wikimedia.org/wiki/File:CW_Pencil_Enterprise,_New_York,_United_States_(Unsplash).jpg |
+| pencil-notebook.webp | Jan Kahánek | https://commons.wikimedia.org/wiki/File:A_notebook.jpg |
 | pencil-notes.webp | Green Chameleon | https://commons.wikimedia.org/wiki/File:Designer_sketching_Wireframes_(Unsplash).jpg |
 | piggy-bank.webp | Fabian Blank | https://commons.wikimedia.org/wiki/File:Cute_piggy_bank_(Unsplash).jpg |
 | pizza-slices.webp | Brenan Greene | https://commons.wikimedia.org/wiki/File:Pizza_for_High-End_Italian_Restaurant_(Unsplash).jpg |
@@ -111,6 +119,7 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | reading-news.webp | rawpixel.com | https://commons.wikimedia.org/wiki/File:Businessman_with_a_newspaper_(Unsplash).jpg |
 | record-bins.webp | Mr Cup / Fabien Barral | https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_(Unsplash).jpg |
 | record-shop.webp | Seth Doyle | https://commons.wikimedia.org/wiki/File:Buying_Old_Records_(Unsplash).jpg |
+| roller-coaster.webp | Aaron Burden | https://commons.wikimedia.org/wiki/File:Excited_people_green_rollercoaster_(Unsplash).jpg |
 | runners.webp | Martins Zemlickis | https://commons.wikimedia.org/wiki/File:Brussels_marathon_runners_(Unsplash).jpg |
 | same-flats.webp | chuttersnap | https://commons.wikimedia.org/wiki/File:Identical_Apartment_Units_(Unsplash).jpg |
 | sand-mine.webp | Mariusz Prusaczyk | https://commons.wikimedia.org/wiki/File:Sand_mine._View_from_above._(Unsplash).jpg |
@@ -138,6 +147,7 @@ Photographs of the textbook slides. All are CC0 1.0 (public domain, https://crea
 | tool-set.webp | Todd Quackenbush | https://commons.wikimedia.org/wiki/File:Toolkit_and_tools_(Unsplash).jpg |
 | toolbox.webp | Igor Ovsyannykov | https://commons.wikimedia.org/wiki/File:Workshop_Tools_(Unsplash).jpg |
 | tower-windows.webp | Redd Angelo | https://commons.wikimedia.org/wiki/File:Reflective_skyscraper_windows_(Unsplash).jpg |
+| toy-machine.webp | Jackson Jost | https://commons.wikimedia.org/wiki/File:Toy_vending_machines_(Unsplash).jpg |
 | two-doors.webp | Luis Alfonso Orellana | https://commons.wikimedia.org/wiki/File:Behind_Doors_(Unsplash).jpg |
 | two-facades.webp | Pietro De Grandi | https://commons.wikimedia.org/wiki/File:Honeycomb_window_pattern_(Unsplash).jpg |
 | two-partners.webp | rawpixel.com | https://commons.wikimedia.org/wiki/File:Discussing_business_strategy_(Unsplash).jpg |

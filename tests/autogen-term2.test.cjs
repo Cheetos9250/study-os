@@ -22,7 +22,7 @@ function world(reply,props){
 }
 test('the built-in list is every term 2 chapter once, and each day has both subjects',()=>{
  const all=world().ctx.AUTOGEN_ALL,want=[];
- for(const [k,s] of [['iacc','Intermediate Accounting'],['bmath','Business Math']])for(const c of new Function(read('data/courses/'+k+'.js')+';return D')().cats)want.push(s+'/'+c[1]);
+ for(const [k,s] of [['iacc','Intermediate Accounting'],['bmath','Business Math']])for(const c of new Function(read('data/courses/'+k+'.js')+';return D')().cats.filter(c=>/^c/.test(c[0])))want.push(s+'/'+c[1]);
  assert.deepEqual([...all].sort(),want.sort());
  for(let i=0;i<all.length;i+=3)assert.equal(new Set(all.slice(i,i+3).map(x=>x.split('/')[0])).size,2,'day '+(i/3+1));
 });
