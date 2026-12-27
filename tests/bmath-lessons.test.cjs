@@ -13,7 +13,7 @@ const topics={c1:['Power set','De Morgan','Proper subset','n(A ∪ B ∪ C)'],c3
  c15:['Mean','Median','Mode','Percentile','Variance','IQR','Outlier','Coefficient of variation'],c16:['Random variable','Expected value','Binomial distribution','z-score','Normal distribution','Percentile'],
  c19:['+ C','Definite integral','พื้นที่','ความเร็ว','Marginal','ต้นทุนคงที่']};
 test('every chapter opens with lessons, then the recap',()=>{
- assert.equal(D.sum.length-L.length,22);
+ assert.equal(D.sum.length-L.length,25); /* 19 topics (22 recap rows) + 3 midterm chapters */
  for(const [c] of D.cats){const all=D.sum.filter(s=>s.cat===c),n=all.filter(s=>s.lesson).length;
   assert.ok(n>=4,c+' '+n);assert.ok(all.slice(0,n).every(s=>s.lesson)&&all.length>n,c+' order');}
  for(const s of L){assert.ok(s.cards.length&&s.ex.length,s.h);for(const c of s.cards)for(const [k,v] of c.items){assert.ok(['p','li','f','note'].includes(k),s.h);assert.ok(v);}
