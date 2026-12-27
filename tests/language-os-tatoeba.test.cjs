@@ -32,7 +32,7 @@ test('the "More words" cards have the pinyin of their Thai meaning',()=>{
 });
 test('Tatoeba sentences are credited, never wrong choices, never "Write this in Chinese"',()=>{
  const src=game.slice(game.indexOf(' const few='),game.indexOf(' /* "Complete the sentence"'));
- const make=(way)=>new Function('SEN','words','shuffle','normPy','distinct','meaning','seen',src+';return {bankItem,transItem,easyFirst};');
+ const make=(way)=>new Function('SEN','words','shuffle','normPy','distinct','sensesOf','seen',src+';return {bankItem,transItem,easyFirst};');
  const w=(hz,en,s)=>({hz,en,py:hz,src:s?[1,'a',2,'b']:null,toks:[...hz].map(c=>({hz:c,py:c})),alt:[]});
  const hand=[w('我很忙','I am busy.'),w('我很好','I am well.'),w('他很忙','He is busy.'),w('她很好','She is well.')],tt=[w('我好忙','I\'m busy.',1),w('你很忙','You are busy.',1)],SEN=hand.concat(tt);
  const deck=[...'我很忙'].map(c=>({hz:c,py:c,mid:c}));
