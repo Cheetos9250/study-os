@@ -84,7 +84,9 @@
  /* answers show one English meaning (owner, 12 Dec 2026); w.alt is the full English, w.en the Thai of the flashcard */
  const NOTE=/^(surname|variant|old variant|CL:|abbr\.|\(bound form\))/i;
  const meaning=w=>{if(!w.alt)return w.en;const s=String(w.alt).split(';').map(x=>x.trim()).filter(Boolean);return s.find(x=>!NOTE.test(x))||s[0]||w.en;};
- const sensesOf=w=>meaning(w)+';'+(w.alt||'');          // the shown meaning plus the rest, so same-meaning words are never set against each other
+ /* the first Thai meaning, without its note; a measure word's "ลักษณนาม:" only names the kind of word */
+ const thaiOf=w=>{const t=w.alt?String(w.en).replace(/\([^)]*\)/g,'').trim().split(/[\s;,/]/)[0]:'';return t.endsWith(':')?'':t;};
+ const sensesOf=w=>meaning(w)+';'+(w.alt||'')+';'+thaiOf(w);          // the shown meaning plus the rest, so same-meaning words are never set against each other
  function srs(){return uReadSrs(deck());}
  /* a word saved from a story is in the review queue but not studied yet: its entry has last:0 (owner, 24 Dec 2026) */
  const learned=v=>!!v&&v.last!==0;
