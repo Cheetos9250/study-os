@@ -1,6 +1,6 @@
 /* Language OS (Chinese and English): Today as a timeline, one chapter at a time (owner, 24 Dec 2026; before that a winding path):
    how far the level is, the chapter's name, then its lessons on a line. The first unfinished lesson is the open card.
-   Tap a lesson to play it; nothing is locked. Reads the study progress that already exists; nothing new is saved. */
+   Tap a lesson to play it; nothing is locked. Reads the study progress that already exists; only the place in a half-done lesson is saved (wordnest-resume.js). */
 'use strict';
 (function(){
  const SIZE=10;                                       // words in one lesson button (one 10-question round)
@@ -86,12 +86,20 @@
  const A={
   zh:{size:5,flag:'<b>中文</b>',words:zhWords,seen:()=>ZG.seen(),names:zhNames,
    deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('zh'):null,
-   play(l){ZG.ready().then(()=>{ZG.state.miss=false;ZG.state.known=known(l.words);if(l.kind==='speak')ZG.start('speak',l.words);else ZG.start('mix',l.words);ZG.state.known=null;if(!ZG.state.mode)return;ZG.state.back=true;ZG.state.hold=true;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
+   play(l,old){const mine=last;ZG.ready().then(()=>{if(old)ZG.resume(old);else{ZG.state.miss=false;ZG.state.known=known(l.words);if(l.kind==='speak')ZG.start('speak',l.words);else ZG.start('mix',l.words);ZG.state.known=null;}if(!ZG.state.mode)return;ZG.state.back=true;ZG.state.hold=true;ZG.state.path=mine;ui.page='zhgames';render();window.scrollTo({top:0,behavior:'instant'});});}},
   en:{flag:'<b>English</b>',words:()=>allWords().map(w=>({cat:w.category,mid:w.id,hz:w.en})),seen:()=>Object.fromEntries(allWords().filter(w=>progressFor(w.id).seen).map(w=>[w.id,1])),
    names:()=>Object.fromEntries(topics().map(c=>[c.id,c.name])),deck:()=>typeof uDeck==='function'&&USTATE.ready?uDeck('eng'):null,
-   play(l){openLesson(l.words[0].cat,l.words.map(w=>w.mid),true);}}
+   play(l,old){openLesson(l.words[0].cat,l.words.map(w=>w.mid),true);if(old){Object.assign(ui.learn,old,{t0:Date.now()-old.t0});showQuestion();}ui.learn.path=last;}}
  };
  const L=()=>zh()?A.zh:A.en;
+ /* a lesson left half way: which step it is, and its state kept after every tap from the first answer on. The time away does not count. */
+ const R=window.WordNestResume,langNow=()=>zh()?'zh':'en',idOf=(cat,n,kind)=>[cat,n,kind].join('|'),midsOf=l=>l.kind==='lesson'||!l.kind?l.words.map(w=>w.mid).join():'';
+ const half=(cat,n,l)=>R.load(langNow(),idOf(cat,n,l.kind||'lesson'),midsOf(l));
+ function keep(){
+  const s=zh()?ZG.state:ui.learn,p=s&&s.path;if(!p)return;
+  if(zh()?!s.hold:s.done){R.clear(langNow());s.path=null;return;}
+  if(zh()?s.i||s.answer!==null:s.index||s.stage)R.save(langNow(),p.id,p.words,Object.assign({},s,{t0:Date.now()-s.t0,path:null,known:null}));
+ }
  let view=null;                                        // the chapter shown, when the learner chose one
  const PATHS={lesson:'M2 9l10-5 10 5-10 5zM6 12v4c3 3 9 3 12 0v-4',practice:'M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10',review:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v4M8 20h8',streak:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z',xp:'M13 3L6 13h5l-1 8 7-10h-5z',speak:'M12 4a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3',done:'M5 13l4 4 10-11'};
  const icon=(kind,state)=>'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+PATHS[state==='done'?'done':kind]+'"/></svg>';
@@ -121,12 +129,12 @@
   const items=zh()?trail(b.nodes,speak):b.nodes.map((l,j)=>({kind:'lesson',n:j,words:l.words,state:l.state,done:l.done,total:l.total}));
   const cur=items.find(x=>x.kind==='lesson'&&x.state!=='done'),[early,shown,late]=around(items);
   const row=l=>{
-   const n=b.from+l.n,on=l===cur;
+   const n=b.from+l.n,on=l===cur,old=on&&half(b.cat,n,l),at=old&&(zh()?[old.i,old.items.length]:[old.index*3+old.stage,old.ids.length*3]);
    const name={practice:'Practice',review:'Chapter review',speak:'Speaking'}[l.kind]||'Lesson '+(n+1);
    const info=l.kind==='lesson'?l.words.map(textOf).join(' · '):l.kind==='practice'?'Words of lessons '+n+' and '+(n+1):l.kind==='review'?'5 words of this chapter':'Say words of this chapter';
    return '<li class="dp-'+(on?'now':l.state==='done'?'done':'open')+' dp-k-'+l.kind+'"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+b.cat+'" data-n="'+n+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'"'+(on?' aria-current="step"':'')+'>'
     +'<span class="dp-dot">'+icon(l.kind,l.state)+'</span><span class="dp-txt"><b>'+name+(l.state==='done'?'<span class="dp-sr">, done</span>':'')+'</b><small>'+info+'</small>'
-    +(on?(l.done?'<small>'+l.done+' of '+l.total+' words learned</small>':'')+'<span class="dp-start">'+(l.done?'Continue':'Start')+'</span>':'')+'</span></button></li>';
+    +(on?(l.done?'<small>'+l.done+' of '+l.total+' words learned</small>':'')+(old?'<small>Question '+(at[0]+1)+' of '+at[1]+'</small>':'')+'<span class="dp-start">'+(l.done||old?'Continue':'Start')+'</span>':'')+'</span></button></li>';
   };
   const rows=l=>'<ol>'+l.map(row).join('')+'</ol>',fold=(l,text)=>l.length?'<details><summary>'+l.length+' '+text+(l.length>1?' steps':' step')+'</summary>'+rows(l)+'</details>':'';
   const lessons=b.nodes.filter(x=>x.state==='done').length;
@@ -187,14 +195,14 @@
    const a=L(),u=units(a.words(),a.seen(),a.names(),a.size).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
    const d=el.dataset,mine=u&&u.nodes.slice(+d.from,+d.from+(+d.count)),kind=d.kind||'lesson';
    const item=kind==='lesson'?l:mine&&trail(u.nodes.slice(+d.from,+d.from+(+d.count)),true).find(x=>x.kind===kind&&+d.from+x.n===+d.n);
-   if(item){last=[el.dataset.cat,el.dataset.n,kind];a.play(kind==='lesson'?item:{words:some(item.words,kind==='speak'?8:5),kind});window.scrollTo({top:0,behavior:'instant'});}
+   if(item){const old=half(d.cat,d.n,item);last=[el.dataset.cat,el.dataset.n,kind];last.id=idOf(d.cat,d.n,kind);last.words=midsOf(item);a.play(kind==='lesson'?item:{words:some(item.words,kind==='speak'?8:5),kind},old);window.scrollTo({top:0,behavior:'instant'});}
    return;
   }
   const zhBack=ZG&&el.dataset.action==='zg-menu'&&ZG.state.back;
-  if(zhBack||el.dataset.action==='exit-learn'&&ui.learn&&ui.learn.back){if(zhBack){ZG.state.back=false;ZG.state.mode='';}ui.learn=null;ui.page='home';render();
+  if(zhBack||el.dataset.action==='exit-learn'&&ui.learn&&ui.learn.back){keep();if(zhBack){ZG.state.back=false;ZG.state.mode='';ZG.state.path=null;}ui.learn=null;ui.page='home';render();
    const b=last&&[...document.querySelectorAll('[data-action="dp-go"]')].find(x=>x.dataset.cat===last[0]&&x.dataset.n===last[1]&&(x.dataset.kind||'lesson')===(last[2]||'lesson'));
    if(b&&b.getClientRects().length)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
-  return baseHandle(el);
+  const done=baseHandle(el);keep();return done;
  };
  /* Enter on the path starts the lesson of the open card */
  document.addEventListener('keydown',e=>{

@@ -377,7 +377,7 @@ function revHTML(it,w,found,head){
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool; among: more words to take wrong answers from (word bank) */
  function start(mode,forced,among){
-  G.set=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  G.set=null;G.path=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
   if(mode==='set')return;
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
@@ -421,6 +421,12 @@ function revHTML(it,w,found,head){
    syncMode();
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);
   }
+ }
+ /* a path lesson left half way goes on (wordnest-resume.js): the same questions, answers and score */
+ function resume(old){
+  start('set');Object.assign(G,old,{cat:G.cat,miss:false,t0:Date.now()-old.t0});
+  if(G.answer===null)G.heard='';if(G.board)G.board.flash=null;
+  const it=G.items[G.i];if(G.answer===null&&speaksOnShow(it))setTimeout(()=>say(it.w.hz),250);
  }
  /* ---------- speech recognition (Speak game; Safari on iPad needs Dictation turned on) ---------- */
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -755,7 +761,7 @@ function revHTML(it,w,found,head){
   document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
   document.addEventListener('click',e=>{if(dropped){e.stopPropagation();e.preventDefault();}},true);   // the click after a drag must not remove the word
  }
- window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
+ window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,resume,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};

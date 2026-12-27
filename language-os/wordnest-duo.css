@@ -124,3 +124,5 @@ body.wn-en .zg-lesson .zg-eg{margin:0;line-height:1.5;color:var(--text)}
 body.wn-en .zg-lesson:not(:has(.zg-fb)){padding-bottom:0}
 body.wn-en .zg-match .zg-tile{flex:1 1 30%;min-width:min-content;min-height:72px;margin:0;overflow-wrap:break-word}
 @media(max-width:560px){body.wn-en .zg-match .zg-tile{min-height:60px;padding:6px 4px}}
+/* four tiles stand two by two, not three and one (owner, 27 Dec 2026) */
+body:is(.wn-en,.wn-zh) .zg-match>div>.zg-tile:first-child:nth-last-child(4),body:is(.wn-en,.wn-zh) .zg-match>div>.zg-tile:first-child:nth-last-child(4)~.zg-tile{flex-basis:40%}
