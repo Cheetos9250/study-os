@@ -28,7 +28,7 @@ test('drawings add up: totals follow from the steps, T-accounts balance, every p
  let n=0;for(const s of secs)for(const v of s.viz||[]){n++;assert.ok(v.t,s.h);
   if(v.k==='fall'){let run=0;for(const r of v.r){if(r[2]){if(run)assert.ok(Math.abs(run-r[1])<.01,s.h+' '+r[0]);run=r[1];}else run+=r[1];}}
   if(v.k==='t')for(const a of v.a){const sum=l=>(l||[]).reduce((n,x)=>n+x[1],0);if(a.b)assert.ok(Math.abs((sum(a.d)-sum(a.c))*(a.b[0]==='d'?1:-1)-a.b[2])<.01,s.h+' '+a.n);}
-  if(v.s)for(const x of v.s){assert.equal(x[1].length,v.x.length,s.h);assert.ok(x[1].every(y=>y>=(v.lo||0)),s.h);if(v.lo)assert.match(v.y,/เริ่มที่/);}}
+  if(v.s)for(const x of v.s){assert.equal(x[1].length,v.x.length,s.h);assert.ok(x[1].every(y=>y>=(v.lo||0)),s.h);if(v.lo)assert.match(v.y,/starts at/);}}
  assert.ok(n>90,n);
 });
 test('every slide draws in every state without raw marks',()=>{

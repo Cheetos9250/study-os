@@ -4,8 +4,8 @@ const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'
 const T=require('../scripts/study-today.js'),K=require('./lesson-checks.cjs'),{section}=require('../scripts/study-lesson.js');
 const D=T.parseCourseData(read('data/courses/textbook.js')),L=D.sum.filter(s=>s.cards);
 test('each chapter has lessons and ends with a short recap',()=>{
- for(const [id,label] of D.cats){const all=D.sum.filter(s=>s.cat===id),recap=all.findIndex(s=>/สรุปสั้น$/.test(s.h));
-  assert.ok(all.filter(s=>s.cards).length>=(id==='appB'?1:2),label);assert.ok(recap>0&&all.slice(recap).every(s=>/สรุปสั้น$/.test(s.h)&&s.rows.length>=4),label);assert.ok(!all.some(s=>s.link),label);}
+ for(const [id,label] of D.cats){const all=D.sum.filter(s=>s.cat===id),recap=all.findIndex(s=>/Quick recap$/.test(s.h));
+  assert.ok(all.filter(s=>s.cards).length>=(id==='appB'?1:2),label);assert.ok(recap>0&&all.slice(recap).every(s=>/Quick recap$/.test(s.h)&&s.rows.length>=4),label);assert.ok(!all.some(s=>s.link),label);}
  assert.equal(new Set(D.cats.map(c=>c[0])).size,D.cats.length);assert.ok(D.sum.every(s=>D.cats.some(c=>c[0]===s.cat)));
 });
 test('every chapter of the book is there, in book order',()=>{

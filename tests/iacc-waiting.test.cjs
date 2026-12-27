@@ -28,6 +28,6 @@ test('a saved exam of the waiting course does not break or silence the plan',()=
 });
 test('search does not open it, and the textbook holds the lessons itself',()=>{
  assert.doesNotMatch(read('scripts/study-search.js'),/\['iacc',/);assert.equal(typeof S.buildIndex,'function');
- const book=T.parseCourseData(read('data/courses/textbook.js')),heads=book.sum.map(s=>s.h),own=T.parseCourseData(read('data/courses/iacc.js')).sum.filter(s=>/^c[1-9]$/.test(s.cat));
- assert.ok(!book.sum.some(s=>s.link));assert.equal(own.length,36);for(const s of own)assert.ok(heads.includes(s.h),s.h);
+ const book=T.parseCourseData(read('data/courses/textbook.js')),nums=s=>(JSON.stringify(s.ex||'').replace(/\\n/g,' ').match(/\d[\d,.]*\d|\d/g)||[]).join(' '),have=book.sum.map(nums),own=T.parseCourseData(read('data/courses/iacc.js')).sum.filter(s=>/^c[1-9]$/.test(s.cat));
+ assert.ok(!book.sum.some(s=>s.link));assert.equal(own.length,36);for(const s of own)assert.ok(have.includes(nums(s)),s.h);   // the textbook is in English, so compare the numbers
 });

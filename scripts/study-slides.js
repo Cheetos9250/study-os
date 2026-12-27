@@ -18,7 +18,7 @@
  function prompt(e){
   const l=e.split('\n'),b=/^\*\*(.+?)\*\*/.exec(l[0]);
   if(b)return l.length>1&&!calc.test(l[0].slice(b[0].length))?l[0]:b[0];
-  if(/^(Dr|Cr) /.test(l[0]))return '**บันทึกบัญชีอย่างไร**';
+  if(/^(Dr|Cr) /.test(l[0]))return '**What is the journal entry?**';
   return l[0].split(/ = | → /)[0]+' = ?';
  }
  const results=e=>(e.match(/==(.+?)==/g)||[]).join(' · ');
@@ -109,7 +109,7 @@
     +(s.done.length?'<div class="dk-done"><b>Found so far</b>'+s.done.map(d=>'<div><span>'+ans(d[0])+'</span> → '+ans(d[1])+'</div>').join('')+'</div>':'')+'</aside><div class="dk-steps">'
     +s.steps.slice(0,k).map(x=>'<div class="dk-step">'+text(x.e)+'</div>').join('')+(k<s.steps.length?'<div class="dk-step ask">'+ans(s.steps[k].ask)+'<small>Try it first, then show the answer</small></div>':'')+'</div></div>';
   },
-  drill:(s,k)=>'<h2><small>Quick drill</small> ลองคิดก่อนดูคำตอบ</h2><div class="dk-steps">'+s.ex.map(e=>'<div class="dk-step'+(k?'':' ask')+'">'+(k?text(e):ans(prompt(e)))+'</div>').join('')+'</div>',
+  drill:(s,k)=>'<h2><small>Quick drill</small> Try it before you see the answer</h2><div class="dk-steps">'+s.ex.map(e=>'<div class="dk-step'+(k?'':' ask')+'">'+(k?text(e):ans(prompt(e)))+'</div>').join('')+'</div>',
   check(s,k,pick){
    const c=s.c,o=order(c),done=pick!==undefined;
    return '<h2><small>Check yourself</small> '+ans(c.q)+'</h2><div class="dk-opts">'+o.map(([t,i],n)=>'<button type="button" data-o="'+i+'"'+(done?' disabled class="'+(i===0?'ok':i===pick?'no':'')+'"':'')+'><b>'+'ABCD'[n]+'</b><span>'+ans(t)+'</span>'+(done&&(i===0||i===pick)?'<em>'+(i===0?'✓ Correct':'✗ Your answer')+'</em>':'')+'</button>').join('')+'</div>'+(done?'<div class="dk-why" role="status">'+text(c.w)+'</div>':'');
