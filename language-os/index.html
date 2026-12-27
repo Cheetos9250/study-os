@@ -50,7 +50,7 @@ body.dark .path-foot b {color:#bfb4ff;}
   <link rel="stylesheet" href="./wordnest-ink.css?v=4">
   <link rel="stylesheet" href="../assets/study-bento.css?v=49">
   <link rel="stylesheet" href="./wordnest-bento.css?v=17">
-  <link rel="stylesheet" href="./wordnest-duo.css?v=32" />
+  <link rel="stylesheet" href="./wordnest-duo.css?v=33" />
 <style>
 .wn-dict{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:6px 0;margin:-6px 0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 .wn-dict-box{max-height:85vh;overflow-y:auto;text-align:left;background:var(--panel,#fff);color:var(--ink,#1d1f2b)}
@@ -378,7 +378,7 @@ function missedHTML(ids){return ids.length?`<h3 class="mt20">Words to practise</
 function learnHTML(){const l=ui.learn;if(!l)return practiceHTML();
  const n=l.ids.length;
  if(l.done){const right=n-l.missed.length,cards=[['gold','XP',n+right],['green','Accuracy',Math.round(right/n*100)+'%'],['blue','Time',`${Math.floor(l.secs/60)}:${String(l.secs%60).padStart(2,'0')}`]];
-  return `<div class="zg-lesson zg-end"><div class="panel"><h2>Lesson complete · ${right===n?'Perfect lesson! ':''}${right} / ${n} correct</h2><div class="zg-cards">${cards.map(c=>`<div class="zg-card ${c[0]}"><small>${c[1]}</small><b>${c[2]}</b></div>`).join('')}${panda('cheer','zg-pdbig')}</div><div class="pill-row mt20">${l.back?'<button type="button" class="btn btn-primary" data-action="exit-learn">Back to path</button>':`<button type="button" class="btn btn-primary" data-action="start-learn" data-category="${h(l.category)}">Practice again</button><button type="button" class="btn btn-outline" data-action="exit-learn">All topics</button>`}</div>${missedHTML(l.missed)}</div></div>`}
+  return `<div class="zg-lesson zg-end"><div class="panel zg-done"><div class="zg-sum">${panda('cheer','zg-pdbig')}<h2>${right===n?'Perfect lesson!':'Lesson complete'}</h2><p class="subheading">${right} / ${n} correct</p><div class="zg-cards">${cards.map(c=>`<div class="zg-card ${c[0]}"><small>${c[1]}</small><b>${c[2]}</b></div>`).join('')}</div>${l.missed.length?missedHTML(l.missed):''}</div><div class="pill-row mt20">${l.back?'<button type="button" class="btn btn-primary" data-action="exit-learn">Back to path</button>':`<button type="button" class="btn btn-primary" data-action="start-learn" data-category="${h(l.category)}">Practice again</button><button type="button" class="btn btn-outline" data-action="exit-learn">All topics</button>`}</div></div></div>`}
  const w=currentLearnWord(),found=!!l.feedback;
  const body=!w?'<div class="empty-state">This word could not be found.</div>'
   :l.stage===0?`${progressFor(w.id).seen?'':'<p class="zg-new">New word</p>'}<div class="zg-q">${pictureHTML(w)}<div class="zg-big wn-term${w.en.length>12?' zg-long':''}">${dictName(w)}</div><span class="zg-hearrow"><button type="button" class="btn btn-outline zg-hear" data-action="speak" data-word="${h(w.id)}" aria-label="Listen to the word">♫ Listen</button></span>${thaiHTML(w)}<p class="zg-eg">${h(w.example)} <button type="button" class="zg-ear" data-action="speak-example" data-word="${h(w.id)}" aria-label="Listen to the sentence">♫</button></p>${mixUp(w)}</div><button type="button" class="btn btn-primary zg-check" data-action="learn-continue">Continue</button>`
@@ -492,17 +492,18 @@ if((data.notion||[]).some(w=>!/[\u0E00-\u0E7F]/.test(w.th)))syncNotionWords();
 <script src="./wordnest-fx.js?v=3"></script>
 <script src="./wordnest-panda.js?v=3"></script>
 <script src="./wordnest-emoji.js?v=4"></script>
-<script src="./wordnest-zh-games.js?v=81"></script>
+<script src="./wordnest-zh-games.js?v=82"></script>
 <script src="./wordnest-zh-dict.js?v=10"></script>
 <script src="./wordnest-hsk.js?v=14"></script>
 <script src="./wordnest-board.js?v=5"></script>
 <script src="./wordnest-write.js?v=6"></script>
 <script src="./wordnest-read.js?v=6"></script>
 <script src="./wordnest-grammar.js?v=4"></script>
+<script src="./wordnest-resume.js?v=1"></script>
 <script src="./wordnest-oral.js?v=1"></script>
 <script src="./wordnest-mock.js?v=3"></script>
 <script src="./wordnest-plan.js?v=15"></script>
-<script src="./wordnest-path.js?v=29"></script>
+<script src="./wordnest-path.js?v=30"></script>
 <script src="./wordnest-sound.js?v=2"></script>
 <script src="./wordnest-speak.js?v=3"></script>
 <script src="./wordnest-dict.js?v=6"></script>

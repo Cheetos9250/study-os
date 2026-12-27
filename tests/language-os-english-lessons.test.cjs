@@ -48,7 +48,7 @@ test('a lesson: see, spell, fill the blank; a word is saved once at its end, and
  a.type(one.toUpperCase());assert.match(a.text(),/✓ Nice!/,'capitals do not matter');
  a.press('learn-continue');assert.deepEqual(a.day(),[1,0]);
  for(let i=0;i<2;i++){a.press('learn-continue');a.type(two);}a.press('learn-continue');
- assert.deepEqual(a.day(),[2,1]);assert.match(a.text(),/Lesson complete · 1 \/ 2 correct/);assert.match(a.text(),new RegExp('Words to practise '+one));assert.match(a.text(),/Back to path/);
+ assert.deepEqual(a.day(),[2,1]);assert.match(a.text(),/Lesson complete\s*1 \/ 2 correct/);assert.match(a.text(),new RegExp('Words to practise '+one));assert.match(a.text(),/Back to path/);
  a.press('learn-continue');assert.deepEqual(a.day(),[2,1],'the end saves nothing more');
 });
 
