@@ -25,3 +25,6 @@ test('the slide page takes the maths book from the address and stores nothing',(
  for(const f of ['data/courses/textbook.js','data/courses/bmath.js']){const v=new RegExp('href="'+f+'\\?v=(\\d+)"').exec(p);assert.ok(v&&p.includes(f.split('/').pop()+'?v='+v[1]+"'"),f);}
  assert.ok(read('subjects/bmath.html').includes(/data\/courses\/bmath\.js\?v=\d+/.exec(p)[0]));assert.match(p,/study-matrix\.js/);assert.doesNotMatch(p,/localStorage|sessionStorage/);
 });
+test('the absolute value slide says what |x| means',()=>{
+ const s=split(D.sum.filter(s=>s.cat==='mid1'),['Midterm 1','x']).find(s=>s.type==='idea'&&/absolute value/.test(s.h));assert.match(html(s),/\|x\| = distance from 0/);
+});
