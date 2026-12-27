@@ -30,7 +30,7 @@
 - **ไม่ใช้ Anki และไม่ใช้ Notion** (ยืนยัน Notion retired ตามเดิม)
 - Life OS จะเล็กลง (แยก Money OS / คลังคลิป ออก; เริ่มแล้ว 1 ธ.ค. ใน repo ของมันเอง) — สัญญา ecosystem/v1 (`/plan`, `/digest`) ยังใช้เหมือนเดิม
 - Google Drive จัดเป็น PARA แล้ว (`01_Projects/<ปี>-<เทอม> Semester/<วิชา>` ฯลฯ). โฟลเดอร์ **`Study OS Questions` และ `Study OS for Gemini` ยังอยู่ที่ root — ห้ามเปลี่ยนชื่อ** (`workers/inbox/study-os-inbox.gs` หาโฟลเดอร์ Questions ด้วยชื่อ)
-- มี Apps Script ใหม่ในบัญชีมหาวิทยาลัยที่ copy ไฟล์จาก Google Classroom เข้าโฟลเดอร์วิชาใน Drive ทุก 6 ชม. (อยู่นอก repo)
+- มี Apps Script ใหม่ในบัญชีมหาวิทยาลัยที่ copy ไฟล์จาก Google Classroom เข้าโฟลเดอร์วิชาใน Drive (ความถี่และวิธีติดตั้งดูหัวไฟล์ `tools/google/classroom-course-sync.gs` ใน `personal-life-os`) (อยู่นอก repo)
 
 ## งานที่เปิดอยู่
 ดู [TASKS.md](TASKS.md) (ค้าง: ข้อ 13 PR #68, ข้อ 26 แชร์ชุดควิซ — ทั้งคู่รอเจ้าของ) และหัวข้อ open items ท้าย `docs/agents-reference.md`
