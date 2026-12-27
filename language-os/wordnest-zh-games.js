@@ -488,16 +488,36 @@ function revHTML(it,w,found,head){
  /* the card of a word in a sentence, unless the word is read another way there (只 zhī, not zhǐ): then its meaning is in this list, or in the dictionary */
  const SECOND={'只 zhī':'measure word: animals, one of a pair','了 liǎo':'after 不 or 得: can or cannot do it','空 kòng':'free time','干 gàn':'to do, to work','得 děi':'must, to have to','得 dé':'to get','还 huán':'to give back','喂 wèi':'to feed','吧 bā':'bar','系 jì':'to fasten','长 zhǎng':'to grow, to look like','更 gēng':'to change, to renew','倒 dào':'to pour; on the contrary','调 tiáo':'to adjust','好 hào':'to like doing','的 dī':'taxi (in 打的)','种 zhòng':'to plant','打 dá':'dozen','行 háng':'line, trade','朝 zhāo':'morning, day','着 zháo':'after a verb: managed to','为 wéi':'to be, to become','发 fà':'hair','哪 na':'(ending, like 啊)','假 jià':'holiday, day off','数 shù':'several','背 bèi':'back; to learn by heart'};
  const cardOf=(deckW,t)=>{const c=deckW.get(t.hz),two=SECOND[t.hz+' '+t.py];return c&&c.py===t.py?c:two?{en:two}:null;};
+ /* 点 and 对 mean something else by their neighbours: the card says "o'clock" and "right" (owner, 27 Dec 2026: 对她好点 = be nicer to her) */
+ function sense(w,k){
+  const hz=i=>(w.toks[i]||{}).hz||'',t=hz(k);
+  if(t==='点'){
+   const p=hz(k-1),n=hz(k+1);
+   if(/^(外卖|菜)/.test(n))return 'to order (food)';
+   if(p==='一')return /^[半钟整刻]/.test(n)||['在','现在','到','下午','晚上','中午','凌晨'].includes(hz(k-2))?null:'a little, a bit';
+   if(/^[二两三四五六七八九十几\d]+$/.test(p))return null;
+   if(/^(我|我们|你|你们|咱们)$/.test(p)&&/^(了|两|菜|个)/.test(n))return 'to order (food)';
+   if(p==='高'&&hz(k-2)==='最'||/^第/.test(p))return 'point';
+   return 'a little, a bit';
+  }
+  if(t==='对'){
+   let at=0;for(let i=0;i<=k;i++){const j=w.hz.indexOf(hz(i),at);if(j<0)return null;at=j+hz(i).length;}
+   const rest=w.hz.slice(at);
+   return rest.startsWith('着')?'facing':/^($|[了吗吧的呢不，。！？…”」"])/.test(rest)?null:'to, towards, for';
+  }
+  return null;
+ }
+ const glossOf=(deckW,w,k)=>{const s=sense(w,k);return s?{en:s}:cardOf(deckW,w.toks[k]);};
  function glossHTML(w){
   const deckW=new Map(words().map(x=>[x.hz,x]));
-  return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map(t=>{const c=cardOf(deckW,t);
+  return '<ul class="zg-gloss" aria-label="Word by word">'+w.toks.map((t,k)=>{const c=glossOf(deckW,w,k);
    return '<li><b lang="zh">'+esc(t.hz)+'</b><small>'+esc(t.py)+'</small><span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></li>';}).join('')+'</ul>';
  }
  /* the Chinese sentence of a question: point at a word (tap on an iPad) for its pinyin and English meaning; a click also says it */
  function hoverHTML(w){
   const deckW=new Map(words().map(x=>[x.hz,x]));let at=0,out='';
-  for(const t of w.toks){
-   const i=w.hz.indexOf(t.hz,at);if(i<0)continue;const c=cardOf(deckW,t);
+  for(const [k,t] of w.toks.entries()){
+   const i=w.hz.indexOf(t.hz,at);if(i<0)continue;const c=glossOf(deckW,w,k);
    out+=esc(w.hz.slice(at,i))+'<span class="zg-w" tabindex="0" data-action="zg-sayw" data-hz="'+esc(t.hz)+'">'+esc(t.hz)+'<span class="zg-tip" role="tooltip"><b>'+esc(t.hz)+'</b> '+esc(t.py)+' · <span'+(c?'>'+esc(meaning(c)):' data-gl="'+esc(t.hz)+'" data-py="'+esc(t.py)+'">…')+'</span></span></span>';
    at=i+t.hz.length;
   }
