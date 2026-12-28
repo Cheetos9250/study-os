@@ -71,3 +71,12 @@ test('a page skips the change animation when it opens a subject page, and subjec
   assert.match(t,/if\(!\/\\\/subjects\\\/\/\.test\(location\.pathname\)\)\{var vt=/);
   assert.match(t,/pageswap[\s\S]{0,200}skipTransition\(\)/);
 });
+
+test('Language OS: Forward opens what Back closed, but never the speaking test, which has ended by then',()=>{
+  const src=R('language-os/index.html').match(/window\.addEventListener\('popstate',(e=>\{[\s\S]*?\})\);\ndocument/)[1];
+  const run=pageName=>{const ui={page:pageName,game:null},log=[];
+    const pop=new Function('ui','log',`let inGame=true,left=null;const isZh=()=>true,quitButton=()=>null,render=()=>log.push('render '+ui.page),page=n=>{ui.page=n},history={back:()=>log.push('back')},window={};return ${src};`)(ui,log);
+    pop({state:null});assert.equal(ui.page,'zhgames');pop({state:{game:1}});return [ui.page,...log];};
+  assert.deepEqual(run('zhread'),['zhread','render zhread']);
+  assert.deepEqual(run('zhoral'),['zhgames','back']);
+});
