@@ -30,6 +30,11 @@ function chipRow(box, sel, onPick, countFn){
     b.innerHTML = esc(l)+'<span class="n">'+countFn(id)+'</span>';
     b.onclick=()=>onPick(id); box.appendChild(b);
   });
+  if(box.id==='cats'){ /* phones show this picker instead of the cut-off chip line (CSS) */
+    const s=document.createElement('select'); s.setAttribute('aria-label','Chapter');
+    s.innerHTML=[['all','All'],...CATS].map(([id,l])=>'<option value="'+esc(id)+'">'+esc(l)+' ('+countFn(id)+')</option>').join('');
+    s.value=sel; s.onchange=()=>onPick(s.value); box.appendChild(s);
+  }
 }
 
 /* ---------- flashcards: spaced repetition (Anki-style) ---------- */

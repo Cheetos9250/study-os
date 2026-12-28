@@ -213,7 +213,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=51">
+<link rel="stylesheet" href="assets/study-bento.css?v=52">
 <script src="scripts/study-theme.js?v=16"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
@@ -264,7 +264,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
   <div class="mascot" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" shape-rendering="crispEdges"><path d="M18 14h26v34H18z"/><path d="M22 14v34"/><path d="M16 19h4M16 25h4M16 31h4M16 37h4M16 43h4"/><path d="M28 24h2M38 24h2"/><path d="M30 31h6"/><path d="M44 34l10-10 3 3-10 10-4 1z"/><path d="M24 48v6M38 48v6M22 54h4M36 54h4"/><path d="M12 10l2 2M50 8l-2 3"/></svg><span class="bubble" id="pBubble">One focus block at a time.</span></div>
   <div class="tabs" role="group" aria-label="Mode"><button class="tab" type="button" data-m="25" aria-pressed="true">pomodoro</button><button class="tab" type="button" data-m="5" aria-pressed="false">short break</button><button class="tab" type="button" data-m="15" aria-pressed="false">long break</button></div>
   <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
-  <div class="pbtn"><button type="button" id="pStart">start</button><button type="button" class="ghost" id="pReset" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
+  <div class="pbtn"><button type="button" id="pStart">Start timer</button><button type="button" class="ghost" id="pReset" aria-label="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>
   <div class="pmeta"><select id="pSub" aria-label="Subject for this Pomodoro"><option value="">Any subject</option><option value="iacc">Intermediate Accounting</option><option value="bmath">Business Math</option><option value="acc">Accounting</option><option value="eco">Economics</option><option value="math">Math</option><option value="eng">English</option><option value="zh">Chinese</option></select><select id="pSound" aria-label="Background sound"><option value="off">Sound off</option><option value="rain">Rain</option><option value="white">White noise</option><option value="brown">Brown noise</option></select></div>
  </div>
 </section>
@@ -381,14 +381,14 @@ function soundPick(){return 'off';}
 const clock=$('#clock'),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function savePomo(){try{localStorage.setItem(POMO_KEY,JSON.stringify(endAt?{mins,endAt,sub:psub}:{mins,left,sub:psub}));}catch{}}
 function showClock(){clock.textContent=fmt(Math.max(0,left));document.title=(endAt?fmt(Math.max(0,left))+' · ':'')+'Today — Study OS';}
-function stop(){clearInterval(tick);tick=null;endAt=0;$('#pStart').textContent='start';Sound.stop();}
+function stop(){clearInterval(tick);tick=null;endAt=0;$('#pStart').textContent='Start timer';Sound.stop();}
 /* Pomodoro history for Stats: minutes of finished 25-minute sessions per day (studyos.pomolog.v1, backed up). lastEnd stops double counting. */
 const POMOLOG='studyos.pomolog.v1';
 function logPomo(end,m,sub){if(m!==25||!end)return;try{const o=JSON.parse(read(POMOLOG)||'{}')||{};if(o.lastEnd===end)return;const d=T.dayKey(end);o.days=o.days&&typeof o.days==='object'?o.days:{};o.days[d]=(+o.days[d]||0)+m;
  if(sub){o.bySub=o.bySub&&typeof o.bySub==='object'?o.bySub:{};const b=o.bySub[d]&&typeof o.bySub[d]==='object'?o.bySub[d]:{};b[sub]=(+b[sub]||0)+m;o.bySub[d]=b;}o.lastEnd=end;localStorage.setItem(POMOLOG,JSON.stringify(o));window.StudyCloud&&StudyCloud.dirty();}catch{}}
 function step(){left=Math.ceil((endAt-Date.now())/1000);if(left<=0){const m=mins;logPomo(endAt,m,psub);if(m===25&&window.StudyTodayX)StudyTodayX.sessionDone(psub,endAt);left=0;stop();savePomo();showClock();try{navigator.vibrate&&navigator.vibrate(300);}catch{}window.StudyNav&&StudyNav.timesUp&&StudyNav.timesUp(m);return;}showClock();}
-function run(){tick=setInterval(step,500);$('#pStart').textContent='pause';if(mins===25)Sound.start(soundPick());else if(window.StudyTodayX)StudyTodayX.breakStarted();step();}
-$('#pStart').onclick=()=>{if(tick){left=Math.max(0,Math.ceil((endAt-Date.now())/1000));stop();savePomo();showClock();$('#pStart').textContent='resume';return;}
+function run(){tick=setInterval(step,500);$('#pStart').textContent='Pause';if(mins===25)Sound.start(soundPick());else if(window.StudyTodayX)StudyTodayX.breakStarted();step();}
+$('#pStart').onclick=()=>{if(tick){left=Math.max(0,Math.ceil((endAt-Date.now())/1000));stop();savePomo();showClock();$('#pStart').textContent='Resume';return;}
  if(left<=0)left=mins*60;endAt=Date.now()+left*1000;savePomo();run();};
 function setMode(m){stop();mins=m;left=m*60;savePomo();showClock();paintTabs();}
 function paintTabs(){document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===mins)));}
@@ -400,7 +400,7 @@ function loadPomo(){let s=null;try{s=JSON.parse(localStorage.getItem(POMO_KEY)||
  if(!s||![5,15,25].includes(s.mins))return;mins=s.mins;paintTabs();if(typeof s.sub==='string'&&$('#pSub').querySelector('option[value="'+s.sub+'"]')){psub=s.sub;$('#pSub').value=psub;}
  if(s.endAt&&s.endAt>Date.now()){endAt=s.endAt;run();}
  else if(s.endAt){logPomo(s.endAt,mins,psub);left=0;showClock();savePomo();}
- else if(Number.isFinite(s.left)&&s.left>=0&&s.left<=mins*60){left=s.left;showClock();if(left&&left<mins*60)$('#pStart').textContent='resume';}}
+ else if(Number.isFinite(s.left)&&s.left>=0&&s.left<=mins*60){left=s.left;showClock();if(left&&left<mins*60)$('#pStart').textContent='Resume';}}
 loadPomo();
 /* Language OS runs the same timer: take over what it saved while this page was in another tab or behind Back */
 const againPomo=()=>{stop();loadPomo();};
