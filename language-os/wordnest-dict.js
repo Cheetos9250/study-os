@@ -173,7 +173,7 @@
    return;
   }
   if(a==='wb-level'){
-   level=level===el.dataset.v?'':el.dataset.v;failed=false;ui.libraryFilter='';ui.libraryCategory='all';ui.libraryFavorites=false;ui.libraryLimit=50;render();
+   level=level===el.dataset.v?'':el.dataset.v;failed=false;ui.libraryFilter='';ui.libraryCategory='all';ui.libraryFavorites=false;ui.libraryLimit=rowBatch();render();
    const b=document.querySelector('[data-action="wb-level"][data-v="'+el.dataset.v+'"]');if(b)b.focus({preventScroll:true});return;
   }
   if(a==='wb-match'){if(!level&&ui.game&&ui.game.bank)level=ui.game.bank;startMatch();return;}

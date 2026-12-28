@@ -12,7 +12,7 @@ function open({saved,sound}={}){
  const document={getElementById:id=>/^(lesson|game)Answer$/.test(id)&&!els.mainContent.innerHTML.includes(`id="${id}"`)?null:els[id]||(els[id]=el()),querySelector:()=>null,querySelectorAll:()=>[],createElement:el,body:el(),head:el(),
   addEventListener:(type,f)=>(on[type]=on[type]||[]).push(f)};
  const context={document,location:{search:'?lang=en'},localStorage:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v}},navigator:{onLine:true},URLSearchParams,structuredClone,AbortController,console:{warn(){}},
-  setTimeout:f=>timers.push(f),clearTimeout:n=>{if(n)timers[n-1]=null},scrollTo(){},confirm:()=>true,fetch:async u=>{fetched.push(u);return {ok:true,json:async()=>cards}},
+  setTimeout:f=>timers.push(f),clearTimeout:n=>{if(n)timers[n-1]=null},scrollTo(){},innerWidth:1440,history:{state:null},MutationObserver:class{observe(){}},addEventListener(){},confirm:()=>true,fetch:async u=>{fetched.push(u);return {ok:true,json:async()=>cards}},
   speechSynthesis:{getVoices:()=>[],cancel(){},speak:u=>said.push(u.text)},SpeechSynthesisUtterance:function(text){this.text=text},
   WordNestFx:{tap(){},match(){notes.push('match')},wrong(){notes.push('wrong')},done(){notes.push('done')},answer(ok,combo){notes.push(ok?'right '+combo:'wrong')}},WordNestTools:require('../language-os/wordnest-tools.js')};
  context.window=context;els.mainContent=el();vm.createContext(context);vm.runInContext(main,context);if(sound)vm.runInContext(read('language-os/wordnest-sound.js'),context);
@@ -56,7 +56,7 @@ test('a sentence is compared without capitals or punctuation, and an error is sh
  const a=open();a.js("GAMES.push({mode:'sdict',name:'Sentence dictation'});openGame({mode:'sdict',ids:['base-1','base-2']})");/* wordnest-plus.js adds this game */
  a.type(a.js("getWord('base-1').example").toUpperCase().replace(/[.,!?']/g,' '));assert.equal(a.js('ui.game.score'),1);
  a.press('game-next');const s=a.js("getWord('base-2').example").replace(/[.!?]$/,'').split(' ');a.type([...s.slice(0,-1),'zebra'].join(' '));
- assert.match(a.page(),/<del class="wd-extra" title="extra">zebra<\/del> <ins class="wd-miss" title="missing">/);assert.equal((a.page().match(/<ins/g)||[]).length,1);
+ assert.match(a.page(),/You typed:.*<del class="wd-extra" title="extra">zebra<\/del>.*Correct:.*<ins class="wd-miss" title="missing">/s);assert.equal((a.page().match(/<ins/g)||[]).length,1);
 });
 
 test('matching: a wrong pair is red for a moment and counts as wrong; no two words share one meaning',()=>{

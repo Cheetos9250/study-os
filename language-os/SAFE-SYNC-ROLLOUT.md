@@ -18,7 +18,7 @@ The existing VocaBloom app and all five legacy Study OS pages have been made com
 
 VocaBloom provides **Cloud snapshot (read-only)** when a SYNC_KEY is configured. The learner must actively click and confirm. It performs five sequential GETs (`/progress/acc`, `eco`, `math`, `eng`, `zh`) and **zero PUTs**. The downloaded JSON contains remote `study` and `srs` data and any exposed ETag revisions, **not** the SYNC_KEY. If any subject fails or returns malformed/oversized data, the app aborts without downloading an incomplete file.
 
-This is separate from **Local backup**: the remote snapshot does not export the browser's unsynced changes or game-only progress. It is **not** an automatic restore mechanism and must not be uploaded wholesale without validation against the actual Worker data contract. Without ETag support the five GETs are not one atomic cross-subject snapshot. Do not save the file on a shared university computer.
+This is separate from **Settings → Back up** (a local file): the remote snapshot does not export the browser's unsynced changes or game-only progress. It is **not** an automatic restore mechanism and must not be uploaded wholesale without validation against the actual Worker data contract. Without ETag support the five GETs are not one atomic cross-subject snapshot. Do not save the file on a shared university computer.
 
 ## Checks that pass in GitHub Actions
 
@@ -43,7 +43,7 @@ A safe production rollout cannot proceed until:
 
 ## Explicit limitations
 
-- **Legacy manual sync still has a lost-update risk**. It is allowed only because the user deliberately confirms the warning. Prefer Full Backup while the live Worker is legacy.
+- **Legacy manual sync still has a lost-update risk**. It is allowed only because the user deliberately confirms the warning. Prefer Settings → Back up while the live Worker is legacy.
 - Two clients rating the **same** card within one timestamp resolution can still have an ambiguous conflict outcome under last-timestamp-wins. The CRDT/merge policy needs product review if this app becomes multi-user.
 - A 32-character Notion `page_id` remains public and reconstructible into a Notion page link; reducing explicit links does not make content private.
 - Production Cloud Sync is not marked "ready" until the server migration and live multi-device tests pass.

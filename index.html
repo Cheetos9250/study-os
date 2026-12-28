@@ -213,7 +213,21 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=52">
+<link rel="stylesheet" href="assets/study-bento.css?v=53">
+<!-- the CSP meta stops Chrome from loading scripts ahead, so they came one by one: preload them side by side (same ?v= as the tags; tests/ux-polish-review.test.cjs) -->
+<link rel="preload" as="script" href="scripts/study-theme.js?v=16">
+<link rel="preload" as="script" href="scripts/study-accent.js?v=2">
+<link rel="preload" as="script" href="scripts/study-review.js?v=3">
+<link rel="preload" as="script" href="scripts/study-stats.js?v=1">
+<link rel="preload" as="script" href="scripts/study-motivation.js?v=2">
+<link rel="preload" as="script" href="scripts/study-today-extras.js?v=7">
+<link rel="preload" as="script" href="scripts/study-last.js?v=3">
+<link rel="preload" as="script" href="scripts/study-progress-backup.js?v=20261224-term2">
+<link rel="preload" as="script" href="scripts/study-today.js?v=8">
+<link rel="preload" as="script" href="scripts/study-cloud.js?v=19">
+<link rel="preload" as="script" href="scripts/study-wordnest.js?v=4">
+<link rel="preload" as="script" href="scripts/study-nav.js?v=35">
+<link rel="preload" as="script" href="scripts/study-pro.js?v=17">
 <script src="scripts/study-theme.js?v=16"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
@@ -221,7 +235,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <div class="page">
 <div class="headrow">
 <header class="head">
- <div><h1 id="welcome-title">Study</h1><p class="date" id="today">Study OS</p></div>
+ <div><h1 id="welcome-title">Home</h1><p class="date" id="today">Study OS</p></div>
 </header>
 <div class="bk" id="backupNudge" role="status" hidden></div>
 </div>
@@ -290,7 +304,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=34"></script>
+<script src="scripts/study-nav.js?v=35"></script>
 <script src="scripts/study-bento-today.js?v=8" defer></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script>
@@ -478,10 +492,11 @@ function renderPlan(){
   :startHtml();
  $('#planBox').querySelectorAll('input[type=checkbox]').forEach(b=>b.onchange=()=>{settings=T.markChapter(settings,plan.tasks[+b.dataset.i],b.checked,Date.now());saveSettings();renderAll();});
 }
-/* nothing planned: one button straight into a quiz (not cards: focus mode hides them) */
+/* no plan (no exam dates): one button straight into a quiz (not cards: focus mode hides them).
+   "Nothing planned" only when the Today list below has no open task either. */
 function startHtml(){
  const c=LIVE()[0];
- return '<p class="empty">Nothing planned. '+(c?'Practise '+esc(c.name)+'.':'Free time? Practise.')+'</p><div class="ar-acts" style="justify-content:flex-start"><a class="go" id="startNow" href="'+(c?link(c,'prac'):'study/practice.html')+'">Start</a></div>';
+ return '<p class="empty">'+(st.tasks.some(t=>!t.done&&t.date<=today)?'':'Nothing planned. ')+(c?'Practise '+esc(c.name)+'.':'Free time? Practise.')+'</p><div class="ar-acts" style="justify-content:flex-start"><a class="go" id="startNow" href="'+(c?link(c,'prac'):'study/practice.html')+'">Start</a></div>';
 }
 function renderExams(){
  const up=upcoming();

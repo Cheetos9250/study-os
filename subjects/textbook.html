@@ -15,7 +15,16 @@
 <link rel="stylesheet" href="assets/study-unify.css?v=3">
 <link rel="stylesheet" href="assets/study-eink-course.css?v=3">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=52">
+<link rel="stylesheet" href="assets/study-bento.css?v=53">
+<!-- the CSP meta stops Chrome from loading scripts ahead, so they came one by one: preload them side by side (same ?v= as the tags; tests/ux-polish-review.test.cjs) -->
+<link rel="preload" as="script" href="scripts/study-accent.js?v=2">
+<link rel="preload" as="script" href="scripts/study-theme.js?v=16">
+<link rel="preload" as="script" href="scripts/study-lesson.js?v=2">
+<link rel="preload" as="script" href="scripts/study-matrix.js?v=1">
+<link rel="preload" as="script" href="scripts/study-slides.js?v=5">
+<link rel="preload" as="script" href="scripts/study-speak.js?v=3">
+<link rel="preload" as="script" href="scripts/study-nav.js?v=35">
+<link rel="preload" as="script" href="scripts/study-pro.js?v=17">
 <script src="scripts/study-accent.js?v=2"></script>
 <style>
 /* Layout: tabbed study sheet (cards / summary / practice) in one centred column. */
@@ -301,7 +310,7 @@ body.slides .dk table{font-size:.94em;background:none}
 </style>
 <script src="scripts/study-theme.js?v=16"></script>
 <main class="wrap">
-  <header><div class="course-crumb"><a href="pages/hub.html">← Courses</a>/<span class="course-tag" style="--sc:#3f9b7c">BOOK</span></div><h1 class="course-title course-acc">Accounting textbook</h1><span>Lessons</span></header>
+  <header><div class="course-crumb"><a href="pages/hub.html">← Lessons</a>/<span class="course-tag" style="--sc:#3f9b7c">BOOK</span></div><h1 class="course-title course-acc">Accounting textbook</h1><span>Lessons</span></header>
   <section id="tab-sum">
     <a class="deck-only" id="slBack" href="pages/hub.html">‹ Lessons</a>
     <select class="deck-only" id="slCh" aria-label="Chapter"></select>
@@ -405,5 +414,5 @@ body.slides .dk table{font-size:.94em;background:none}
 })();
 </script>
 <script src="scripts/study-speak.js?v=3"></script>
-<script src="scripts/study-nav.js?v=34"></script>
+<script src="scripts/study-nav.js?v=35"></script>
 </html>

@@ -645,7 +645,7 @@ html.pro.pro-hasfind body > :is(.page,.container,main:not(.wrap)){margin-top:0!i
 .cal-views button{min-height:36px;padding:0 14px;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--muted)!important;font:500 13px var(--ui);cursor:pointer;box-shadow:none!important}
 .cal-views button[aria-pressed=true]{background:var(--panel-2)!important;color:var(--text)!important}
 #monthBox[hidden],#wk[hidden]{display:none!important}
-.wk{overflow-x:auto}
+.wk-sc{overflow-x:auto}
 .wk-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.wk-top b{font-size:14px;font-weight:600}
 .wk-top span{display:flex;gap:4px}.wk-top button{min-width:40px;min-height:40px;padding:0 10px;border:1px solid var(--line)!important;border-radius:6px!important;background:transparent!important;color:var(--text)!important;font:500 13px var(--ui);cursor:pointer}
 .wk-grid{display:grid;grid-template-columns:42px repeat(7,minmax(64px,1fr));min-width:520px}
@@ -655,6 +655,8 @@ html.pro.pro-hasfind body > :is(.page,.container,main:not(.wrap)){margin-top:0!i
 .wk-h small{max-width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;padding:1px 4px;border-radius:4px;background:var(--panel-2);color:var(--text)}
 .wk-h small.k-e{color:var(--a10);background:color-mix(in srgb,var(--a10) 14%,transparent)}
 .wk-ax,.wk-col{position:relative}
+/* the days scroll sideways under the time column */
+.wk-c0,.wk-ax{position:sticky;left:0;z-index:4;background:var(--bg)}
 .wk-ax i{position:absolute;right:6px;font-style:normal;font-size:12px;color:var(--muted)}
 .wk-col{border-left:1px solid var(--line);background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 44px)}
 .wk-col.on{background-color:color-mix(in srgb,var(--panel) 70%,transparent)}
@@ -795,9 +797,15 @@ body:has(#examsH) #continue.eb-mode::after{content:"Practice →"}
 body:has(#examsH) #continue .ct{display:flex!important;flex-direction:row!important;align-items:baseline;gap:12px;flex-wrap:wrap}
 body:has(#examsH) #continue .ct .eb{font-size:14px;color:var(--muted)}
 body:has(#examsH) #tasks .left,body:has(#examsH) #tasks .pri:not(.High),body:has(#examsH) #tasksLater .pri{display:none!important}
-body:has(#examsH) #tasks .left.late{display:inline!important;color:#ff7a70!important}
+body:has(#examsH) #tasks .left.late{display:inline!important;padding:0!important;border:0!important;background:none!important;color:var(--acc-t)!important}
 body:has(#examsH) #tasksLater .left{font-size:13px;color:var(--muted)!important}
-body:has(#examsH) #tasks .pri.High{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid #7a2e2a;border-radius:4px;color:#ff7a70;background:none}
+body:has(#examsH) #tasks .pri.High{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid;border-radius:4px;color:var(--acc-t);background:none}
+body:has(#examsH) :is(#tasks,#tasksLater) .row .t{white-space:normal;overflow-wrap:anywhere}
+body:has(#examsH) #tasks .row .meta{flex:none}body:has(#examsH) #tasks .row .xdel{margin-left:auto}
+/* phones: the date and High label go under the title */
+@media(max-width:699.98px){body:has(#examsH) :is(#tasks,#tasksLater) .row:not(#_){flex-wrap:wrap;gap:0 12px;padding:8px 0!important}
+body:has(#examsH) :is(#tasks,#tasksLater) .row:not(#_) .t{flex:1 1 0;min-width:0}
+body:has(#examsH) :is(#tasks,#tasksLater) .row:not(#_) .meta{order:3;flex:1 1 100%;margin:0;padding-left:34px}}
 body:has(#examsH) #tasks .row,body:has(#examsH) #tasksLater .row{min-height:48px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;display:flex;align-items:center;gap:12px;font-size:14px}
 body:has(#examsH) #tasks .row .t,body:has(#examsH) #tasksLater .row .t{flex:0 1 auto;font-size:14px!important;font-weight:400!important}
 body:has(#examsH) #tasks .row .meta,body:has(#examsH) #tasksLater .row .meta{display:flex;align-items:center;gap:8px}
@@ -931,7 +939,7 @@ body #courses .course .row-btns .mini{min-height:34px!important;font-size:12px!i
 html.pro .pro-side{position:fixed;overflow-y:auto}
 /* Formulas (18 Dec 2026): expression on the right of each row, one search field, detail panel with title, source, formula box and notes */
 #out details.f>summary .ft{flex:0 1 auto;min-width:0}
-#out details.f>summary .fx{flex:1 1 0;min-width:0;text-align:right;font-family:var(--mono);font-size:12px!important;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#out details.f>summary .fx{flex:1 1 0;min-width:0;text-align:right;font-family:var(--mono);font-size:12px!important;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
 #out details.f[open]>summary .fx{display:none}
 html.pro body:has(#tabs.tf) .pro-side .pro-find{display:none!important}
 html.pro #out:has(>section.panel){columns:1}
@@ -1122,10 +1130,10 @@ html.runner body:not(#_) #calcBtn{right:16px!important}html.runner body:not(#_) 
 html.runner body:not(#_) #qBody .score:not(#_){padding-right:112px!important;min-height:44px}}
 /* phone formulas: tabs fade, search on its own row, formula under its name */
 @media(max-width:560px){body:not(#_) .fbar #tabs{padding-right:24px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}
-body:not(#_) .fbar #q{flex:1 1 100%}
+body:not(#_) .fbar :is(#q,#chs){flex:1 1 100%}
 body:not(#_) #out details.f>summary{flex-wrap:wrap}
 body:not(#_) #out details.f>summary .ft{flex:1 1 calc(100% - 40px);min-width:0}
-body:not(#_) #out details.f:not([open])>summary .fx{order:3;flex:1 1 100%;max-width:100%;text-align:left;margin:0}
+body:not(#_) #out details.f:not([open])>summary .fx{order:3;flex:1 1 100%;max-width:100%;text-align:left;margin:0 0 8px}
 /* phone flashcard settings: one scrolling row */
 body:not(#_) #tab-cards>.controls{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important}
 body:not(#_) #tab-cards>.controls>*{flex:none}}

@@ -240,8 +240,8 @@ function revHTML(it,w,found,head){
  const easyFirst=list=>{const had=seen(),know=new Set(words().filter(w=>had[w.mid]||(w.also||[]).some(m=>had[m])).map(w=>w.hz)),odd=x=>Math.max(1,new Set(x.toks.filter(t=>!know.has(t.hz)).map(t=>t.hz)).size);
   return shuffle(list).map(x=>[odd(x),x]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);};
  function loadSentences(mode){
-  toast('Loading sentences…');
-  fetchSentences().then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
+  const note=toast('Loading sentences…');
+  fetchSentences().finally(()=>note.remove()).then(()=>{if(!SEN){toast('No sentences yet');return;}start(mode);paint();},()=>toast('Could not load the sentences. Check your connection.'));
  }
  /* Build (Duolingo style word tiles): read Chinese and build the English, read English and build the Chinese, or hear it and tap the words */
  const enWords=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
@@ -389,7 +389,7 @@ function revHTML(it,w,found,head){
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);return;
   }
   const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=among?words().concat(among.filter(w=>w.bank)):words();
-  if(list.length<(mode==='match'?2:forced||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
+  if(list.length<(mode==='match'?2:forced||G.miss||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?list.length?'Match needs two missed words. Try another game.':'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
    /* two tiles with the same text would make one of them "wrong" for no visible reason */
    const fresh=distinct(),pick=list.filter(w=>fresh(sensesOf(w))).slice(0,PAIRS);
@@ -578,8 +578,8 @@ function revHTML(it,w,found,head){
  /* CC BY asks for the authors' names and a link */
  const credit=w=>w.src?w.src.length<2?'<p class="zg-src"><a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</p>':'<p class="zg-src"><a href="https://tatoeba.org/en/sentences/show/'+Number(w.src[0])+'" target="_blank" rel="noopener">Tatoeba</a>: '+esc(w.src[1])+(w.src[3]===w.src[1]?'':', English '+esc(w.src[3]))+' (<a href="https://creativecommons.org/licenses/by/2.0/fr/deed.en" target="_blank" rel="noopener">CC BY</a>)</p>':'';
  function feedback(w,ok,extra){
-  const cheer=!G.mix?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
-  return '<div class="zg-fb '+(ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+credit(w)
+  const skip=G.mode==='speak'&&G.answer===2,cheer=!G.mix||skip?'':ok?(G.combo>=5?G.combo+" in a row!":G.combo===3?'3 in a row!':''):'Almost! It will come back soon.';
+  return '<div class="zg-fb '+(skip?'skip':ok?'ok':'no')+'" role="status"><div class="zg-fbin">'+(cheer?'<div class="zg-cheer">'+WordNestPanda.svg(ok?'cheer':'oops','zg-pd')+'<span>'+cheer+'</span></div>':'')+'<b>'+(skip?'Skipped':ok?'✓ Nice!':'✗ Not quite')+'</b>'+(extra?'<p>'+extra+'</p>':'')+'<p><span lang="zh" class="zg-hzs">'+esc(w.hz)+'</span> · '+(w.sent?'':esc(w.py)+' · ')+esc(meaning(w))+'</p>'+credit(w)
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length||G.mix&&G.wrong.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
@@ -591,18 +591,18 @@ function revHTML(it,w,found,head){
    return head+matchHTML()+'<button type="button" class="btn btn-primary zg-cont" data-action="zg-next"'+(all?'':' disabled')+'>Continue</button></div>';}          // always there: nothing moves when the last pair is matched
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
-   const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
-   return head+'<div class="zg-q">'+(hide?'<button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big'+(w.hz.length>6?' zg-long':'')+'" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
+   const D=window.WordNestTools,typo=found&&!ok&&D?D.diffHTML(G.typed,w.py):'';
+   return head+'<div class="zg-q">'+(hide?'<div class="zg-big"><button class="btn btn-primary btn-lg" data-action="zg-say">♫ Play again</button></div><p class="subheading mt10">Type the pinyin of the word you hear</p>':'<div class="zg-big'+(w.hz.length>6?' zg-long':'')+'" lang="zh">'+esc(w.hz)+'</div><p class="subheading">'+esc(meaning(w))+'</p>')+'</div>'
     +'<form class="zg-type" data-zg-form><label for="zgIn" class="subheading">Type the pinyin with tones (nǐ hǎo, or type ni3 hao3 and it changes as you type)</label><div class="pill-row"><input id="zgIn" class="answer-input" lang="en" inputmode="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(G.typed)+'" '+(found?'disabled':'')+'>'
-    +(found?'':'<button class="btn btn-primary" type="submit">Check</button>'+(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':''))+'</div></form>'
-    +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong. You typed '+esc(G.typed)+'.':'You typed '+esc(G.typed||'nothing')+'.')+typo):'')+(found&&w.sent?glossHTML(w):'')+'</div>';
+    +(found?'':(G.mode==='type'?'<button class="btn btn-outline" type="button" data-action="zg-say">♫ Hint</button>':'')+'<button class="btn btn-primary" type="submit">Check</button>')+'</div></form>'
+    +(found?feedback(w,ok,ok?(G.lenient?'The ü is typed v on a keyboard (nv3), but u is accepted.':''):(near?'Letters right, tones wrong.':'')+typo):'')+(found&&w.sent?glossHTML(w):'')+'</div>';
   }
   if(G.mode==='speak'){
    return head+'<div class="zg-q"><div class="zg-big" lang="zh">'+esc(w.hz)+'</div><p class="zg-py">'+esc(w.py)+'</p><p class="subheading">'+esc(meaning(w))+'</p>'
     +(found?'':'<div class="pill-row" style="justify-content:center"><button class="btn btn-outline" data-action="zg-say">♫ Hear it first</button><button class="btn btn-primary btn-lg" data-action="zg-mic">🎤 Say it</button><button class="btn btn-outline" data-action="zg-skip">Skip</button></div><div class="zg-wave" id="zgWave" aria-hidden="true">'+'<i></i>'.repeat(11)+'</div>')
     +(SR?'':'<p class="footnote mt10">This browser cannot check speech. On iPad use Safari with Dictation on (Settings → General → Keyboard).</p>')
     +'<p class="footnote" id="zgHeard" role="status">'+esc(G.heard)+'</p></div>'
-    +(found?feedback(w,G.answer===1,G.answer===1?'I heard: '+esc(G.heard):G.answer===2?'Skipped.':'I heard: '+esc(G.heard||'nothing')):'')+'</div>';
+    +(found?feedback(w,G.answer===1,G.answer===1?'I heard: '+esc(G.heard):G.answer===2?'':'I heard: '+esc(G.heard||'nothing')):'')+'</div>';
   }
   if(it.mode==='trans')return transHTML(it,w,found,head);
   if(it.pic)return picHTML(it,w,found,head);
@@ -767,7 +767,7 @@ function revHTML(it,w,found,head){
   document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
   document.addEventListener('click',e=>{if(dropped){e.stopPropagation();e.preventDefault();}},true);   // the click after a drag must not remove the word
  }
- window.WordNestZhGames={saidIt,words,inCat,options,start,startSet,resume,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
+ window.WordNestZhGames={clear:()=>{const d=deck();return !!d&&store(d,{s:{},m:{day:0,newDone:0}});},saidIt,words,inCat,options,start,startSet,resume,save,inReview,learned,seen,hush,ready:()=>SEN?Promise.resolve():fetchSentences().catch(()=>{}),state:G,record,check,meaning,isMiss,srs,paint,say,fillGloss,MODES};
  if(typeof fetch==='function'){let n=0;const t=setInterval(()=>{if(SEN||++n>20)clearInterval(t);else if(deck()&&n>2)fetchSentences().catch(()=>{});},1000);}          // sentences ready before the first path lesson
  const q=new URLSearchParams(location.search),want=q.get('game');if(q.get('miss')==='1')G.miss=true;
  const open=()=>{ui.page='zhgames';if(want&&MODES.some(m=>m[0]===want))start(want);render();};

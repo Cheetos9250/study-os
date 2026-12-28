@@ -327,14 +327,16 @@ async function cSetKey(){
  cCloudSync(true);render();
 }
 
+function cTell(msg,error){cCloudNotice(msg,error);toast(msg);}          // the backup buttons are in another panel than the sync line
 async function cFullRestore(file){
  if(!file)return;
- if(CLOUD.busy){cCloudNotice('Wait for the sync to finish before importing',true);return;}
+ if(CLOUD.busy){cTell('Wait for the sync to finish before restoring',true);return;}
  let saved=null,oldData=null,oldDays=null,oldStudyDays=null;
  try{
   if(Number(file.size)>8*1024*1024)throw Error('File is larger than 8 MB');
   const payload=JSON.parse(await file.text());
-  if(payload?.type!=='vocabloom-unified-study-backup'||payload.version!==1)throw Error('Not a Language OS Full backup file');
+  if(!payload?.type&&Array.isArray(payload?.custom))return importData(payload);          // the old Export JSON file
+  if(payload?.type!=='vocabloom-unified-study-backup'||payload.version!==1)throw Error('This is not a Language OS backup file');
   const v=payload.vocabloom,subs=payload.subjects;
   if(!v||!v.progress||!v.days||!Array.isArray(v.custom)||!v.settings||!subs||typeof subs!=='object')throw Error('Backup structure incomplete');
   const writes={};
@@ -355,13 +357,13 @@ async function cFullRestore(file){
   const importedStudyDays=!otherDevice&&payload.studyDays&&typeof payload.studyDays==='object'?payload.studyDays:{};
   writes[CLOUD_LOCAL_DAYS]=JSON.stringify(importedDays);
   writes[CLOUD_STUDY_DAYS]=JSON.stringify(importedStudyDays);
-  if(!window.confirm('Import this Full backup and overwrite scores for all 5 subjects in this browser? Download a current Full backup first.'))return;
+  if(!window.confirm('Replace the progress on this device with this backup? It covers both languages and all 5 subjects. Back up first if you want to keep what is here.'))return;
   saved=Object.fromEntries(Object.keys(writes).map(key=>[key,cSafeGet(key)]));
   oldData=structuredClone(data);oldDays=structuredClone(CLOCAL.days);oldStudyDays=structuredClone(CLOCAL.studyDays);
   for(const [key,value] of Object.entries(writes))if(!cSafeSet(key,value))throw Error('Not enough storage');
   data=structuredClone(v);CLOCAL.days=structuredClone(importedDays);CLOCAL.studyDays=structuredClone(importedStudyDays);
   CLOUD.studyMergedDays=null;CLOUD.remoteStatus='restored locally';
-  cCloudNotice('Restored all 5 subjects on this device · nothing sent to Cloudflare');
+  cTell('Backup restored on this device');
   render();
  }catch(e){
   if(saved){
@@ -372,7 +374,7 @@ async function cFullRestore(file){
    if(oldDays)CLOCAL.days=oldDays;
    if(oldStudyDays)CLOCAL.studyDays=oldStudyDays;
   }
-  cCloudNotice('Import failed: '+String(e.message||e),true);
+  cTell('Restore failed: '+String(e.message||e),true);
  }
 }
 
@@ -438,6 +440,7 @@ async function cRemoteSnapshot(){
 }
 
 function cFullBackup(){
+ if(!USTATE.decks.length){cTell('Your cards are still loading. Try again in a moment.',true);return;}          // a file without the subjects could not be restored
  const subjectStorage={};
  for(const d of USTATE.decks){
   subjectStorage['study-'+d.key]=cSafeJSON('study-'+d.key,{});
@@ -446,7 +449,7 @@ function cFullBackup(){
  const payload={version:1,type:'vocabloom-unified-study-backup',createdAt:new Date().toISOString(),deviceId:CLOCAL.device,vocabloom:structuredClone(data),deviceDays:CLOCAL.days,studyDays:CLOCAL.studyDays,subjects:subjectStorage};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vocabloom-full-backup-'+cDate()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
- cCloudNotice('Exported a backup of all 5 subjects (without SYNC_KEY)');
+ cTell('Backup saved as a file');
 }
 
 async function cToggleAuto(){

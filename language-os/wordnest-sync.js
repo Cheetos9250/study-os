@@ -70,8 +70,7 @@
    return '<div class="panel mt20 wn-cloud"><span class="section-kicker">CROSS-DEVICE PROGRESS</span><h3 class="mt10">Cloud sync</h3>'
     +'<p>Word games, daily answers, favourites, my words and both flashcard decks sync automatically with the rest of Study OS: when a page opens, after changes and every few minutes. Use the same sync key as Study OS.</p>'
     +'<p class="footnote" id="cloudSyncState" role="status">'+h(lab)+'</p>'
-    +'<div class="pill-row"><button class="btn btn-primary" data-action="wn-cloud">Cloud sync…</button><button class="btn btn-outline" data-action="cloud-backup">↓ Local backup</button><button class="btn btn-outline" data-action="cloud-restore">↑ Full restore</button></div>'
-    +'<input type="file" id="fullRestoreInput" accept=".json,application/json" hidden></div>';
+    +'<div class="pill-row"><button class="btn btn-primary" data-action="wn-cloud">Cloud sync…</button></div></div>';
   };
  }
  if(typeof handleAction==='function'){

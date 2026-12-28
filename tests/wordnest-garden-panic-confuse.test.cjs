@@ -8,6 +8,7 @@ test('typo diff marks missing and extra letters, and the right ones stay plain',
  assert.equal(d.filter(x=>x[0]!=='-').map(x=>x[1]).join(''),'recieve','reading = and + gives what was typed');
  assert.deepEqual(T.diff('apple','apple').map(x=>x[0]),['=','=','=','=','=']);
  assert.match(T.diffHTML('aple','apple'),/<ins class="wd-miss"[^>]*>p<\/ins>/);
+ assert.equal(T.diffHTML('test','neighborhood').replace(/<\/p>/g,'|').replace(/<[^>]*>/g,''),'You typed: test|Correct: neighborhood|','typed and right answer never mix');
  assert.match(T.diffHTML('<b>','x'),/&lt;/,'typed text is escaped');
 });
 
