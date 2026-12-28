@@ -147,8 +147,8 @@ function render(){
  const sums=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>({c,s:data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null})).filter(x=>x.s),ne=nextExam(now);
  if(sums.length){const due=sums.slice().sort((a,b)=>b.s.reviewNow-a.s.reviewNow)[0],ex=ne&&sums.find(x=>x.c.key===ne.course);
   const why=x=>ne&&ne.course===x.c.key?'Before '+esc(ne.title)+' '+inDays(ne.d):'';
-  if(due.s.reviewNow){wideKey=due.c.key;lead('Review '+due.s.reviewNow+' '+esc(due.c.name)+' cards',why(due)||'Due cards first, then new ones',link(due.c,'cards'),'Study '+due.c.name);}
-  else{const x=ex||sums.find(y=>y.s.newToday)||sums[0];wideKey=x.c.key;lead(x.s.newToday?'Learn '+x.s.newToday+' new '+esc(x.c.name)+' cards':'All '+esc(x.c.name)+' cards done',why(x)||'Nothing due right now',link(x.c,'cards'),'Study '+x.c.name);}
+  if(due.s.reviewNow){wideKey=due.c.key;lead('Review '+due.s.reviewNow+' '+esc(due.c.name)+' cards',why(due)||'Due cards first, then new ones',link(due.c,'cards'),'Study '+due.c.full);}
+  else{const x=ex||sums.find(y=>y.s.newToday)||sums[0];wideKey=x.c.key;lead(x.s.newToday?'Learn '+x.s.newToday+' new '+esc(x.c.name)+' cards':'All '+esc(x.c.name)+' cards done',why(x)||'Nothing due right now',link(x.c,'cards'),'Study '+x.c.full);}
   $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)).join('')+'';}
  $('#langs').innerHTML=T.LANGS.map(l=>box(LANGICON[l.key],l.name,langData[l.key]?T.summarize(langData[l.key],read(l.mark+'-srs'),null,now):null,'<a class="main" href="'+l.app+'">Open Language OS</a>',false)).join('').replace(/class="pc"/g,'class="pc strip"');
 }
