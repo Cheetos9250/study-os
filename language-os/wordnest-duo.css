@@ -33,7 +33,11 @@ body:is(.wn-en,.wn-zh) .zg-ruby{display:inline-flex;flex-wrap:wrap;gap:2px 8px;v
  body.wn-zh #zdOut{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}body.wn-zh #zdOut>h2,body.wn-zh #zdOut>p{grid-column:1/-1}body.wn-zh #zdOut>.panel{margin:0}
 }
 .zg-chat{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}body:is(.wn-en,.wn-zh) .zg-said{align-self:flex-start;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--text);font:inherit;cursor:pointer}.zg-reply{align-self:flex-end;display:flex;align-items:center;justify-content:center;min-width:130px;min-height:58px;padding:8px 14px;border:1px dashed var(--line);border-radius:var(--r)}
-.zg-fill{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-bottom:18px;font-size:22px;font-weight:700}.zg-word{display:flex;flex-direction:column;align-items:center}.zg-word small{font-size:12px;font-weight:600;color:var(--muted)}.zg-slot{display:inline-block;width:64px;height:52px;box-sizing:border-box;border-bottom:3px solid var(--muted)}
+.zg-fill{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-bottom:18px;font-size:22px;font-weight:700}.zg-word{display:flex;flex-direction:column;align-items:center}.zg-word small{font-size:12px;font-weight:600;color:var(--muted)}.zg-slot{display:inline-block;width:64px;height:33px;margin-bottom:19px;box-sizing:border-box;border-bottom:3px solid var(--muted)}
+/* a word put in its gap stands on the line of the sentence and moves nothing: height + margin = the tile, 52px, or 54px with pinyin */
+.zg-fill[lang=zh] .zg-slot{height:44px;margin-bottom:10px}
+.zg-fill{align-items:last baseline}body:is(.wn-en,.wn-zh) :is(.zg-fill,.zg-line) .zg-tile{margin:0}
+body:is(.wn-en,.wn-zh) :is(.zg-fill,.zg-line,.zg-bank) .zg-tile:not(#x){min-height:52px!important}          /* touch screens: 44px!important in study-world.css */
 .zg-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 body:is(.wn-en,.wn-zh) .zg-quit{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:24px;font-weight:600;cursor:pointer}
 .zg-bar{flex:1;height:8px;border-radius:99px;background:var(--panel-2);overflow:hidden}
@@ -96,9 +100,9 @@ body:is(.wn-en,.wn-zh) .zg-center{justify-content:center}
 body:is(.wn-en,.wn-zh) .zg-ask{font-size:20px;font-weight:600;text-align:left;margin:0 0 12px}
 body:is(.wn-en,.wn-zh) .zg-bubble{display:flex;align-items:center;gap:12px;text-align:left}body:is(.wn-en,.wn-zh) .zg-bubble p{margin:0;color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r);padding:10px 14px;font-size:20px}body:is(.wn-en,.wn-zh) .zg-bubble small{display:block;color:var(--muted);font-size:14px}
 body:is(.wn-en,.wn-zh) .zg-ear{border:0;background:none;color:var(--link);font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
-body:is(.wn-en,.wn-zh) .zg-line{display:flex;flex-wrap:wrap;gap:8px;min-height:68px;align-content:flex-start;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:8px 0;margin:8px 0 14px}
+body:is(.wn-en,.wn-zh) .zg-line{display:flex;flex-wrap:wrap;gap:8px;min-height:72px;align-content:flex-start;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);padding:8px 0;margin:8px 0 14px}
 body:is(.wn-en,.wn-zh) .zg-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
-body:is(.wn-en,.wn-zh) .zg-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;min-width:48px;padding:4px 14px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--panel);color:var(--text);font-size:18px;font-weight:700;cursor:pointer}
+body:is(.wn-en,.wn-zh) .zg-tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;min-width:48px;padding:4px 14px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--panel);color:var(--text);font-size:18px;font-weight:700;line-height:normal;cursor:pointer}
 body:is(.wn-en,.wn-zh) .zg-tile small{font-size:12px;color:var(--muted);font-weight:600}body:is(.wn-en,.wn-zh) .zg-tile.used{visibility:visible;background:color-mix(in srgb,var(--muted) 25%,transparent);cursor:default}body:is(.wn-en,.wn-zh) .zg-tile.used>*{visibility:hidden}
 body:is(.wn-en,.wn-zh) .zg-gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--line-strong);text-align:center;margin:0 4px}body.wn-en .zg-gap{margin:0;white-space:normal}.zg-keep{white-space:nowrap}/* the word may have an ending: ____d */body:is(.wn-en,.wn-zh) .zg-cont{width:100%;margin-top:14px}
 body:is(.wn-en,.wn-zh) .zg-match button[disabled]{opacity:.4}
@@ -126,10 +130,11 @@ body.wn-en .zg-match .zg-tile{flex:1 1 30%;min-width:min-content;min-height:72px
 @media(max-width:560px){body.wn-en .zg-match .zg-tile{min-height:60px;padding:6px 4px}}
 /* four tiles stand two by two, not three and one (owner, 27 Dec 2026) */
 body:is(.wn-en,.wn-zh) .zg-match>div>.zg-tile:first-child:nth-last-child(4),body:is(.wn-en,.wn-zh) .zg-match>div>.zg-tile:first-child:nth-last-child(4)~.zg-tile{flex-basis:40%}
-/* that makes four rows: on a computer they share the height of the window, so the last row is not cut off (owner, 28 Dec 2026). 42px = a quarter of the top bar, the count and the gaps */
-@media(min-width:900px) and (min-height:640px){body.wn-zh .zg-match>div>.zg-tile:first-child:nth-last-child(4),body.wn-zh .zg-match>div>.zg-tile:first-child:nth-last-child(4)~.zg-tile{--mh:min(150px,calc((100vh - 48px)/var(--zgz,1)/4 - 42px))}}
+/* that makes four rows: on a computer they share the height of the window, so the last row is not cut off (owner, 28 Dec 2026). 58px = a quarter of the top bar, the count, the gaps and Continue */
+@media(min-width:900px) and (min-height:640px){body.wn-zh .zg-match>div>.zg-tile:first-child:nth-last-child(4),body.wn-zh .zg-match>div>.zg-tile:first-child:nth-last-child(4)~.zg-tile{--mh:min(150px,calc((100vh - 48px)/var(--zgz,1)/4 - 58px))}}
 /* !important and :not(#x): study-world.css sets min-height:44px!important on touch screens, which made the word tiles lower than the sound tiles */
 body.wn-zh .zg-match .zg-tile:not(#x){min-height:var(--mh)!important}
+body.wn-zh .zg-lesson:has(.zg-match){padding-bottom:0}          /* no answer panel here */
 /* the end of a lesson (owner, 27 Dec 2026): the result in the middle of the screen, the button at the bottom, always in reach */
 body:is(.wn-en,.wn-zh) .zg-lesson:has(>.zg-done){display:flex;flex-direction:column;padding-bottom:0;min-height:calc((100vh - 48px)/var(--zgz,1));min-height:calc((100dvh - 48px)/var(--zgz,1))}
 body:is(.wn-en,.wn-zh) .zg-lesson>.zg-done{flex:1;display:flex;flex-direction:column;justify-content:flex-start;text-align:center}

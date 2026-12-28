@@ -29,4 +29,4 @@ test('想 and 要 do not both say "to want"',()=>{
  assert.equal(m('想'),'to think, would like to');assert.equal(m('要'),'to want');
 });
 test('Dark Reader leaves Language OS alone: it has its own dark colours',()=>assert.match(html,/<meta name="darkreader-lock">/));
-test('a blank in a sentence is as tall as the tile that fills it',()=>assert.match(read('language-os/wordnest-duo.css'),/\.zg-slot\{[^}]*height:52px;box-sizing:border-box/));
+test('a blank in a sentence is as tall as the tile that fills it',()=>assert.match(read('language-os/wordnest-duo.css'),/\.zg-slot\{[^}]*height:33px;margin-bottom:19px;box-sizing:border-box/));
