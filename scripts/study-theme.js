@@ -72,7 +72,7 @@
  try{var cs=document.currentScript;if('serviceWorker' in navigator&&location.protocol==='https:'&&cs&&cs.src){var swu=new URL('../sw.js',cs.src);window.addEventListener('load',function(){navigator.serviceWorker.register(swu.href,{scope:new URL('./',swu).href}).catch(function(){});});}}catch(e){}
 /* iPhone/iPad home-screen app: pull down to reload (navigator.standalone exists only there); not inside a sheet's iframe */
  try{if(navigator.standalone===true&&window.top===window.self&&document.currentScript){var pl=document.createElement('script');pl.src=new URL('study-pull.js?v=1',document.currentScript.src).href;pl.async=true;document.head.appendChild(pl);}}catch(e){}
- /* read-only view of Today's running Pomodoro (studyos.pomo.v1 is written only by index.html) */
+ /* read-only view of Today's running Pomodoro (studyos.pomo.v1 is written by index.html and language-os/wordnest-pomo.js) */
  function pomo(){try{var s=JSON.parse(localStorage.getItem('studyos.pomo.v1')||'null');return s&&s.endAt?s:null;}catch(e){return null;}}
  window.StudyTheme={pomo:pomo,mode:function(){return mode;},cycle:cycle,ICON:ICON,LABEL:LABEL,collapsed:function(){return collapsed;},setCollapsed:setCollapsed,focus:function(){return focus;},setFocus:setFocus};
  function mount(){
