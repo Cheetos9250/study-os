@@ -24,7 +24,9 @@ label.f{display:block;font-weight:900;margin:14px 0 6px}
 select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:600 16px var(--ui);padding:0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:700 14px var(--ui);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+/* selected chapter: grey with a tick, so it does not read as an error (beats the accent frame in study-bento.css) */
+html body:not(#_) #app .chips .chip[aria-pressed=true]:not(#_){background:var(--panel-2)!important;color:var(--text)!important;border-color:var(--line)!important}
+.chip[aria-pressed=true]::before{content:'✓ '}
 .mk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .b{min-height:44px;padding:0 18px;border:2.5px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:900 15px var(--ui);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .b.main{background:var(--ink);color:var(--paper)}.b:disabled{opacity:.5;cursor:default}
@@ -50,7 +52,7 @@ select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-rad
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=51">
+<link rel="stylesheet" href="assets/study-bento.css?v=52">
 </head>
 <body>
 <div class="page">

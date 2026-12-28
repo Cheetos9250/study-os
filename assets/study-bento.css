@@ -1217,3 +1217,18 @@ html.cardpage body .pro-side :is(#cats,#sumCats) .chip:not(#_){text-align:left}
 #courses .pc[data-s=iacc]{--sc:#2dd4bf}#courses .pc[data-s=bmath]{--sc:#818cf8}
 @media(max-width:899.98px){html.runner main.wrap > header:not(#_){padding-right:158px!important;flex-wrap:nowrap!important}html.runner main.wrap > header:not(#_) h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}html.runner main.wrap > header:not(#_) .course-crumb{flex:none}}
 @media(min-width:900px){body:not(#_) .page #courses .pc .nm{flex:1 1 0!important}}
+
+/* phone flashcards (28 Dec 2026): a chapter picker instead of the cut-off chip line, three settings in one row */
+#cats>select:not(#_){display:none}
+@media(max-width:560px){body:not(#_):not(#_) #cats{padding-right:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+body:not(#_):not(#_) #cats>.chip{display:none}
+body:not(#_):not(#_) #cats>select{display:block;width:100%;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line)!important;border-radius:8px;background:var(--panel);color:var(--text);font:600 16px var(--ui)}
+body:not(#_):not(#_) #tab-cards>.controls{overflow:visible}
+body:not(#_):not(#_) #tab-cards>.controls>#count{display:none} /* was already scrolled off screen */
+body:not(#_):not(#_) #tab-cards>.controls>.row{flex:1 1 100%;flex-wrap:nowrap;gap:6px}
+body:not(#_):not(#_) #tab-cards>.controls .chip{flex:1 1 auto;min-width:0;padding:0 6px!important;font-size:13px!important}
+body:not(#_):not(#_) #tab-cards>.controls .chip::before{display:none!important}}
+/* Home: with no tasks, "+ Add task" lines up with Start and the text above it */
+body:has(#examsH):has(#tasks>.empty) #taskForm:not(#_){padding-left:0!important}
+body:has(#examsH) #tTitle:not(#_):not(#_){padding-left:3px}
+body:has(#examsH) #pStart:not(#_){text-transform:none}
