@@ -44,7 +44,7 @@ details.f>summary::after{content:"›";font-size:22px;color:var(--muted);transit
 details.f[open]>summary::after{transform:rotate(90deg)}
 details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </style>
-<script src="scripts/study-theme.js?v=16"></script>
+<script src="scripts/study-theme.js?v=17"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
@@ -65,10 +65,10 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 <script>
 (function(){
 'use strict';
-var DATA=null,course='acc',chap='',KEY='studyos.formulas.v1',Calc=window.StudyFormulaCalc;
+var DATA=null,ks=[],course='acc',chap='',KEY='studyos.formulas.v1',Calc=window.StudyFormulaCalc;
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}}
 function save(m){try{localStorage.setItem(KEY,JSON.stringify(m));if(window.StudyCloud&&StudyCloud.dirty)StudyCloud.dirty();return true;}catch(e){alert('Could not save (storage full).');return false;}}
-function mine(){var a=load()[course];return Array.isArray(a)?a.filter(function(i){return i&&typeof i.title==='string'&&typeof i.formula==='string';}).map(function(i){return {ch:'mine',title:i.title,formula:i.formula,ref:'Added by you',id:i.id,custom:true};}):[];}
+function mine(k){var a=load()[k];return Array.isArray(a)?a.filter(function(i){return i&&typeof i.title==='string'&&typeof i.formula==='string';}).map(function(i){return {ch:'mine',title:i.title,formula:i.formula,ref:'Added by you',id:i.id,custom:true};}):[];}
 /* Try it: one input per quantity, result updates as you type. Also used by study-pro.js for the side panel. */
 window.fxExtras=function(d){
  var box=el('div','fxx'),pre=d.querySelector('pre'),line=pre?pre.textContent.split('\n')[0]:'',P=Calc&&Calc.parse(line);
@@ -80,36 +80,37 @@ window.fxExtras=function(d){
   /* 40000 reads as 40,000 once you leave the field */
   c.addEventListener('focusout',function(e){var i=e.target,t=i.value.replace(/,/g,'').trim();if(i.tagName==='INPUT'&&t!==''&&isFinite(Number(t))){var d=t.split('.');i.value=Number(d[0]).toLocaleString('en-US')+(d.length>1?'.'+d[1]:'');}});
   c.addEventListener('input',upd);box.appendChild(c);}
- if(d.dataset.id){var b=el('button','del','Delete this formula');b.type='button';b.onclick=function(){if(!confirm('Delete this formula?'))return;var m=load();m[course]=(m[course]||[]).filter(function(i){return i.id!==d.dataset.id;});if(save(m)){render();var dt=document.querySelector('.pro-detail');if(dt)dt.textContent='Tap a formula to see it here.';}};box.appendChild(b);}
+ if(d.dataset.id){var b=el('button','del','Delete this formula');b.type='button';b.onclick=function(){if(!confirm('Delete this formula?'))return;var m=load(),k=d.dataset.course;m[k]=(m[k]||[]).filter(function(i){return i.id!==d.dataset.id;});if(save(m))render();};box.appendChild(b);}
  return box.childNodes.length?box:null;};
 var tabs=document.getElementById('tabs'),out=document.getElementById('out'),q=document.getElementById('q'),chs=document.getElementById('chs');
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function render(){
  out.textContent='';if(!DATA)return;
- var C0=DATA.courses[course],my=mine(),C={cats:my.length?C0.cats.concat([['mine','My formulas']]):C0.cats,items:C0.items.concat(my)},term=q.value.trim().toLowerCase(),empty=[],shown=0;
- if(term)chap=''; /* a search looks in every chapter */
+ function all(k){var c=DATA.courses[k],my=mine(k);return {cats:my.length?c.cats.concat([['mine','My formulas']]):c.cats,items:c.items.concat(my)};}
+ var C=all(course),term=q.value.trim().toLowerCase(),empty=[],shown=0;
+ if(term)chap=''; /* a search looks in every chapter of every subject, the chosen one first */
  chs.textContent='';[['','All chapters']].concat(C.cats.filter(function(c){return C.items.some(function(i){return i.ch===c[0];});})).forEach(function(c){var o=el('option',null,c[1]);o.value=c[0];chs.appendChild(o);});
  chs.value=chap;if(chs.selectedIndex<0)chs.value=chap='';
- C.cats.forEach(function(cat){
+ (term?[course].concat(ks.filter(function(k){return k!==course;})):[course]).forEach(function(k){var C=all(k);C.cats.forEach(function(cat){
   if(chap&&cat[0]!==chap)return;
   var items=C.items.filter(function(i){return i.ch===cat[0]&&(!term||(i.title+' '+i.formula).toLowerCase().indexOf(term)>=0);});
   if(!items.length){empty.push(cat[1]);return;}
-  var p=el('section','panel'),h=el('h2',null,cat[1]);p.appendChild(h);
-  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary');sm.appendChild(el('span','ft',i.title));sm.appendChild(el('span','fx',i.formula.split('\n')[0]));d.appendChild(sm);d.dataset.ref=i.ref||'';if(i.custom)d.dataset.id=i.id;d.addEventListener('toggle',function(){if(d.open&&!d.querySelector('.fxx')&&!document.documentElement.classList.contains('pro')){var x=window.fxExtras(d);if(x)d.appendChild(x);}});d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
+  var p=el('section','panel'),h=el('h2',null,(term?DATA.courses[k].name+' · ':'')+cat[1]);p.appendChild(h);
+  items.forEach(function(i){var d=el('details','f');if(term)d.open=true;var sm=el('summary');sm.appendChild(el('span','ft',i.title));sm.appendChild(el('span','fx',i.formula.split('\n')[0]));d.appendChild(sm);d.dataset.ref=i.ref||'';if(i.custom){d.dataset.id=i.id;d.dataset.course=k;}d.addEventListener('toggle',function(){if(d.open&&!d.querySelector('.fxx')&&!document.documentElement.classList.contains('pro')){var x=window.fxExtras(d);if(x)d.appendChild(x);}});d.appendChild(el('pre',null,i.formula));p.appendChild(d);shown++;});
   out.appendChild(p);
- });
- if(!shown)out.appendChild(el('p','note','No formulas match.'));
- else if(empty.length)out.appendChild(el('p','none','No formula found in: '+empty.join(' · ')));
+ });});
+ if(!shown){out.appendChild(el('p','note','No formulas match.'));var dt=document.querySelector('.pro-detail');if(dt)dt.textContent='';}
+ else if(empty.length&&!term)out.appendChild(el('p','none','No formula found in: '+empty.join(' · ')));
  autoPick(0);
 }
-/* wide screens: the side panel always shows a formula, so Try it is there from the first moment */
+/* wide screens: the side panel always shows a formula of the list, so Try it is there from the first moment */
 function autoPick(n){var H=document.documentElement;
  if(!H.classList.contains('pro')||!document.querySelector('.pro-side')){if(n<8)setTimeout(function(){autoPick(n+1);},250);return;}
- if(q.value.trim()||document.querySelector('#out details.pro-on'))return;
+ if(document.querySelector('#out details.pro-on'))return;
  var f=out.querySelector('summary');if(f)f.click();}
 fetch('data/formulas.json').then(function(r){return r.json();}).then(function(j){
- DATA=j;var ks=Object.keys(j.courses).filter(function(k){return !(window.StudyToday&&StudyToday.waiting(k));}),old=window.StudyToday?StudyToday.archived():new Set();ks.sort(function(a,b){return old.has(a)-old.has(b);});course=ks[0]; /* finished courses last */
- ks.forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;chap='';[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
+ DATA=j;var old;ks=Object.keys(j.courses).filter(function(k){return !(window.StudyToday&&StudyToday.waiting(k));});old=window.StudyToday?StudyToday.archived():new Set();ks.sort(function(a,b){return old.has(a)-old.has(b);});course=ks[0]; /* finished courses last */
+ ks.forEach(function(k){var b=el('button',null,j.courses[k].name+' ('+j.courses[k].items.length+')');b.type='button';b.setAttribute('aria-pressed',k===course?'true':'false');b.onclick=function(){course=k;chap='';q.value='';[].forEach.call(tabs.children,function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');render();};tabs.appendChild(b);});
  q.placeholder='Search '+ks.reduce(function(n,k){return n+j.courses[k].items.length;},0)+' formulas…';render();
 }).catch(function(){out.textContent='Could not load formulas.';});
 q.addEventListener('input',render);

@@ -25,7 +25,7 @@ test('each of the first eight 5-word lessons has sentences made only of words me
 });
 test('a wrong answer comes back once and does not change the score count',()=>{
  assert.match(games,/G\.items\.push\(\.\.\.G\.wrong\.splice\(0\)\.map\(x=>\(\{\.\.\.x,again:true,isNew:false\}\)\)\)/);
- assert.match(games,/function tally\(it,ok\)\{if\(ok===null\|\|it\.again\)return;/);
+ assert.match(games,/function tally\(it,ok\)\{if\(it\.again\)return;if\(ok===null\)\{G\.skipped\+\+;return;\}/);
  assert.match(games,/G\.items\.filter\(x=>!x\.again\)\.length/);
 });
 test('hand-written drills use only first-lesson words and have one right answer',()=>{

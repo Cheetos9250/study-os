@@ -40,3 +40,43 @@ test('Language OS: skip is neutral only in Speak',()=>{
   assert.match(z,/skip=G\.mode==='speak'&&G\.answer===2/);
   assert.match(R('language-os/wordnest-duo.css'),/\.zg-fb\.skip/);
 });
+
+/* round 2 (28 Dec 2026) */
+test('Language OS: the typed line keeps the letters as they were typed',()=>{
+  const T=require('../language-os/wordnest-tools.js'),line=s=>T.diffHTML(s,'umbrella').split('Correct:')[0].replace(/<[^>]+>/g,'');
+  assert.equal(line('UMBRELLAX'),'You typed: UMBRELLAX');assert.equal(line('Umbela'),'You typed: Umbela');
+});
+
+test('Language OS: Speak never asks for a card with a sign in it, but keeps number words',()=>{
+  const z=R('language-os/wordnest-zh-games.js'),ok=new Function(z.match(/const sayable=[^;]+;/)[0]+'return sayable;')();
+  assert.equal(ok({hz:'喝8+1'}),false);for(const hz of ['520','老师','你好！'])assert.ok(ok({hz}),hz);
+  assert.match(z,/mode==='speak'\)all=all\.filter\(sayable\)/);assert.match(z,/k==='speak'&&!sayable\(w\)\)k='meaning'/);
+});
+
+test('Language OS: the result counts skipped words apart and lists a missed sentence once',()=>{
+  const z=R('language-os/wordnest-zh-games.js'),line=z.match(/const skipped=G\.skipped[^\n]+/)[0],score=z.match(/const score=\[total[^;]+;/)[0];
+  const run=G=>new Function('G',line+score+'return [score,miss.length];')({t0:0,...G});
+  const w={hz:'我是老师',py:'wǒ shì lǎo shī'};
+  assert.deepEqual(run({items:[{}],score:0,skipped:1,missed:[]}),['1 skipped',0]);
+  assert.deepEqual(run({items:[{},{},{},{again:true}],score:1,skipped:0,missed:[w,{...w}]}),['1 / 3 correct',1]);
+  assert.deepEqual(run({items:[{},{},{}],score:1,skipped:1,missed:[w]}),['1 / 2 correct · 1 skipped',1]);
+});
+
+test('Formulas: a search covers every subject',()=>{
+  assert.match(R('study/formulas.html'),/term\?\[course\]\.concat\(ks\.filter/);
+});
+
+test('a page skips the change animation when it opens a subject page, and subject pages still have none',()=>{
+  const t=R('scripts/study-theme.js');
+  assert.match(t,/if\(!\/\\\/subjects\\\/\/\.test\(location\.pathname\)\)\{var vt=/);
+  assert.match(t,/pageswap[\s\S]{0,200}skipTransition\(\)/);
+});
+
+test('Language OS: Forward opens what Back closed, but never the speaking test, which has ended by then',()=>{
+  const src=R('language-os/index.html').match(/window\.addEventListener\('popstate',(e=>\{[\s\S]*?\})\);\ndocument/)[1];
+  const run=pageName=>{const ui={page:pageName,game:null},log=[];
+    const pop=new Function('ui','log',`let inGame=true,left=null;const isZh=()=>true,quitButton=()=>null,render=()=>log.push('render '+ui.page),page=n=>{ui.page=n},history={back:()=>log.push('back')},window={};return ${src};`)(ui,log);
+    pop({state:null});assert.equal(ui.page,'zhgames');pop({state:{game:1}});return [ui.page,...log];};
+  assert.deepEqual(run('zhread'),['zhread','render zhread']);
+  assert.deepEqual(run('zhoral'),['zhgames','back']);
+});

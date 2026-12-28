@@ -12,7 +12,9 @@
  if(!document.querySelector('meta[name="darkreader-lock"]')){var lock=document.createElement('meta');lock.name='darkreader-lock';document.head.appendChild(lock);}
  /* page-change animation opt-in: it must be known before the first paint, a later stylesheet is too late and logs an error */
  /* not on subject pages: WebKit crashes while the transition runs into the Accounting quiz on landscape tablets (23 Dec 2026) */
- try{if(!/\/subjects\//.test(location.pathname)){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);}}catch(e){}
+ try{if(!/\/subjects\//.test(location.pathname)){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}';document.head.appendChild(vt);
+  /* leaving for a subject page, which has no animation: skip it here, or the browser logs an error */
+  addEventListener('pageswap',function(e){var v=e.viewTransition,to=e.activation&&e.activation.entry;if(v&&to&&/\/subjects\//.test(to.url)){v.ready.catch(function(){});v.finished.catch(function(){});v.skipTransition();}});}}catch(e){}
  /* loading screen (owner, 22 Dec 2026): the app logo and a small ring until the page has loaded, so the window is never an empty dark box.
     It shows only after 150 ms (fast loads see nothing), never blocks clicks, and goes away when the page is finished (loaded, sidebar and side panel placed) or after 8 s at the latest. */
  try{if(window.top===window.self){

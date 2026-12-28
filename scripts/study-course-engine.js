@@ -353,7 +353,8 @@ function renderQ(){
   h+='<div class="cells">'+cellsHtml(Math.floor(qpos/CELLN)*CELLN)+'</div>';
   box.innerHTML=h;
   /* the page part is drawn again on every answer: keep the keyboard focus on Next, the answer or the question */
-  if(just||had){ const nx=$('#qnext'), f=just&&done&&!nx.disabled?nx:box.querySelector(just?'.explain':had.id==='qscr'?'#qscr':'.qtext'); if(f){ if(f.tagName!=='BUTTON') f.tabIndex=-1; f.focus({preventScroll:true}); } }
+  if(just||had){ const nx=$('#qnext'), f=just&&done&&!nx.disabled?nx:box.querySelector(just?'.explain':had.id==='qscr'?'#qscr':'.qtext'); if(f){ if(f.tagName!=='BUTTON') f.tabIndex=-1; f.focus({preventScroll:true}); }
+    if(just&&done&&nx){ nx.style.scrollMarginBottom='calc(84px + env(safe-area-inset-bottom))'; nx.scrollIntoView({block:'nearest',behavior:'instant'}); } } /* the phone menu must not cover Next */
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; justId=q.id; renderQ();
     /* right answer: move on by itself after a moment (owner, 23 Nov 2026); a wrong one stays so the answer can be read */
     if(ok&&qpos<deck.length-1){ const at=qpos,id=String(q.id); clearTimeout(autoNext); autoNext=setTimeout(()=>{ if(qpos===at&&deck[qpos]&&String(deck[qpos].id)===id){ qpos++; renderQ(); } },900); } });

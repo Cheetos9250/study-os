@@ -51,7 +51,7 @@ html body:not(#_) #app .chips .chip[aria-pressed=true]:not(#_){background:var(--
 @media(max-width:899.98px){body:has(.mk-bar) #studyAcct{display:none!important}}
 @media(max-width:480px){.mk-ch{grid-template-columns:minmax(0,1fr) 70px 56px}.mk-clock{font-size:26px}}
 </style>
-<script src="scripts/study-theme.js?v=16"></script>
+<script src="scripts/study-theme.js?v=17"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
@@ -144,7 +144,7 @@ async function setup(pref){
 function left(){return Math.max(0,st.end-Date.now());}
 function fmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function tick(){const el=$('#clock');if(!el)return;const l=left();el.textContent=fmt(l);el.classList.toggle('low',l<5*60000);if(!l)finish(true);}
-async function start(){await run('.q');window.scrollTo({top:0});}
+const start=()=>run('.q');
 /* every step draws the page again, so the caller says where the keyboard focus goes */
 async function run(focus){
  const D=await load(st.course),q=st.qs[st.pos],raw=rowOf(D,q),n=Object.keys(st.ans).length;
@@ -161,6 +161,7 @@ async function run(focus){
  $('#fin').onclick=()=>finish(false);
  clearInterval(timer);timer=setInterval(tick,1000);tick();
  if(focus)$(focus).focus({preventScroll:true});
+ if(focus==='.q')window.scrollTo({top:0,behavior:'instant'}); /* another question: show it from the top */
 }
 /* ---------- result ---------- */
 function save(D){
