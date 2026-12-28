@@ -33,9 +33,9 @@ test('measure words still stand against each other, and a word still gets four a
 
 test('sentence tiles: no extra word means the same as the answer',()=>{
  const src=read('wordnest-zh-games.js'),cut=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
- const code=cut(' const NOTE=',' function srs()')+cut(' const senses=',' function options(')+cut(' const few=',' /* "Complete the translation"');
+ const code=cut(' const NOTE=',' function srs()')+cut(' function distinct(',' function options(')+cut(' const few=',' /* "Complete the translation"');
  const tok=hz=>({hz,py:word(hz).py}),line=(en,...w)=>({hz:w.join(''),en,py:w.join(' '),toks:w.map(tok),alt:[]});
  const w=line('take a photo','照相'),SEN=[w,line('b','拍照'),line('c','水'),line('d','老师'),line('e','苹果')];
- const g=new Function('SEN','words','shuffle','normPy','seen',code+';return {bankItem,fillItem};')(SEN,()=>words,a=>a.slice(),x=>x,()=>({}));
+ const g=new Function('senses','SEN','words','shuffle','normPy','seen',code+';return {bankItem,fillItem};')(require('../language-os/wordnest-zh-games.js').senses,SEN,()=>words,a=>a.slice(),x=>x,()=>({}));
  for(const it of [g.bankItem(w,2,SEN),g.fillItem(w,SEN)]){const all=it.tiles.map(x=>x.t);assert.ok(all.includes('照相')&&all.includes('水'));assert.ok(!all.includes('拍照'),it.dir);}
 });

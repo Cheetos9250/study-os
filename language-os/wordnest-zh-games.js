@@ -39,7 +39,12 @@
   }
   return out;
  }
- const PY={toneless,toneOf,withTone,normPy,sameLetters,toneOptions};
+ /* 儿 at the end of a word is no syllable of its own: "nǎ r" is written nǎr, like yì diǎnr */
+ const erhua=s=>String(s||'').replace(/(\p{L}) r(?![\p{L}\p{M}\d'])/gu,'$1r');
+ /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered
+    against each other as right and wrong (owner, 13 Dec 2026); nor "there" and "over there", "how" and "how?" (his clip of 28 Dec 2026) */
+ const senses=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,'').split(/[;,\/·]| or /).map(p=>p.trim().replace(/[?!.…]+$/,'').replace(/^(to be|to|a|an|the|over) /,'').replace(/ bit$/,'')).filter(Boolean);
+ const PY={toneless,toneOf,withTone,normPy,sameLetters,toneOptions,erhua,senses};
  if(typeof module==='object'&&module.exports){module.exports=PY;return;}
  window.WordNestPinyin=PY;
  /* styles of the lesson screen, for the English lessons (index.html) too; more in wordnest-duo.css */
@@ -145,9 +150,6 @@ function chime(ms){hush();quietUntil=Date.now()+ms;}
   if(done&&!u.onerror)u.onerror=u.onfail;
   sayTimer=setTimeout(()=>{try{speechSynthesis.resume();}catch{}speechSynthesis.speak(u);},Math.max(60,quietUntil-Date.now()));
  }
- /* the separate meanings of a gloss: "a bit; a little" and "a little bit" both contain "little", so they must never be offered
-    against each other as right and wrong (owner, 13 Dec 2026) */
- const senses=s=>String(s).toLowerCase().replace(/\([^)]*\)/g,'').split(/[;,\/·]| or /).map(p=>p.trim().replace(/^(to be|to|a|an|the) /,'').replace(/ bit$/,'')).filter(Boolean);
  function distinct(){const taken=new Set();return text=>{const s=senses(text);if(s.some(x=>taken.has(x)))return false;s.forEach(x=>taken.add(x));return true;};}
  function options(w,field,list){
   if(field==='tone')return shuffle(toneOptions(w.py));
@@ -215,7 +217,7 @@ function revHTML(it,w,found,head){
  function buildSentences(j){
   const py=new Map(words().map(w=>[w.hz,w.py])),HZ=/\p{Script=Han}/u,out=[];
   (j||[]).filter(st=>st.level<=3).forEach((st,a)=>st.lines.forEach((l,b)=>{
-   const t=l[0].split(/ (?=[^\u0000-ɏ])/).map(x=>{const i=x.indexOf(':'),hz=i<0?x:x.slice(0,i);return{hz,py:i<0?(HZ.test(hz)?py.get(hz)||'':''):x.slice(i+1)};});
+   const t=l[0].split(/ (?=[^\u0000-ɏ])/).map(x=>{const i=x.indexOf(':'),hz=i<0?x:x.slice(0,i);return{hz,py:i<0?(HZ.test(hz)?py.get(hz)||'':''):erhua(x.slice(i+1))};});
    const han=t.filter(x=>HZ.test(x.hz)),p=han.map(x=>x.py.trim()).join(' ');
    if(han.length>=3&&han.every(x=>x.py)&&PY_OK.test(nfd(p)))out.push({sent:true,toks:han,mid:l[4]?'t'+l[4][0]:a+'-'+b,hz:t.map(x=>x.hz).join(''),py:p,en:l[1],cat:'sentence',alt:l[2]||[],img:l[3]||'',src:l[4]||null});
   }));
@@ -229,7 +231,7 @@ function revHTML(it,w,found,head){
     HSK sentences (25 Dec 2026; hsk-sentences.json, built by scripts/build-hsk-sentences.cjs) follow the same rules; their w.src is only [id]. */
  const TT={},FILES={
   './hsk-sentences.json?v=2':j=>j.map(r=>[r[0],r[1],null,null,[r[2]]]),
-  './tatoeba.json?v=2':j=>j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])
+  './tatoeba.json?v=3':j=>j.rows.map(r=>[r[0],r[1],null,null,[r[2],j.authors[r[3]],r[4],j.authors[r[5]]]])
  };
  function moreSentences(get){for(const [u,rows] of Object.entries(FILES)){if(TT[u])continue;TT[u]=true;
   get(u).then(j=>{RAW=RAW.concat({level:1,lines:rows(j)});SENN=words().length;SEN=buildSentences(RAW);},()=>{TT[u]=false;});}}
@@ -363,8 +365,8 @@ function revHTML(it,w,found,head){
    :'<div class="zg-bubble">'+WordNestPanda.svg('wave','zg-pd')+'<p>'+(it.dir==='en'?'<button type="button" class="zg-ear" data-action="zg-say" aria-label="Listen">♫</button> <b lang="zh">'+hoverHTML(w)+'</b><small>'+esc(w.py)+'</small>':'<b>'+esc(w.en)+'</b>')+'</p></div>';
   const line=G.picked.map((k,p)=>'<button type="button" class="zg-tile'+(found?(good.has(p)?' zg-ok':' zg-bad'):'')+'" data-action="zg-untile" data-k="'+p+'"'+(found?' disabled':'')+'>'+tileHTML(it.tiles[k])+'</button>').join('');
   const bank=it.tiles.map((x,k)=>G.picked.includes(k)?'<span class="zg-tile used" aria-hidden="true">'+tileHTML(x)+'</span>':'<button type="button" class="zg-tile" data-action="zg-tile" data-k="'+k+'"'+(found?' disabled':'')+'>'+tileHTML(x)+'</button>').join('');
-  /* after a wrong answer: the right sentence under mine, the words I missed or misplaced in yellow */
-  const answer=found&&!right&&it.dir!=='gap'?'<p class="zg-key">Green: right · Red: wrong or out of place · Yellow: you missed it</p><div class="zg-line zg-answer" aria-label="Correct answer">'
+  /* after a wrong answer: the right sentence under mine, the words I missed or misplaced in yellow. Not for blanks: the tiles alone are no sentence, and the panel below shows the whole one */
+  const answer=found&&!right&&it.dir!=='gap'&&!FILL(it.dir)?'<p class="zg-key">Green: right · Red: wrong or out of place · Yellow: you missed it</p><div class="zg-line zg-answer" aria-label="Correct answer">'
    +it.target.map((t,j)=>'<span class="zg-tile '+(got.has(j)?'zg-ok':'zg-missed')+'">'+tileHTML(it.tiles.find(x=>x.t===t)||{t})+'</span>').join('')+'</div>':'';
   return '<div class="zg-q"><p class="zg-ask">'+ask+'</p>'+scene+prompt+'</div>'+(it.dir==='gap'||FILL(it.dir)?'':'<div class="zg-line">'+line+'</div>')+answer+(found?(w.sent?glossHTML(w):''):'<div class="zg-bank">'+bank+'</div>')
    +(found?feedback(w,G.answer===1):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.picked.length>=(FILL(it.dir)?it.target.length:1)?'':'disabled')+'>Check</button>')+'</div>';
@@ -491,15 +493,16 @@ function revHTML(it,w,found,head){
     return '<button class="u-option zg-tile'+(done?' right':bad?' wrong':'')+'" data-action="zg-right" data-id="'+esc(w.mid)+'" '+(done?'disabled':'')+'>'+esc(meaning(w))+'</button>';}).join('');
   const n=Object.keys(b.done).length;
   return '<div class="panel"><div class="panel-header"><span class="badge">'+n+' / '+b.left.length+' matched</span><span class="question-number">Tap a '+(b.audio?'sound':'word')+', then its meaning</span></div>'
-   +'<div class="zg-match"><div>'+left+'</div><div>'+right+'</div></div></div>';
+   +'<div class="zg-match"><div>'+left+'</div><div style="counter-reset:zgn '+b.left.length+'">'+right+'</div></div></div>';
  }
  /* after a sentence: every word with its pinyin and meaning (owner, 13 Dec 2026). The meaning is the flashcard's; a word that has no card is
     looked up in CC-CEDICT (data/cedict/, shared with the dictionary page) after painting. Nothing is stored. */
  /* the card of a word in a sentence, unless the word is read another way there (只 zhī, not zhǐ): then its meaning is in this list, or in the dictionary */
  const SECOND={'只 zhī':'measure word: animals, one of a pair','了 liǎo':'after 不 or 得: can or cannot do it','空 kòng':'free time','干 gàn':'to do, to work','得 děi':'must, to have to','得 dé':'to get','还 huán':'to give back','喂 wèi':'to feed','吧 bā':'bar','系 jì':'to fasten','长 zhǎng':'to grow, to look like','更 gēng':'to change, to renew','倒 dào':'to pour; on the contrary','调 tiáo':'to adjust','好 hào':'to like doing','的 dī':'taxi (in 打的)','种 zhòng':'to plant','打 dá':'dozen','行 háng':'line, trade','朝 zhāo':'morning, day','着 zháo':'after a verb: managed to','为 wéi':'to be, to become','发 fà':'hair','哪 na':'(ending, like 啊)','假 jià':'holiday, day off','数 shù':'several','背 bèi':'back; to learn by heart'};
  const cardOf=(deckW,t)=>{const c=deckW.get(t.hz),two=SECOND[t.hz+' '+t.py];return c&&c.py===t.py?c:two?{en:two}:null;};
- /* 点 and 对 mean something else by their neighbours: the card says "o'clock" and "right" (owner, 27 Dec 2026: 对她好点 = be nicer to her) */
+ /* 点, 对 and 好 mean something else by their neighbours: the card says "o'clock" and "right" (owner, 27 Dec 2026: 对她好点 = be nicer to her) */
  function sense(w,k){
+  const ADJ=/^(大|小|少|久|高|长|远|近|热|冷|累|贵|快|慢|难|忙|饿|渴|困|美|漂亮|可爱|重|厚|深|早|晚|香|甜|辣|帅|疼|痛|聪明|安静|干净|奇怪|可怕|开心|高兴|想)$/;
   const hz=i=>(w.toks[i]||{}).hz||'',t=hz(k);
   if(t==='点'){
    const p=hz(k-1),n=hz(k+1);
@@ -510,6 +513,8 @@ function revHTML(it,w,found,head){
    if(p==='高'&&hz(k-2)==='最'||/^第/.test(p))return 'point';
    return 'a little, a bit';
   }
+  if(t==='好'&&(ADJ.test(hz(k+1))||hz(k+1)==='多'&&hz(k+2)!=='了'))return 'so, very';
+  if(t==='好'&&hz(k+1)==='几')return 'quite (a few)';          // 好大的狗 = what a huge dog, but 好多了 = much better
   if(t==='对'){
    let at=0;for(let i=0;i<=k;i++){const j=w.hz.indexOf(hz(i),at);if(j<0)return null;at=j+hz(i).length;}
    const rest=w.hz.slice(at);
@@ -543,7 +548,7 @@ function revHTML(it,w,found,head){
     (见 comes back as 件 or 建), so the answer counts when the sound is right: same pinyin letters, tones not judged. */
  async function saidIt(alts,w){
   let want=cleanZh(w.hz);const syl=toneless(w.py).toLowerCase().trim().split(/\s+/),NUM='零一二三四五六七八九';
-  if(syl.length===[...want].length-1&&want.includes('儿')&&/r$/.test(syl[syl.length-1])){want=want.replace('儿','');syl[syl.length-1]=syl[syl.length-1].slice(0,-1);}          // erhua
+  if(syl.length===[...want].length-1&&want.includes('儿')&&/r$/.test(syl[syl.length-1])){syl[syl.length-1]=syl[syl.length-1].slice(0,-1);if(want.length>2)want=want.replace('儿','');else syl.push('r');}          // erhua: 一点 is fine for 一点儿, but 那 alone is not 那儿
   const heard=alts.map(t=>cleanZh(t).replace(/10/g,'十').replace(/[0-9]/g,d=>NUM[d]));
   if(heard.some(t=>t.includes(want)))return true;
   if(syl.length!==[...want].length)return false;
@@ -560,7 +565,7 @@ function revHTML(it,w,found,head){
  }
  function pickSense(list,py){
   const mine=py.split(/\s+/).map(s=>toneless(s)+toneOf(s)).join('').toLowerCase(),ok=(list||[]).filter(e=>!/^(surname|old variant|variant)/.test(e[1]));
-  const e=ok.find(x=>x[0].toLowerCase().replace(/u:/g,'ü').replace(/\s/g,'')===mine)||ok[0]||(list||[])[0];
+  const e=ok.find(x=>x[0].toLowerCase().replace(/u:/g,'ü').replace(/(\d) r5$/,'r$1').replace(/\s/g,'')===mine)||ok[0]||(list||[])[0];
   return e?e[1].split(/[;\/]/).slice(0,2).join(', ').trim():'';
  }
  function fillGloss(){
@@ -578,12 +583,12 @@ function revHTML(it,w,found,head){
    +'<div class="pill-row"><button class="btn btn-outline" data-action="zg-say">♫ Listen</button>'+'<button class="btn btn-primary" data-action="zg-next">'+(G.i+1<G.items.length||G.mix&&G.wrong.length?'Continue':'See result')+'</button></div></div></div>';
  }
  function questionHTML(){
-  let it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+G.items.length+'" aria-valuemin="0" aria-valuemax="'+G.items.length+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/G.items.length*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
+  let it=G.items[G.i],w=it.w,found=G.answer!==null,done=G.i+(found?1:0),total=G.items.length+(G.mix?G.wrong.length:0),head='<div class="zg-top"><button type="button" class="zg-quit" data-action="zg-menu" aria-label="Quit">✕</button><div class="zg-bar" role="progressbar" aria-label="Question '+(G.i+1)+' of '+total+'" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'"><i class="zg-c'+(G.combo>=5?3:G.combo>=3?2:1)+'" style="width:'+Math.max(4,done/total*100)+'%"></i></div>'+(G.combo>=3?'<span class="zg-combo">'+G.combo+' in a row</span>':'')+'</div><div class="panel">';
   if(it.isNew)head+='<p class="zg-new">New word</p>';
   if(it.again)head+='<p class="zg-new zg-again">Previous mistake</p>';
   if(G.mode==='bank')return head+bankHTML(it,w,found);
   if(G.mode==='match'){const all=Object.keys(G.board.done).length===G.board.left.length;
-   return head+matchHTML()+(all?'<button type="button" class="btn btn-primary zg-cont" data-action="zg-next">Continue</button>':'')+'</div>';}
+   return head+matchHTML()+'<button type="button" class="btn btn-primary zg-cont" data-action="zg-next"'+(all?'':' disabled')+'>Continue</button></div>';}          // always there: nothing moves when the last pair is matched
   if(G.mode==='type'||G.mode==='dictate'){
    const ok=found&&G.answer===1,near=found&&!ok&&sameLetters(G.typed,w.py),hide=G.mode==='dictate'&&!found;
    const D=window.WordNestTools,typo=found&&!ok&&D?'<p class="wd-line">'+D.diffHTML(G.typed,w.py)+'</p>':'';
@@ -714,11 +719,11 @@ function revHTML(it,w,found,head){
   if(!G.mode||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;
   const it=G.items&&G.items[G.i];
   if(!it){if(e.key==='Enter'){const b=document.querySelector('.zg-result [data-action="zg-menu"],#mainContent .btn-primary[data-action="zg-menu"]');if(b){e.preventDefault();b.click();}}return;}   // result screen: Enter goes back
-  if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"],.zg-cont':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
+  if(e.key==='Enter'){const b=document.querySelector(G.answer===null?'.zg-check:not([disabled]),[data-action="zg-mic"],.zg-cont:not([disabled])':'[data-action="zg-next"]');if(b&&!(e.target&&e.target.dataset&&/^zg-(check|next)$/.test(e.target.dataset.action||''))){e.preventDefault();b.click();}return;}
   if(G.answer!==null||!it.opts&&G.mode!=='match')return;
-  if(G.mode==='match'){          // 1-5 the Chinese column, 6-0 the meanings
+  if(G.mode==='match'){          // the Chinese column first, then the meanings, numbered on: 1-4 and 5-8 with four pairs
    const n=/^(?:Digit|Numpad)([0-9])$/.exec(e.code||'');if(!n)return;
-   const d=(Number(n[1])+9)%10,b=document.querySelectorAll('#mainContent .zg-match [data-action="zg-'+(d<5?'left':'right')+'"]')[d%5];
+   const d=(Number(n[1])+9)%10,n1=G.board.left.length,b=document.querySelectorAll('#mainContent .zg-match [data-action="zg-'+(d<n1?'left':'right')+'"]')[d<n1?d:d-n1];
    if(b&&!b.disabled)b.click();return;
   }
   if(G.mode==='bank'){          // 1-9 take a tile, Backspace puts the last one back

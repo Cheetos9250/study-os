@@ -32,10 +32,18 @@
  if(typeof module==='object'&&module.exports){module.exports={merge,addThai};return;}
  if(!window.WORDNEST||WORDNEST.lang!=='zh')return;
  let rows=null,thai=null;
+ /* "nǎ r" on a card reads nǎr; done again when cards or Thai were added */
+ function joinR(d){
+  const now=d.cards.length+(d.thai?'t':'');if(d.joined===now)return d;
+  const fix=x=>typeof x==='string'?WordNestPinyin.erhua(x):Array.isArray(x)?x.map(fix):x;
+  d.joined=now;for(const c of d.cards)for(const i of [2,5,6,7,8])if(c[i])c[i]=fix(c[i]);
+  return d;
+ }
  const baseDeck=uDeck;
  uDeck=function(key){
-  const d=baseDeck(key);
-  return d&&d.key==='zh'&&rows?addThai(merge(d,rows),thai):d;
+  const d=baseDeck(key);if(!d||d.key!=='zh')return d;
+  if(rows)addThai(merge(d,rows),thai);
+  return joinR(d);
  };
  const get=url=>fetch(url).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();});
  const th=get('./zh-thai.json?v=3').catch(()=>null);   // no Thai: the English still shows
