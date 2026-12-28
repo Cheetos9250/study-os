@@ -1,7 +1,8 @@
-/* Language OS: Pomodoro (owner, 28 Dec 2026). The same timer as on Study OS Today: start it on one, and it goes on in the other.
+/* Language OS: Pomodoro (owner, 28 Dec 2026). The same timer as on Study OS Today: start it on one, and it goes on in the
+   other (same browser or same Home Screen app; the running timer is not synced, the history is).
    State: studyos.pomo.v1 (a screen setting, not backed up), read again on every tick, because Today and other tabs write it too.
    A finished 25 minutes is added to studyos.pomolog.v1 by the rules of logPomo in Today (index.html); lastEnd stops double counting.
-   The button is one node that moves: side menu, on phones the chips on Home, and the top line of a lesson while the timer runs. */
+   The button is one node that moves: side menu, on phones the chips on Home, and the top line of a lesson while the timer runs or is paused. */
 'use strict';
 (function(){
  const MODES={25:'Focus',5:'Short break',15:'Long break'};
@@ -14,6 +15,7 @@
   return o;
  }
  const secs=(s,now)=>s.endAt?Math.max(0,Math.ceil((s.endAt-now)/1000)):s.left;
+ const used=(s,now)=>!!s.endAt||secs(s,now)>0&&s.left<s.mins*60;          // running or paused part way
  const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
  /* the Pomodoro history with one more finished session, or null when there is nothing to add */
  function addSession(raw,end,mins,sub,dayKey){
@@ -25,7 +27,7 @@
   if(sub){o.bySub=obj(o.bySub);const b=obj(o.bySub[d]);b[sub]=(+b[sub]||0)+mins;o.bySub[d]=b;}
   o.lastEnd=end;return o;
  }
- if(typeof module==='object'&&module.exports){module.exports={parse,secs,fmt,addSession};return;}
+ if(typeof module==='object'&&module.exports){module.exports={parse,secs,used,fmt,addSession};return;}
 
  const KEY='studyos.pomo.v1',LOG='studyos.pomolog.v1',main=document.getElementById('mainContent'),setBtn=document.querySelector('.sidebar-settings');
  if(!main||!setBtn||!window.StudyToday)return;
@@ -45,7 +47,7 @@
  const time=btn.querySelector('b'),narrow=matchMedia('(max-width:760px)');
  btn.onclick=e=>{e.stopPropagation();open('');};
  function place(){
-  const top=main.querySelector('.zg-top'),host=top?(read().endAt?top:null):narrow.matches?main.querySelector('.dp-top .dp-stats'):setBtn.parentNode;
+  const top=main.querySelector('.zg-top'),host=top?(used(read(),Date.now())?top:null):narrow.matches?main.querySelector('.dp-top .dp-stats'):setBtn.parentNode;
   if(!host)return btn.remove();
   btn.className=top?'wp-les':narrow.matches?'dp-chip':'nav-item';
   if(btn.parentNode!==host)host===setBtn.parentNode?document.querySelector('.sidebar-spacer').after(btn):host.append(btn);
@@ -75,14 +77,14 @@
  dlg.addEventListener('click',e=>e.stopPropagation());
 
  function paint(){
-  const s=read(),n=secs(s,Date.now()),used=!!s.endAt||n>0&&n<s.mins*60,t=used?fmt(n):'';
+  const s=read(),n=secs(s,Date.now()),on=used(s,Date.now()),t=on?fmt(n):'';
   if(time.textContent!==t)time.textContent=t;
-  btn.setAttribute('aria-label','Pomodoro'+(used?', '+Math.ceil(n/60)+' min left'+(s.endAt?'':', paused'):''));
+  btn.setAttribute('aria-label','Pomodoro'+(on?', '+Math.ceil(n/60)+' min left'+(s.endAt?'':', paused'):''));
   $q('#wpTitle').textContent=over?'Time’s up':'Pomodoro';
   $q('.wp-msg').textContent=over===25?'25 minutes done. Take a break.':over?'The break is over.':'';
   $q('.wp-msg').hidden=!over;for(const x of ['.wp-tabs','.wp-clock','[data-wp=reset]'])$q(x).hidden=!!over;
   $q('.wp-clock').textContent=fmt(n||s.mins*60);
-  go.textContent=over?(over===25?'Start 5 min break':'Start 25 min focus'):s.endAt?'Pause':used?'Resume':'Start';
+  go.textContent=over?(over===25?'Start 5 min break':'Start 25 min focus'):s.endAt?'Pause':on?'Resume':'Start';
   dlg.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===s.mins)));
  }
  let seen=0;                                           // end time of the running timer: the message shows only when it ends while this page is open
