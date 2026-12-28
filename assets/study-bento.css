@@ -527,6 +527,8 @@ html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button:not([hi
 html:is([data-mode=cards],[data-mode=sum]) body main.wrap > .tabs button[aria-selected=true]{background:var(--panel-2)!important;color:var(--text)!important}
 html.cardpage body .stage .card>.face{border:1px solid var(--line)!important;border-radius:8px!important;padding-top:48px!important}
 html.cardpage body .stage .card .cat-tag{top:12px;left:16px}
+/* short phones: keep Show answer above the bottom bar; faces already scroll */
+@media(max-width:600px){html.cardpage body .stage .card{max-height:max(220px,calc(100dvh - 610px))}}
 html.cardpage body .stage .card .left-n{display:block;position:absolute;top:12px;right:16px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 html.cardpage body .stage .card .back-q{display:block;font-size:18px;font-weight:600;line-height:1.45;width:100%;max-width:34em;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
 @media(hover:hover) and (pointer:fine){html.cardpage body .stage .card .h-touch{display:none}html.cardpage body .stage .card .h-key{display:inline}}
