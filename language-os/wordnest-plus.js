@@ -70,8 +70,10 @@
    for(const o of all.slice().sort(()=>Math.random()-.5)){if(opts.length>=4)break;const m=meanOf(o);if(m&&!seen.has(m)){seen.add(m);opts.push(m);}}
    return {w:x.w,right,opts:opts.sort(()=>Math.random()-.5)};});
   Object.assign(P,{on:true,i:0,score:0,missed:[],flash:null,end:Date.now()+180000});
-  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=clock(l);if(!l){P.i=P.items.length;render();}},500);
   ui.page='panic';render();window.scrollTo({top:0,behavior:'instant'});
+ }
+ function panicTick(){
+  clearInterval(P.timer);P.timer=setInterval(()=>{const el=document.getElementById('pnClock');if(!el||ui.page!=='panic'){clearInterval(P.timer);return;}const l=Math.max(0,P.end-Date.now());el.textContent=clock(l);if(!l){P.i=P.items.length;render();}},500);
  }
  function panicHTML(){
   const done=P.i>=P.items.length||Date.now()>=P.end,l=Math.max(0,P.end-Date.now());
@@ -248,7 +250,7 @@
  /* ---------- render + actions ---------- */
  const baseRender=render;
  render=function(){
-  if(ui.page==='panic'){updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Panic review';document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));document.getElementById('mainContent').innerHTML=panicHTML();return;}
+  if(ui.page==='panic'){updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Panic review';document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));document.getElementById('mainContent').innerHTML=panicHTML();panicTick();return;}
   const r=baseRender.apply(this,arguments);try{decorate();}catch(e){console.warn(e);}return r;
  };
  const baseHandle=handleAction;

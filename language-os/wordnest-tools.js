@@ -26,8 +26,9 @@
     return '<p class="wd-line">You typed: ' + side(typed, right, '-') + '</p><p class="wd-line">Correct: ' + side(typed, right, '+') + '</p>';
   }
   function side(typed, right, skip) {
-    return diff(typed, right).filter(function (p) { return p[0] !== skip; }).map(function (p) {
-      var c = p[1] === ' ' ? '&nbsp;' : esc(p[1]);
+    var own = skip === '-' ? Array.from(typed || '') : null;          // the typed line keeps the letters as they were typed: UMBRELLA, not umbrella
+    return diff(typed, right).filter(function (p) { return p[0] !== skip; }).map(function (p, k) {
+      var t = own ? own[k] : p[1], c = t === ' ' ? '&nbsp;' : esc(t);
       return p[0] === '=' ? '<span class="wd-ok">' + c + '</span>' : p[0] === '-' ? '<ins class="wd-miss" title="missing">' + c + '</ins>' : '<del class="wd-extra" title="extra">' + c + '</del>';
     }).join(Array.isArray(typed) ? ' ' : '');
   }

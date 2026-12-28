@@ -99,11 +99,14 @@
  const isMiss=v=>!!v&&(Number(v.lapses)>0||Number(v.last)===1);
  /* the filter is one chapter or one topic ("t:food") */
  const inCat=(w,cat)=>cat==='all'||w.cat===cat||(cat.startsWith('t:')&&!!window.WordNestTopics&&'t:'+WordNestTopics.of(w.hz)===cat);
+ /* a card with a sign in it (喝8+1) has no fixed way to say it: never asked in Speak */
+ const sayable=w=>!/\p{S}/u.test(w.hz);
  function pool(mode){
   const s=srs().s,now=Date.now();
   let all=words().filter(w=>inCat(w,G.cat));
   if(G.miss)all=all.filter(w=>isMiss(s[w.mid]));
   if(mode==='tones'||mode==='type'||mode==='dictate')all=all.filter(w=>PY_OK.test(nfd(w.py)));
+  if(mode==='speak')all=all.filter(sayable);
   const due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now),fresh=all.filter(w=>!s[w.mid]),rest=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)>now);
   return shuffle(due).concat(shuffle(fresh),shuffle(rest));                 // due words first, then new, then the rest
  }
@@ -206,7 +209,7 @@ function revHTML(it,w,found,head){
    let k=fresh?EASY[0]:ks[i%ks.length];const it={w,opts:[],isNew:!!fresh};
    if(k==='pic'||k==='meaning'){const o=pictureOptions(w,all);          // a word with a picture is always picked from picture cards (owner, 13 Dec 2026)
     if(o){it.pic=true;it.opts=o;k='meaning';}else if(k==='pic')k=fresh||w.hz.codePointAt(0)%2?'meaning':'listen';}          // no picture: half read, half listen
-   if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py)))k='meaning';
+   if((k==='type'||k==='tones')&&!PY_OK.test(nfd(w.py))||k==='speak'&&!sayable(w))k='meaning';
    if(!it.pic&&FIELD[k])it.opts=options(w,FIELD[k],all);
    it.mode=k;return it;
   });
@@ -379,7 +382,7 @@ function revHTML(it,w,found,head){
  }
  /* forced: a ready word list (Review weakest 10) instead of the chapter pool; among: more words to take wrong answers from (word bank) */
  function start(mode,forced,among){
-  G.set=null;G.path=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
+  G.set=null;G.path=null;G.hold=false;G.held=[];G.sent=mode==='sentence'||mode==='bank';G.picked=[];G.mix=mode==='mix';G.lenient=false;G.combo=0;G.mode=mode==='sentence'?'type':mode;G.i=0;G.answer=null;G.sel=null;G.typed='';G.heard='';G.score=0;G.skipped=0;G.missed=[];G.board=null;G.wrong=[];G.t0=Date.now();
   if(mode==='set')return;
   if(G.sent){
    refreshSentences();if(!SEN){G.mode='';loadSentences(mode);return;}
@@ -388,7 +391,7 @@ function revHTML(it,w,found,head){
    if(!G.items.length){G.mode='';toast('No sentences yet');return;}
    const first=G.items[0];if(speaksOnShow(first))setTimeout(()=>say(first.w.hz),250);return;
   }
-  const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))):pool(mode),all=among?words().concat(among.filter(w=>w.bank)):words();
+  const list=Array.isArray(forced)&&forced.length?forced.filter(w=>mode!=='type'&&mode!=='dictate'&&mode!=='tones'||PY_OK.test(nfd(w.py))).filter(w=>mode!=='speak'||sayable(w)):pool(mode),all=among?words().concat(among.filter(w=>w.bank)):words();
   if(list.length<(mode==='match'?2:forced||G.miss||mode==='type'||mode==='speak'||mode==='tones'||mode==='dictate'?1:4)){toast(G.miss?list.length?'Match needs two missed words. Try another game.':'No missed words here yet. Play the other games first.':'This chapter has too few words for this game');G.mode='';return;}
   if(mode==='match'){
    /* two tiles with the same text would make one of them "wrong" for no visible reason */
@@ -618,14 +621,15 @@ function revHTML(it,w,found,head){
   return head+'<div class="zg-q">'+prompt+'</div>'+opts+(found?feedback(w,it.opts[G.answer]===right):'<button type="button" class="btn btn-primary zg-check" data-action="zg-check" '+(G.sel===null?'disabled':'')+'>Check</button>')+'</div>';
  }
  function resultHTML(){
-  const total=G.items.filter(x=>!x.again).length,miss=[...new Set(G.missed)],secs=Math.round((Date.now()-G.t0)/1000);
+  const skipped=G.skipped||0,total=G.items.filter(x=>!x.again).length-skipped,miss=[...new Map(G.missed.map(w=>[w.hz+w.py,w])).values()],secs=Math.round((Date.now()-G.t0)/1000);
   const time=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
-  const list=miss.length?'<h3 class="mt20">'+(miss.some(w=>w.sent)?'To practise':'Words to practise')+'</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(w.sent?w.en:meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':G.score===total&&!G.mix?'<p>No mistakes. 加油!</p>':'';
+  const score=[total?G.score+' / '+total+' correct':'',skipped?skipped+' skipped':''].filter(Boolean).join(' · ');          // a skipped word is neither right nor wrong
+  const list=miss.length?'<h3 class="mt20">'+(miss.some(w=>w.sent)?'To practise':'Words to practise')+'</h3><div class="zg-miss">'+miss.map(w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh">'+esc(w.hz)+' <small>'+esc(w.py)+'</small></h3><p>'+esc(w.sent?w.en:meaning(w))+'</p></div><div class="word-trail"><button class="icon-small" data-action="zg-sayw" data-hz="'+esc(w.hz)+'" aria-label="Listen">♫</button></div></div>').join('')+'</div>':total&&G.score===total&&!G.mix?'<p>No mistakes. 加油!</p>':'';
   const btns='<div class="pill-row mt20">'+(G.back&&!G.mix?'':G.mix?'':'<button class="btn btn-primary" data-action="zg-start" data-mode="'+(G.sent?'sentence':G.mode)+'">Play again</button>')
    +'<button class="btn '+(G.mix?'btn-primary':'btn-outline')+'" data-action="zg-menu">'+(G.set||(G.back?'Back to path':'All games'))+'</button></div>';
   /* a lesson ends on its own full screen: the result, then what to practise; the way back stays at the bottom of the screen (owner, 27 Dec 2026) */
-  if(!G.mix)return '<div class="panel"><h2>'+G.score+' / '+total+' correct</h2>'+list+btns+'</div>';
-  return '<div class="panel zg-done"><div class="zg-sum">'+WordNestPanda.svg('cheer','zg-pdbig')+'<h2>'+(G.score===total?'Perfect lesson!':'Lesson complete')+'</h2><p class="subheading">'+G.score+' / '+total+' correct</p><div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+Math.round(G.score/total*100)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div></div>'+list+'</div>'+btns+'</div>';
+  if(!G.mix)return '<div class="panel"><h2>'+score+'</h2>'+list+btns+'</div>';
+  return '<div class="panel zg-done"><div class="zg-sum">'+WordNestPanda.svg('cheer','zg-pdbig')+'<h2>'+(G.score===total&&!skipped?'Perfect lesson!':'Lesson complete')+'</h2><p class="subheading">'+score+'</p><div class="zg-cards"><div class="zg-card gold"><small>XP</small><b>'+(G.score*2+(total-G.score))+'</b></div><div class="zg-card green"><small>Accuracy</small><b>'+(total?Math.round(G.score/total*100):0)+'%</b></div><div class="zg-card blue"><small>Time</small><b>'+time+'</b></div></div>'+list+'</div>'+btns+'</div>';
  }
  function html(){
   const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
@@ -652,7 +656,7 @@ function revHTML(it,w,found,head){
  function reward(ok){G.combo=ok?(G.combo||0)+1:0;if(ok!==null&&window.WordNestFx){chime(ok?700:600);WordNestFx.answer(ok,G.combo);}}
  function settle(ok){reward(ok);const it=G.items[G.i],w=it.w;G.answer=ok===null?2:ok?1:0;tally(it,ok);if(ok!==null)record(w,ok);}
  /* a wrong answer in a path lesson comes back once at the end; the score counts first tries only */
- function tally(it,ok){if(ok===null||it.again)return;if(ok)G.score++;else{G.missed.push(it.w);if(G.mix)G.wrong.push(it);}}
+ function tally(it,ok){if(it.again)return;if(ok===null){G.skipped++;return;}if(ok)G.score++;else{G.missed.push(it.w);if(G.mix)G.wrong.push(it);}}
  function check(text){
   if(G.answer!==null)return;G.typed=String(text||'').trim();if(!G.typed){toast('Type the pinyin first');return;}
   const w=G.items[G.i].w,exact=normPy(G.typed)===normPy(w.py),plainU=!exact&&noUml(normPy(G.typed))===noUml(normPy(w.py));   // nu3 for nǚ: most keyboards have no ü
