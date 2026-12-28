@@ -21,7 +21,7 @@
 .panel{background:var(--panel);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:16px 18px;margin:14px 0}
 .lead{color:var(--muted);margin:4px 0 0}
 label.f{display:block;font-weight:900;margin:14px 0 6px}
-select,input[type=number]{min-height:44px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:600 16px var(--ui);padding:0 10px}
+select,input[type=number]{max-width:100%;min-height:44px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:600 16px var(--ui);padding:0 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:700 14px var(--ui);cursor:pointer}
 /* selected chapter: grey with a tick, so it does not read as an error (beats the accent frame in study-bento.css) */
@@ -46,13 +46,16 @@ html body:not(#_) #app .chips .chip[aria-pressed=true]:not(#_){background:var(--
 .mk-ch .mk-pc{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .mk-rev{border-top:2px solid var(--ink);padding:12px 0}.mk-rev:first-child{border-top:0}.mk-rev p{margin:4px 0;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:14px}
+.q:focus{outline:0}
+/* the round account button sits over Finish on small screens: no account menu during an exam */
+@media(max-width:899.98px){body:has(.mk-bar) #studyAcct{display:none!important}}
 @media(max-width:480px){.mk-ch{grid-template-columns:minmax(0,1fr) 70px 56px}.mk-clock{font-size:26px}}
 </style>
 <script src="scripts/study-theme.js?v=16"></script>
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=52">
+<link rel="stylesheet" href="assets/study-bento.css?v=53">
 </head>
 <body>
 <div class="page">
@@ -64,7 +67,7 @@ html body:not(#_) #app .chips .chip[aria-pressed=true]:not(#_){background:var(--
 <script src="scripts/study-matrix.js?v=1"></script>
 <script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
-<script src="scripts/study-nav.js?v=34"></script>
+<script src="scripts/study-nav.js?v=35"></script>
 <script>
 (function(){
 'use strict';
@@ -119,40 +122,45 @@ async function setup(pref){
  const count=id=>D.quiz.filter(q=>q[0]===id).length;
  $('#app').innerHTML=(c.key==='acc'?'<section class="panel" id="gpanel"><h2 style="margin:0 0 6px;font-size:20px">Final 1201101 · exam-guide mock</h2><p class="muted">50 questions, 3 hours · Part A 20, B 10, C 10, D 10.</p><div class="mk-row" style="margin-top:10px"><button type="button" class="b" id="gstart">Start guide mock</button></div><p class="muted" id="gmsg" role="status"></p></section>':'')+'<section class="panel"><label class="f" for="course">Subject</label><select id="course">'+COURSES.map(x=>'<option value="'+x.key+'"'+(x.key===c.key?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'
   +(ex?'<p class="muted">'+esc(ex.title)+' '+(ex.d===0?'is today':'in '+ex.d+' day'+(ex.d>1?'s':''))+'. Chapters below follow its scope in Calendar.</p>':'')
-  +'<label class="f" id="chL">Chapters</label><div class="chips" role="group" aria-labelledby="chL">'+D.cats.map(x=>'<button type="button" class="chip" data-c="'+esc(x[0])+'" aria-pressed="'+sel.has(x[0])+'">'+esc(x[1])+' ('+count(x[0])+')</button>').join('')+'</div>'
+  +'<div class="mk-row" style="margin:14px 0 8px"><b id="chL" style="margin-right:auto">Chapters</b><button type="button" class="b" id="chAll">Select all</button><button type="button" class="b" id="chNone">Clear</button></div><div class="chips" role="group" aria-labelledby="chL">'+D.cats.map(x=>'<button type="button" class="chip" data-c="'+esc(x[0])+'" aria-pressed="'+sel.has(x[0])+'">'+esc(x[1])+' ('+count(x[0])+')</button>').join('')+'</div>'
   +'<div class="mk-row" style="margin-top:6px"><div><label class="f" for="n">Questions</label><select id="n">'+[10,20,30,40,60].map(v=>'<option'+(v===20?' selected':'')+'>'+v+'</option>').join('')+'</select></div>'
   +'<div><label class="f" for="mins">Minutes</label><input type="number" id="mins" min="1" max="240" value="30" style="width:110px"></div></div>'
   +'<p class="muted" id="avail"></p><div class="mk-row" style="margin-top:12px"><button type="button" class="b main" id="go">Start mock exam</button></div></section>';
  const avail=()=>{const n=[...sel].reduce((s,id)=>s+count(id),0),want=+$('#n').value;$('#avail').textContent=n+' questions in the chosen chapters'+(n<want?' · the exam will have '+n:'');$('#go').disabled=!n;};
  const mins=()=>{$('#mins').value=Math.max(5,Math.round(+$('#n').value*1.5));};
  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const id=b.dataset.c;if(sel.has(id))sel.delete(id);else sel.add(id);b.setAttribute('aria-pressed',sel.has(id));avail();});
+ const setAll=on=>{document.querySelectorAll('.chip').forEach(b=>{if(on)sel.add(b.dataset.c);else sel.delete(b.dataset.c);b.setAttribute('aria-pressed',on);});avail();};
+ $('#chAll').onclick=()=>setAll(true);$('#chNone').onclick=()=>setAll(false);
  if($('#gstart'))$('#gstart').onclick=async()=>{const b=$('#gstart');b.disabled=true;$('#gmsg').textContent='Building the exam…';
   try{const items={},qs=guidePick(await guidePool(D)).map(x=>{items[x.id]=x.row;return{i:x.id,order:shuffle(x.row[2].map((_,j)=>j))};});
-   if(!qs.length)throw Error('empty');st={course:'acc',g:1,items,qs,ans:{},flag:{},pos:0,end:Date.now()+180*60000,start:Date.now(),cats:['c5','c6','c7','c8','c9']};putS(st);run();}
+   if(!qs.length)throw Error('empty');st={course:'acc',g:1,items,qs,ans:{},flag:{},pos:0,end:Date.now()+180*60000,start:Date.now(),cats:['c5','c6','c7','c8','c9']};putS(st);start();}
   catch(e){b.disabled=false;$('#gmsg').textContent='Could not build the exam. Check the connection and try again.';}};
  $('#course').onchange=()=>setup({course:$('#course').value});
  $('#n').onchange=()=>{mins();avail();};mins();avail();
  $('#go').onclick=()=>{const qs=pick(D,D.cats.map(x=>x[0]).filter(id=>sel.has(id)),+$('#n').value);if(!qs.length)return;
-  st={course:c.key,qs,ans:{},flag:{},pos:0,end:Date.now()+Math.max(1,+$('#mins').value||30)*60000,start:Date.now(),cats:[...sel]};putS(st);run();};
+  st={course:c.key,qs,ans:{},flag:{},pos:0,end:Date.now()+Math.max(1,+$('#mins').value||30)*60000,start:Date.now(),cats:[...sel]};putS(st);start();};
 }
 /* ---------- exam ---------- */
 function left(){return Math.max(0,st.end-Date.now());}
 function fmt(ms){const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function tick(){const el=$('#clock');if(!el)return;const l=left();el.textContent=fmt(l);el.classList.toggle('low',l<5*60000);if(!l)finish(true);}
-async function run(){
+async function start(){await run('.q');window.scrollTo({top:0});}
+/* every step draws the page again, so the caller says where the keyboard focus goes */
+async function run(focus){
  const D=await load(st.course),q=st.qs[st.pos],raw=rowOf(D,q),n=Object.keys(st.ans).length;
  $('#app').innerHTML='<div class="mk-bar" role="group" aria-label="Exam"><span class="mk-clock" id="clock" role="timer" aria-live="off"></span><span class="muted">'+n+' / '+st.qs.length+' answered</span><span class="mk-sp"></span><button type="button" class="b" id="fin">Finish</button></div>'
-  +'<section class="panel"><p class="muted">Question '+(st.pos+1)+' of '+st.qs.length+' · '+esc(st.g?PARTS[partOf(raw[0])].label:(D.cats.find(c=>c[0]===raw[0])||[,''])[1])+'</p>'+(raw[5]?'<div class="muted" style="border-left:4px solid var(--ink);padding:2px 12px;margin:8px 0;overflow-wrap:anywhere">'+rich(raw[5])+'</div>':'')+'<div class="q">'+rich(raw[1])+'</div>'
+  +'<section class="panel"><p class="muted">Question '+(st.pos+1)+' of '+st.qs.length+' · '+esc(st.g?PARTS[partOf(raw[0])].label:(D.cats.find(c=>c[0]===raw[0])||[,''])[1])+'</p>'+(raw[5]?'<div class="muted" style="border-left:4px solid var(--ink);padding:2px 12px;margin:8px 0;overflow-wrap:anywhere">'+rich(raw[5])+'</div>':'')+'<div class="q" tabindex="-1">'+rich(raw[1])+'</div>'
   +q.order.map((o,k)=>'<button type="button" class="opt" data-o="'+o+'" aria-pressed="'+(st.ans[q.i]===o)+'">'+'ABCDEF'[k]+'. '+rich(raw[2][o])+'</button>').join('')
   +'<div class="mk-row"><button type="button" class="b" id="prev"'+(st.pos?'':' disabled')+'>← Back</button><button type="button" class="b" id="flag" aria-pressed="'+!!st.flag[q.i]+'">'+(st.flag[q.i]?'Flagged':'Flag')+'</button><button type="button" class="b main" id="next">'+(st.pos+1<st.qs.length?'Next →':'Finish')+'</button></div>'
   +'<div class="mk-grid" aria-label="Jump to question">'+st.qs.map((x,k)=>'<button type="button" data-j="'+k+'" class="'+(st.ans[x.i]!==undefined?'ans ':'')+(k===st.pos?'cur ':'')+(st.flag[x.i]?'flag':'')+'" aria-label="Question '+(k+1)+(st.ans[x.i]!==undefined?', answered':'')+(st.flag[x.i]?', flagged':'')+'">'+(k+1)+'</button>').join('')+'</div></section>';
- document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[q.i]=+b.dataset.o;putS(st);run();});
- document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{st.pos=+b.dataset.j;putS(st);run();});
- $('#prev').onclick=()=>{st.pos--;putS(st);run();};
- $('#next').onclick=()=>{if(st.pos+1<st.qs.length){st.pos++;putS(st);run();}else finish(false);};
- $('#flag').onclick=()=>{st.flag[q.i]=!st.flag[q.i];putS(st);run();};
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.ans[q.i]=+b.dataset.o;putS(st);run('#next');});
+ document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{st.pos=+b.dataset.j;putS(st);run('.q');});
+ $('#prev').onclick=()=>{st.pos--;putS(st);run('.q');};
+ $('#next').onclick=()=>{if(st.pos+1<st.qs.length){st.pos++;putS(st);run('.q');}else finish(false);};
+ $('#flag').onclick=()=>{st.flag[q.i]=!st.flag[q.i];putS(st);run('#flag');};
  $('#fin').onclick=()=>finish(false);
  clearInterval(timer);timer=setInterval(tick,1000);tick();
+ if(focus)$(focus).focus({preventScroll:true});
 }
 /* ---------- result ---------- */
 function save(D){

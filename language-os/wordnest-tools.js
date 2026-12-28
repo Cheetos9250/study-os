@@ -21,9 +21,12 @@
     while (j < m) out.push(['-', b[j++]]);
     return out;
   }
-  /* HTML: right letters plain, missing letters marked, extra letters struck through */
+  /* HTML, two lines: what was typed with the extra letters struck through, then the right answer with the missing letters marked */
   function diffHTML(typed, right) {
-    return diff(typed, right).map(function (p) {
+    return '<p class="wd-line">You typed: ' + side(typed, right, '-') + '</p><p class="wd-line">Correct: ' + side(typed, right, '+') + '</p>';
+  }
+  function side(typed, right, skip) {
+    return diff(typed, right).filter(function (p) { return p[0] !== skip; }).map(function (p) {
       var c = p[1] === ' ' ? '&nbsp;' : esc(p[1]);
       return p[0] === '=' ? '<span class="wd-ok">' + c + '</span>' : p[0] === '-' ? '<ins class="wd-miss" title="missing">' + c + '</ins>' : '<del class="wd-extra" title="extra">' + c + '</del>';
     }).join(Array.isArray(typed) ? ' ' : '');

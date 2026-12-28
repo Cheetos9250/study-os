@@ -119,8 +119,8 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 .lo-link{border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .lo-bento .lo-hero{grid-row:span 2}
 @media(max-width:1000px){.lo-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.lo-bento .lo-hero{grid-row:auto}.path-grid,.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(min-width:761px){body:is(.wn-en,.wn-zh) .topbar{display:none!important}.sidebar .wn-pyt{width:100%;cursor:pointer}.sidebar .wn-pyt::before{content:"ā"!important;-webkit-mask:none!important;mask:none!important;background:none!important;color:var(--muted);text-align:center;line-height:20px}.content{padding-top:28px!important}.topbar .wn-hswitch a{display:none!important}}
-@media(max-width:760px){
+@media(min-width:900px){body:is(.wn-en,.wn-zh) .topbar{display:none!important}.sidebar .wn-pyt{width:100%;cursor:pointer}.sidebar .wn-pyt::before{content:"ā"!important;-webkit-mask:none!important;mask:none!important;background:none!important;color:var(--muted);text-align:center;line-height:20px}.content{padding-top:28px!important}.topbar .wn-hswitch a{display:none!important}}
+@media(max-width:899.98px){
  .lo-bento{grid-auto-rows:minmax(104px,auto);gap:10px}
  .lo-side{grid-row:auto}
  .lo-hero{grid-row:auto;min-height:190px}
@@ -138,19 +138,19 @@ body.wn-en :is(.sidebar,.mobile-nav) :is([data-page=learn],[data-page=review],[d
 /* dialogs sit above the phone tab bar and scroll when taller than the screen */
 .modal-layer:not([hidden]){z-index:1100;background:rgba(0,0,0,.35)}
 .modal-box{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
-/* Chinese settings: hide what only touches English data (Thai switch, English word list, and backup/reset, which would clear English progress, not the Chinese cards) */
-body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion]),.panel:has([data-action=reset-data])){display:none!important}
+/* Chinese settings: hide what only touches English data (Thai switch, English word list) */
+body.wn-zh :is(.setting-line:has([data-action=toggle-thai]),.panel:has([data-action=sync-notion])){display:none!important}
 body.wn-zh .spaced-line:has(+.setting-line [data-action=toggle-thai]){display:none}
 /* the theme button sits in the side menu beside Settings, as in Study OS; on phones it is in the top bar */
 #studyThemeBtn:not(#x){border:0!important;background:transparent!important;box-shadow:none!important;font-size:0!important;color:var(--muted)!important}
 #studyThemeBtn::before{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;background:linear-gradient(90deg,transparent 50%,currentColor 50%);border:1.8px solid;border-color:currentColor!important;border-radius:50%;box-sizing:border-box}
-@media(min-width:761px){#studyThemeBtn:not(#x){left:168px!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important}.sidebar-settings.nav-item:not(#x){width:calc(100% - 48px);margin:6px 0 0}}
+@media(min-width:900px){#studyThemeBtn:not(#x){left:168px!important;right:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important}.sidebar-settings.nav-item:not(#x){width:calc(100% - 48px);margin:6px 0 0}}
 
 /* the menu shows only once the language is known, so the extra items never flash */
 body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden}
 
 /* phones: filter chips and card tabs are one row that scrolls sideways, so the content starts on the first screen */
-@media(max-width:760px){
+@media(max-width:899.98px){
  #mainContent :is(.u-cats,.u-tabs){flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-block:8px!important;min-width:0}
  #mainContent :is(.u-cats,.u-tabs)>button{flex:none}
  #mainContent .stats-grid .stat-card{min-height:0!important;padding:8px!important}
@@ -163,6 +163,11 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
 .toast-container .toast{font-size:14px!important}
 #mainContent .example{font-size:17px!important}
 #mainContent .example strong{color:inherit!important}
+#mainContent .game-card:disabled{opacity:1;cursor:default;color:var(--muted);background:transparent}#mainContent .game-card:disabled :is(h3,p){color:var(--muted)}#mainContent .game-card:disabled .game-emoji{opacity:.45}
+/* word rows on a phone: Listen stays, the other buttons open with ⋯ */
+@media(min-width:700px){.row-more{display:none!important}}
+@media(max-width:699.98px){.word-list .word-trail:has(.row-more):not(.open)>:not([data-action=speak],.row-more){display:none!important}}
+#mainContent .u-front{display:block;margin-top:auto;padding:14px 40px 0;font-size:20px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}#mainContent .u-front[lang=zh]{font-size:36px}#mainContent .u-front+strong{margin:0 0 auto;padding-top:6px}
 #mainContent .wd-extra{background:color-mix(in srgb,var(--no) 13%,var(--panel));color:var(--no-t)}
 #mainContent .wd-miss{background:color-mix(in srgb,var(--ok) 13%,var(--panel));color:var(--ok-t)}
 
@@ -186,7 +191,7 @@ body:not(.wn-en):not(.wn-zh) :is(.main-nav,.mobile-nav button){visibility:hidden
 #mainContent .zg-filter .u-cats{margin:0!important}
 @media(max-width:1000px){.library-controls .levels{flex:1 0 100%}}
 /* phones: all six levels fit on one row */
-@media(max-width:760px){
+@media(max-width:899.98px){
  #mainContent .u-cats.levels{overflow:visible;display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;width:100%}
  #mainContent .u-cats.levels>button{padding-inline:0!important;white-space:nowrap}
  #mainContent .u-top select{flex:1 1 150px}

@@ -9,7 +9,7 @@
  function head(key,h1){
   var header=h1&&h1.parentNode;if(!header||!TAG[key]||header.querySelector('.course-crumb'))return;
   var n=document.createElement('div'),a=document.createElement('a'),t=document.createElement('span');
-  n.className='course-crumb';a.href='pages/hub.html';a.textContent='← Courses';
+  n.className='course-crumb';a.href='pages/hub.html';a.textContent='← Lessons';
   t.className='course-tag';t.textContent=TAG[key][0];t.style.setProperty('--sc',TAG[key][1]);
   n.appendChild(a);n.appendChild(document.createTextNode('/'));n.appendChild(t);header.insertBefore(n,header.firstChild);
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(e){

@@ -44,7 +44,7 @@
  /* ---------- button ---------- */
  const btn=document.createElement('button');btn.type='button';btn.id='wnPomo';btn.setAttribute('aria-haspopup','dialog');
  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></svg><span>Pomodoro</span><b></b>';
- const time=btn.querySelector('b'),narrow=matchMedia('(max-width:760px)');
+ const time=btn.querySelector('b'),narrow=matchMedia('(max-width:899.98px)');
  btn.onclick=e=>{e.stopPropagation();open('');};
  function place(){
   const top=main.querySelector('.zg-top'),host=top?(used(read(),Date.now())?top:null):narrow.matches?main.querySelector('.dp-top .dp-stats'):setBtn.parentNode;
@@ -102,7 +102,7 @@
   +'#wnPomo.nav-item::before{display:none}#wnPomo.nav-item b{margin-left:auto}#wnPomo:not(.nav-item) span{display:none}'
   +'#wnPomo.wp-les{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--muted);font-size:15px!important}'
   /* phones: the top bar already shows the language, so its chip makes room and the row stays one line */
-  +'@media(max-width:760px){.dp-top .dp-stats .dp-chip:first-child{display:none}}'
+  +'@media(max-width:899.98px){.dp-top .dp-stats .dp-chip:first-child{display:none}}'
   +'#wnPomoBox{width:min(380px,calc(100vw - 32px));padding:16px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text);box-sizing:border-box}#wnPomoBox::backdrop{background:rgba(0,0,0,.55)}#wnPomoBox [hidden]{display:none!important}'
   +'.wp-head{display:flex;align-items:center;justify-content:space-between}.wp-head h2{margin:0;font-size:20px;font-weight:600;outline:0}#wnPomoBox .wp-x{width:44px;height:44px;margin-right:-12px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer}'
   +'#wnPomoBox .wp-msg{margin:6px 0 20px;font-size:17px}'

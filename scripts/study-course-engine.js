@@ -315,7 +315,7 @@ function renderQ(){
     t.setAttribute('aria-expanded',String(catsOpen)); box.style.display=catsOpen?'':'none';
   })($('#qCats'));
   if(CRAM){ renderCram($('#qBody')); return; }
-  const box=$('#qBody');
+  const box=$('#qBody'), had=box.contains(document.activeElement)&&document.activeElement;
   const answered=QS.filter(q=>store.ans[q.id]!==undefined), correct=answered.filter(q=>store.ans[q.id]===q.right);
   let h='<div class="score"><span class="big">'+correct.length+'/'+answered.length+'</span><span class="count">correct / answered</span>'+(answered.length?'<span class="count acc">'+(Math.round(correct.length/answered.length*1000)/10)+'% accuracy</span>':'')+'</div>';
   if(qStat&&qStatErr) h+='<div class="count" style="margin:-4px 0 10px;'+(qStatErr?'color:#b3261e':'')+'">'+esc(qStat)+'</div>';
@@ -352,6 +352,8 @@ function renderQ(){
   h+='<div class="qnav"><button class="btn" id="qprev" type="button" '+(qpos===0?'disabled':'')+'>Previous</button>'+(scrOn?'<button class="btn" id="qscr" type="button" aria-pressed="'+StudyScratch.isOpen()+'"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5 3 8-3s6 2 10-6"/></svg> Scratchpad'+(StudyScratch.has(scrId)?' ✎':'')+'</button>':'')+'<button class="btn primary" id="qnext" type="button" '+(qpos===deck.length-1?'disabled':'')+'>Next</button></div><p class="qkeys" aria-hidden="true"><span class="kc">A</span>–<span class="kc">D</span> or <span class="kc">1</span>–<span class="kc">4</span> answer · <span class="kc">←</span> <span class="kc">→</span> move · <span class="kc">Enter</span> next · <span class="kc">F</span> flag</p></div>';
   h+='<div class="cells">'+cellsHtml(Math.floor(qpos/CELLN)*CELLN)+'</div>';
   box.innerHTML=h;
+  /* the page part is drawn again on every answer: keep the keyboard focus on Next, the answer or the question */
+  if(just||had){ const nx=$('#qnext'), f=just&&done&&!nx.disabled?nx:box.querySelector(just?'.explain':had.id==='qscr'?'#qscr':'.qtext'); if(f){ if(f.tagName!=='BUTTON') f.tabIndex=-1; f.focus({preventScroll:true}); } }
   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ store.ans[q.id]=+b.dataset.oi; (store.ats=store.ats||{})[q.id]=Date.now(); window.StudyReview&&StudyReview.record(store,q.id,store.ans[q.id]===q.right,Date.now()); save(); const ok=store.ans[q.id]===q.right; justId=q.id; renderQ();
     /* right answer: move on by itself after a moment (owner, 23 Nov 2026); a wrong one stays so the answer can be read */
     if(ok&&qpos<deck.length-1){ const at=qpos,id=String(q.id); clearTimeout(autoNext); autoNext=setTimeout(()=>{ if(qpos===at&&deck[qpos]&&String(deck[qpos].id)===id){ qpos++; renderQ(); } },900); } });

@@ -9,7 +9,7 @@ test('each course page loads its data file, then the shared engine; no course da
     assert.doesNotMatch(h,/^const D = /m,c);assert.doesNotMatch(h,/function buildDeck/,c);
     const d=h.indexOf('src="data/courses/'+c+'.js'),o=h.indexOf('window.StudyCourseOpts='),e=h.indexOf('src="scripts/study-course-engine.js');
     assert.ok(d>0&&o>d&&e>o,c+': data, options, engine in that order');
-    for(const after of ['study-course-mode.js','study-course-nav.js','study-quiz-notes.js','study-cloud.js','study-nav.js']) if(h.includes(after)) assert.ok(h.indexOf(after)>e,c+': '+after+' after the engine');
+    for(const after of ['study-course-mode.js','study-course-nav.js','study-quiz-notes.js','study-cloud.js','study-nav.js']) if(h.includes('src="scripts/'+after)) assert.ok(h.indexOf('src="scripts/'+after)>e,c+': '+after+' after the engine');
   }
   assert.match(R('subjects/acc.html'),/src="data\/courses\/acc-snapshot\.js[^"]*"><\/script>\n<script src="data\/courses\/acc-extra\.js/);
   assert.match(R('subjects/eco.html'),/src="data\/courses\/eco-snapshot\.js/);

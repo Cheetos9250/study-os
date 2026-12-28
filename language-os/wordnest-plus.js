@@ -213,7 +213,7 @@
   bar.prepend(box);
  }
  /* phones: the theme button sits in the top bar, not floating over the content (study-theme.js adds it on DOMContentLoaded) */
- const narrow=matchMedia('(max-width:760px)');
+ const narrow=matchMedia('(max-width:899.98px)');
  const placeTheme=()=>{const b=document.getElementById('studyThemeBtn');if(b&&bar)(narrow.matches?bar:document.body).appendChild(b);
   const py=document.querySelector('.wn-pyt'),set=document.querySelector('.sidebar-settings'),box=bar&&bar.querySelector('.wn-hswitch');if(py&&set&&box){py.classList.toggle('nav-item',!narrow.matches);if(narrow.matches)box.append(py);else set.before(py);}};          // wide screens have no top bar: the pinyin switch is in the side menu
  document.addEventListener('DOMContentLoaded',placeTheme);

@@ -60,7 +60,7 @@ function on(){
  if(!side.parentNode){r.appendChild(side);document.documentElement.classList.add('pro');
   if(file==='archive.html'&&!side.firstChild){var h=document.createElement('h2');h.textContent='Data and backup';side.appendChild(h);
    side.appendChild(link('pages/progress-backup.html','Back up Study OS data','Download a JSON snapshot'));side.appendChild(link('pages/stats.html','All-time stats','Lifetime questions, hours and streaks'));}
-  if(file==='grades.html'){document.documentElement.classList.add('pro-grades');var g=document.createElement('h2');g.textContent='Term summary';side.appendChild(g);}
+  if(file==='grades.html'){document.documentElement.classList.add('pro-grades');if(!side.firstChild){var g=document.createElement('h2');g.textContent='Term summary';side.appendChild(g);}}
   if(file==='formulas.html'&&!detail){detail=document.createElement('div');detail.className='pro-detail';detail.setAttribute('aria-live','polite');detail.textContent='Tap a formula to see it here.';}
  }
  /* search is a field at the top of the panel (opens the same search as Ctrl K) */

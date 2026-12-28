@@ -32,7 +32,8 @@
    x.setAttribute('aria-label','Say this word and check');x.title='Say it';after.after(x);
   });
  }
- const baseRender=render;
+ const baseRender=render,baseRows=libraryRowsHTML;
+ libraryRowsHTML=function(){setTimeout(decorate);return baseRows.apply(this,arguments);};          // Show more, search and the filters repaint only the rows
  render=function(){const r=baseRender.apply(this,arguments);try{decorate();}catch{}return r;};
  const baseHandle=handleAction;
  handleAction=function(el){if(el.dataset.action==='en-mic'){const w=typeof getWord==='function'?getWord(el.dataset.word):null;if(w)listen(w.en,el);return;}return baseHandle(el);};
