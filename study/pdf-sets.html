@@ -69,7 +69,7 @@ input[type=file]{display:none}
 <link rel="stylesheet" href="assets/study-world.css?v=12">
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=49">
+<link rel="stylesheet" href="assets/study-bento.css?v=50">
 <script src="scripts/study-accent.js?v=2"></script>
 </head>
 <body>
@@ -347,7 +347,9 @@ $('exShow').onclick=()=>{ if(!exCur||!window.StudyAccountingCheck) return; exSho
 $('exAnswer').addEventListener('input',()=>{ $('exFeedback').hidden=true; });
 /* links from Practice, Lessons, Today, search and the old Textbook Exercises page: ?book=1[&q=QS-6-1 | &ch=5] */
 (async()=>{ const u=new URLSearchParams(location.search); if(!u.get('book')) return;
-  for(let i=0;i<50&&!data.sets[BOOK_ID];i++) await new Promise(r=>setTimeout(r,100));
+  $('course').value='acc';
+  const stored=data.sets[BOOK_ID]||await bookIdb('get').catch(()=>null);
+  for(let i=0;stored&&i<50&&!data.sets[BOOK_ID];i++) await new Promise(r=>setTimeout(r,100));
   if(!data.sets[BOOK_ID]){ $('err').textContent='Add the accounting textbook PDF (1,210 pages) with Add PDF to open its exercises.'; return; }
   await select(BOOK_ID,{noResume:!!(u.get('q')||u.get('ch'))}); const ix=await loadIndex(); exKind='w'; renderMc();
   const q=u.get('q'),ch=u.get('ch'),list=exList();
