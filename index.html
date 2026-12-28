@@ -396,11 +396,16 @@ $('#pReset').onclick=()=>setMode(mins);
 $('#pSub').onchange=()=>{psub=$('#pSub').value;savePomo();};
 $('#pSound').value=soundPick();$('#pSound').onchange=()=>{const v=$('#pSound').value;try{localStorage.setItem(SOUND_KEY,v);}catch{}if(tick&&mins===25)Sound.start(v);else Sound.stop();};document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
 /* pick the timer up where it was */
-(function(){let s=null;try{s=JSON.parse(localStorage.getItem(POMO_KEY)||'null');}catch{}
+function loadPomo(){let s=null;try{s=JSON.parse(localStorage.getItem(POMO_KEY)||'null');}catch{}
  if(!s||![5,15,25].includes(s.mins))return;mins=s.mins;paintTabs();if(typeof s.sub==='string'&&$('#pSub').querySelector('option[value="'+s.sub+'"]')){psub=s.sub;$('#pSub').value=psub;}
  if(s.endAt&&s.endAt>Date.now()){endAt=s.endAt;run();}
  else if(s.endAt){logPomo(s.endAt,mins,psub);left=0;showClock();savePomo();}
- else if(Number.isFinite(s.left)&&s.left>=0&&s.left<=mins*60){left=s.left;showClock();if(left&&left<mins*60)$('#pStart').textContent='resume';}})();
+ else if(Number.isFinite(s.left)&&s.left>=0&&s.left<=mins*60){left=s.left;showClock();if(left&&left<mins*60)$('#pStart').textContent='resume';}}
+loadPomo();
+/* Language OS runs the same timer: take over what it saved while this page was in another tab or behind Back */
+const againPomo=()=>{stop();loadPomo();};
+addEventListener('storage',e=>{if(e.key===POMO_KEY)againPomo();});
+addEventListener('pageshow',e=>{if(e.persisted)againPomo();});
 /* ---------- data ---------- */
 let data={},summaries={},langData={},langSum={},loadFailed=0,loaded=false,now=Date.now(),today=T.dayKey(now);
 const link=(c,tab,cat)=>c.page+'?tab='+tab+(cat?'&cat='+encodeURIComponent(cat):'');
