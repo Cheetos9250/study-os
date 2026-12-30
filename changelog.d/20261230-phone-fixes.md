@@ -1,0 +1,1 @@
+- Phones: the Practice button fits long subject names, the Account button no longer covers other buttons, and the Today checkbox and Choose link are easier to tap.
