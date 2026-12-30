@@ -1274,7 +1274,7 @@ body:has(#examsH) #continue.eb-mode .ct b:not(#_){font-size:18px!important}
 .eb-m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 body:has(#examsH) #continue.eb-mode:not(#_)::after{min-height:44px;font-size:15px}
 /* the exam card already has the red button */
-body:has(#continue.eb-mode:not([hidden])) #planBox :is(.empty,.ar-acts):not(#_){display:none!important}
+body:has(#continue.eb-mode:not([hidden])) #planBox:has(#startNow) :is(.empty,.ar-acts):not(#_){display:none!important}
 /* Goal already says how many you answered today */
 #bt-today:not(#_){display:none!important}
 .cls.done:not(#_){opacity:1!important;color:var(--muted)!important}

@@ -17,5 +17,6 @@ test('numbers: answered of questions with % right; cards seen with due; text is 
 });
 test('pages use it, and Home hides the second Start button under the exam card',()=>{
  assert.match(R('study/practice.html'),/T\.chapterRows\(/);assert.match(R('study/flashcards.html'),/T\.chapterRows\(/);
- assert.match(R('assets/study-bento.css'),/#continue\.eb-mode:not\(\[hidden\]\)\) #planBox :is\(\.empty,\.ar-acts\)/);
+ assert.match(R('assets/study-bento.css'),/#continue\.eb-mode:not\(\[hidden\]\)\) #planBox:has\(#startNow\) :is\(\.empty,\.ar-acts\)/); // a load error in #planBox stays visible
+ assert.match(R('index.html'),/ex0\.d===0\?now-864e5:now/);
 });
