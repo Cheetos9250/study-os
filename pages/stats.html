@@ -191,20 +191,24 @@ let rw=$('#qChart').clientWidth,rt=null;new ResizeObserver(([e])=>{const w=Math.
 const data={};
 function renderReady(){const M=window.StudyMotivation,el=$('#ready');if(!M||!el)return;
  let exams=[];try{exams=T.loadSettings(read(T.SETTINGS_KEY)).exams||[];}catch(e){}
- const last7=S.lastDays(now,7),out=[];
- T.COURSES.forEach(c=>{const D=data[c.key];if(!D)return;
+ /* finished subjects are in Archive, like on Home and Practice (30 Dec 2026) */
+ const last7=S.lastDays(now,7),out=[],gone=T.archived(now),live=T.COURSES.filter(c=>!gone.has(c.key));
+ live.forEach(c=>{const D=data[c.key];if(!D)return;
   const s=T.summarize(D,read(c.mark+'-srs'),read('study-'+c.key),now),per=Object.values(s.per);
   const pd=S.answersPerDay([read('study-'+c.key)]),ex=exams.filter(e=>e.course===c.key).map(e=>({e,d:T.daysUntil(e.date,now)})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d)[0];
   const R=M.readiness({total:per.reduce((n,p)=>n+p.quiz,0),answered:per.reduce((n,p)=>n+p.answered,0),right:per.reduce((n,p)=>n+p.correct,0),last7:last7.reduce((n,d)=>n+(pd[d]||0),0),examDays:ex?ex.d:NaN});
   if(!R.total)return;
-  const wrong=R.answered-R.right,tag=!R.left?'<span class="tag ok">Bank done</span>':R.examDays===null?'':R.onTrack?'<span class="tag ok">On track</span>':'<span class="tag bad">Behind</span>';
+  /* chapters chosen for this exam: same numbers as its card on Home, not the whole bank (30 Dec 2026) */
+  const own=ex&&ex.e.cats.some(id=>s.per[id]&&s.per[id].quiz)?T.runway([ex.e],{[c.key]:s},now)[0]:null,onTrack=own?!own.left||R.pace>=own.perDay:R.onTrack;
+  const wrong=R.answered-R.right,tag=!R.left?'<span class="tag ok">Bank done</span>':!R.examDays?'':onTrack?'<span class="tag ok">On track</span>':'<span class="tag bad">Behind</span>';
   const pace=!R.left?'Every question answered. Keep reviewing the wrong ones.':R.pace?'Pace: '+R.pace+' a day (last 7 days) → '+R.left+' left, about <b>'+R.daysToFinish+' day'+(R.daysToFinish===1?'':'s')+'</b> to finish.':'No answers in the last 7 days, so no finish date yet. '+R.left+' left.';
-  const exam=ex?'<br>'+esc(ex.e.title)+' in <b>'+R.examDays+' day'+(R.examDays===1?'':'s')+'</b>'+(R.left?': '+R.needPerDay+' a day finishes the bank in time.':'.'):'';
+  const exam=ex?'<br>'+esc(ex.e.title)+' in <b>'+R.examDays+' day'+(R.examDays===1?'':'s')+'</b>'+(own?own.left?': '+own.left+' left in its chapters, '+own.perDay+' a day.':': its chapters are done.':R.left&&R.examDays?': '+R.needPerDay+' a day finishes the bank in time.':'.'):'';
   out.push('<div class="rd"><div class="hd"><b>'+esc(c.name)+'</b>'+tag+'<span>'+R.answered+' / '+R.total+' done · '+R.pctDone+'%'+(R.accuracy!==null?' · '+R.accuracy+'% right':'')+'</span></div>'
    +'<div class="stack" role="img" aria-label="'+esc(c.name+': '+R.right+' right, '+wrong+' wrong, '+R.left+' not done of '+R.total)+'"><i class="r" style="width:'+(R.right/R.total*100)+'%"></i><i class="w" style="width:'+(wrong/R.total*100)+'%"></i></div>'
    +'<div class="ln">'+pace+exam+'</div>'
    +'<a class="go" href="'+esc(c.page+'?tab=prac')+'">Practice '+esc(c.name)+' →</a></div>');});
  el.innerHTML=out.length?out.join('')+'<div class="rkey" aria-hidden="true"><span><i style="background:var(--ink)"></i>Right now</span><span><i style="background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px)"></i>Wrong now</span><span><i></i>Not done</span><span>Bank: each subject\'s lesson questions</span></div>'
+  :!live.length?'<p class="note">Term finished. Your subjects are in <a href="pages/archive.html">Archive</a>.</p>'
   :'<p class="note">Could not load the course data. Check your connection and reload.</p>';}
 Promise.all(T.COURSES.filter(c=>!c.wait).map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{
  let A=0,C=0;
@@ -227,7 +231,7 @@ Promise.all(T.COURSES.filter(c=>!c.wait).map(c=>fetch(c.data,{cache:'no-cache'})
  /* study habits (TASK 29) */
  (function(){const pk=M.peakHours(T.COURSES.filter(c=>data[c.key]).map(c=>({D:data[c.key],study:study[c.key]}))),blk=x=>String(x.from).padStart(2,'0')+':00–'+String((x.from+3)%24).padStart(2,'0')+':00';
   let pl={};try{pl=JSON.parse(read('studyos.pomolog.v1')||'{}')||{};}catch(e){}const mins={};Object.keys(pl.bySub||{}).forEach(d=>{Object.entries(pl.bySub[d]||{}).forEach(([k,v])=>{mins[k]=(mins[k]||0)+(+v||0);});});
-  const accOnly={};T.COURSES.forEach(c=>{if(accBy[c.key]!==undefined)accOnly[c.key]=accBy[c.key];});const bl=M.balance(mins,accOnly),NM={};T.COURSES.forEach(c=>NM[c.key]=c.name);
+  const accOnly={},gone=T.archived(now);T.COURSES.forEach(c=>{if(accBy[c.key]!==undefined&&!gone.has(c.key))accOnly[c.key]=accBy[c.key];});const bl=M.balance(mins,accOnly),NM={};T.COURSES.forEach(c=>NM[c.key]=c.name);
   const out=[];
   out.push(pk.best?'<p>🕘 Most accurate time: <b>'+blk(pk.best)+'</b> ('+pk.best.pct+'% right over '+pk.best.a+' answers).'+(pk.busiest&&pk.busiest.from!==pk.best.from?' You answer most at '+blk(pk.busiest)+' ('+(pk.busiest.pct===null?'–':pk.busiest.pct+'%')+').':'')+'</p>'
    :'<p>🕘 Answer at least 10 questions in some 3-hour window to see when you are most accurate.</p>');

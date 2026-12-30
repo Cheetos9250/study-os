@@ -182,6 +182,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 .exam .n{grid-area:n;min-width:52px;text-align:center}.exam>div:not(.n){grid-area:t}.exam .jersey{grid-area:j;justify-self:start}
 .exam .n small{display:block;margin:4px 0 0}
 .exam p{margin:0;font-size:14px}.exam .when{font-size:13px}
+.exam .pace{font-size:13px;color:var(--muted)}.exam .pace a{display:inline-flex;align-items:center;min-height:44px}
 .subjects{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .subjects .subj{grid-column:span 2}.subjects .subj:nth-child(n+4){grid-column:span 3}
 @media(min-width:1100px){.subjects{grid-template-columns:repeat(5,minmax(0,1fr))}.subjects .subj,.subjects .subj:nth-child(n+4){grid-column:auto}}
@@ -498,9 +499,19 @@ function startHtml(){
  const c=LIVE()[0];
  return '<p class="empty">'+(st.tasks.some(t=>!t.done&&t.date<=today)?'':'Nothing planned. ')+(c?'Practise '+esc(c.name)+'.':'Free time? Practise.')+'</p><div class="ar-acts" style="justify-content:flex-start"><a class="go" id="startNow" href="'+(c?link(c,'prac'):'study/practice.html')+'">Start</a></div>';
 }
+/* under each exam card (owner, 30 Dec 2026): questions left in its chapters and the daily pace, or a link to choose chapters */
+function paceLine(e,r,sum,c){
+ if(!sum||!(e.d>0))return '';
+ if(!e.cats.length)return '<p class="pace"><a href="pages/calendar.html?exam='+encodeURIComponent(e.id)+'">Choose chapters →</a></p>';
+ /* chapters without any question yet must not read as finished */
+ if(!r||!e.cats.some(id=>sum.per[id]&&sum.per[id].quiz))return '';
+ if(!r.left)return '<p class="pace">All questions done</p>';
+ /* opens this exam's chapters on exactly what is counted: not answered yet, missed, or both */
+ return '<p class="pace"><a href="'+esc(link(c,'prac',e.cats.join(','))+(r.fresh?'&unans=1':'')+(r.wrong?'&missed=1':''))+'">'+r.left+' left · '+r.perDay+' a day →</a></p>';
+}
 function renderExams(){
- const up=upcoming();
- $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p></div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty"><a href="pages/calendar.html">+ Add exam date →</a></p>';
+ const up=upcoming(),rw=T.runway(settings.exams,summaries,now);
+ $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p>'+paceLine(e,rw.find(x=>x.examId===e.id),summaries[e.course],c)+'</div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty"><a href="pages/calendar.html">+ Add exam date →</a></p>';
 }
 let limit=8;
 function renderTasks(){

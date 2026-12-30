@@ -1,0 +1,1 @@
+- Home: each upcoming exam card now shows how many questions are left and how many a day, or a link to choose its chapters. Tap the number to practise exactly those questions. Stats gives the same pace for that exam instead of the whole question bank. Finished subjects no longer appear in Exam readiness or in its study advice.
