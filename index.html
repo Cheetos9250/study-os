@@ -500,15 +500,16 @@ function startHtml(){
  return '<p class="empty">'+(st.tasks.some(t=>!t.done&&t.date<=today)?'':'Nothing planned. ')+(c?'Practise '+esc(c.name)+'.':'Free time? Practise.')+'</p><div class="ar-acts" style="justify-content:flex-start"><a class="go" id="startNow" href="'+(c?link(c,'prac'):'study/practice.html')+'">Start</a></div>';
 }
 /* under each exam card (owner, 30 Dec 2026): questions left in its chapters and the daily pace, or a link to choose chapters */
-function paceLine(e,r,hasSubject){
- if(!hasSubject||!(e.d>0))return '';
+function paceLine(e,r,sum){
+ if(!sum||!(e.d>0))return '';
  if(!e.cats.length)return '<p class="pace"><a href="pages/calendar.html?exam='+encodeURIComponent(e.id)+'">Choose chapters →</a></p>';
- if(!r)return '';
- return '<p class="pace">'+(r.left?r.left+' question'+(r.left>1?'s':'')+' left · about '+r.perDay+' a day':'All questions done')+'</p>';
+ /* chapters without any question yet must not read as finished */
+ if(!r||!e.cats.some(id=>sum.per[id]&&sum.per[id].quiz))return '';
+ return '<p class="pace">'+(r.left?r.left+' left · '+r.perDay+' a day':'All questions done')+'</p>';
 }
 function renderExams(){
  const up=upcoming(),rw=T.runway(settings.exams,summaries,now);
- $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p>'+paceLine(e,rw.find(x=>x.examId===e.id),!!summaries[e.course])+'</div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty"><a href="pages/calendar.html">+ Add exam date →</a></p>';
+ $('#exams').innerHTML=up.length?up.map(e=>{const c=course(e.course);return '<div class="exam'+(e.d<5?' urgent':e.d<14?' soon':'')+(c?' t-'+c.key:'')+'"><div class="n">'+(e.d===0?'Today':e.d+'<small>'+(e.d===1?'day':'days')+'</small>')+'</div><div><p><b>'+esc(e.title)+'</b></p><p class="when">'+esc(shortDay(e.date))+'</p>'+paceLine(e,rw.find(x=>x.examId===e.id),summaries[e.course])+'</div>'+(c?'<span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span>':'')+'</div>';}).join(''):'<p class="empty"><a href="pages/calendar.html">+ Add exam date →</a></p>';
 }
 let limit=8;
 function renderTasks(){
