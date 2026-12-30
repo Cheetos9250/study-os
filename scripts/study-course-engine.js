@@ -18,7 +18,7 @@ try{ const r = localStorage.getItem(KEY); if(r) store = Object.assign(store, JSO
 const save = () => { progressWrites.write(KEY,JSON.stringify(store)); window.__xs&&window.__xs.dirty(); };
 const HIDE_CATS = (window.StudyCourseOpts&&window.StudyCourseOpts.hideCats)||[]; // chapters hidden by the owner (data and answers stay saved)
 const CATS = HIDE_CATS.length?D.cats.filter(c=>!HIDE_CATS.includes(c[0])):D.cats; // [[id,label],...]
-/* links from Today: ?cat=<id>[,<id>…] opens those chapters, &missed=1 shows only missed questions */
+/* links from Today: ?cat=<id>[,<id>…] opens those chapters, &missed=1 shows only missed questions, &unans=1 only the ones not answered yet */
 const URL_CATS=(()=>{try{return (new URLSearchParams(location.search).get('cat')||'').split(',').filter(id=>id&&D.cats.some(c=>c[0]===id));}catch(e){return [];}})();
 const catLabel = id => (CATS.find(c=>c[0]===id)||[0,id])[1];
 
@@ -222,7 +222,7 @@ const SLIM_ROWS=true;
 const QTYPE_KEY='studyos.'+D.key+'.qtype';
 let qtype='mcq'; /* written questions are hidden from Practice (owner, 21 Nov 2026) */
 const typeOk=q=>(!q.open||(qJump!==null&&String(q.id)===String(qJump))); /* written questions stay out of Practice (owner, 21 Nov 2026); a ?q= link to one still opens it */
-let qcats=new Set(), catsOpen=false, missedOnly=/[?&]missed=1\b/.test(location.search), unansOnly=false, shuffleOn=false, deck=[], qpos=0, qStat='', qStatErr=false;
+let qcats=new Set(), catsOpen=false, missedOnly=/[?&]missed=1\b/.test(location.search), unansOnly=/[?&]unans=1\b/.test(location.search), shuffleOn=false, deck=[], qpos=0, qStat='', qStatErr=false;
 URL_CATS.forEach(id=>qcats.add(id));
 /* question sets (scripts/study-qsets.js): repeats hidden, ≤50 questions a set, 3 sets a chapter, the next set opens at 90% answered right.
    Not applied to Review due, Missed, deep links (?q=) or Cram Mode, so nothing you need to redo is ever hidden. */
@@ -246,7 +246,9 @@ function topicRow(){
   const chip=(v,l,n)=>'<button class="chip" type="button" data-qtopic="'+esc(v)+'" aria-pressed="'+(qtopic===v)+'">'+esc(l)+'<span class="n">'+n+'</span></button>';
   return '<div class="row qtopics" role="group" aria-label="Topic" style="margin-bottom:8px">'+chip('','All topics',pool.length)+StudyAccTopics.topics(one).map(t=>[t,pool.filter(q=>topicOf(q)===t).length]).filter(x=>x[1]).map(x=>chip(x[0],x[0],x[1])).join('')+'</div>'+(qtopic?'<div class="count" style="margin:-2px 0 10px">Topic view shows every set of this chapter.</div>':'');
 }
-const setsOn=()=>!!window.StudyQSets&&!reviewOnly&&!missedOnly&&!qJump&&!CRAM;
+/* a link to what is left (?unans=1) covers every set, so nothing left is out of reach */
+const UNANS_LINK=/[?&]unans=1\b/.test(location.search);
+const setsOn=()=>!!window.StudyQSets&&!reviewOnly&&!missedOnly&&!qJump&&!CRAM&&!(UNANS_LINK&&unansOnly);
 function setsRow(){
   if(!setsOn())return '';
   const SM=StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)),one=qcats.size===1?[...qcats][0]:null;
