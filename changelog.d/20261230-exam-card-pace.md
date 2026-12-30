@@ -1,0 +1,1 @@
+- Home: each upcoming exam card now shows the questions left and about how many a day, or a link to choose its chapters.
