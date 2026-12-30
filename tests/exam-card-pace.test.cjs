@@ -12,10 +12,11 @@ test('shows questions left and the daily pace',()=>{
   assert.match(paceLine(exam,{left:1,fresh:1,perDay:1},sum,c),/1 left · 1 a day/);
   assert.match(paceLine(exam,{left:0,fresh:0,perDay:0},sum,c),/All questions done/);
 });
-test('opens the unanswered questions of the exam chapters, then the missed ones',()=>{
+test('opens exactly the questions counted: unanswered, missed or both',()=>{
   const two={...exam,cats:['mid1','mid2']};
-  assert.ok(paceLine(two,{left:9,fresh:4,perDay:1},sum,c).includes('subjects/bmath.html?tab=prac&amp;cat=mid1,mid2&amp;unans=1'));
-  assert.ok(paceLine(two,{left:5,fresh:0,perDay:1},sum,c).includes('cat=mid1,mid2&amp;missed=1'));
+  assert.ok(paceLine(two,{left:9,fresh:4,wrong:5,perDay:1},sum,c).includes('subjects/bmath.html?tab=prac&amp;cat=mid1,mid2&amp;unans=1&amp;missed=1"'));
+  assert.ok(paceLine(two,{left:5,fresh:0,wrong:5,perDay:1},sum,c).includes('cat=mid1,mid2&amp;missed=1"'));
+  assert.ok(paceLine(two,{left:4,fresh:4,wrong:0,perDay:1},sum,c).includes('cat=mid1,mid2&amp;unans=1"'));
 });
 test('asks for chapters when none are chosen, however far the exam is',()=>{
   assert.match(paceLine({...exam,cats:[]},undefined,sum),/pages\/calendar\.html\?exam=a%20b">Choose chapters/);

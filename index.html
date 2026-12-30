@@ -182,7 +182,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 .exam .n{grid-area:n;min-width:52px;text-align:center}.exam>div:not(.n){grid-area:t}.exam .jersey{grid-area:j;justify-self:start}
 .exam .n small{display:block;margin:4px 0 0}
 .exam p{margin:0;font-size:14px}.exam .when{font-size:13px}
-.exam .pace{font-size:13px;color:var(--muted)}
+.exam .pace{font-size:13px;color:var(--muted)}.exam .pace a{display:inline-flex;align-items:center;min-height:44px}
 .subjects{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .subjects .subj{grid-column:span 2}.subjects .subj:nth-child(n+4){grid-column:span 3}
 @media(min-width:1100px){.subjects{grid-template-columns:repeat(5,minmax(0,1fr))}.subjects .subj,.subjects .subj:nth-child(n+4){grid-column:auto}}
@@ -506,8 +506,8 @@ function paceLine(e,r,sum,c){
  /* chapters without any question yet must not read as finished */
  if(!r||!e.cats.some(id=>sum.per[id]&&sum.per[id].quiz))return '';
  if(!r.left)return '<p class="pace">All questions done</p>';
- /* opens this exam's chapters on the questions not answered yet, or on the missed ones once every question has an answer */
- return '<p class="pace"><a href="'+esc(link(c,'prac',e.cats.join(','))+(r.fresh?'&unans=1':'&missed=1'))+'">'+r.left+' left · '+r.perDay+' a day →</a></p>';
+ /* opens this exam's chapters on exactly what is counted: not answered yet, missed, or both */
+ return '<p class="pace"><a href="'+esc(link(c,'prac',e.cats.join(','))+(r.fresh?'&unans=1':'')+(r.wrong?'&missed=1':''))+'">'+r.left+' left · '+r.perDay+' a day →</a></p>';
 }
 function renderExams(){
  const up=upcoming(),rw=T.runway(settings.exams,summaries,now);
