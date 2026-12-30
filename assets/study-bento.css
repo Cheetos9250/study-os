@@ -1265,3 +1265,65 @@ html body .page #courses .pc:not(#_) .acts :is(a,.status):not(#_){min-width:0!im
 html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.acts{flex:1 1 100%;justify-content:flex-end;margin:0!important}
 html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.nm{flex:1 1 calc(100% - 170px)!important}
 }
+
+/* ---- Better layout (owner, 30 Dec 2026): one "next exam" card on Home, chapters with progress on Practice and Flashcards, tappable rows ---- */
+body:has(#examsH) #continue.eb-mode:not([hidden]):not(#_){padding:18px 20px!important;margin:16px 0 4px!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;background:var(--panel)!important}
+body:has(#examsH) #continue.eb-mode .ct:not(#_){display:grid!important;gap:2px;flex:1}
+body:has(#examsH) #continue.eb-mode .ct b:not(#_){font-size:18px!important}
+.eb-bar{display:block;height:6px;margin:10px 0 4px;border-radius:99px;background:var(--panel-2);overflow:hidden}.eb-bar i{display:block;height:100%;border-radius:99px;background:var(--a10)}
+.eb-m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+body:has(#examsH) #continue.eb-mode:not(#_)::after{min-height:44px;font-size:15px}
+/* the exam card already has the red button */
+body:has(#continue.eb-mode:not([hidden])) #planBox:has(#startNow) :is(.empty,.ar-acts):not(#_){display:none!important}
+/* Goal already says how many you answered today */
+#bt-today:not(#_){display:none!important}
+.cls.done:not(#_){opacity:1!important;color:var(--muted)!important}
+.cls.done:not(#_) .jersey{opacity:1!important}
+@media(max-width:1099.98px){
+.bento:not(#_){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:8px;margin-top:14px}
+.bento .bt:not(#_){min-height:76px;padding:12px 14px;gap:6px}
+.bento .bt:not(#_) b{font-size:22px!important}
+.bento .bt-ring:not(#_){display:none}
+.bento .bt-set:not(#_){padding:0!important;border:0!important;background:none!important;font-size:22px!important;font-weight:500!important;color:var(--text)!important;min-width:44px;text-align:left}
+.bento #bt-goal:not(#_){padding-bottom:0}
+/* timer: one row instead of a tall block */
+body:has(#examsH) .top>.pomo:not(#_){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 16px!important}
+body:has(#examsH) .top>.pomo:not(#_) .tabs{order:3;margin:0!important}
+body:has(#examsH) .top>.pomo:not(#_) .clock{margin:0!important;font-size:34px!important;line-height:1.2!important}
+body:has(#examsH) .top>.pomo:not(#_) .pbtn{margin:0 0 0 auto!important;display:flex;gap:8px}
+/* drills and Language OS: the whole row is the button, as in the wide side panel */
+body .page .pc.strip:not(#_){position:relative;flex-wrap:nowrap!important;padding-right:24px!important}
+body .page .pc.strip:not(#_) h3{flex:0 0 auto!important}
+body .page .pc.strip:not(#_) :is(p,.big){margin-left:auto!important;text-align:right}
+body .page .pc.strip:not(#_) .acts{position:absolute!important;inset:0;margin:0!important}
+body .page .pc.strip:not(#_) .acts a:not(.main){display:none!important}
+body .page .pc.strip:not(#_) .acts a.main{display:block!important;position:absolute;inset:0;font-size:0!important;background:none!important;border:0!important}
+body .page .pc.strip:not(#_) .acts a.main::after{content:"›";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted)}
+}
+.chs{margin:0 0 8px;border-bottom:1px solid var(--line);padding:0 0 8px}
+.chs .chs-h:not(#_){margin:12px 4px 2px!important;font-size:13px!important;color:var(--muted)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 16px;padding:10px 4px;min-height:44px;box-sizing:border-box;color:var(--text);text-decoration:none;border-radius:6px;font-size:15px}
+.ch:hover{background:var(--panel-2)}
+.ch-m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.ch-m b{margin-right:8px;color:var(--text);font-weight:500}
+.ch-bar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--panel-2);overflow:hidden}.ch-bar i{display:block;height:100%;border-radius:99px;background:var(--muted)}
+.chs summary{display:flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;color:var(--muted);cursor:pointer;list-style:none}.chs summary::-webkit-details-marker{display:none}
+.chs summary::after{content:"⌄";margin-left:6px}.chs details[open]>summary::after{content:"⌃"}
+.chs-w.pf-off{display:none}
+.chs details:not(#_):not(#_){border:0!important;padding:0!important;background:none!important;border-radius:0!important}
+@media(max-width:1099.98px){
+body:has(#examsH) .top>.pomo:not(#_):not(#_) :is(.clock,.tabs,.pbtn){width:auto!important;flex:0 0 auto}
+}
+@media(min-width:600px) and (max-width:1099.98px){
+body:has(#examsH) .top>.pomo:not(#_):not(#_){flex-flow:row nowrap!important;justify-content:flex-start!important;min-height:0!important}
+body:has(#examsH) .top>.pomo:not(#_):not(#_) .tabs{order:0}
+}
+@media(max-width:600px){
+/* flashcards: name and Study on the first line, counts under the name */
+html body .page:not(:has(#pf)) #courses .pc:not([hidden]):not(#_):not(#_){flex-wrap:wrap!important}
+html body .page:not(:has(#pf)) #courses .pc:not(#_):not(#_)>h3{flex:1 1 calc(100% - 110px)!important}
+html body .page:not(:has(#pf)) #courses .pc:not(#_):not(#_)>.big{order:3;flex:1 1 100%;padding-left:62px}
+}
+@media(min-width:1100px) and (max-width:1279.98px){
+html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.acts{flex:1 1 100%;justify-content:flex-end;margin:0!important}
+html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.nm{flex:1 1 calc(100% - 200px)!important}
+}

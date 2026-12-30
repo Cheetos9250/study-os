@@ -109,7 +109,7 @@ h1{margin:8px 0 0}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=56">
+<link rel="stylesheet" href="assets/study-bento.css?v=57">
 </head>
 <body>
 <div class="page">
@@ -122,7 +122,7 @@ h1{margin:8px 0 0}
 <section class="grid" id="langs" aria-label="Language flashcards"></section>
 </main>
 </div>
-<script src="scripts/study-today.js?v=8"></script>
+<script src="scripts/study-today.js?v=9"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-nav.js?v=36"></script>
 <script>
@@ -149,7 +149,8 @@ function render(){
   const why=x=>ne&&ne.course===x.c.key?'Before '+esc(ne.title)+' '+inDays(ne.d):'';
   if(due.s.reviewNow){wideKey=due.c.key;lead('Review '+due.s.reviewNow+' '+esc(due.c.name)+' cards',why(due)||'Due cards first, then new ones',link(due.c,'cards'),'Study '+due.c.full);}
   else{const x=ex||sums.find(y=>y.s.newToday)||sums[0];wideKey=x.c.key;lead(x.s.newToday?'Learn '+x.s.newToday+' new '+esc(x.c.name)+' cards':'All '+esc(x.c.name)+' cards done',why(x)||'Nothing due right now',link(x.c,'cards'),'Study '+x.c.full);}
-  $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)).join('')+'';}
+  const wasOpen=!!$('#courses .chs details[open]');
+  $('#courses').innerHTML=T.COURSES.filter(c=>!T.archived().has(c.key)).map(c=>box(ICON[c.key],c.name,data[c.key]?T.summarize(data[c.key],read(c.mark+'-srs'),read('study-'+c.key),now):null,'<a class="main" href="'+link(c,'cards')+'">Study</a>',failed.includes(c.key),c.key)+(c.key===wideKey?'<div class="chs-w">'+T.chapterRows((sums.find(x=>x.c===c)||{}).s,ne&&ne.course===c.key?ne.cats:[],'cards',id=>link(c,'cards',id),wasOpen)+'</div>':'')).join('')+'';}
  $('#langs').innerHTML=T.LANGS.map(l=>box(LANGICON[l.key],l.name,langData[l.key]?T.summarize(langData[l.key],read(l.mark+'-srs'),null,now):null,'<a class="main" href="'+l.app+'">Open Language OS</a>',false)).join('').replace(/class="pc"/g,'class="pc strip"');
 }
 render();
