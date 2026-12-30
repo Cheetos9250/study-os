@@ -61,7 +61,7 @@ ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin:4px 0}
 <main class="panel" aria-labelledby="h3s"><h2 id="h3s">Preview</h2><textarea id="out" readonly aria-label="Summary for Gemini">Loading…</textarea></main>
 </div>
 <script src="scripts/study-today.js?v=8"></script>
-<script src="scripts/study-gemini.js?v=1"></script>
+<script src="scripts/study-gemini.js?v=2"></script>
 <script src="scripts/study-nav.js?v=35"></script>
 <script>
 (function(){
@@ -70,8 +70,8 @@ ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin:4px 0}
 const T=window.StudyToday,G=window.StudyGemini,$=s=>document.querySelector(s),data={};
 const read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
 let text='';
-function build(){let exams=[];try{exams=T.loadSettings(read(T.SETTINGS_KEY)).exams||[];}catch(e){}
- text=G.buildContext({now:Date.now(),exams,wrongPerCourse:Number($('#wn').value),courses:T.COURSES.map(c=>({key:c.key,name:c.name,D:data[c.key],study:read('study-'+c.key)}))});
+function build(){const gone=T.archived();let exams=[];try{exams=T.loadSettings(read(T.SETTINGS_KEY)).exams||[];}catch(e){}
+ text=G.buildContext({now:Date.now(),exams,wrongPerCourse:Number($('#wn').value),courses:T.COURSES.map(c=>({key:c.key,name:c.name,done:gone.has(c.key),D:data[c.key],study:read('study-'+c.key)}))});
  $('#out').value=text;}
 function say(t){$('#msg').textContent=t;}
 $('#wn').onchange=build;

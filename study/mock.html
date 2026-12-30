@@ -76,7 +76,7 @@ html body:not(#_) #app .chips .chip[aria-pressed=true]:not(#_){background:var(--
 const T=window.StudyToday,$=s=>document.querySelector(s),RUN='studyos.mock.v1';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>{const h=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');return window.StudyMatrix?StudyMatrix(h):h;};
-const COURSES=T.COURSES.filter(c=>!c.wait),data={};
+const COURSES=T.COURSES.filter(c=>!c.wait).sort((a,b)=>T.archived().has(a.key)-T.archived().has(b.key)),data={}; /* finished courses last, like Mistakes */
 let st=null,timer=null;
 function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function getS(){try{return JSON.parse(sessionStorage.getItem(RUN)||'null');}catch(e){return null;}}

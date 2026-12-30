@@ -33,7 +33,8 @@
   ex.forEach(({e,d})=>{const ch=(e.cats||[]).map(id=>(labels[e.course]||{})[id]||id).join(', ');
    out.push('- '+clean(e.title)+': '+e.date+' ('+(d===0?'today':d===1?'tomorrow':'in '+d+' days')+')'+(ch?'. Chapters: '+clean(ch):''));});
   out.push('');
-  courses.forEach(c=>{if(!c.D)return;const s=courseStats(c.D,c.study);
+  /* `done`: finished or waiting subjects give only their chapter names (30 Dec 2026) */
+  courses.forEach(c=>{if(!c.D||c.done)return;const s=courseStats(c.D,c.study);
    out.push('## '+clean(c.name),'',s.answered+' of '+s.total+' practice questions answered'+(s.pct!==null?', '+s.pct+'% right':'')+'.','',
     '| Chapter | Answered | Right |','|---|---|---|');
    s.chapters.forEach(p=>out.push('| '+cell(p.label)+' | '+p.answered+' / '+p.quiz+' | '+(p.pct===null?'–':p.pct+'%')+' |'));

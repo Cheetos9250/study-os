@@ -1,0 +1,1 @@
+- Share with Gemini: finished subjects are left out of the summary. Mock exam: this term's subjects come first.
