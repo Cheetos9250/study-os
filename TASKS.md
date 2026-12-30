@@ -11,7 +11,7 @@ That means: do the task with that number below.
 4. In the same PR, change your task's status from `todo` to `done (#PR)`. Edit only your own task's status line, so that parallel PRs do not conflict.
 5. Reply to the owner in short, plain Thai: what changed, where to find it on the site, and anything they must do.
 
-Status values: `todo`, `needs owner` (blocked on an owner decision), `done (#PR)`.
+Status values: `todo`, `needs owner` (blocked on an owner decision), `done (#PR)`, `dropped` (owner decided against it).
 
 ---
 
@@ -236,7 +236,7 @@ A warm paper colour theme for night reading, and a button that reads a lesson su
 
 ### 26. Share a quiz set (Thai: แชร์ชุดควิซ)
 
-Status: needs owner
+Status: dropped (owner, 30 Dec 2026: not needed)
 
 Share self-made question sets by link or QR. Needs a decision on what may leave the device (no personal data in links or in the repo).
 
