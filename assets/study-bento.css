@@ -1261,4 +1261,7 @@ html body .page #courses .pc:not(#_)>:is(.nm,h3){flex:1 1 0!important;min-width:
 html body .page #courses .pc:not(#_) .pg .bar{display:none!important}
 html body .page #courses .pc:not(#_) .pg{min-width:0!important;width:auto!important}
 html body .page #courses .pc:not(#_) .acts :is(a,.status):not(#_){min-width:0!important}
+/* two or more buttons: name and count on the first line, buttons on their own line under it */
+html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.acts{flex:1 1 100%;justify-content:flex-end;margin:0!important}
+html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.nm{flex:1 1 calc(100% - 170px)!important}
 }
