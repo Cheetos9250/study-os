@@ -1,0 +1,1 @@
+- On phones, courses in Lessons, Practice and Flashcards fit on one line. Flashcard settings (front side, new per day, reset) are behind **Options**.

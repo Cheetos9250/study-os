@@ -1240,3 +1240,25 @@ body:not(#_):not(#_) #tab-cards>.controls .chip::before{display:none!important}}
 body:has(#examsH):has(#tasks>.empty) #taskForm:not(#_){padding-left:0!important}
 body:has(#examsH) #tTitle:not(#_):not(#_){padding-left:3px}
 body:has(#examsH) #pStart:not(#_){text-transform:none}
+
+/* Clean lists (owner, 30 Dec 2026): on phones a course is one line, and card settings sit behind Options */
+html body:not(#_) .cardopts:not(#_){border:0!important;padding:0!important;background:none!important}
+.cardopts>summary{cursor:pointer;padding:0!important;min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:14px;list-style:none}
+.cardopts>summary::-webkit-details-marker{display:none}
+.cardopts>summary::after{content:"⌄";margin-left:6px}
+.cardopts[open]>summary::after{content:"⌃"}
+@media(max-width:600px){
+body .page .pc .xs{display:none}
+html body .container #view a.card.subj:not(#_){flex-wrap:nowrap!important}
+html body .container #view a.card.subj:not(#_) h3{flex:1 1 0!important;min-width:0}
+html body .container #view a.card.subj .prog{min-width:0!important}
+html body .container #view a.card.subj .prog .bar{display:none!important}
+html body:not(#_):not(#_):not(#_) .container #view a.card.subj .go{font-size:0!important;border:0!important;padding:0!important;min-width:0!important;margin:0!important;background:none!important}
+html body .container #view a.card.subj .go::after{content:"›";font-size:18px;color:var(--muted)}
+html body .page #courses .pc:not([hidden]):not(#_):not(:has(.acts a+a)){flex-wrap:nowrap!important}
+html body .page #courses .pc:not(#_) :is(.nm,.pg){min-width:0}
+html body .page #courses .pc:not(#_)>:is(.nm,h3){flex:1 1 0!important;min-width:0}
+html body .page #courses .pc:not(#_) .pg .bar{display:none!important}
+html body .page #courses .pc:not(#_) .pg{min-width:0!important;width:auto!important}
+html body .page #courses .pc:not(#_) .acts :is(a,.status):not(#_){min-width:0!important}
+}
