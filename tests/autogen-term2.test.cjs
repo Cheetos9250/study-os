@@ -58,6 +58,7 @@ test('a key Google refuses: the log gives the reason, never the key',()=>{
  assert.equal(w.props.AUTOGEN_NEXT,'0');
  const v=world(n=>n<=3?{s:1,code:401,error:'not active yet'}:{});v.ctx.setupAutogen();v.ctx.setupAutogen();
  assert.equal(v.calls[3].chapter,'01 Assets');assert.equal(v.md().length,3);assert.equal(v.props.AUTOGEN_NEXT,'3');assert.equal(v.triggers.length,1);
+ const u=world(()=>({s:1,code:400,error:'Request payload is invalid'}));u.ctx.setupAutogen();assert.equal(u.props.AUTOGEN_NEXT,'3');
 });
 test('the prompt asks for math the site can show (no LaTeX) and search opens the page that keeps the address',()=>{
  const p=read('docs/gemini-question-prompt.md');assert.match(p,/Never use LaTeX/);assert.match(p,/\[\[1, 2\], \[3, 4\]\]/);
