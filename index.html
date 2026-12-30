@@ -41,6 +41,7 @@ h2{font-size:clamp(19px,3vw,24px);margin:40px 0 14px;display:flex;align-items:ce
 .plan{list-style:none;margin:0;padding:0}
 .plan li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .plan li:last-child{border-bottom:0}
+.plan .ck{display:flex;align-items:center;width:40px;min-height:44px;margin:-10px -12px -10px 0;cursor:pointer}.plan .ck input{margin:0}
 .plan input{width:24px;height:24px;margin-top:2px;accent-color:var(--accent)}
 .plan h3{font-size:15px;margin:0 0 2px;line-height:1.4}.plan li.done h3{color:var(--muted);text-decoration:line-through}
 .plan p{margin:0;font-size:13px;color:var(--muted)}
@@ -162,6 +163,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 .pomo .tabs{display:inline-flex;gap:0;padding:0;border:2.5px solid var(--ink);border-radius:6px;background:var(--panel);flex-wrap:nowrap;overflow:hidden}
 .pomo .tab{border:0;border-radius:0;color:var(--text);font:900 13px var(--ui);padding:0 12px;min-height:40px;background:none}
 .pomo .tab+.tab{border-left:2px solid var(--ink)}
+@media(max-width:359.98px){.pomo .tab{padding:0 8px}}
 .pomo .tab[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .clock{font:700 clamp(58px,7.6vw,80px)/1.05 var(--num);color:var(--text);background:var(--panel);border:var(--bw) solid var(--ink);padding:6px 20px 8px;font-variant-numeric:tabular-nums}
 .pbtn button{border-radius:6px;font:900 16px var(--ui);min-height:48px;background:var(--acc);color:var(--acc-ink);border:var(--bw) solid var(--ink);text-transform:capitalize}
@@ -214,7 +216,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 </style>
 <link rel="stylesheet" href="assets/study-eink.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=53">
+<link rel="stylesheet" href="assets/study-bento.css?v=54">
 <!-- the CSP meta stops Chrome from loading scripts ahead, so they came one by one: preload them side by side (same ?v= as the tags; tests/ux-polish-review.test.cjs) -->
 <link rel="preload" as="script" href="scripts/study-theme.js?v=17">
 <link rel="preload" as="script" href="scripts/study-accent.js?v=2">
@@ -227,7 +229,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <link rel="preload" as="script" href="scripts/study-today.js?v=8">
 <link rel="preload" as="script" href="scripts/study-cloud.js?v=19">
 <link rel="preload" as="script" href="scripts/study-wordnest.js?v=4">
-<link rel="preload" as="script" href="scripts/study-nav.js?v=35">
+<link rel="preload" as="script" href="scripts/study-nav.js?v=36">
 <link rel="preload" as="script" href="scripts/study-pro.js?v=17">
 <script src="scripts/study-theme.js?v=17"></script>
 <script src="scripts/study-accent.js?v=2"></script>
@@ -305,7 +307,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-today.js?v=8"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-wordnest.js?v=4"></script>
-<script src="scripts/study-nav.js?v=35"></script>
+<script src="scripts/study-nav.js?v=36"></script>
 <script src="scripts/study-bento-today.js?v=8" defer></script>
 <script src="scripts/study-classroom-auto.js?v=3" defer></script>
 <script>
@@ -489,7 +491,7 @@ function renderPlan(){
   else if(c&&t.kind==='weak')acts=(FOCUS?'':'<a href="'+link(c,'sum',t.cat)+'">Summary</a>')+'<a class="main" href="'+link(c,'prac',t.cat)+'">Practice</a>';
   else if(c&&t.kind==='final')acts=(FOCUS?'':'<a href="'+link(c,'sum')+'">Summaries</a>')+'<a class="main" href="'+link(c,'prac',(t.cats||[]).join(','))+'">Practice</a><a href="study/mock.html?course='+c.key+'">Mock exam</a>';
   else if(c)acts='<a class="main" href="'+link(c,'prac')+'">Practice</a>';
-  return '<li class="'+(done?'done':'')+(t.kind==='chapter'?' stack':'')+(t.kind==='words'?' words':'')+'"><input type="checkbox" data-i="'+i+'" id="p'+i+'"'+(done?' checked':'')+(t.auto?' disabled':'')+' aria-label="Done: '+esc(t.title)+'"><div><h3>'+(c&&t.kind!=='quiz'?'<span class="tag t-'+c.key+'">'+esc(c.name)+'</span>':'')+esc(t.title)+'</h3>'+(sub(t)?'<p>'+esc(sub(t))+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';}).join('')+'</ul>'
+  return '<li class="'+(done?'done':'')+(t.kind==='chapter'?' stack':'')+(t.kind==='words'?' words':'')+'"><label class="ck"><input type="checkbox" data-i="'+i+'" id="p'+i+'"'+(done?' checked':'')+(t.auto?' disabled':'')+' aria-label="Done: '+esc(t.title)+'"></label><div><h3>'+(c&&t.kind!=='quiz'?'<span class="tag t-'+c.key+'">'+esc(c.name)+'</span>':'')+esc(t.title)+'</h3>'+(sub(t)?'<p>'+esc(sub(t))+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</li>';}).join('')+'</ul>'
   :startHtml();
  $('#planBox').querySelectorAll('input[type=checkbox]').forEach(b=>b.onchange=()=>{settings=T.markChapter(settings,plan.tasks[+b.dataset.i],b.checked,Date.now());saveSettings();renderAll();});
 }

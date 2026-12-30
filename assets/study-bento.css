@@ -748,7 +748,7 @@ body:has(#examsH) html.pro .pmeta,html.pro body:has(#examsH) .pomo .pmeta{displa
 html.pro body:has(#examsH) .pro-side .pomo .pmeta{display:none!important}
 body:has(#examsH) #planBox li p{display:none!important}
 body:has(#examsH) #planBox li .acts a:not(.main){display:none!important}
-body:has(#examsH) #planBox li .acts a{min-height:32px!important;padding:0 10px!important;font-size:12px!important;border:0!important;background:none!important;color:var(--muted)!important;box-shadow:none!important}
+body:has(#examsH) #planBox li .acts a{display:inline-flex;align-items:center;min-height:44px!important;padding:0 10px!important;font-size:12px!important;border:0!important;background:none!important;color:var(--muted)!important;box-shadow:none!important}
 body:has(#examsH) #planBox li h3{display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:14px!important;font-weight:400!important}
 body:has(#examsH) #planBox li h3 .tag{order:2;font-size:11px!important;font-weight:400!important;padding:1px 7px!important;border:1px solid var(--line)!important;border-radius:4px!important;background:none!important;color:var(--muted)!important;box-shadow:none!important}
 body:has(#examsH) #planBox li{align-items:center!important;min-height:52px}
@@ -844,7 +844,7 @@ body:has(#examsH) #classes .cls .jersey{display:inline-flex!important;order:-1;m
 body:has(#examsH) #classes .cls::before{display:none}
 body:has(#examsH) #classes .cls > span:not(.jersey){display:inline!important;color:var(--muted);font-size:12px}
 body:has(#examsH) #planBox li .acts{position:static!important;width:auto;height:auto;overflow:visible;clip:auto}
-body:has(#examsH) #planBox li .acts a.main{color:var(--muted)!important;font-size:13px!important;padding:0!important;min-height:0!important}
+body:has(#examsH) #planBox li .acts a.main{color:var(--muted)!important;font-size:13px!important;padding:0!important;min-height:44px!important}
 body:has(#examsH) #planBox li.words > div{display:flex;gap:10px;align-items:baseline}
 body:has(#examsH) #planBox li.words > div p{display:inline!important;color:var(--muted)!important;font-size:12px!important}
 body:has(#examsH) :is(#planBox li,#tasks .row,#tasksLater .row) input[type=checkbox]{width:16px!important;height:16px!important}
