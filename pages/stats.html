@@ -199,9 +199,9 @@ function renderReady(){const M=window.StudyMotivation,el=$('#ready');if(!M||!el)
   if(!R.total)return;
   /* chapters chosen for this exam: same numbers as its card on Home, not the whole bank (30 Dec 2026) */
   const own=ex&&ex.e.cats.some(id=>s.per[id]&&s.per[id].quiz)?T.runway([ex.e],{[c.key]:s},now)[0]:null,onTrack=own?!own.left||R.pace>=own.perDay:R.onTrack;
-  const wrong=R.answered-R.right,tag=!R.left?'<span class="tag ok">Bank done</span>':R.examDays===null?'':onTrack?'<span class="tag ok">On track</span>':'<span class="tag bad">Behind</span>';
+  const wrong=R.answered-R.right,tag=!R.left?'<span class="tag ok">Bank done</span>':!R.examDays?'':onTrack?'<span class="tag ok">On track</span>':'<span class="tag bad">Behind</span>';
   const pace=!R.left?'Every question answered. Keep reviewing the wrong ones.':R.pace?'Pace: '+R.pace+' a day (last 7 days) → '+R.left+' left, about <b>'+R.daysToFinish+' day'+(R.daysToFinish===1?'':'s')+'</b> to finish.':'No answers in the last 7 days, so no finish date yet. '+R.left+' left.';
-  const exam=ex?'<br>'+esc(ex.e.title)+' in <b>'+R.examDays+' day'+(R.examDays===1?'':'s')+'</b>'+(own?own.left?': '+own.left+' left in its chapters, '+own.perDay+' a day.':': its chapters are done.':R.left?': '+R.needPerDay+' a day finishes the bank in time.':'.'):'';
+  const exam=ex?'<br>'+esc(ex.e.title)+' in <b>'+R.examDays+' day'+(R.examDays===1?'':'s')+'</b>'+(own?own.left?': '+own.left+' left in its chapters, '+own.perDay+' a day.':': its chapters are done.':R.left&&R.examDays?': '+R.needPerDay+' a day finishes the bank in time.':'.'):'';
   out.push('<div class="rd"><div class="hd"><b>'+esc(c.name)+'</b>'+tag+'<span>'+R.answered+' / '+R.total+' done · '+R.pctDone+'%'+(R.accuracy!==null?' · '+R.accuracy+'% right':'')+'</span></div>'
    +'<div class="stack" role="img" aria-label="'+esc(c.name+': '+R.right+' right, '+wrong+' wrong, '+R.left+' not done of '+R.total)+'"><i class="r" style="width:'+(R.right/R.total*100)+'%"></i><i class="w" style="width:'+(wrong/R.total*100)+'%"></i></div>'
    +'<div class="ln">'+pace+exam+'</div>'
