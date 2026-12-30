@@ -1,1 +1,1 @@
-- Practice: each subject card with some answers has an **Unanswered N** button that opens only the questions not answered yet, across all question sets (`?tab=prac&unans=1`).
+- Practice: each subject card with some answers has an **Unanswered** button that opens only the questions not answered yet, across all question sets (`?tab=prac&unans=1`).

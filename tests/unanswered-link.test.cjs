@@ -8,5 +8,5 @@ test('?unans=1 starts on the unanswered filter and looks past the question sets'
 });
 
 test('Practice links to what is left in a subject',()=>{
-  assert.ok(read('study/practice.html').includes("&unans=1\">Unanswered '+(q-a)+'</a>'"));
+  assert.ok(read('study/practice.html').includes("&unans=1\">Unanswered</a>'"));
 });
