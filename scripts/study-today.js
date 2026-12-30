@@ -155,6 +155,16 @@
   tasks.forEach(t=>{if(t.kind==='chapter'){const r=rw.find(x=>x.examId===t.examId);if(r&&r.perDay)t.pace=r.perDay;}});
   return {today,tasks,upcoming,runway:rw};
  }
+ /* Chapters of one course for the Practice and Flashcards pages: the next exam's chapters first, the rest folded.
+    mode: 'prac' (answered of questions, % right) or 'cards' (seen of cards, due). href(id) gives the link. Read only. */
+ function chapterRows(sum,examCats,mode,href,open){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const all=Object.values(sum&&sum.per||{}).filter(p=>mode==='cards'?p.cards:p.quiz);if(!all.length)return '';
+  const row=p=>{const n=mode==='cards'?p.seen:p.answered,of=mode==='cards'?p.cards:p.quiz,extra=mode==='cards'?(p.due?p.due+' due':''):(p.answered?Math.round(p.correct/p.answered*100)+'%':'');
+   return '<a class="ch" href="'+esc(href(p.id))+'"><span class="ch-n">'+esc(p.label)+'</span><span class="ch-m">'+(extra?'<b>'+extra+'</b> ':'')+n+' / '+of+'</span><span class="ch-bar" aria-hidden="true"><i style="width:'+Math.min(100,Math.round(n/of*100))+'%"></i></span></a>';};
+  const exam=all.filter(p=>(examCats||[]).includes(p.id)),first=exam.length?exam:all.slice(0,3),rest=all.filter(p=>!first.includes(p));
+  return '<div class="chs">'+(exam.length?'<p class="chs-h">In your next exam</p>':'')+first.map(row).join('')+(rest.length?'<details'+(open?' open':'')+'><summary>'+rest.length+' more chapter'+(rest.length===1?'':'s')+'</summary>'+rest.map(row).join('')+'</details>':'')+'</div>';
+ }
  function weakSpots(summaries,limit){
   const out=[];
   for(const c of COURSES){const s=summaries[c.key];if(!s)continue;
@@ -185,5 +195,5 @@
   else{const t={...(next.tasks[dayKey(now)]||{})};if(doneFlag)t[task.id]=true;else delete t[task.id];next.tasks[dayKey(now)]=t;}
   return next;
  }
- return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,buildPlan,weakSpots,markChapter,archivedKeys,archived,waiting,loadLive};
+ return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,chapterRows,buildPlan,weakSpots,markChapter,archivedKeys,archived,waiting,loadLive};
 });

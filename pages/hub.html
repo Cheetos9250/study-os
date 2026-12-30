@@ -95,7 +95,7 @@ button.danger{color:var(--red)}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=56">
+<link rel="stylesheet" href="assets/study-bento.css?v=57">
 </head>
 <body>
 <div class="container">
@@ -111,7 +111,7 @@ button.danger{color:var(--red)}
 <aside id="hubSide" hidden><h2>Language OS</h2><div id="hubLang"></div><h2>Accounting textbook</h2><div><a class="hs-row t-acc" href="subjects/textbook.html?tab=sum"><span class="jersey sm" aria-hidden="true">BOOK</span><span class="hs-t">Textbook lessons<small>Chapter by chapter</small></span><i aria-hidden="true">›</i></a></div><h2 id="hubRecH" hidden>Exam chapters</h2><div id="hubRec" hidden></div></aside>
 </main>
 </div>
-<script src="scripts/study-today.js?v=8"></script>
+<script src="scripts/study-today.js?v=9"></script>
 <script src="scripts/study-cloud.js?v=19"></script>
 <script src="scripts/study-note-images.js?v=1"></script>
 <script src="scripts/study-nav.js?v=36"></script>
@@ -142,13 +142,14 @@ function subjects(now){
   const per=Object.values(s.per),tot=per.length,done=per.filter(p=>p.cards&&p.seen>=p.cards).length;let a=0,r=0;for(const x of per){a+=x.answered;r+=x.correct;}
   const row='<a class="card subj t-'+c.key+'" href="#'+c.key+'" aria-label="Open '+esc(c.name)+'"><h3><span class="jersey sm" aria-hidden="true">'+esc(c.full)+'</span><span class="hs-t">'+esc(c.name)+'<small>'+tot+' chapters · '+(a?Math.round(r/a*100)+'% quiz score':done?'no quiz answers yet':'not started')+'</small></span></h3><span class="prog"><span><b>'+done+'</b> / '+tot+'</span><i class="bar" aria-hidden="true"><i style="width:'+(tot?Math.round(done/tot*100):0)+'%"></i></i></span><span class="go">Lessons →</span></a>';
   if(c.key!==openKey)return row;
-  const lis=Object.keys(s.per).slice(0,3).map(id=>{const m=/^0?(\d+)\s*(.*)$/.exec(s.per[id].label||id);return '<a class="subj-ch" href="'+link(c,'sum',id)+'"><span>'+(m?m[1].padStart(2,'0'):'')+'</span>'+esc(m?m[2]:s.per[id].label)+'<i aria-hidden="true">›</i></a>';}).join('');
-  return row+'<div class="chlist">'+lis+(tot>3?'<a class="more" href="#'+c.key+'">Show all '+tot+' chapters</a>':'')+'</div>';
+  /* the next exam's chapters, else the first three */
+  const mineEx=nc&&nc.key===c.key?(ne.cats||[]).filter(x=>s.per[x]):[],shown=mineEx.length?mineEx.slice(0,6):Object.keys(s.per).slice(0,3),lis=shown.map(id=>{const m=/^0?(\d+)\s*(.*)$/.exec(s.per[id].label||id);return '<a class="subj-ch" href="'+link(c,'sum',id)+'"><span>'+(m?m[1].padStart(2,'0'):'')+'</span>'+esc(m?m[2]:s.per[id].label)+'<i aria-hidden="true">›</i></a>';}).join('');
+  return row+'<div class="chlist">'+lis+(tot>shown.length?'<a class="more" href="#'+c.key+'">Show all '+tot+' chapters</a>':'')+'</div>';
  });
  const lang=(k,code,n)=>'<a class="hs-row t-'+k+'" href="language-os/index.html?lang='+k+'"><span class="jersey sm" aria-hidden="true">'+code+'</span><span class="hs-t">'+n+'<small>'+(k==='en'?'Words and games':'Words, games and HSK')+'</small></span><i aria-hidden="true">↗</i></a>';
- const ex=nc&&summaries[nc.key]?(ne.cats||[]).filter(x=>summaries[nc.key].per[x]).slice(0,4):[];
+ const ex=nc&&nc.key!==openKey&&summaries[nc.key]?(ne.cats||[]).filter(x=>summaries[nc.key].per[x]).slice(0,4):[];
  $('#hubLang').innerHTML=lang('en','EN','English')+lang('zh','ZH','Chinese');
- $('#hubRec').innerHTML=ex.map(id=>{const p=summaries[nc.key].per[id],m=/^0?(\d+)\s*(.*)$/.exec(p.label||id);return '<a class="hs-row" href="'+link(nc,'sum',id)+'"><span class="hs-t">'+esc(m?m[2]:p.label)+'<small>'+esc(nc.name)+' · Ch. '+(m?m[1]:id)+'</small></span><i aria-hidden="true">›</i></a>';}).join('');
+ $('#hubRec').innerHTML=ex.map(id=>{const p=summaries[nc.key].per[id],m=/^0?(\d+)\s*(.*)$/.exec(p.label||id);return '<a class="hs-row" href="'+link(nc,'sum',id)+'"><span class="hs-t">'+esc(m?m[2]:p.label)+'<small>'+esc(nc.name)+(m?' · Ch. '+m[1]:'')+'</small></span><i aria-hidden="true">›</i></a>';}).join('');
  $('#hubRecH').hidden=$('#hubRec').hidden=!ex.length;$('#hubSide').hidden=false;
  const rows=cards.concat(termClasses());$('#secTitle').hidden=!rows.length;$('#view').className='grid3';$('#view').innerHTML=rows.length?rows.join(''):'<div class="ar-empty"><b>Term finished</b><span>Your subjects are in Archive. Add a new exam date to bring one back here.</span><div class="ar-acts"><a class="go" href="pages/archive.html">Open Archive</a><a href="pages/calendar.html">Add exam date</a></div></div>';
 }

@@ -1,0 +1,3 @@
+- Home: the next exam is one card with progress and a single red button; Goal, Review due and Streak are a slim row; the timer is one row on phones and iPad portrait.
+- Practice and Flashcards list the chapters of the current course with progress, next exam first.
+- Lessons shows the next exam's chapters under the course instead of listing them twice. Drills and Language OS rows open with a tap anywhere on the row.

@@ -194,3 +194,10 @@ Replaces the 11 Dec 2026 exception (game-style look). Language OS has the shapes
 ## Clean lists (owner, 30 Dec 2026)
 
 On phones a course in Lessons, Practice and Flashcards is one line. Flashcard settings sit behind Options (`details.cardopts`); a browser test must open it before using the buttons.
+
+## Better layout (owner, 30 Dec 2026)
+
+- **Home:** the next exam (`#continue.eb-mode`) is a card with progress and the page's only red button; it opens exactly the questions it counts. Below 1100px Goal, Review due and Streak are a slim row and the Pomodoro is one row.
+- **Practice / Flashcards:** under the current course, `StudyToday.chapterRows()` lists chapters with a grey progress bar: next exam's chapters first, the rest behind "N more chapters". Lessons lists the same exam chapters.
+- **Drill and Language OS rows** (`.pc.strip`): the whole row opens the page; no separate buttons.
+- Check these pages with real-looking data (one live course, some answers): empty sample data hid an overlap once.
