@@ -55,6 +55,9 @@ test('one press: setupAutogen starts the daily run and makes the first questions
 test('a key Google refuses: the log gives the reason, never the key',()=>{
  const w=world(()=>({s:1,code:400,error:'API key not valid: k-test. Please pass a valid API key.'}),{GEMINI_API_KEY:' k-test\n'});w.ctx.setupAutogen();
  const t=w.log.join('\n');assert.match(t,/HTTP 400: API key not valid: \[key\]/);assert.doesNotMatch(t,/k-test/);assert.match(t,/No questions were saved/);
+ assert.equal(w.props.AUTOGEN_NEXT,'0');
+ const v=world(n=>n<=3?{s:1,code:401,error:'not active yet'}:{});v.ctx.setupAutogen();v.ctx.setupAutogen();
+ assert.equal(v.calls[3].chapter,'01 Assets');assert.equal(v.md().length,3);assert.equal(v.props.AUTOGEN_NEXT,'3');assert.equal(v.triggers.length,1);
 });
 test('the prompt asks for math the site can show (no LaTeX) and search opens the page that keeps the address',()=>{
  const p=read('docs/gemini-question-prompt.md');assert.match(p,/Never use LaTeX/);assert.match(p,/\[\[1, 2\], \[3, 4\]\]/);
