@@ -190,3 +190,7 @@ Replaces the 11 Dec 2026 exception (game-style look). Language OS has the shapes
 - Green and red (`--ok`, `--no`, text `--ok-t`, `--no-t` in `language-os/wordnest-bento.css`, the values Practice uses) mean right / done and wrong only.
 - On wide screens the pinyin switch and the theme button sit at the bottom of the side menu; on phones they are in the top bar.
 - Files: `wordnest-bento.css` = the shared parts, `wordnest-duo.css` = lessons and games in both languages (the basic `.zg-*` styles are at the top of `wordnest-zh-games.js`). Use no other company's name, mascot or artwork.
+
+## Clean lists (owner, 30 Dec 2026)
+
+On phones a course in Lessons, Practice and Flashcards is one line. Flashcard settings sit behind Options (`details.cardopts`); a browser test must open it before using the buttons.
