@@ -1,0 +1,1 @@
+- Softer look: no card frames or divider lines, rounder corners and pill buttons. Fields, tables, the calendar grid and answer states keep their borders.
