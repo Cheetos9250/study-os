@@ -1,0 +1,1 @@
+- AI helpers without a chat box (signed-in browsers only): **AI recap** and **5 AI questions** on an open lesson chapter; **AI examples** and a sentence check on a Chinese word in Language OS. New Worker `study-os-ai` holds the OpenRouter key; nothing is stored.

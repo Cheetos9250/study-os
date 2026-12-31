@@ -152,6 +152,15 @@ let scat=URL_CATS.length===1?URL_CATS[0]:'all';
 function renderSum(){
   chipRow($('#sumCats'), scat, id=>{scat=id;renderSum()}, id=>id==='all'?D.sum.length:D.sum.filter(s=>s.cat===id).length);
   $('#sumBody').innerHTML = D.sum.filter(s=>scat==='all'||s.cat===scat).map(s=>StudyLesson.section(s,catLabel(s.cat))).join(''); /* scripts/study-lesson.js */
+  aiRow();
+}
+
+/* AI recap and practice questions for the open chapter (scripts/study-ai.js); nothing without a sign-in to cloud sync */
+function aiRow(){
+  if(!window.StudyAI) return;
+  let box=$('#aiLesson'); if(!box){ box=document.createElement('div'); box.id='aiLesson'; $('#sumBody').before(box); }
+  const rows=scat==='all'?[]:D.sum.filter(s=>s.cat===scat);
+  StudyAI.lesson(box,rows.length?{course:D.title,chapter:catLabel(scat),lesson:StudyAI.lessonText(rows)}:null);
 }
 
 /* ---------- practice ---------- */

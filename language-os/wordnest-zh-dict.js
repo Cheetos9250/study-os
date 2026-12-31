@@ -154,7 +154,7 @@
   if(a==='zd-ex'){
    const row=el.closest('.word-row'),old=row.querySelector('.zd-ex');el.setAttribute('aria-expanded',!old);if(old){old.remove();return;}
    const box=document.createElement('div');box.className='zd-ex';box.innerHTML='<p>Loading…</p>';row.appendChild(box);
-   loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(WordNestPinyin.erhua(x[1]))+'<br>'+esc(x[2])+'<br><small class="zd-src">Example: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</small></p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';});
+   loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(WordNestPinyin.erhua(x[1]))+'<br>'+esc(x[2])+'<br><small class="zd-src">Example: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</small></p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';}).then(()=>{if(window.StudyAI&&box.isConnected)StudyAI.word(box,el.dataset.w);});          // own sentence + AI examples (scripts/study-ai.js)
    return;
   }
   if(a==='zd-open'){query=el.dataset.w;level=0;page('zhdict');return;}

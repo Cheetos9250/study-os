@@ -1,0 +1,15 @@
+// AI helper (OpenRouter) for Study OS, Language OS and Case OS. Deployed ONLY by .github/workflows/deploy-os-ai.yml.
+// Secret OPENROUTER_API_KEY is set by that workflow from the GitHub secret; never stored here.
+{
+  "name": "study-os-ai",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-12",
+  "workers_dev": true,
+  "vars": {
+    // The model, in one line. "openrouter/free" = OpenRouter picks a free model. Any id from openrouter.ai/models works.
+    "OPENROUTER_MODEL": "openrouter/free"
+  },
+  "services": [
+    { "binding": "PROGRESS", "service": "vocabloom-progress-cas-prod" }
+  ]
+}
