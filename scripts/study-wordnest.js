@@ -44,7 +44,7 @@
     var g = function (k) { try { return root.localStorage.getItem(k); } catch (e) { return null; } };
     return daily(g('vocabloom_mvp_v1'), g('eng-vocab-v1-srs'), g('zh-vocab-v1-srs'), now);
   }
-  var api = { daily: daily, read: read, perDay: perDay, streak: streak, startOfDay: startOfDay, dayKey: dayKey };
+  var api = { daily: daily, read: read, perDay: perDay, streak: streak, answerStreak: streak, startOfDay: startOfDay, dayKey: dayKey };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.StudyWordNest = api;
 })(typeof window !== 'undefined' ? window : null);

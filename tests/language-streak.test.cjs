@@ -17,5 +17,6 @@ test('Language OS streak with one rest day a week',()=>{
 });
 test('Language OS page uses the shared streak',()=>{
  const h=require('node:fs').readFileSync(require('node:path').join(__dirname,'../language-os/index.html'),'utf8');
- assert.match(h,/scripts\/study-wordnest\.js\?v=\d+/);assert.match(h,/W\.streak\(W\.perDay\(data\)/);
+ assert.match(h,/scripts\/study-wordnest\.js\?v=\d+/);assert.match(h,/W\.answerStreak\(W\.perDay\(data\)/);
+ /* a new name, so a cached older script (offline) shows 0 instead of crashing */
 });
