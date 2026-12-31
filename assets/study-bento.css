@@ -35,7 +35,7 @@ html:root:root:root[data-theme="dark"]{
 html,body{background:var(--bg)!important}
 body{font-family:var(--ui)}
 /* frames: soft hairlines instead of ink, everything rounded */
-body *:not(#studyNav *){border-color:transparent!important}
+body *:not(#studyNav *){border-color:var(--line)!important}
 .page :is(.box,.sb,.cont,.wng,.bk,.pomo,.exam,.subj,.cls,.tx-card,.clock,.hx){border-radius:var(--r)!important;box-shadow:var(--sh)}
 .page :is(button,select,input,.acts a,.sec-link,.moreBtn,.lk){border-radius:var(--r-s)!important}
 .page :is(.bar){border-color:transparent!important;background:var(--panel-2)!important}
@@ -1337,5 +1337,6 @@ html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.nm{flex:1 1 c
 html:root:root:root body .page :is(input:not([type=checkbox]):not([type=radio]),textarea,select):not(#_):not(#__){border-color:var(--line-strong)!important}
 html:root:root:root body input[type=checkbox]:not(#_):not(#__){border-radius:6px!important;border-color:var(--muted)!important}
 html:root:root:root body :is(button,a.btn,.acts a,.moreBtn,.lk):not(.opt):not(.opt *):not(#studyNav *):not(#_):not(#__){border-radius:999px!important}
-/* lines that carry meaning stay: calendar grid, journal-entry rows and totals, worked examples */
-html:root:root:root body .page :is(.wk-col,.wk-col *:not(.wk-ev),.mo,.mo *,.mn-grid>*,.je-tot,.je-row,.sum-ex .ex,.tot td):not(#_):not(#__){border-color:var(--line-strong)!important}
+/* named frames only: every other border (blanks, charts, spinners, fields, tables, calendar) keeps its line */
+html:root:root:root body :is(.page,.container,.wrap,.ps-page) :is(.box,.pomo,.pf,.panel,.sum-card,.tile,.bdg,.ar-empty,.ps-empty,.mn-q,.xl-step,.card,.face,.chs,.chlist,.hs-row,.pro-link,.bt,.tf,.pro-find,#weak,#weak li,.acts a,a.go,button.go,.chip,button.btn,button.ghost,.pro-side):not(#_):not(#__),
+html:root:root:root body .pro-side:not(#_):not(#__){border-color:transparent!important}
