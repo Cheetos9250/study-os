@@ -277,7 +277,20 @@ let bankWord=()=>undefined; /* wordnest-dict.js: a word of the English word bank
 const getWord=id=>allWords().find(w=>w.id===id)||bankWord(id);
 const h=str=>String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffled=arr=>[...arr].sort(()=>Math.random()-.5);
-function store(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch{toast('Could not save in this browser');}}
+/* Every tab saves the whole state at once, so a tab takes in what another one saved before it saves over it. Never stores. */
+const savedRaw=()=>{try{return localStorage.getItem(STORAGE_KEY);}catch{return null;}};
+let seenRaw=savedRaw();
+function store(){try{const s=JSON.stringify(data);localStorage.setItem(STORAGE_KEY,s);seenRaw=s;}catch{toast('Could not save in this browser');}}
+function refreshData(){
+ const s=savedRaw();if(s===null||s===seenRaw)return;
+ try{const o=JSON.parse(s);if(!o||typeof o!=='object')return;}catch{return;} // a broken value never replaces what is in memory
+ const words=(data.custom||[]).length;seenRaw=s;data=loadData();
+ dispatchEvent(new CustomEvent('wn-data',{detail:{added:data.custom.length-words}}));
+}
+/* a suspended iPad tab can miss the storage event, so look again when the tab comes back */
+addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null)refreshData();});
+for(const type of ['focus','pageshow'])addEventListener(type,refreshData);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshData();});
 function localDate(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
 const today=()=>localDate();
 function addDays(n){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return localDate(d)}

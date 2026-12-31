@@ -86,7 +86,7 @@
   if((subs.includes('eng')||subs.includes('zh'))&&typeof render==='function'&&!document.querySelector('.zg-lesson'))render();          // an open question stays as it is: a redraw would clear what is being typed
  });
  // Another tab (Study OS course page) changed the schedule.
- addEventListener('storage',e=>{if(e.key===ENG){persist();pull();if(typeof render==='function'&&ui.page!=='learn'&&ui.page!=='practice')render();}});
+ addEventListener('storage',e=>{if(e.key===ENG){refreshData();persist();pull();if(typeof render==='function'&&ui.page!=='learn'&&ui.page!=='practice')render();}});
  // Own progress first (so this device's day counts are current), then the other devices'.
  persist();pull();
 })();

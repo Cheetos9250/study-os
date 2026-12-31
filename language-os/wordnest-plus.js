@@ -273,12 +273,12 @@
  };
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='wnCsvIn'){const f=e.target.files&&e.target.files[0];e.target.value='';importCSV(f);}});
  document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.wn-hide-py .zg-py');if(p)p.classList.toggle('peek');},true);
- /* words added from Study OS Today while this page is open: merge them in (never drop words from memory) */
- addEventListener('storage',e=>{
-  if(e.key!=='vocabloom_mvp_v1'||!e.newValue)return;
-  let o;try{o=JSON.parse(e.newValue);}catch{return;}
-  const ids=new Set((data.custom||[]).map(x=>x.id)),add=(o&&Array.isArray(o.custom)?o.custom:[]).filter(x=>x&&x.id&&x.en&&!ids.has(x.id));
-  if(add.length){data.custom=(data.custom||[]).concat(add);store();enCache.clear();render();toast(add.length+' new word'+(add.length>1?'s':'')+' added');}
+ /* another tab saved (index.html refreshData): redraw, unless a question is open or something is being typed */
+ addEventListener('wn-data',e=>{
+  enCache.clear();
+  const n=e.detail.added;
+  if(!document.querySelector('.zg-lesson,dialog[open]')&&!['learn','practice'].includes(ui.page)&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))render();
+  if(n>0)toast(n+' new word'+(n>1?'s':'')+' added');
  });
  window.WordNestPlus={gardenHTML,heatHTML,panicStart,weakStart,exportCSV,importCSV,status,P};
  render();
