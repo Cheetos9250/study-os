@@ -1,0 +1,1 @@
+- Tall buttons (game and topic cards in Language OS) are rounded cards instead of ovals.
