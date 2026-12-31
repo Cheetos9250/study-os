@@ -19,11 +19,11 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 .page{max-width:900px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 110px max(18px,env(safe-area-inset-left))}
 .panel{background:var(--panel);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:14px 16px;margin:12px 0}
-.b{font:700 15px var(--ui);min-height:44px;padding:0 16px;border-radius:var(--r-s);border:2.5px solid var(--ink);background:var(--panel);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.b{font:700 14px var(--ui);min-height:44px;padding:0 16px;border-radius:var(--r-s);border:2.5px solid var(--ink);background:var(--panel);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .b.primary{background:var(--ink);color:var(--accent-ink)}
 textarea{width:100%;min-height:160px;font:500 16px var(--ui);color:var(--text);background:var(--panel);border:2px solid var(--ink);border-radius:var(--r-s);padding:10px;line-height:1.5;resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.note{font-size:14px;color:var(--muted);margin:6px 0 0}
 .chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;min-height:44px}.chk input{width:20px;height:20px}
 table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:400;text-align:left}td,th{padding:6px 4px;border-bottom:1px solid var(--line,rgba(127,127,127,.3))}:is(td,th):last-child{text-align:right;font-variant-numeric:tabular-nums}
 </style>
@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}th{font-weight:400;text
 <label class="chk"><input type="checkbox" id="withUse" checked> Add which pages I opened in the last 14 days</label>
 <div class="row"><button class="b primary" id="send" type="button">Send on GitHub</button><button class="b" id="copy" type="button">Copy text</button><span class="note" id="st" aria-live="polite"></span></div>
 </div>
-<div class="panel"><h2 style="margin:0 0 8px;font-size:18px">Pages opened · last 14 days</h2><div id="use"></div>
+<div class="panel"><h2 style="margin:0 0 8px;font-size:17px">Pages opened · last 14 days</h2><div id="use"></div>
 <p class="note">Counted on this device only. Nothing is sent unless you tap Send.</p></div>
 </div>
 <script src="scripts/study-usage.js?v=4"></script>

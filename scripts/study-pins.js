@@ -41,18 +41,18 @@
  +'.sp-pins{border:var(--bw,3px) solid var(--ink,#111);border-radius:var(--r,8px);background:var(--panel,var(--surface,#fff));color:var(--text,var(--ink,#111));padding:10px 14px;margin:0 0 14px}'
  +'.sp-pins summary{cursor:pointer;font-weight:900;min-height:40px;display:flex;align-items:center;gap:8px}'
  +'.sp-pins ul{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:6px}'
- +'.sp-pins li{border-left:4px solid var(--acc,#d43a2a);padding:4px 10px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}'
- +'.sp-pins li b{display:block;font-size:13px}'
+ +'.sp-pins li{border-left:4px solid var(--acc,#d43a2a);padding:4px 10px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}'
+ +'.sp-pins li b{display:block;font-size:14px}'
  +'.sp-pins .sp-none{font-size:14px;color:var(--muted,#555);margin:4px 0}'
- +'.sp-pins textarea{width:100%;min-height:150px;font-size:15px;line-height:1.6;font-family:inherit;padding:8px 10px;border:2px solid var(--ink,#111);border-radius:6px;background:var(--panel,var(--surface,#fff));color:inherit;box-sizing:border-box}'
+ +'.sp-pins textarea{width:100%;min-height:150px;font-size:14px;line-height:1.6;font-family:inherit;padding:8px 10px;border:2px solid var(--ink,#111);border-radius:6px;background:var(--panel,var(--surface,#fff));color:inherit;box-sizing:border-box}'
  +'.sp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}'
  +'.sp-b{min-height:44px;padding:0 14px;border:2.5px solid var(--ink,#111);border-radius:6px;background:var(--panel,var(--surface,#fff));color:inherit;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}'
  +'.sp-b.primary{background:var(--ink,#111);color:var(--accent-ink,var(--paper,#fff))}'
  +'.sp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.sp-tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink,#111);background:var(--panel,var(--surface,#fff));color:inherit;font-weight:700;font-family:inherit;cursor:pointer}.sp-tabs button[aria-pressed="true"]{background:var(--ink,#111);color:var(--panel,var(--paper,#fff))}'
  +'.sp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:6px 0}'
- +'.sp-card{min-height:96px;text-align:left;border:2px solid var(--ink,#111);border-radius:8px;background:var(--panel,var(--surface,#fff));color:inherit;padding:10px 12px;font-family:inherit;font-size:15px;line-height:1.5;cursor:pointer;overflow-wrap:anywhere}'
+ +'.sp-card{min-height:96px;text-align:left;border:2px solid var(--ink,#111);border-radius:8px;background:var(--panel,var(--surface,#fff));color:inherit;padding:10px 12px;font-family:inherit;font-size:14px;line-height:1.5;cursor:pointer;overflow-wrap:anywhere}'
  +'.sp-card small{display:block;font-size:12px;color:var(--muted,#555);margin-bottom:4px}.sp-card.on{background:var(--acc-soft,var(--accent-soft,#fde8e5))}'
- +'.cram-head{font-size:15px;margin:0 0 12px}.cram-head a{font-weight:700}'
+ +'.cram-head{font-size:14px;margin:0 0 12px}.cram-head a{font-weight:700}'
  +'.cram-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cram-list .qmeta{display:flex;gap:10px;align-items:center}'
  +'.cram-tag{font-size:12px;border:2px solid currentColor;border-radius:4px;padding:0 6px;color:var(--bad,#b3261e)}.cram-tag.soft{color:var(--muted,#555)}'
  +'.cram-mine{font-size:14px;color:var(--bad,#b3261e);margin:4px 0}'
@@ -69,7 +69,7 @@
   let editing=false;
   function paint(){const n=parsePins(pinText(c)).length;
    el.innerHTML='<details class="sp-pins"'+(open||editing?' open':'')+'><summary>📌 Pinned formulas · '+esc(NAMES[c]||c)+' <span style="font-weight:500">('+n+')</span></summary>'
-    +(editing?'<textarea aria-label="Pinned formulas, one per line" placeholder="'+esc(EXAMPLE[c]||'Title :: formula')+'">'+esc(pinText(c))+'</textarea><div class="sp-row"><button type="button" class="sp-b primary" data-sp="save">Save</button><button type="button" class="sp-b" data-sp="cancel">Cancel</button><span style="font-size:13px">One per line · <code>title :: formula</code> · synced with your notes</span></div>'
+    +(editing?'<textarea aria-label="Pinned formulas, one per line" placeholder="'+esc(EXAMPLE[c]||'Title :: formula')+'">'+esc(pinText(c))+'</textarea><div class="sp-row"><button type="button" class="sp-b primary" data-sp="save">Save</button><button type="button" class="sp-b" data-sp="cancel">Cancel</button><span style="font-size:14px">One per line · <code>title :: formula</code> · synced with your notes</span></div>'
      :pinsHTML(c)+'<div class="sp-row"><button type="button" class="sp-b" data-sp="edit">Edit</button>'+(NAMES[c]?'<a class="sp-b" href="subjects/'+c+'.html?tab=prac&cram=1">Cram Mode</a>':'')+'</div>')+'</details>';
    el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const a=b.dataset.sp;
     if(a==='edit'){editing=true;paint();const t=el.querySelector('textarea');if(t)t.focus();}

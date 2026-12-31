@@ -201,3 +201,7 @@ On phones a course in Lessons, Practice and Flashcards is one line. Flashcard se
 - **Practice / Flashcards:** under the current course, `StudyToday.chapterRows()` lists chapters with a grey progress bar: next exam's chapters first, the rest behind "N more chapters". Lessons lists the same exam chapters.
 - **Drill and Language OS rows** (`.pc.strip`): the whole row opens the page; no separate buttons.
 - Check these pages with real-looking data (one live course, some answers): empty sample data hid an overlap once.
+
+## Type scale (31 Dec 2026)
+
+Use only 12px (labels), 14px (meta), 17px (body), 20px (section headings) and 30px (page title, all screen sizes). 16px is kept for inputs (iOS zooms below it). Big numbers (timer, scores) are separate.

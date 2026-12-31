@@ -333,9 +333,9 @@
     searchT = setTimeout(function () {
       getJSON('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q.trim()) + '&count=6&language=en&format=json').then(function (r) {
         var res = (r.results || []).filter(function (x) { return Number.isFinite(x.latitude) && Number.isFinite(x.longitude); });
-        into.innerHTML = res.length ? res.map(function (x, i) { return '<li><button type="button" data-i="' + i + '">' + esc(x.name + (x.admin1 ? ', ' + x.admin1 : '') + (x.country_code ? ' (' + x.country_code + ')' : '')) + '</button></li>'; }).join('') : '<li class="hint" style="font:500 13px var(--ui);color:var(--muted)">No match</li>';
+        into.innerHTML = res.length ? res.map(function (x, i) { return '<li><button type="button" data-i="' + i + '">' + esc(x.name + (x.admin1 ? ', ' + x.admin1 : '') + (x.country_code ? ' (' + x.country_code + ')' : '')) + '</button></li>'; }).join('') : '<li class="hint" style="font:500 14px var(--ui);color:var(--muted)">No match</li>';
         into.onclick = function (e) { var b = e.target.closest('button[data-i]'); if (!b) return; var x = res[+b.dataset.i]; pick({ name: String(x.name).slice(0, 40), lat: x.latitude, lon: x.longitude }); into.innerHTML = ''; };
-      }, function () { into.innerHTML = '<li class="hint" style="font:500 13px var(--ui);color:var(--muted)">Search needs an internet connection.</li>'; });
+      }, function () { into.innerHTML = '<li class="hint" style="font:500 14px var(--ui);color:var(--muted)">Search needs an internet connection.</li>'; });
     }, 350);
   }
   function paintSettings() {
