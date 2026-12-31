@@ -1,0 +1,1 @@
+- Mock exam no longer draws the chapters and questions the course pages hide.
