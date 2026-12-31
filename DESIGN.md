@@ -30,7 +30,7 @@ colors:
 typography:
   ui:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Sukhumvit Set, Noto Sans Thai, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "17px"
     fontWeight: 500
     lineHeight: 1.5
   tile-number:
@@ -41,7 +41,7 @@ typography:
     lineHeight: 1
   tile-label:
     fontFamily: "{typography.ui.fontFamily}"
-    fontSize: "13px"
+    fontSize: "12px"
     fontWeight: 600
   heading:
     fontFamily: "{typography.ui.fontFamily}"
@@ -126,7 +126,8 @@ Rules:
 ## Typography
 
 - One family everywhere (`--ui`), forced on all elements except code.
-- Tile numbers 34px / 800, tile labels 13px / 600 muted. Headings 700 with −0.02em tracking.
+- Text sizes: 12px (labels, subtitles under side links), 14px (meta, side and group headings), 17px (body, card titles), 20px (main section headings), 30px (page title, all screen sizes). 16px stays where it was (inputs, a few card titles). 31 Dec 2026.
+- Big numbers (timer, scores, tile numbers 34px / 800) are outside the scale. Headings have −0.02em tracking.
 - No uppercase eyebrows or letter-spaced kickers.
 
 ## Layout
@@ -201,7 +202,3 @@ On phones a course in Lessons, Practice and Flashcards is one line. Flashcard se
 - **Practice / Flashcards:** under the current course, `StudyToday.chapterRows()` lists chapters with a grey progress bar: next exam's chapters first, the rest behind "N more chapters". Lessons lists the same exam chapters.
 - **Drill and Language OS rows** (`.pc.strip`): the whole row opens the page; no separate buttons.
 - Check these pages with real-looking data (one live course, some answers): empty sample data hid an overlap once.
-
-## Type scale (31 Dec 2026)
-
-Use only 12px (labels), 14px (meta), 17px (body), 20px (section headings) and 30px (page title, all screen sizes). 16px is kept for inputs (iOS zooms below it). Big numbers (timer, scores) are separate.

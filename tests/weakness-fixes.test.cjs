@@ -11,7 +11,7 @@ test('usage counts key + value as UTF-16 bytes, biggest first, never writes',()=
 test('usage survives a storage that throws',()=>{assert.strictEqual(S.usage({get length(){throw Error('x');}}).bytes,0);});
 test('fmt',()=>{assert.strictEqual(S.fmt(2048),'2 KB');assert.strictEqual(S.fmt(3*1048576),'3.00 MB');});
 test('nav loads the storage warning; backup page shows the meter and stays read-only',()=>{
-  assert.match(rd('scripts/study-nav.js'),/study-storage\.js\?v=1/);
+  assert.match(rd('scripts/study-nav.js'),/study-storage\.js\?v=2/);
   const b=rd('pages/progress-backup.html');assert.match(b,/id="storage"/);assert.match(b,/study-storage\.js/);
   assert.doesNotMatch(b,/localStorage\.(?:setItem|removeItem)/);assert.match(b,/Not in this file/);
 });
