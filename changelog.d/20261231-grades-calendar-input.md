@@ -1,0 +1,1 @@
+- Grades: Cancel no longer sets credits to 0; a course stops at 40 items. Calendar: changing an exam subject keeps the name and date you typed.

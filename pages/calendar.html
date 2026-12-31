@@ -221,7 +221,7 @@ function renderExams(){
   if(past.length){const w=document.createElement('details');w.className='past-ex';w.innerHTML='<summary>Past exams ('+past.length+')</summary>';past.forEach(d=>w.appendChild(d));el.appendChild(w);}}
  $('#examList').querySelectorAll('details.ex').forEach(det=>{
   const id=det.dataset.id,form=det.querySelector('form');
-  form.course.onchange=()=>{const e=settings.exams.find(x=>x.id===id);if(!e)return;e.course=form.course.value;e.cats=[];save();render();openExam(id);};
+  form.course.onchange=()=>{const e=settings.exams.find(x=>x.id===id);if(!e)return;e.course=form.course.value;e.cats=[];e.title=form.title.value.trim()||e.title;if(Number.isFinite(T.dateStart(form.date.value)))e.date=form.date.value;save();render();openExam(id);};
   form.onsubmit=ev=>{ev.preventDefault();const e=settings.exams.find(x=>x.id===id);if(!e)return;
    if(!Number.isFinite(T.dateStart(form.date.value))){$('#saveStatus').textContent='Pick a date.';return;}
    e.title=form.title.value.trim()||'Exam';e.date=form.date.value;e.cats=[...form.querySelectorAll('input[name=cat]:checked')].map(x=>x.value);e.confirmed=true;
