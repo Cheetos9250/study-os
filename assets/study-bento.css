@@ -1338,5 +1338,8 @@ html:root:root:root body .page :is(input:not([type=checkbox]):not([type=radio]),
 html:root:root:root body input[type=checkbox]:not(#_):not(#__){border-radius:6px!important;border-color:var(--muted)!important}
 html:root:root:root body :is(button,a.btn,.acts a,.moreBtn,.lk):not(.opt):not(.opt *):not(#studyNav *):not(#_):not(#__){border-radius:999px!important}
 /* named frames only: every other border (blanks, charts, spinners, fields, tables, calendar) keeps its line */
-html:root:root:root body :is(.page,.container,.wrap,.ps-page) :is(.box,.pomo,.pf,.panel,.sum-card,.tile,.bdg,.ar-empty,.ps-empty,.mn-q,.xl-step,.card,.face,.chs,.chlist,.hs-row,.pro-link,.bt,.tf,.pro-find,#weak,#weak li,.acts a,a.go,button.go,.chip,button.btn,button.ghost,.pro-side):not(#_):not(#__),
+html:root:root:root body :is(.page,.container,.wrap,.ps-page) :is(.box,.pomo,.pf,.panel,.sum-card,.tile,.bdg,.ar-empty,.ps-empty,.mn-q,.xl-step,.card,.face,.chs,.chlist,.hs-row,.pro-link,.bt,.tf,.pro-find,#weak,#weak li,.acts a,a.go,button.go,.chip,button.btn:not([data-r]),button.ghost,.pro-side):not(#_):not(#__),
 html:root:root:root body .pro-side:not(#_):not(#__){border-color:transparent!important}
+/* without frames, controls on a card and unanswered choices get a soft fill */
+html:root:root:root body .page .panel :is(button.chip,:is(button,a).b:not(.main):not(.primary)):not(#_):not(#__){background:var(--panel-2)!important}
+html.runner:root:root body #qBody .opt:not(.right):not(.wrong):not(#_):not(#__){background:var(--panel)!important}
