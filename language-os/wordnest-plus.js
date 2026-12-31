@@ -273,11 +273,13 @@
  };
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='wnCsvIn'){const f=e.target.files&&e.target.files[0];e.target.value='';importCSV(f);}});
  document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.wn-hide-py .zg-py');if(p)p.classList.toggle('peek');},true);
- /* another tab saved (index.html refreshData): redraw, unless a question is open or something is being typed */
+ /* another tab saved (index.html refreshData): redraw what is safe to redraw */
  addEventListener('wn-data',e=>{
   enCache.clear();
-  const n=e.detail.added;
-  if(!document.querySelector('.zg-lesson,dialog[open]')&&!['learn','practice'].includes(ui.page)&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))render();
+  const {added:n,gone}=e.detail,open=ui.learn||ui.game;
+  if(open&&open.ids&&open.ids.some(id=>gone.includes(id)))page('practice'); // the open game holds a word that no longer exists
+  // only list pages are redrawn: a lesson, drawing or typing keeps its screen
+  else if(['home','library','progress','review','settings'].includes(ui.page)&&!document.querySelector('.zg-lesson,dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))render();
   if(n>0)toast(n+' new word'+(n>1?'s':'')+' added');
  });
  window.WordNestPlus={gardenHTML,heatHTML,panicStart,weakStart,exportCSV,importCSV,status,P};

@@ -284,8 +284,9 @@ function store(){try{const s=JSON.stringify(data);localStorage.setItem(STORAGE_K
 function refreshData(){
  const s=savedRaw();if(s===null||s===seenRaw)return;
  try{const o=JSON.parse(s);if(!o||typeof o!=='object')return;}catch{return;} // a broken value never replaces what is in memory
- const words=(data.custom||[]).length;seenRaw=s;data=loadData();
- dispatchEvent(new CustomEvent('wn-data',{detail:{added:data.custom.length-words}}));
+ const before=(data.custom||[]).map(w=>w.id);seenRaw=s;data=loadData();
+ const now=new Set(data.custom.map(w=>w.id));
+ dispatchEvent(new CustomEvent('wn-data',{detail:{added:data.custom.length-before.length,gone:before.filter(id=>!now.has(id))}}));
 }
 /* a suspended iPad tab can miss the storage event, so look again when the tab comes back */
 addEventListener('storage',e=>{if(e.key===STORAGE_KEY||e.key===null)refreshData();});
