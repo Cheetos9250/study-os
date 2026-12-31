@@ -1,0 +1,1 @@
+- Language OS: after you clear or restore data, Forward no longer reopens the old game; a speaking question no longer shows "Listening…" after Back and Forward.
