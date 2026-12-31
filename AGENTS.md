@@ -30,7 +30,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 
 ## Design principle (owner, 1 Dec 2026, every app)
 
-Easy to use, clean, easy on the eyes, friendly. Look (owner approved, 18 Dec 2026): Raycast colours in `assets/study-bento.css`: matte ground, no frames or divider lines, 12-16px corners, pill buttons (owner 31 Dec 2026: less boxy; Language OS keeps hairlines and 6-8px), the device font, one coral accent for the main action (Language OS: the sky blue of its icon, owner 25 Dec 2026); light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
+Easy to use, clean, easy on the eyes, friendly. Look (owner approved, 18 Dec 2026): Raycast colours in `assets/study-bento.css`: matte ground, no frames or divider lines, 12-22px corners, so short buttons read as pills (owner 31 Dec 2026: less boxy; Language OS follows the same, with its own frames), the device font, one coral accent for the main action (Language OS: the sky blue of its icon, owner 25 Dec 2026); light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
 
 ## Work queue
 

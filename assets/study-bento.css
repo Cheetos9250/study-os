@@ -1,5 +1,5 @@
 /* Study OS theme (owner approved the prototype, 18 Dec 2026): Raycast colours, soft rounded corners, no frames.
-   Loaded LAST on a page to repaint it: matte ground, no frames or divider lines, 12-16px corners, pill buttons, one coral main action. Light + dark.
+   Loaded LAST on a page to repaint it: matte ground, no frames or divider lines, 12-22px corners (short buttons read as pills), one coral main action. Light + dark.
    The file keeps its old name (study-bento.css) because every page links it. */
 html:root:root:root{
  --bezel:#f6f6f7;--bezel-ink:#17171a;--bezel-mute:#62626a;--bg:#f6f6f7;--paper:#f6f6f7;--panel:#ffffff;--panel-2:#ececef;
@@ -1336,7 +1336,7 @@ html body .page #courses .pc:not([hidden]):not(#_):has(.acts a+a)>.nm{flex:1 1 c
 /* soft shapes (owner, 31 Dec 2026): no frames or divider lines, rounder corners, pill buttons. Fields, tables and state colours keep their borders. */
 html:root:root:root body .page :is(input:not([type=checkbox]):not([type=radio]),textarea,select):not(#_):not(#__){border-color:var(--line-strong)!important}
 html:root:root:root body input[type=checkbox]:not(#_):not(#__){border-radius:6px!important;border-color:var(--muted)!important}
-html:root:root:root body :is(button,a.btn,.acts a,.moreBtn,.lk):not(.opt):not(.opt *):not(#studyNav *):not(#_):not(#__){border-radius:999px!important}
+html:root:root:root body :is(button,a.btn,.acts a,.moreBtn,.lk):not(.opt):not(.opt *):not(#studyNav *):not(#_):not(#__){border-radius:22px!important}
 /* named frames only: every other border (blanks, charts, spinners, fields, tables, calendar) keeps its line */
 html:root:root:root body :is(.page,.container,.wrap,.ps-page) :is(.box,.pomo,.pf,.panel,.sum-card,.tile,.bdg,.ar-empty,.ps-empty,.mn-q,.xl-step,.card,.face,.chs,.chlist,.hs-row,.pro-link,.bt,.tf,.pro-find,#weak,#weak li,.acts a,a.go,button.go,.chip,button.btn:not([data-r]),button.ghost,.pro-side):not(#_):not(#__),
 html:root:root:root body .pro-side:not(#_):not(#__){border-color:transparent!important}
