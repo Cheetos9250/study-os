@@ -179,7 +179,12 @@ function diffTag(q){ if(!window.StudyQDiff||q.open)return ''; const name=StudyQD
   const lv=name==='Hard'?['Hard','#e5484d']:name==='Medium'?['Medium','#d9a400']:['Easy','#2f9e5b'];
   return '<span class="dtag" data-diff="'+lv[0].toLowerCase()+'" title="How hard this question is (estimated from the question)" style="display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:999px;border:1.5px solid '+lv[1]+';font-size:12px;font-weight:700;line-height:1.5"><i style="width:9px;height:9px;border-radius:50%;background:'+lv[1]+';display:inline-block"></i>'+lv[0]+'</span>'; }
 let redoAt=0,redoIds=new Set(); /* Start again (owner, 21 Nov 2026): in memory only; old answers stay until each question is answered again */
-const reviewFresh=x=>(reviewOnly&&dueSet.has(String(x.id))&&((store.ats||{})[x.id]||0)<reviewStart)||(redoAt>0&&redoIds.has(String(x.id))&&((store.ats||{})[x.id]||0)<redoAt);
+/* Redo links (Mistakes, "Redo missed", "Practise"): a wrong answer the link asked for shows unanswered until answered again; old answers stay saved.
+   Checked on each draw, so questions and synced answers that arrive later count too. Only the linked chapters, only while Missed is on. */
+const LINK=new URLSearchParams(location.search), linkAt=Date.now(), linkCats=(LINK.get('cat')||'').split(',').filter(Boolean), redoQ=LINK.get('redo')==='1'?LINK.get('q'):null;
+const linkRedo=x=>(redoQ!==null?String(x.id)===redoQ:LINK.get('missed')==='1'&&missedOnly&&(!linkCats.length||linkCats.includes(x.cat)))
+  &&store.ans[x.id]!==undefined&&store.ans[x.id]!==x.right&&((store.ats||{})[x.id]||0)<linkAt;
+const reviewFresh=x=>linkRedo(x)||(reviewOnly&&dueSet.has(String(x.id))&&((store.ats||{})[x.id]||0)<reviewStart)||(redoAt>0&&redoIds.has(String(x.id))&&((store.ats||{})[x.id]||0)<redoAt);
 const setDone=()=>setsOn()&&qcats.size===1&&qset!=='all'&&deck.length>0&&deck.every(x=>!x.open&&store.ans[x.id]!==undefined&&!reviewFresh(x));
 const revChip=()=>'<button class="chip" id="revBtn" aria-pressed="'+reviewOnly+'" type="button">Review due<span class="n">'+(window.StudyReview?QS.filter(q=>StudyReview.isDue(store,q.id,Date.now())).length:0)+'</span></button>';
 for(let i=QS.length-1;i>=0;i--) if(QHIDE.has(String(QS[i].id))) QS.splice(i,1);
@@ -605,8 +610,6 @@ async function loadStatic(){
 }
 setInterval(()=>{ if(!cur&&!$('#tab-cards').hidden){ cardsRow(); renderCard(); } },20000);
 if(!D.sum.length) document.querySelectorAll('.tabs button').forEach(b=>{ if(b.dataset.tab!=='cards') b.hidden=true; });
-/* Redo links (Mistakes, "Redo missed", "Practise"): the wrong answers asked for open unanswered; old answers stay until answered again */
-if(missedOnly||/[?&]redo=1\b/.test(location.search)){ redoAt=Date.now(); redoIds=new Set(QS.filter(q=>(missedOnly||String(q.id)===qJump)&&store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right).map(q=>String(q.id))); }
 cardsRow(); renderCard(); renderSum(); buildDeck(); renderQ();
 /* ---------- cross-device progress sync + Notion save via the Worker ---------- */
 window.__xs=(()=>{

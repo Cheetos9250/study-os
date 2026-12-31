@@ -22,8 +22,8 @@
   for(const [k,D] of Object.entries(src.courses||{})){
    if(!D)continue;const page='subjects/'+k+'.html',cat=id=>(D.cats||[]).find(c=>c[0]===id),lab=id=>(cat(id)||[id,''])[1];
    (D.quiz||[]).forEach((q,i)=>(HIDDEN[k]||[]).includes(q[0])||add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
-   (D.cards||[]).forEach(c=>add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
-   (D.sum||[]).forEach(s=>add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
+   (D.cards||[]).forEach(c=>(HIDDEN[k]||[]).includes(c[0])||add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
+   (D.sum||[]).forEach(s=>(HIDDEN[k]||[]).includes(s.cat)||add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
   }
   for(const r of (src.quizRows||[])){
    const k=SUBJ[r.Subject],D=k&&(src.courses||{})[k];if(!D||r.Status!=='Verified'||!r.Question||!r.Correct)continue;
