@@ -58,7 +58,7 @@ test('JE Drill page writes only its own key; Mistakes page writes nothing',()=>{
  assert.match(jd,/scripts\/je-grid\.js\?v=\d+/);assert.match(jd,/scripts\/study-je-drill\.js\?v=\d+/);
  assert.deepEqual([...jd.matchAll(/localStorage\.setItem\(([^,]+),/g)].map(m=>m[1]),['J.KEY']);
  assert.doesNotMatch(mn,/setItem|removeItem/);
- assert.match(mn,/\?tab=prac&q='\+m\.i/);assert.match(mn,/&missed=1/);/* Cram Mode link removed (owner, 1 Dec 2026) */
+ assert.match(mn,/\?tab=prac&redo=1&q='\+m\.i/);assert.match(mn,/&missed=1/);/* Cram Mode link removed (owner, 1 Dec 2026) */
  const p=rd('study/practice.html');assert.match(p,/href="subjects\/je-drill\.html"/);assert.match(p,/href="study\/mistakes\.html"/);
  const sw=rd('sw.js');assert.match(sw,/'subjects\/je-drill\.html'/);assert.match(sw,/'study\/mistakes\.html'/);
 });

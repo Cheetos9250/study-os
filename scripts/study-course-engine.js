@@ -605,6 +605,8 @@ async function loadStatic(){
 }
 setInterval(()=>{ if(!cur&&!$('#tab-cards').hidden){ cardsRow(); renderCard(); } },20000);
 if(!D.sum.length) document.querySelectorAll('.tabs button').forEach(b=>{ if(b.dataset.tab!=='cards') b.hidden=true; });
+/* Redo links (Mistakes, "Redo missed", "Practise"): the wrong answers asked for open unanswered; old answers stay until answered again */
+if(missedOnly||/[?&]redo=1\b/.test(location.search)){ redoAt=Date.now(); redoIds=new Set(QS.filter(q=>(missedOnly||String(q.id)===qJump)&&store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right).map(q=>String(q.id))); }
 cardsRow(); renderCard(); renderSum(); buildDeck(); renderQ();
 /* ---------- cross-device progress sync + Notion save via the Worker ---------- */
 window.__xs=(()=>{

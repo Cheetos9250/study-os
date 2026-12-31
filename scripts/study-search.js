@@ -13,13 +13,15 @@
  const plain=t=>String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim();
  const fold=t=>plain(t).toLowerCase().normalize('NFKC');
  const enc=encodeURIComponent;
+ /* chapters the course page hides (hideCats in subjects/*.html): a link to their questions would open another one */
+ const HIDDEN={eco:['c2','c3']};
  /* Build the list of searchable items from already-loaded sources (pure; tested in Node). */
  function buildIndex(src){
   const out=[],name=k=>(COURSES.find(c=>c[0]===k)||[k,k])[1];
   const add=(type,course,title,sub,href)=>{title=plain(title);if(title)out.push({type,course,title,sub:plain(sub).slice(0,160),href,text:fold(title+' '+sub)});};
   for(const [k,D] of Object.entries(src.courses||{})){
    if(!D)continue;const page='subjects/'+k+'.html',cat=id=>(D.cats||[]).find(c=>c[0]===id),lab=id=>(cat(id)||[id,''])[1];
-   (D.quiz||[]).forEach((q,i)=>add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
+   (D.quiz||[]).forEach((q,i)=>(HIDDEN[k]||[]).includes(q[0])||add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
    (D.cards||[]).forEach(c=>add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
    (D.sum||[]).forEach(s=>add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
   }

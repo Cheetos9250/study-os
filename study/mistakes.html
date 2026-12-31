@@ -77,7 +77,7 @@ async function paint(){
   h+='<section class="panel"><h2>'+esc(c.name)+' <span class="muted">· '+ms.length+' to fix</span></h2>'
    +(ms.length?cats.map(([id,label])=>'<details class="mn-ch"><summary>'+esc(label)+' <span class="muted">'+by[id].length+' wrong</span><a class="b" href="'+c.page+'?tab=prac&cat='+id+'&missed=1">Redo all</a></summary>'
     +by[id].slice(0,60).map(m=>'<div class="mn-q"><p><b>'+rich(m.q[1])+'</b></p><p class="mn-bad">✗ You chose: '+rich(m.q[2][m.a])+'</p><p class="mn-ok">✓ '+rich(m.q[2][m.q[3]])+'</p>'+(m.q[4]?'<p class="muted">'+rich(m.q[4])+'</p>':'')
-     +'<div class="mk-row" style="margin-top:6px"><a class="b" href="'+c.page+'?tab=prac&q='+m.i+'">Redo</a></div></div>').join('')
+     +'<div class="mk-row" style="margin-top:6px"><a class="b" href="'+c.page+'?tab=prac&redo=1&q='+m.i+'">Redo</a></div></div>').join('')
     +(by[id].length>60?'<p class="muted">'+(by[id].length-60)+' more · use Redo all.</p>':'')+'</details>').join('')
     :'<p class="muted" style="margin:0"><span style="color:var(--ok,#34d399)">✓</span> Nothing wrong right now.</p>')
    +'</section>';}
