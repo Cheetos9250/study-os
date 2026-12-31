@@ -1,0 +1,1 @@
+- Language OS: one streak number on Home, Stats and Language OS (any answer counts), and one rest day a week keeps it.

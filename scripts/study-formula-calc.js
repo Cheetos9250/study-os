@@ -10,6 +10,7 @@ function parse(line){
  var toks=[],buf='',prev='op';
  function flush(){var t=buf.trim();buf='';if(!t)return true;
   if(prev==='val')return false;/* two operands in a row, e.g. "Time (note)" */
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?%?$/.test(t))t=t.replace(/,/g,''); /* 1,000 is a thousand */
   toks.push(/^\d+([.,]\d+)?%?$/.test(t)?{n:parseFloat(t.replace(',','.'))/(/%$/.test(t)?100:1)}:{v:t});prev='val';return true;}
  /* a hyphen inside a word ("current-year prices") belongs to the name; a minus has a space beside it */
  for(var k=0;k<rhs.length;k++){var c=rhs[k];

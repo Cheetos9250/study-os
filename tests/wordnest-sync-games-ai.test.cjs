@@ -9,9 +9,9 @@ test('WordNest daily goal: answers today vs goal, streak, due cards only, sync s
  const eng={s:{'e1-1':{due:now-1,ts:now-5e8},'e1-2':{due:now+864e5,ts:now-1000},'vb/v1/word/apple':{kind:'word',ts:now,due:0}}};
  const zh={s:{'zr-1':{due:now-1,ts:now-60000},'zr-2':{due:now+1e6,ts:now-3*36e5}}};
  const g=W.daily(vocab,JSON.stringify(eng),zh,now);
- assert.deepEqual([g.goal,g.done,g.met,g.streak],[8,5,false,2],'today still open: streak counts from yesterday');
+ assert.deepEqual([g.goal,g.done,g.met,g.streak],[8,5,false,4],'any answer counts, also below the goal');
  assert.deepEqual([g.dueEn,g.dueZh,g.due],[1,1,2],'vb/ shadow entries are not cards');
- vocab.days[day].answered=9;assert.deepEqual([W.daily(vocab,eng,zh,now).met,W.daily(vocab,eng,zh,now).streak],[true,3]);
+ vocab.days[day].answered=9;assert.deepEqual([W.daily(vocab,eng,zh,now).met,W.daily(vocab,eng,zh,now).streak],[true,4]);
  assert.equal(W.daily({},null,null,now).goal,10,'default goal');
  assert.equal(W.daily({},null,null,now).started,false,'hidden before WordNest is used');
  assert.equal(W.daily('not json',null,null,now).done,0);

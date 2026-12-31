@@ -30,7 +30,7 @@ colors:
 typography:
   ui:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Sukhumvit Set, Noto Sans Thai, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "17px"
     fontWeight: 500
     lineHeight: 1.5
   tile-number:
@@ -41,7 +41,7 @@ typography:
     lineHeight: 1
   tile-label:
     fontFamily: "{typography.ui.fontFamily}"
-    fontSize: "13px"
+    fontSize: "12px"
     fontWeight: 600
   heading:
     fontFamily: "{typography.ui.fontFamily}"
@@ -126,7 +126,8 @@ Rules:
 ## Typography
 
 - One family everywhere (`--ui`), forced on all elements except code.
-- Tile numbers 34px / 800, tile labels 13px / 600 muted. Headings 700 with −0.02em tracking.
+- Text sizes: 12px (labels, subtitles under side links), 14px (meta, side and group headings), 17px (body, card titles), 20px (main section headings), 30px (page title, all screen sizes). 16px stays where it was (inputs, a few card titles). 31 Dec 2026.
+- Big numbers (timer, scores, tile numbers 34px / 800) are outside the scale. Headings have −0.02em tracking.
 - No uppercase eyebrows or letter-spaced kickers.
 
 ## Layout

@@ -1,0 +1,1 @@
+- Type scale: text uses 12 / 14 / 17 / 20 px and page titles are 30px on every screen size (31 Dec 2026). Inputs stay 16px or more where they were.

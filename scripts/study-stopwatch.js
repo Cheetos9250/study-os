@@ -11,7 +11,7 @@
     return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(s).padStart(2, '0'); }
   var st = document.createElement('style');
   st.textContent = '#swBox{position:fixed;z-index:71;top:calc(12px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));display:flex;gap:6px;align-items:center}'
-    + '#swBox button{min-height:44px;border:2px solid var(--ink,#16161b);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#16161b);font:800 15px var(--ui,system-ui);padding:0 14px;cursor:pointer;font-variant-numeric:tabular-nums}'
+    + '#swBox button{min-height:44px;border:2px solid var(--ink,#16161b);border-radius:999px;background:var(--paper,#fff);color:var(--ink,#16161b);font:800 14px var(--ui,system-ui);padding:0 14px;cursor:pointer;font-variant-numeric:tabular-nums}'
     + '#swBox button.on{background:var(--ink,#16161b);color:var(--paper,#fff)}#swBox #swReset{padding:0;width:44px}';
   document.head.appendChild(st);
   var box = document.createElement('div'); box.id = 'swBox';

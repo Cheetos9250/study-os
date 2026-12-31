@@ -510,23 +510,23 @@
       if (!d) {
         d = document.createElement('dialog'); d.id = 'cloudDlg';
         d.setAttribute('aria-labelledby', 'cloudTitle');
-        d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:0;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px 20px 18px;background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
+        d.style.cssText = 'max-width:min(380px,calc(100vw - 32px));border:0;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:22px 20px 18px;background:var(--panel,#fff);color:var(--text,#111);font:500 14px/1.5 var(--ui,system-ui)';
         document.body.appendChild(d);
         d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       }
       var btn = 'min-height:44px;padding:0 14px;border:2.5px solid var(--ink,#111);border-radius:8px;background:var(--panel,#fff);color:var(--text,#111);font:700 14px var(--ui,system-ui);cursor:pointer';
       function paint() {
         var has = !!(api && key());
-        var pillB = btn + ';width:100%;border:0;border-radius:999px;min-height:48px;font-size:15px';
+        var pillB = btn + ';width:100%;border:0;border-radius:999px;min-height:48px;font-size:14px';
         d.innerHTML = (other && !has) ? '<h2 id="cloudTitle" style="margin:0 0 14px;font:700 20px var(--ui,system-ui);text-align:center">Sign in another way</h2>'
-          + (pairing ? '<p style="margin:0 0 6px;font-weight:600;text-align:center">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px;text-align:center">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555);text-align:center">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>'
+          + (pairing ? '<p style="margin:0 0 6px;font-weight:600;text-align:center">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px;text-align:center">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:14px;color:var(--muted,#555);text-align:center">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>'
             : '<div style="display:grid;gap:10px"><button type="button" data-a="pair" style="' + pillB + ';background:var(--text,#111);color:var(--bg,#fff)">Approve from iPad</button><button type="button" data-a="key" style="' + pillB + ';background:var(--panel-2,#eaeef6);color:var(--text,#111)">Use a sync key</button></div>')
           + '<button type="button" data-a="close" style="' + btn + ';width:100%;border:0;background:none;margin-top:8px;color:var(--muted,#555)">Cancel</button>'
-          : '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 22px var(--num,serif)">Account</h2>' + (function () { var a = acct(); return has && a.name ? '<p style="margin:0 0 4px;font-weight:600">' + a.name.replace(/</g, '&lt;') + '</p>' : ''; })()
+          : '<h2 id="cloudTitle" style="margin:0 0 6px;font:700 20px var(--num,serif)">Account</h2>' + (function () { var a = acct(); return has && a.name ? '<p style="margin:0 0 4px;font-weight:600">' + a.name.replace(/</g, '&lt;') + '</p>' : ''; })()
           + '<p id="cloudMsg" role="status" style="margin:0 0 12px;color:var(--muted,#555)">' + label().replace(/</g, '&lt;') + '</p>'
-          + (api && has ? '' : api ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
-          + (pairing ? '<p style="margin:0 0 6px;font-weight:600">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>' : '')
-          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:13px;color:var(--muted,#555)">Signed in until ' + (sessionEnd() - Date.now() > 86400000 ? new Date(sessionEnd()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '. Sign out before you leave a shared computer.</p>' : '')
+          + (api && has ? '' : api ? '<p style="margin:0 0 14px;font-size:14px;color:var(--muted,#555)">Quiz answers, review schedule, flashcards, notes, exams, plan ticks, the timetable, tasks, grades and the cover, icon and card images sync automatically: when a page opens, after changes and every few minutes.</p>' : '<p style="margin:0 0 14px;font-size:14px;color:var(--muted,#555)">The sync server has not been switched on for this site yet.</p>')
+          + (pairing ? '<p style="margin:0 0 6px;font-weight:600">We sent a sign-in request to your iPad.</p><p style="margin:0 0 6px">Open Study OS on your iPad and tap <b>Approve</b>.</p><p aria-live="polite" style="margin:0 0 14px;font-size:14px;color:var(--muted,#555)">Code ' + pairing.code.slice(0, 3) + ' ' + pairing.code.slice(3) + ' · waiting…</p>' : '')
+          + (has && isSession() ? '<p style="margin:0 0 14px;font-size:14px;color:var(--muted,#555)">Signed in until ' + (sessionEnd() - Date.now() > 86400000 ? new Date(sessionEnd()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? ''
               + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
@@ -589,14 +589,14 @@
     var d = document.getElementById('pairAsk');
     if (d && d.open) return;
     if (!d) { d = document.createElement('dialog'); d.id = 'pairAsk'; d.setAttribute('aria-labelledby', 'pairAskT'); document.body.appendChild(d); }
-    d.style.cssText = 'max-width:min(320px,calc(100vw - 32px));border:0;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--panel,#fff);color:var(--text,#111);font:500 15px/1.5 var(--ui,system-ui)';
-    var btn = 'min-height:44px;padding:0 16px;border:2.5px solid var(--ink,#111);border-radius:8px;font:700 15px var(--ui,system-ui);cursor:pointer;';
+    d.style.cssText = 'max-width:min(320px,calc(100vw - 32px));border:0;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--panel,#fff);color:var(--text,#111);font:500 14px/1.5 var(--ui,system-ui)';
+    var btn = 'min-height:44px;padding:0 16px;border:2.5px solid var(--ink,#111);border-radius:8px;font:700 14px var(--ui,system-ui);cursor:pointer;';
     d.innerHTML = '<h2 id="pairAskT" style="margin:0 0 4px;font:700 19px var(--ui,system-ui)">New sign-in request</h2>'
       + '<p style="margin:0 0 2px;color:var(--muted,#555);font-size:14px">A computer wants to sign in to Study OS · code</p>'
-      + '<p style="margin:0 0 14px;font:700 22px/1.2 var(--ui,monospace);letter-spacing:.08em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
+      + '<p style="margin:0 0 14px;font:700 20px/1.2 var(--ui,monospace);letter-spacing:.08em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
       + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" data-a="no" style="' + btn + 'border:0;border-radius:999px;background:var(--panel-2,#eaeef6);color:#d6453d">Reject</button>'
       + '<button type="button" data-a="yes" style="' + btn + 'border:0;border-radius:999px;background:#2f81f7;color:#fff">Approve</button></div>'
-      + '<p id="pairAskMsg" role="status" style="margin:10px 0 0;font-size:13px;color:var(--muted,#555)"></p>';
+      + '<p id="pairAskMsg" role="status" style="margin:10px 0 0;font-size:14px;color:var(--muted,#555)"></p>';
     d.querySelector('[data-a="no"]').onclick = function () { d.close(); };
     d.querySelector('[data-a="yes"]').onclick = function () {
       this.disabled = true;

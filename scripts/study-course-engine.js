@@ -179,7 +179,12 @@ function diffTag(q){ if(!window.StudyQDiff||q.open)return ''; const name=StudyQD
   const lv=name==='Hard'?['Hard','#e5484d']:name==='Medium'?['Medium','#d9a400']:['Easy','#2f9e5b'];
   return '<span class="dtag" data-diff="'+lv[0].toLowerCase()+'" title="How hard this question is (estimated from the question)" style="display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 9px;border-radius:999px;border:1.5px solid '+lv[1]+';font-size:12px;font-weight:700;line-height:1.5"><i style="width:9px;height:9px;border-radius:50%;background:'+lv[1]+';display:inline-block"></i>'+lv[0]+'</span>'; }
 let redoAt=0,redoIds=new Set(); /* Start again (owner, 21 Nov 2026): in memory only; old answers stay until each question is answered again */
-const reviewFresh=x=>(reviewOnly&&dueSet.has(String(x.id))&&((store.ats||{})[x.id]||0)<reviewStart)||(redoAt>0&&redoIds.has(String(x.id))&&((store.ats||{})[x.id]||0)<redoAt);
+/* Redo links (Mistakes, "Redo missed", "Practise"): a wrong answer the link asked for shows unanswered until answered again; old answers stay saved.
+   Checked on each draw, so questions and synced answers that arrive later count too. Only the linked chapters, only while Missed is on. */
+const LINK=new URLSearchParams(location.search), linkAt=Date.now(), linkCats=(LINK.get('cat')||'').split(',').filter(Boolean), redoQ=LINK.get('redo')==='1'?LINK.get('q'):null;
+const linkRedo=x=>(redoQ!==null?String(x.id)===redoQ:LINK.get('missed')==='1'&&missedOnly&&(!linkCats.length||linkCats.includes(x.cat)))
+  &&store.ans[x.id]!==undefined&&store.ans[x.id]!==x.right&&((store.ats||{})[x.id]||0)<linkAt;
+const reviewFresh=x=>linkRedo(x)||(reviewOnly&&dueSet.has(String(x.id))&&((store.ats||{})[x.id]||0)<reviewStart)||(redoAt>0&&redoIds.has(String(x.id))&&((store.ats||{})[x.id]||0)<redoAt);
 const setDone=()=>setsOn()&&qcats.size===1&&qset!=='all'&&deck.length>0&&deck.every(x=>!x.open&&store.ans[x.id]!==undefined&&!reviewFresh(x));
 const revChip=()=>'<button class="chip" id="revBtn" aria-pressed="'+reviewOnly+'" type="button">Review due<span class="n">'+(window.StudyReview?QS.filter(q=>StudyReview.isDue(store,q.id,Date.now())).length:0)+'</span></button>';
 for(let i=QS.length-1;i>=0;i--) if(QHIDE.has(String(QS[i].id))) QS.splice(i,1);
@@ -333,7 +338,7 @@ function renderQ(){
   if(q.tb) h+='<div class="qsrc" style="font-size:12px;opacity:.7;margin:4px 0">'+esc(q.wtag||'Textbook style')+' · '+esc(q.tb)+'</div>';
   if(q.case) h+='<div class="qcase" style="border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:14px;line-height:1.55;overflow-wrap:anywhere">'+(q.md&&window.StudySosMd?StudySosMd(q.case):rich(q.case))+'</div>';
   if(q.open){ const shown=done||tbReveal.has(q.id);
-    h+='<p class="qtext"><b>'+esc(q.q)+'</b></p><div class="qcase sos-body" style="border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;padding:10px 12px;margin:8px 0 10px;font-size:15px">'+StudySosMd(q.prompt)+'</div>';
+    h+='<p class="qtext"><b>'+esc(q.q)+'</b></p><div class="qcase sos-body" style="border:1px solid var(--line,rgba(127,127,127,.35));border-radius:10px;padding:10px 12px;margin:8px 0 10px;font-size:14px">'+StudySosMd(q.prompt)+'</div>';
     const jeOn=!!(q.je&&q.je.length&&window.StudyJE), fsOn=!!(q.fs&&q.fs.rows&&q.fs.rows.length&&window.StudyFS);
     if(jeOn) h+=StudyJE.html();
     if(fsOn) h+=StudyFS.html();
@@ -734,7 +739,7 @@ window.__xs=(()=>{
   function mount(){
     box=document.createElement('div');
     box.className='cloud-sync-bar';
-    box.style.cssText='position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;align-items:center;background:var(--surface,#fff);color:var(--ink,#1c1c1c);border:1px solid var(--line,#bbb);border-radius:999px;padding:6px 12px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)';
+    box.style.cssText='position:fixed;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;align-items:center;background:var(--surface,#fff);color:var(--ink,#1c1c1c);border:1px solid var(--line,#bbb);border-radius:999px;padding:6px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.12)';
     msgEl=document.createElement('span'); msgEl.setAttribute('role','status');
     btnEl=document.createElement('button'); btnEl.type='button'; btnEl.style.cssText='border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;font-weight:600;padding:2px 4px';
     btnEl.onclick=async()=>{ await cfg(); if(!key()) askKey(); else sync(true); };

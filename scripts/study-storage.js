@@ -33,7 +33,7 @@
       var a = doc.createElement('a'); a.href = 'pages/progress-backup.html#storage'; a.textContent = 'See what uses it';
       a.style.cssText = 'min-height:44px;display:inline-flex;align-items:center;font-weight:700';
       var x = doc.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Dismiss');
-      x.style.cssText = 'min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:18px';
+      x.style.cssText = 'min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:17px';
       x.onclick = function () { try { win.sessionStorage.setItem(SKEY, '1'); } catch (e) {} bar.remove(); };
       bar.appendChild(t); bar.appendChild(a); bar.appendChild(x); doc.body.appendChild(bar);
       return bar;

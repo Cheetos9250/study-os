@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>Mistakes — Study OS</title>
-<link rel="stylesheet" href="assets/study-world.css?v=12">
+<link rel="stylesheet" href="assets/study-world.css?v=13">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 .page{max-width:900px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 110px max(18px,env(safe-area-inset-left))}
@@ -24,7 +24,7 @@
 .chip{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:700 14px var(--ui);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .mk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.b{min-height:44px;padding:0 18px;border:2.5px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:900 15px var(--ui);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.b{min-height:44px;padding:0 18px;border:2.5px solid var(--ink);border-radius:var(--r-s,8px);background:var(--panel);color:var(--text);font:900 14px var(--ui);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .b.main{background:var(--ink);color:var(--paper)}.b:disabled{opacity:.5;cursor:default}
 .muted{color:var(--muted);font-size:14px}
 .mn-ch{border-top:2px solid var(--ink);padding:10px 0}.mn-ch:first-of-type{border-top:0}
@@ -38,7 +38,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=57">
+<link rel="stylesheet" href="assets/study-bento.css?v=58">
 </head>
 <body>
 <div class="page">
@@ -50,7 +50,7 @@ h2{font-size:20px;margin:0 0 8px}
 <script src="scripts/study-je-drill.js?v=2"></script>
 <script src="scripts/study-matrix.js?v=1"></script>
 <script src="scripts/study-today.js?v=9"></script>
-<script src="scripts/study-nav.js?v=36"></script>
+<script src="scripts/study-nav.js?v=37"></script>
 <script>
 (function(){
 'use strict';
@@ -77,7 +77,7 @@ async function paint(){
   h+='<section class="panel"><h2>'+esc(c.name)+' <span class="muted">· '+ms.length+' to fix</span></h2>'
    +(ms.length?cats.map(([id,label])=>'<details class="mn-ch"><summary>'+esc(label)+' <span class="muted">'+by[id].length+' wrong</span><a class="b" href="'+c.page+'?tab=prac&cat='+id+'&missed=1">Redo all</a></summary>'
     +by[id].slice(0,60).map(m=>'<div class="mn-q"><p><b>'+rich(m.q[1])+'</b></p><p class="mn-bad">✗ You chose: '+rich(m.q[2][m.a])+'</p><p class="mn-ok">✓ '+rich(m.q[2][m.q[3]])+'</p>'+(m.q[4]?'<p class="muted">'+rich(m.q[4])+'</p>':'')
-     +'<div class="mk-row" style="margin-top:6px"><a class="b" href="'+c.page+'?tab=prac&q='+m.i+'">Redo</a></div></div>').join('')
+     +'<div class="mk-row" style="margin-top:6px"><a class="b" href="'+c.page+'?tab=prac&redo=1&q='+m.i+'">Redo</a></div></div>').join('')
     +(by[id].length>60?'<p class="muted">'+(by[id].length-60)+' more · use Redo all.</p>':'')+'</details>').join('')
     :'<p class="muted" style="margin:0"><span style="color:var(--ok,#34d399)">✓</span> Nothing wrong right now.</p>')
    +'</section>';}

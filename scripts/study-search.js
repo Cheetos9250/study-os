@@ -13,15 +13,17 @@
  const plain=t=>String(t==null?'':t).replace(/<[^>]*>/g,' ').replace(/[*_`#|]/g,'').replace(/\s+/g,' ').trim();
  const fold=t=>plain(t).toLowerCase().normalize('NFKC');
  const enc=encodeURIComponent;
+ /* chapters the course page hides (hideCats in subjects/*.html): a link to their questions would open another one */
+ const HIDDEN={eco:['c2','c3']};
  /* Build the list of searchable items from already-loaded sources (pure; tested in Node). */
  function buildIndex(src){
   const out=[],name=k=>(COURSES.find(c=>c[0]===k)||[k,k])[1];
   const add=(type,course,title,sub,href)=>{title=plain(title);if(title)out.push({type,course,title,sub:plain(sub).slice(0,160),href,text:fold(title+' '+sub)});};
   for(const [k,D] of Object.entries(src.courses||{})){
    if(!D)continue;const page='subjects/'+k+'.html',cat=id=>(D.cats||[]).find(c=>c[0]===id),lab=id=>(cat(id)||[id,''])[1];
-   (D.quiz||[]).forEach((q,i)=>add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
-   (D.cards||[]).forEach(c=>add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
-   (D.sum||[]).forEach(s=>add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
+   (D.quiz||[]).forEach((q,i)=>(HIDDEN[k]||[]).includes(q[0])||add('q',k,q[1],name(k)+' · '+lab(q[0]),page+'?tab=prac&q='+i));
+   (D.cards||[]).forEach(c=>(HIDDEN[k]||[]).includes(c[0])||add('card',k,c[1],String(c[2]||'').split('\n')[0],page+'?tab=cards&cat='+enc(c[0])));
+   (D.sum||[]).forEach(s=>(HIDDEN[k]||[]).includes(s.cat)||add('sum',k,s.h,(s.rows||[]).map(r=>r.join(': ')).concat(s.p||[],s.f||[],(s.cards||[]).flatMap(c=>[c.t||''].concat((c.items||[]).map(it=>it[1]))),(s.ex||[]).map(e=>Array.isArray(e)?e.join(' → '):e)).join(' · '),page+'?tab=sum&cat='+enc(s.cat)));
   }
   for(const r of (src.quizRows||[])){
    const k=SUBJ[r.Subject],D=k&&(src.courses||{})[k];if(!D||r.Status!=='Verified'||!r.Question||!r.Correct)continue;
@@ -101,13 +103,13 @@
  +'@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #ssDlg .ss-box{--b:#0e0e0f;--f:#f0f0ee;--m:#a9a9a6}}:root[data-theme="dark"] #ssDlg .ss-box{--b:#0e0e0f;--f:#f0f0ee;--m:#a9a9a6}'
  +'#ssDlg .ss-top{display:flex;gap:8px;padding:12px;border-bottom:2px solid var(--f)}'
  +'#ssDlg input{flex:1;min-width:0;min-height:46px;padding:0 14px;font:inherit;font-size:17px;border:2px solid var(--f);border-radius:6px;background:transparent;color:inherit}'
- +'#ssDlg .ss-x{min-width:46px;min-height:46px;border:2px solid var(--f);border-radius:6px;background:var(--b);color:var(--f);font:700 15px inherit;cursor:pointer}'
- +'#ssDlg .ss-st{padding:8px 14px;font-size:13px;color:var(--m);margin:0}'
+ +'#ssDlg .ss-x{min-width:46px;min-height:46px;border:2px solid var(--f);border-radius:6px;background:var(--b);color:var(--f);font:700 14px inherit;cursor:pointer}'
+ +'#ssDlg .ss-st{padding:8px 14px;font-size:14px;color:var(--m);margin:0}'
  +'#ssDlg ul{list-style:none;margin:0;padding:0 6px 8px;overflow:auto}'
- +'#ssDlg .ss-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px}#ssDlg .ss-tags span{font-size:13px;color:var(--m);width:100%}#ssDlg .ss-tags button{min-height:40px;padding:0 12px;border:2px solid var(--f);border-radius:999px;background:var(--b);color:var(--f);font:700 14px inherit;font-family:inherit;cursor:pointer}#ssDlg .ss-tags button i{font-style:normal;color:var(--m);font-weight:500}'
+ +'#ssDlg .ss-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px}#ssDlg .ss-tags span{font-size:14px;color:var(--m);width:100%}#ssDlg .ss-tags button{min-height:40px;padding:0 12px;border:2px solid var(--f);border-radius:999px;background:var(--b);color:var(--f);font:700 14px inherit;font-family:inherit;cursor:pointer}#ssDlg .ss-tags button i{font-style:normal;color:var(--m);font-weight:500}'
  +'#ssDlg li a{display:block;padding:10px 10px;border-radius:6px;color:inherit;text-decoration:none;min-height:44px}#ssDlg li a:hover,#ssDlg li a:focus-visible{background:rgba(127,127,127,.16);outline:none}'
- +'#ssDlg li b{display:block;font-size:15px;line-height:1.35}#ssDlg li span{display:block;font-size:13px;color:var(--m);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
- +'#ssDlg li i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--f);border-radius:4px;padding:0 5px;margin-right:6px}';
+ +'#ssDlg li b{display:block;font-size:14px;line-height:1.35}#ssDlg li span{display:block;font-size:14px;color:var(--m);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+ +'#ssDlg li i{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--f);border-radius:4px;padding:0 5px;margin-right:6px}';
  let dlg=null,prev=null,timer=null;
  function open(initial){
   if(!dlg){

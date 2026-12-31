@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1117" media="(prefers-color-scheme: dark)">
 <title>Formulas — Study OS</title>
-<link rel="stylesheet" href="assets/study-world.css?v=12">
+<link rel="stylesheet" href="assets/study-world.css?v=13">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 .page{max-width:900px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 96px max(18px,env(safe-area-inset-left))}
@@ -28,19 +28,19 @@ label.sl{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weig
 label.sl input{width:22px;height:22px}
 .panel{background:var(--panel);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:12px 16px;margin:12px 0}
 .panel h2{margin:0 0 6px;font-size:17px}
-.none{font-size:13px;color:var(--muted);margin:2px 0}
+.none{font-size:14px;color:var(--muted);margin:2px 0}
 .f{border-top:2px solid var(--line-soft);padding:9px 0}.f:first-of-type{border-top:0}
 .f b{display:block;font-size:14px}
 .f pre{margin:4px 0 2px;font:700 16px/1.55 var(--num,var(--ui));white-space:pre-wrap;overflow-wrap:anywhere}
 .f small{font-size:12px;color:var(--muted)}
-.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
 /* list like the GitHub app (owner, 3 Dec 2026): names only, tap to open the formula */
 details.f{border:0!important;border-top:1px solid var(--line-soft,rgba(127,127,127,.2))!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 4px!important;margin:0!important}
 details.f:first-of-type{border-top:0!important}
 details.f>pre{font-weight:500}
 details.f>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-weight:600}
 details.f>summary::-webkit-details-marker{display:none}
-details.f>summary::after{content:"›";font-size:22px;color:var(--muted);transition:transform .15s}
+details.f>summary::after{content:"›";font-size:20px;color:var(--muted);transition:transform .15s}
 details.f[open]>summary::after{transform:rotate(90deg)}
 details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 </style>
@@ -48,7 +48,7 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 <script src="scripts/study-accent.js?v=2"></script>
 <link rel="stylesheet" href="assets/study-eink-base.css?v=2">
 <link rel="stylesheet" href="assets/study-accent.css?v=3">
-<link rel="stylesheet" href="assets/study-bento.css?v=57">
+<link rel="stylesheet" href="assets/study-bento.css?v=58">
 </head>
 <body>
 <div class="page">
@@ -59,9 +59,9 @@ details.f>pre{margin:0 0 12px;white-space:pre-wrap}
 <div id="out"><p class="note">Loading…</p></div>
 </main>
 </div>
-<script src="scripts/study-formula-calc.js?v=2"></script>
+<script src="scripts/study-formula-calc.js?v=3"></script>
 <script src="scripts/study-today.js?v=9"></script>
-<script src="scripts/study-nav.js?v=36"></script>
+<script src="scripts/study-nav.js?v=37"></script>
 <script>
 (function(){
 'use strict';
