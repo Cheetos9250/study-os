@@ -83,7 +83,7 @@ function getS(){try{return JSON.parse(sessionStorage.getItem(RUN)||'null');}catc
 function putS(v){try{if(v)sessionStorage.setItem(RUN,JSON.stringify(v));else sessionStorage.removeItem(RUN);}catch(e){}}
 async function load(key){if(data[key])return data[key];const c=COURSES.find(x=>x.key===key);const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const D=T.parseCourseData(await r.text());
  /* leave out what the course page hides: hideCats in subjects/eco.html, hidden rows in acc-extra.js */
- if(key==='acc')await loadScript('data/courses/acc-extra.js',()=>!!window.StudyCourseExtra).catch(()=>{});
+ if(key==='acc')await loadScript('data/courses/acc-extra.js',()=>!!window.StudyCourseExtra);
  const hideCats=({eco:['c2','c3']})[key]||[];D.cats=D.cats.filter(x=>!hideCats.includes(x[0]));
  D.hidden=new Set(((key==='acc'&&window.StudyCourseExtra&&window.StudyCourseExtra.hide)||[]).map(String));
  return data[key]=D;}
