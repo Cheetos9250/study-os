@@ -81,7 +81,12 @@ let st=null,timer=null;
 function read(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function getS(){try{return JSON.parse(sessionStorage.getItem(RUN)||'null');}catch(e){return null;}}
 function putS(v){try{if(v)sessionStorage.setItem(RUN,JSON.stringify(v));else sessionStorage.removeItem(RUN);}catch(e){}}
-async function load(key){if(data[key])return data[key];const c=COURSES.find(x=>x.key===key);const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return data[key]=T.parseCourseData(await r.text());}
+async function load(key){if(data[key])return data[key];const c=COURSES.find(x=>x.key===key);const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const D=T.parseCourseData(await r.text());
+ /* leave out what the course page hides: hideCats in subjects/eco.html, hidden rows in acc-extra.js */
+ if(key==='acc')await loadScript('data/courses/acc-extra.js',()=>!!window.StudyCourseExtra);
+ const hideCats=({eco:['c2','c3']})[key]||[];D.cats=D.cats.filter(x=>!hideCats.includes(x[0]));
+ D.hidden=new Set(((key==='acc'&&window.StudyCourseExtra&&window.StudyCourseExtra.hide)||[]).map(String));
+ return data[key]=D;}
 function exam(key){const s=T.loadSettings(read(T.SETTINGS_KEY));return s.exams.map(e=>({...e,d:T.daysUntil(e.date,Date.now())})).filter(e=>e.course===key&&e.d>=0).sort((a,b)=>a.d-b.d)[0]||null;}
 /* ---------- Final 1201101 guide mock (owner, 20 Nov 2026) ----------
    50 questions, 180 minutes: Part A inventory 20 (Ch5 + Ch6), B AIS 10 (Ch7), C cash and control 10 (Ch8), D receivables 10 (Ch9).
@@ -110,7 +115,7 @@ function guidePick(pool){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 /* pick n questions spread across the chosen chapters (round robin), shuffled */
 function pick(D,cats,n){
- const by=cats.map(c=>shuffle(D.quiz.map((q,i)=>({q,i})).filter(x=>x.q[0]===c&&Array.isArray(x.q[2])&&x.q[2].length>1)));
+ const by=cats.map(c=>shuffle(D.quiz.map((q,i)=>({q,i})).filter(x=>x.q[0]===c&&!D.hidden.has(String(x.i))&&Array.isArray(x.q[2])&&x.q[2].length>1)));
  const out=[];let k=0;while(out.length<n&&by.some(l=>l.length)){const l=by[k++%by.length];if(l.length)out.push(l.shift());}
  return shuffle(out).map(x=>({i:x.i,order:shuffle(x.q[2].map((_,j)=>j))}));
 }
@@ -119,7 +124,7 @@ async function setup(pref){
  const u=new URLSearchParams(location.search),key=(pref&&pref.course)||u.get('course')||(COURSES.find(x=>!T.archived().has(x.key))||COURSES[0]).key,c=COURSES.find(x=>x.key===key)||COURSES[0];
  const D=await load(c.key),ex=exam(c.key),cats=(pref&&pref.cats)||(ex&&ex.cats.length?ex.cats:D.cats.map(x=>x[0])).filter(id=>D.cats.some(x=>x[0]===id));
  const sel=new Set(cats);
- const count=id=>D.quiz.filter(q=>q[0]===id).length;
+ const count=id=>D.quiz.filter((q,i)=>q[0]===id&&!D.hidden.has(String(i))).length;
  $('#app').innerHTML=(c.key==='acc'?'<section class="panel" id="gpanel"><h2 style="margin:0 0 6px;font-size:20px">Final 1201101 · exam-guide mock</h2><p class="muted">50 questions, 3 hours · Part A 20, B 10, C 10, D 10.</p><div class="mk-row" style="margin-top:10px"><button type="button" class="b" id="gstart">Start guide mock</button></div><p class="muted" id="gmsg" role="status"></p></section>':'')+'<section class="panel"><label class="f" for="course">Subject</label><select id="course">'+COURSES.map(x=>'<option value="'+x.key+'"'+(x.key===c.key?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'
   +(ex?'<p class="muted">'+esc(ex.title)+' '+(ex.d===0?'is today':'in '+ex.d+' day'+(ex.d>1?'s':''))+'. Chapters below follow its scope in Calendar.</p>':'')
   +'<div class="mk-row" style="margin:14px 0 8px"><b id="chL" style="margin-right:auto">Chapters</b><button type="button" class="b" id="chAll">Select all</button><button type="button" class="b" id="chNone">Clear</button></div><div class="chips" role="group" aria-labelledby="chL">'+D.cats.map(x=>'<button type="button" class="chip" data-c="'+esc(x[0])+'" aria-pressed="'+sel.has(x[0])+'">'+esc(x[1])+' ('+count(x[0])+')</button>').join('')+'</div>'
