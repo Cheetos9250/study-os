@@ -81,7 +81,7 @@ test('Chinese games: 6 modes, mistakes filter, answers count toward the daily go
  assert.match(read('language-os/index.html'),/<script src="\.\/wordnest-speak\.js\?v=\d+"><\/script>/);
 });
 
-test('Stats shows WordNest words per day and counts them in the streak; Today shows the goal streak',()=>{
+test('Stats shows WordNest words per day and counts them in the streak; Today shows the Language OS streak',()=>{
  const st=read('pages/stats.html');
  assert.match(st,/id="wChart"/);assert.match(st,/S\.streak\(now,\[answered,pomo,ticks,words\]\)/);
  assert.match(st,/<script src="scripts\/study-wordnest\.js\?v=\d+"><\/script>/);

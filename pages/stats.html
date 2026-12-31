@@ -92,7 +92,7 @@ details.tbl table{border-collapse:collapse;width:100%;max-width:360px}details.tb
 <script src="scripts/study-stats.js?v=1"></script>
 <script src="scripts/study-review.js?v=3"></script>
 <script src="scripts/study-motivation.js?v=2"></script>
-<script src="scripts/study-wordnest.js?v=4"></script>
+<script src="scripts/study-wordnest.js?v=5"></script>
 <script src="scripts/study-nav.js?v=37"></script>
 <script>
 (function(){
@@ -140,7 +140,7 @@ function chart(el,map,unit){
  svg.addEventListener('pointerleave',()=>{tip.hidden=true;});svg.addEventListener('focusout',()=>{tip.hidden=true;});
 }
 function charts(){chart($('#qChart'),answered,'questions');chart($('#wChart'),words,'words');chart($('#pChart'),pomo,'minutes');}
-if(wn)$('#wsub').innerHTML='<span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS · goal '+wn.goal+' a day'+(wn.streak?' · '+wn.streak+'-day goal streak':'');
+if(wn)$('#wsub').innerHTML='<span class="tfl">Last 30 days</span> · English and Chinese answers in Language OS · goal '+wn.goal+' a day'+(wn.streak?' · '+wn.streak+'-day streak':'');
 tiles(null);charts();
 /* time range (TASK 31): 7 days, 30 days or all time (from the first day with data, at most a year) */
 let lastPct=null;
