@@ -277,7 +277,7 @@
  addEventListener('wn-data',e=>{
   enCache.clear();
   const {added:n,gone}=e.detail,open=ui.learn||ui.game;
-  if(open&&open.ids&&open.ids.some(id=>gone.includes(id)))page('practice'); // the open game holds a word that no longer exists
+  if(gone&&open)page('practice'); // an open game may hold a removed word (as question, pair or wrong choice)
   // only list pages are redrawn: a lesson, drawing or typing keeps its screen
   else if(['home','library','progress','review','settings'].includes(ui.page)&&!document.querySelector('.zg-lesson,dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))render();
   if(n>0)toast(n+' new word'+(n>1?'s':'')+' added');
