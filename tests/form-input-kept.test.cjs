@@ -6,5 +6,5 @@ test('Grades: Cancel keeps the credits, and a course never takes more items than
  assert.match(h,/items\.length>=40/);assert.match(read('scripts/study-grades.js'),/slice\(0,40\)\.map\(normItem\)/);
 });
 test('Calendar: changing the subject of an exam keeps the typed name and date',()=>{
- assert.match(read('pages/calendar.html'),/e\.title=form\.title\.value\.trim\(\)\|\|e\.title;if\(Number\.isFinite/);
+ assert.match(read('pages/calendar.html'),/e\.title=form\.title\.value\.trim\(\)\|\|'Exam';if\(Number\.isFinite/);
 });
