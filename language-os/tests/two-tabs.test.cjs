@@ -44,6 +44,7 @@ test('reading again never saves, and a broken or missing value keeps what is in 
 test('the other writers read again first',()=>{
  const u=read('unified-progress.js');
  assert.match(u,/function cLocalRecord\(wordId,correct\)\{\s*cReloadLocal\(\);/);
+ assert.match(u,/cReloadLocal\(\);[^\n]*\r?\n\s*const payload=/);
  assert.match(u,/function cStudyRecord\(correct\)\{\s*cReloadLocal\(\);/);
  assert.match(u,/function cApplyShadows[\s\S]{0,120}refreshData\(\);/);
  assert.match(read('wordnest-sync.js'),/e\.key===ENG\)\{refreshData\(\);persist\(\);/);

@@ -453,6 +453,7 @@ function cFullBackup(){
   subjectStorage['study-'+d.key]=cSafeJSON('study-'+d.key,{});
   subjectStorage[d.markKey+'-srs']=cSafeJSON(d.markKey+'-srs',{});
  }
+ cReloadLocal(); // a card rating in another tab changes only the day counts
  const payload={version:1,type:'vocabloom-unified-study-backup',createdAt:new Date().toISOString(),deviceId:CLOCAL.device,vocabloom:structuredClone(data),deviceDays:CLOCAL.days,studyDays:CLOCAL.studyDays,subjects:subjectStorage};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vocabloom-full-backup-'+cDate()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);

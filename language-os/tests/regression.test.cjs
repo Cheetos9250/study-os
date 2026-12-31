@@ -125,6 +125,7 @@ test('BR-08: actual Full backup round-trips on clean profile with empty English/
   'const URL={createObjectURL:blob=>{captured=blob;return "blob:qa"},revokeObjectURL:()=>{}};',
   'const document={createElement:()=>({click(){},remove(){}}),body:{append(){}},getElementById:()=>null};',
   'const setTimeout=()=>0;const window={confirm:()=>true};const cCloudNotice=s=>status=s,cTell=cCloudNotice,render=()=>{};',
+  extract(cloud,'function cReloadLocal(){','function cInitLocal(){').replace(/addEventListener.*/,''),
   saveCode,restoreCode,
   'return async()=>{',
   ' for(const d of bundle.decks){memory.set("study-"+d.key,d.key==="acc"?JSON.stringify({ans:{0:1},ats:{0:123}}):"{}");memory.set(d.markKey+"-srs",d.key==="acc"?JSON.stringify({s:{card:{ts:123,due:555}},m:{day:0,newDone:1}}):"{}");}',
