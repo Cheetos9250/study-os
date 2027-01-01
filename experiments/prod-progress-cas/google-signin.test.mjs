@@ -59,7 +59,7 @@ test('routes: config, sign in, then the session syncs but cannot approve; strang
  assert.equal(r.status,200);
  const j=await r.json();
  assert.match(j.token,/^pst_[a-f0-9]{64}$/);
- assert.ok(j.expires>Date.now()+29*86400_000&&j.expires<=Date.now()+30*86400_000+1000,'about 30 days');
+ assert.ok(j.expires>Date.now()+11*3600_000&&j.expires<=Date.now()+12*3600_000+1000,'about 12 hours');
  assert.equal((await f.req('GET','/home',{headers:{'X-Sync-Key':j.token}})).status!==401,true,'session works like the key');
  assert.equal((await f.req('POST','/pair/pending',{headers:{'X-Sync-Key':j.token}})).status,403,'cannot approve other devices');
  assert.equal((await f.req('POST','/pair/logout',{headers:{'X-Sync-Key':j.token}})).status,200,'can sign out');
