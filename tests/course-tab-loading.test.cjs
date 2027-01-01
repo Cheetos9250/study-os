@@ -10,7 +10,7 @@ const PAGES={
 };
 function loadedFor(html,tab){
  const loads=[],ctx={window:{},location:{search:'?tab='+tab},URLSearchParams,document:{write:s=>loads.push(s)}};
- const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);
+ const blocks=[...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)].map(x=>x[1]);
  vm.runInNewContext(blocks.find(x=>x.includes('window.StudyCourseTab=')),ctx);
  for(const code of blocks.filter(x=>x.includes('document.write')))vm.runInNewContext(code,ctx);
  return loads.map(x=>x.match(/src="([^"]+)"/)[1]);
