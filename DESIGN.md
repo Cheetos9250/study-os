@@ -90,7 +90,7 @@ components:
 
 # Design System: Study OS
 
-Updated 31 Dec 2026. **Owner, 31 Dec 2026: the sharp, framed look felt too boxy. Study OS now has no card frames or divider lines, 12-22px corners (short buttons read as pills); fields, tables, the calendar grid, journal-entry totals and answer states keep their borders. This replaces every "6-8px corners" and "hairlines" line below for Study OS (Language OS loads the same stylesheet and follows it).** **The owner approved the look on 18 Dec 2026: Raycast colours (matte ground, coral accent), soft rounded corners, mostly flat surfaces, and a flat sidebar with a Workspace group. Gradients remain only on existing hero and cover treatments.** The file is still called `study-bento.css`. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
+Updated 31 Dec 2026. **Owner, 31 Dec 2026: the sharp, framed look felt too boxy. Study OS now has no card frames or divider lines, 12-22px corners (short buttons read as pills); fields, tables, the calendar grid, journal-entry totals and answer states keep their borders. This replaces every "6-8px corners" and "hairlines" line below for Study OS (Language OS loads the same stylesheet and follows it).** **The owner approved a new look on 18 Dec 2026: Raycast colours (matte ground, coral accent), 6-8px corners, hairlines, no gradients, and a flat sidebar with a Workspace group. Where a line below still says Bento, pink or 22px, this paragraph wins.** The file is still called `study-bento.css`. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
 
 History: Study OS used an "ink manga" look (until 22 Nov 2026) and then an "e-ink desk display" look (22 Nov – 30 Nov 2026). On 1 Dec 2026 the owner chose "D · Bento pastel white" (#285, #286) and then asked for it to be as clean as possible (#287–#293). The old ink/e-ink rules in this file are gone; git history has them.
 
@@ -178,7 +178,7 @@ Do:
 - Keep tap targets at least 44px on touch screens. iPad landscape is wider than the phone/iPad rules, so sizes for it go in the `@media(hover:none) and (pointer:coarse)` block at the end of `study-bento.css`. A small checkbox keeps its size and grows its tap area with `::before`.
 
 Don't:
-- Add shadows to core tiles, card frames, or decorative gradients; keep existing hero and cover gradients. Do not add decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook and maths slides: `assets/photos/`, owner, 27 Dec 2026).
+- Add shadows, gradients (other than the hero tile), decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook and maths slides: `assets/photos/`, owner, 27 Dec 2026).
 - Bring back the ink-manga / e-ink look, Warm paper or Google web fonts.
 - Change stored data to change the look.
 
