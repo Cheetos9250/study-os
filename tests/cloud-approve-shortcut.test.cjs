@@ -3,9 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const src=fs.readFileSync(path.join(__dirname,'..','scripts/study-cloud.js'),'utf8');
 test('#approve opens the approve box only on a device that holds the real key',()=>{
  assert.match(src,/\/\^#approve\(\?:=\(\\d\{6\}\)\)\?\$\//);
- assert.match(src,/if \(key\(\) && !isSession\(\)\) open\(\{ approve: h\[1\] \|\| '' \}\)/);
+ assert.match(src,/if \(key\(\) && !isSession\(\)\) open\(\{ approve: true \}\)/);
  assert.match(src,/history\.replaceState/,'the code is removed from the address bar');
- assert.match(src,/root\.prompt\('Type the 6-digit code shown on the computer\.', pre \|\| ''\)/,'still asks: one tap to confirm');
+ assert.match(src,/root\.prompt\('Type the 6-digit code shown on the computer\.', ''\)/,'the shortcut never pre-fills its code');
+ assert.doesNotMatch(src,/approve: h\[1\]/,'the fragment code only opens the approval screen');
 });
 test('a computer without the key starts sign-in by itself, once per browser session, never on touch devices',()=>{
  assert.match(src,/\(pointer: fine\)/);assert.match(src,/\(pointer: coarse\)/);

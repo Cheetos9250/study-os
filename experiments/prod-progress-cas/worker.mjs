@@ -80,6 +80,7 @@ async function sha32(text){
  return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32);
 }
 const PAIR_MS=5*60_000,SESSION_MS=12*3600_000,MAX_PAIRS=20,MAX_SESSIONS=10;
+const PAIR_START_WINDOW_MS=10*60_000,PAIR_START_LIMIT=5,MAX_PAIR_START_CLIENTS=500;
 const SESSION_TOKEN=/^pst_[a-f0-9]{64}$/,POLL_TOKEN=/^pp_[a-f0-9]{64}$/;
 // Sign in with Google (owner, 3 Dec 2026): the site sends a Google ID token; it must be signed by Google, made for
 // this app (GOOGLE_CLIENT_ID, a public var) and belong to the one allowed address (GOOGLE_ALLOWED_EMAIL, a secret).
@@ -116,6 +117,11 @@ export async function verifyGoogleIdToken(token,clientId,allowedEmail,keys,now=D
 }
 function randomHex(n){return [...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');}
 function randomCode(){return String(crypto.getRandomValues(new Uint32Array(1))[0]%1_000_000).padStart(6,'0');}
+function requesterDevice(userAgent){
+ const platform=/iPad/i.test(userAgent)?'iPad':/iPhone/i.test(userAgent)?'iPhone':/Android/i.test(userAgent)?'Android':/Windows/i.test(userAgent)?'Windows':/(Macintosh|Mac OS)/i.test(userAgent)?'Mac':/Linux/i.test(userAgent)?'Linux':'Unknown device';
+ const browser=/Edg|Edge/i.test(userAgent)?'Edge':/OPR|Opera/i.test(userAgent)?'Opera':/Firefox|FxiOS/i.test(userAgent)?'Firefox':/CriOS|Chrome/i.test(userAgent)?'Chrome':/Safari/i.test(userAgent)?'Safari':'Browser';
+ return platform+' · '+browser;
+}
 export class ProductionProgressDO {
  constructor(ctx){this.ctx=ctx;}
  async image(request){
@@ -143,6 +149,7 @@ export class ProductionProgressDO {
   const op=request.headers.get('X-Pair-Op')||'',now=Date.now();
   const body=request.method==='POST'?await request.json().catch(()=>({})):{};
   const pollHash=op==='poll'?await sha32(request.headers.get('X-Pair-Poll')||''):'';
+  const clientHash=op==='start'?await sha32(request.headers.get('X-Pair-Client-IP')||'unknown'):'';
   const tokenHash=op==='check'||op==='logout'?await sha32(request.headers.get('X-Session-Token')||''):'';
   const fresh=op==='start'?{code:randomCode(),poll:'pp_'+randomHex(32)}:op==='approve'||op==='grant'?{token:'pst_'+randomHex(32)}:null;
   const freshHash=fresh?await sha32(fresh.poll||fresh.token):'';
@@ -154,8 +161,22 @@ export class ProductionProgressDO {
   const save=()=>{this.ctx.storage.kv.put('pairs',pairs);this.ctx.storage.kv.put('sessions',sess);};
   if(op==='start'){
    if(Object.keys(pairs).length>=MAX_PAIRS){save();return json({error:'Too many sign-in requests, try again in a few minutes'},429);}
+   const rates=this.ctx.storage.kv.get('pairStartRates')||{};
+   for(const h of Object.keys(rates))if(now-rates[h].at>=PAIR_START_WINDOW_MS)delete rates[h];
+   let rate=rates[clientHash];
+   if(!rate||now-rate.at>=PAIR_START_WINDOW_MS)rate=rates[clientHash]={at:now,count:0};
+   if(rate.count>=PAIR_START_LIMIT){this.ctx.storage.kv.put('pairStartRates',rates);return json({error:'Too many sign-in requests, try again later'},429);}
+   rate.count++;
+   const rateClients=Object.keys(rates);
+   if(rateClients.length>MAX_PAIR_START_CLIENTS){
+    rateClients.sort((a,b)=>rates[a].at-rates[b].at);
+    while(rateClients.length>MAX_PAIR_START_CLIENTS)delete rates[rateClients.shift()];
+   }
+   this.ctx.storage.kv.put('pairStartRates',rates);
    let code=fresh.code;while(pairs[code])code=randomCode();
-   pairs[code]={poll:freshHash,exp:now+PAIR_MS};save();
+   const country=String(body.country||'');
+   const device=String(body.device||'').slice(0,64);
+   pairs[code]={poll:freshHash,exp:now+PAIR_MS,info:{device:device||'Unknown device',country:/^[A-Z]{2}$/.test(country)?country:'',requestedAt:now}};save();
    return json({code,poll:fresh.poll,expires:now+PAIR_MS},201);
   }
   if(op==='approve'){
@@ -179,8 +200,8 @@ export class ProductionProgressDO {
    delete pairs[code];save();
    return json({token:p.token,expires:p.texp},200);
   }
-  // iPad popup (owner, 30 Nov 2026): a key holder sees codes still waiting, so it can approve with one tap.
-  if(op==='pending'){save();return json({pending:Object.keys(pairs).filter(c=>!pairs[c].token).map(c=>({code:c,expires:pairs[c].exp}))},200);}
+  // iPad popup: a key holder sees basic details for waiting sign-in requests.
+  if(op==='pending'){save();return json({pending:Object.keys(pairs).filter(c=>!pairs[c].token).map(c=>({code:c,expires:pairs[c].exp,device:pairs[c].info?.device||'Unknown device',country:pairs[c].info?.country||'',requestedAt:pairs[c].info?.requestedAt||pairs[c].exp-PAIR_MS}))},200);}
   if(op==='check'){if(expired)save();               // runs on every request (the drawing board polls), so write only when needed
    return sess[tokenHash]?json({ok:true,expires:sess[tokenHash]},200):json({error:'Unauthorized'},401);}
   if(op==='logout'){delete sess[tokenHash];save();return json({ok:true},200);}
@@ -302,7 +323,11 @@ export default {
   if(pm&&request.method!=='POST')return cors(json({error:'Method not allowed'},405));
   if(pm&&(!keyOk||!hasDO))return cors(json({error:'Not configured'},503));
   // The computer that wants to sign in has no key yet: start and poll need none (start only from the site itself).
-  if(pm&&pm[1]==='start'){if(origin!==ORIGIN)return json({error:'Origin required'},403);return cors(await pairDO('start'));}
+  if(pm&&pm[1]==='start'){
+   if(origin!==ORIGIN)return json({error:'Origin required'},403);
+   const country=String(request.cf&&request.cf.country||'').toUpperCase();
+   return cors(await pairDO('start',{'X-Pair-Client-IP':request.headers.get('CF-Connecting-IP')||''},{device:requesterDevice(request.headers.get('User-Agent')||''),country:/^[A-Z]{2}$/.test(country)?country:''}));
+  }
   if(pm&&pm[1]==='poll'){const t=request.headers.get('X-Pair-Poll')||'';if(!POLL_TOKEN.test(t))return cors(json({error:'Expired'},404));return cors(await pairDO('poll',{'X-Pair-Poll':t}));}
   if(url.pathname==='/auth/google/config'){
    if(request.method!=='GET')return cors(json({error:'Method not allowed'},405));
