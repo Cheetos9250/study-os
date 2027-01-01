@@ -174,7 +174,7 @@ body #courses details.course>summary .hint{grid-column:2;grid-row:2;justify-self
 body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 }
 .f-err{margin:0;font-size:14px;color:var(--red)}.f-err:empty{display:none}
-.f-err.note{color:var(--muted)}
+.f-err.note{color:var(--muted)}#courses .g-sub.bad{color:var(--red)!important}
 #courses table.items tr.i-msg td{border:0;padding:2px 6px 8px}
 .edit :is(input,select)[aria-invalid=true],body #courses .course table.items input[aria-invalid=true]{border-color:var(--red)!important}
 #courseForm{margin:0 0 16px;max-width:560px}#courseForm h2{margin:0;font-size:17px}
@@ -226,7 +226,11 @@ addEventListener('studycloud:applied',()=>{st=G.load(read());render();});
 /* courses start folded: one line each (owner, 3 Dec 2026); open ones stay open while you edit */
 const OPEN=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.course')){d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id);}},true);
+const rowKey=tr=>tr.closest('[data-id]').dataset.id+' '+tr.dataset.item,NUMS=['weight','got','max'];
 function render(){
+ /* numbers that were refused are not in st: carry them over, so a tap on + Item or a sync does not drop what was typed */
+ const typed=new Map([...document.querySelectorAll('#courses tr[data-unsaved]')].map(tr=>[rowKey(tr),NUMS.map(f=>tr.querySelector('[data-f='+f+']').value)]));
+
  $('#courses').innerHTML=st.courses.length?st.courses.map(c=>{
   return '<details class="course" data-id="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary class="course-head"><div class="g-name"><h3>'+tagHtml(c)+esc(shortName(c.name))+'</h3><small class="g-sub"></small></div><span class="hint">'+c.credits+' cr</span>'
    +'<span class="res-score"></span></summary>'
@@ -236,19 +240,21 @@ function render(){
    +'<div class="res-more"></div>'
    +'<div class="row-btns"><button type="button" class="mini" data-add-item>+ Item</button><button type="button" class="mini" data-edit>Name / credits / grade</button><button type="button" class="mini danger" data-del-course>Delete course</button></div></details>';}).join('')
   :'';
-  document.querySelectorAll('#courses [data-item]').forEach(tr=>checkRow(tr,''));
+  document.querySelectorAll('#courses [data-item]').forEach(tr=>{const v=typed.get(rowKey(tr));if(v)NUMS.forEach((f,i)=>{tr.querySelector('[data-f='+f+']').value=v[i];});checkRow(tr,v?'Not saved. ':'');});
   paint();
 }
 /* Checks the three numbers of an item together and shows the message under them; returns the numbers, or null when one is wrong. */
 function checkRow(tr,lead){const box=f=>tr.querySelector('[data-f='+f+']'),r=G.checkItem(box('weight').value,box('got').value,box('max').value),m=tr.nextElementSibling,p=m.querySelector('p');
- for(const f of ['weight','got','max'])box(f).setAttribute('aria-invalid',String(r.bad===f));
- m.hidden=!r.msg;p.classList.toggle('note',!r.bad);p.textContent=r.msg?(r.bad?lead:'')+r.msg:'';return r.bad?null:r;}
+ for(const f of NUMS)box(f).setAttribute('aria-invalid',String(r.bad===f));
+ m.hidden=!r.msg;p.classList.toggle('note',!r.bad);p.textContent=r.msg?(r.bad?lead:'')+r.msg:'';tr.toggleAttribute('data-unsaved',!!(r.bad&&lead));return r.bad?null:r;}
 /* Results only: inputs are never rebuilt while typing, so focus and the iPad keyboard stay put. */
 const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa'],eng:['ENG','#a78bfa'],zh:['ZH','#f472b6'],xls:['XLS','#2dd4bf'],iacc:['IACC','#2dd4bf'],bmath:['BMATH','#818cf8']};
 function tagHtml(c){const t=TAGS[courseKey(c.name)]||['GEN','#94a3b8'];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
 /* the badge and credits column already say "(curved)" / "(0 credits)": drop them from the shown name only */
 function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
 /* the letter counts open items as 0 (owner rule), so say what the rest must score for the next letter */
+/* saved numbers that cannot be right, shown in the closed course row too */
+function problem(c,r){if(c.grade)return '';if(c.items.some(x=>G.checkItem(x.weight,x.got==null?'':x.got,x.max).bad))return 'Check the scores: one is too high';return r.weightTotal>100.001?'Weights add up to '+fmt(r.weightTotal)+'%':'';}
 function paceHint(c,r){
  if(c.grade)return 'Final grade';
  if(r.curved||!(r.remaining>0)||!c.credits)return '';
@@ -271,7 +277,7 @@ function paint(){
  $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>GPA so far</span></div><div class="chip"><b>'+sum.credits+'</b><span>Credits counted</span></div>'+paceChip();
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
   el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:14px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar" data-g="'+(r.curved||!r.letter?'':String(r.letter).charAt(0))+'"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
-  el.querySelector('.g-sub').textContent=paceHint(c,r);
+  {const s=el.querySelector('.g-sub'),w=problem(c,r);s.textContent=w||paceHint(c,r);s.classList.toggle('bad',!!w);}
   el.querySelector('.w-err').textContent=r.weightTotal>100.001&&!c.grade?'Weights add up to '+fmt(r.weightTotal)+'%. They should not pass 100%.':'';
   el.querySelector('.res-more').innerHTML=(r.weightTotal!==100&&!c.grade?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
