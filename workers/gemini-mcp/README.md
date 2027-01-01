@@ -12,6 +12,7 @@
 - Tools: `get_questions` (whole bank, filter by chapter / wrong / right / unanswered, paged), `get_overview` (exams, per-chapter answered / % right, weak chapters, last practice), `get_wrong_questions` (course, optional chapter, limit), `get_schedule` (exams and the classes on a date).
 - Limits: a request over 100,000 characters is refused (413), and a batch may hold at most 10 calls (400).
 - The sync key stays inside the Worker. Clients only hold `MCP_READ_TOKEN`. Change the GitHub secret `GEMINI_MCP_TOKEN` and redeploy to revoke every client.
+- New clients should send `MCP_READ_TOKEN` as a ****** in the `Authorization` header. The token-in-path form (`/mcp/<token>`) is deprecated but remains enabled by default for existing clients. Set the Worker variable `DISABLE_LEGACY_TOKEN_PATH` to `true` after clients have moved to the header.
 
 ## Deploy (owner)
 
@@ -37,6 +38,8 @@ The same Apps Script can also copy the site's **source code** into Google Docs, 
 In Gemini: "@Google Drive read Study OS code – index, then open the Doc that has scripts/study-review.js and explain it". Course data, tests, images and the design-tool folder are not copied. Stop with **stopCode**.
 
 ## Add to Gemini as an MCP server (US + English accounts, Gemini CLI, other MCP clients)
+
+For new setups, use the Worker endpoint ending in `/mcp` without a token in the URL, and configure the client to send a ****** in the `Authorization` header. The token-in-path URL below is the deprecated setup.
 
 Server URL: `https://study-os-gemini-mcp.kasidit09022550.workers.dev/mcp/<your token>`
 

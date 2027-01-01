@@ -9,6 +9,7 @@ Claude can delegate writing, translation, brainstorming or code to Gemini, or as
 - Clients authenticate with `CLAUDE_MCP_TOKEN` in the path (`/mcp/<token>`) or as a Bearer header. Change the GitHub secret and redeploy to revoke.
 - Cost: uses the owner's Google AI Studio key, so the free tier limits (requests per minute/day) apply.
 - Limits: a request over 2.4M characters is refused (413), and a batch may hold at most 10 calls (400).
+- New clients should send `CLAUDE_MCP_TOKEN` as a ****** in the `Authorization` header. The token-in-path form (`/mcp/<token>`) is deprecated but remains enabled by default for existing clients. Set the Worker variable `DISABLE_LEGACY_TOKEN_PATH` to `true` after clients have moved to the header.
 
 ## Deploy (owner)
 
@@ -18,6 +19,8 @@ Claude can delegate writing, translation, brainstorming or code to Gemini, or as
 4. **Actions → Deploy Ask-Gemini Worker (manual) → Run workflow**, type `DEPLOY`. The smoke test makes one tiny Gemini call and checks that requests without the token are refused.
 
 ## Connect to Claude
+
+For new setups, use the Worker endpoint ending in `/mcp` without a token in the URL, and configure the connector to send a ****** in the `Authorization` header. The token-in-path URL below is the deprecated setup.
 
 claude.ai → **Settings → Connectors → Add custom connector**: name `Ask Gemini`, URL
 `https://study-os-ask-gemini.kasidit09022550.workers.dev/mcp/<CLAUDE_MCP_TOKEN>`. Leave the OAuth fields empty.

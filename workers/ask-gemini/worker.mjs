@@ -114,7 +114,10 @@ export default {
   if(!m)return json({error:'Not found'},404);
   if(typeof env.CLAUDE_MCP_TOKEN!=='string'||env.CLAUDE_MCP_TOKEN.length<32||typeof env.GEMINI_API_KEY!=='string'||!env.GEMINI_API_KEY)return json({error:'Not configured'},503);
   const auth=(request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
-  if(!safeEqual(m[1]||auth,env.CLAUDE_MCP_TOKEN))return json({error:'Unauthorized'},401);
+  // The token-in-path option is deprecated; set DISABLE_LEGACY_TOKEN_PATH=true to reject it.
+  const headerMatches=safeEqual(auth,env.CLAUDE_MCP_TOKEN);
+  const pathMatches=env.DISABLE_LEGACY_TOKEN_PATH!=='true'&&safeEqual(m[1]||'',env.CLAUDE_MCP_TOKEN);
+  if(!headerMatches&&!pathMatches)return json({error:'Unauthorized'},401);
   if(request.method!=='POST')return json({error:'Method not allowed'},405,{Allow:'POST'});
   const text=await request.text();
   if(text.length>MAX_PROMPT*12)return json({error:'Request too large'},413);
