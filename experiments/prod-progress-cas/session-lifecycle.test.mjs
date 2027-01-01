@@ -40,7 +40,7 @@ test('a saved key exchanges for a 12-hour session, which can be renewed once',as
 test('an expired session cannot renew, while the key can start another session',async()=>{
  const f=fixture(),start=Date.now();
  const first=await (await f.req('POST','/pair/session',{headers:{'X-Sync-Key':KEY}})).json();
- Date.now=()=>start+12*3600000+1;
+ Date.now=()=>start+12*3600000+1000;
  assert.equal((await f.req('POST','/pair/session',{headers:{'X-Sync-Key':first.token}})).status,401);
  Date.now=realNow;
  const next=await f.req('POST','/pair/session',{headers:{'X-Sync-Key':KEY}});

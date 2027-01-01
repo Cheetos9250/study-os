@@ -22,6 +22,7 @@ test('sync: a Worker without the new courses is skipped, the other subjects stil
  const ls={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
  store.set('study-sync-progress-key-v1',JSON.stringify({endpoint:'https://p.example',key:'k'.repeat(30)}));
  const fetchMock=async(u,o)=>{u=String(u);if(/config\.json/.test(u))return new Response(JSON.stringify({progress_api:'https://p.example'}));
+  if(u.endsWith('/pair/session'))return new Response(JSON.stringify({token:'pst_'+'a'.repeat(64),expires:Date.now()+12*3600000}));
   const id=u.split('/').pop();if(o&&o.method==='PUT'){put.push(id);return new Response('{}',{status:200,headers:{'X-Sync-Revision':'"1"'}});}
   hit.push(id);return id==='iacc'||id==='bmath'?new Response('{}',{status:404}):new Response('{}',{status:200,headers:{'X-Sync-Revision':'"0"'}});};
  const win={localStorage:ls,StudyToday:T,location:{href:'https://x.example/',origin:'https://x.example',pathname:'/',search:'',hash:''},addEventListener(){},dispatchEvent(){},CustomEvent:class{},fetch:fetchMock};

@@ -269,7 +269,10 @@
             Number(latest.exp) > Date.now()) return true;
         throw err;
       });
-    })().finally(function () { sessionFlight = null; });
+    })().catch(function (err) {
+      if (err && err.auth) removeCredential();
+      throw err;
+    }).finally(function () { sessionFlight = null; });
     return sessionFlight;
   }
   /* Sign in with Google (owner, 3 Dec 2026): the Worker says which Google app to use (GET /auth/google/config);

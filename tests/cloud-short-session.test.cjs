@@ -79,6 +79,20 @@ test('a session nearing expiry rotates, while an expired session asks for sign-i
  assert.equal(expired.values.get('studyos.today.v1'),'{"exams":[{"id":"keep"}]}');
 });
 
+test('an old credential rejected during migration is cleared without removing progress',async()=>{
+ const progress='{"ans":{"saved":1}}';
+ const fetch=async(url)=>{
+  if(String(url).includes('data/config.json'))return response(200,{progress_api:ENDPOINT,api:''});
+  if(url===ENDPOINT+'/pair/session')return response(401,{error:'Unauthorized'});
+  throw Error('unexpected request '+url);
+ };
+ const b=browser({[progressKey]:JSON.stringify({endpoint:ENDPOINT,key:OLD_KEY}),
+  'study-acc':progress},fetch);
+ assert.equal(await b.window.StudyCloud.creds(),null);
+ assert.equal(b.values.has(progressKey),false);
+ assert.equal(b.values.get('study-acc'),progress);
+});
+
 test('manual key entry and pairing save only validated session tokens',()=>{
  assert.match(source,/function saveSession\(r\)/);
  assert.match(source,/exchangeSession\(k\)/);
