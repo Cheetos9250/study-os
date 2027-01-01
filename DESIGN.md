@@ -5,28 +5,35 @@ colors:
   ground: "#f6f6f7"
   tile: "#ffffff"
   tile-2: "#ececef"
-  text: "#1c1f2b"
-  muted: "#6b7084"
-  line: "#e3e8f1"
-  line-soft: "#eceff5"
-  line-strong: "#d5dbe7"
+  text: "#17171a"
+  muted: "#62626a"
+  line: "rgba(0,0,0,.09)"
+  line-soft: "rgba(0,0,0,.06)"
+  line-strong: "rgba(0,0,0,.16)"
   accent: "#d93a40"
+  accent-ink: "#ffffff"
   accent-text: "#c12f35"
   accent-soft: "#fde8e8"
-  blue: "#3b82f6"
-  blue-soft: "#e0efff"
-  link: "#2f6fd6"
-  focus: "#3b82f6"
+  blue: "#3f7fc0"
+  blue-soft: "#e6e6e9"
+  link: "#2f6fb0"
+  focus: "#3f7fc0"
   night-ground: "#101012"
   night-tile: "#1a1a1e"
   night-tile-2: "#27272d"
-  night-text: "#eef0f6"
-  night-muted: "#a1a6b8"
-  night-line: "#272b38"
+  night-text: "#f2f2f4"
+  night-muted: "#9b9ba3"
+  night-line: "rgba(255,255,255,.09)"
+  night-line-soft: "rgba(255,255,255,.06)"
+  night-line-strong: "rgba(255,255,255,.17)"
   night-accent: "#ff6363"
+  night-accent-ink: "#16080a"
+  night-accent-text: "#ff7b7b"
   night-accent-soft: "#33191b"
-  night-blue: "#93c5fd"
-  night-blue-soft: "#1b2a40"
+  night-blue: "#8fbdf0"
+  night-blue-soft: "#2d2d33"
+  night-link: "#8fbdf0"
+  night-focus: "#8fbdf0"
 typography:
   ui:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Sukhumvit Set, Noto Sans Thai, system-ui, sans-serif"
@@ -48,8 +55,8 @@ typography:
     fontWeight: 700
     letterSpacing: "-0.02em"
 rounded:
-  tile: "8px"
-  control: "6px"
+  tile: "16px"
+  control: "12px"
   pill: "99px"
 spacing:
   gap: "12px"
@@ -69,9 +76,9 @@ components:
     padding: "{spacing.hero-pad}"
   button-main:
     backgroundColor: "{colors.accent}"
-    textColor: "#ffffff"
+    textColor: "{colors.accent-ink}"
     rounded: "{rounded.pill}"
-    height: "44px"
+    minHeight: "44px"
   button-selected:
     backgroundColor: "{colors.blue-soft}"
     textColor: "{colors.text}"
@@ -83,7 +90,7 @@ components:
 
 # Design System: Study OS
 
-Updated 31 Dec 2026. **Owner, 31 Dec 2026: the sharp, framed look felt too boxy. Study OS now has no card frames or divider lines, 12-22px corners (short buttons read as pills); fields, tables, the calendar grid, journal-entry totals and answer states keep their borders. This replaces every "6-8px corners" and "hairlines" line below for Study OS (Language OS loads the same stylesheet and follows it).** **The owner approved a new look on 18 Dec 2026: Raycast colours (matte ground, coral accent), 6-8px corners, hairlines, no gradients, and a flat sidebar with a Workspace group. Where a line below still says Bento, pink or 22px, this paragraph wins.** The file is still called `study-bento.css`. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
+Updated 31 Dec 2026. **Owner, 31 Dec 2026: the sharp, framed look felt too boxy. Study OS now has no card frames or divider lines, 12-22px corners (short buttons read as pills); fields, tables, the calendar grid, journal-entry totals and answer states keep their borders. This replaces every "6-8px corners" and "hairlines" line below for Study OS (Language OS loads the same stylesheet and follows it).** **The owner approved the look on 18 Dec 2026: Raycast colours (matte ground, coral accent), soft rounded corners, mostly flat surfaces, and a flat sidebar with a Workspace group. Gradients remain only on existing hero and cover treatments.** The file is still called `study-bento.css`. The look lives in **`assets/study-bento.css`**, loaded **last** on every page (27 of 29 HTML files; `today.html` and `subjects/accounting-textbook.html`, both redirects, do not load it). It re-tokens the older stylesheets (`study-world.css`, `study-eink-*.css`, `study-unify.css`), which are still loaded underneath, so older rules keep working while the Bento layer paints over them. The Today grid is built by `scripts/study-bento-today.js`.
 
 History: Study OS used an "ink manga" look (until 22 Nov 2026) and then an "e-ink desk display" look (22 Nov – 30 Nov 2026). On 1 Dec 2026 the owner chose "D · Bento pastel white" (#285, #286) and then asked for it to be as clean as possible (#287–#293). The old ink/e-ink rules in this file are gone; git history has them.
 
@@ -93,8 +100,8 @@ Easy to use, clean, easy on the eyes, friendly. When unsure, **hide rather than 
 
 ## Overview
 
-- White ground, soft blue-grey tiles, 22px corners, 1px hairlines (`--line`). No shadows (the clean pass removes them everywhere).
-- **One app, one style** (owner, 24 Dec 2026): Language OS uses the same tokens, line icons, white side menu, 6-8px corners and hairlines as every other page; its layouts are its own, and since 25 Dec 2026 its accent colour too (see Language OS below). The coloured menu icons and the chunky green buttons it had before are gone.
+- Matte grey ground (`--bg`), white tiles (`--panel`), 16px tile corners and no card frames or divider lines. Core tiles have no shadows.
+- **One app, one style** (owner, 24 Dec 2026): Language OS uses the same shape tokens, line icons and device font as Study OS, with its own layouts and frame treatment; since 25 Dec 2026 it has its own accent colour too (see Language OS below). The coloured menu icons and the chunky green buttons it had before are gone.
 - **One coral accent** (`--a10` / `--acc`) for the single main action on a screen and for progress bars. Selected chips, tabs and secondary buttons use neutral grey (`--blue-soft`).
 - **Device font only** (`--ui`: San Francisco on iPad, Sukhumvit Set / Noto Sans Thai for Thai). No Google web fonts (#313).
 - **Page title:** direct child of `.page` / `.container > main`, 30px from 1100px wide, first line at the same height (pages with a back link: one row lower; JE Drill, Cycle and Excel are centred without a side panel; Home sits 6px lower) (rules at the end of `assets/study-bento.css`). With the menu collapsed, keep the top 72px free: the account button, the menu pill and the "…" button float there.
@@ -112,14 +119,14 @@ Tokens are CSS custom properties on `:root` in `study-bento.css`; the frontmatte
 | `--bg`, `--paper` | page ground |
 | `--panel`, `--panel-2` | tiles; recessed areas and empty bars |
 | `--text`, `--muted` | text; labels and secondary text |
-| `--line`, `--line-strong` | hairlines; chart axes |
+| `--line`, `--line-strong` | borders retained on controls and chart axes |
 | `--a10`, `--acc`, `--acc-t`, `--acc-soft` | coral main action; coral text; soft coral fill |
 | `--blue`, `--blue-soft` | second tone; selected states |
 | `--hero-g` | flat panel colour for the Today hero tile |
 | `--focus` | 3px focus outline |
 
 Rules:
-- Pink is for one main action per screen, progress and the "next" number. Do not use it for decoration.
+- Coral is for one main action per screen, progress and the "next" number. Do not use it for decoration.
 - Do not hard-code colours in page CSS; use the tokens so dark mode works.
 - `--acc-t` (darker coral) is the only coral allowed as text on light backgrounds.
 
@@ -140,16 +147,16 @@ Rules:
 
 ## Shapes and depth
 
-- Tiles and cards 22px (`--r`); buttons, inputs, selects 12px (`--r-s`); tags, badges and the main button are pills.
-- No shadows and no thick frames. Depth comes from the tile fill against the white ground.
+- Tiles and cards use 16px corners (`--r`); buttons, inputs and selects use 12px (`--r-s`); tags, badges and the main button are pills.
+- Core tiles have no shadows or card frames. Depth comes from the tile fill against the matte ground.
 
 ## Components
 
-- **Main button**: coral, 6px corners, 44px tall (`.bt-go`, `.primary`, `#qnext`).
-- **Other buttons**: 1px hairline, 12px corners, bold label; selected = soft blue fill.
-- **Tiles** (`.sb`, `.box`, `.subj`, `.exam`, `.pomo`, `.card`): `--panel` fill, 22px corners, no shadow.
-- **Navigation** (`scripts/study-nav.js`): flat sidebar with a hairline on the right; bottom tab bar on narrow screens. Tabs: Home, Practice, Lessons, Flashcards; Workspace (More on phones): Grades, Calendar, Formulas, Archive. Stats, Back up/Restore, AI tutor and other tools left the menu on 1 Dec 2026; their pages still open by link.
-- **Flashcard and quiz cards**: 1px line, 22px corners.
+- **Main button**: coral pill, minimum height 44px (`.bt-go`, `.primary`, `#qnext`).
+- **Other buttons**: usually borderless, 12px corners, bold label; selected = soft neutral fill.
+- **Tiles** (`.sb`, `.box`, `.subj`, `.exam`, `.pomo`, `.card`): `--panel` fill, 16px corners, no shadow or card frame.
+- **Navigation** (`scripts/study-nav.js`): flat sidebar; bottom tab bar on narrow screens. Tabs: Home, Practice, Lessons, Flashcards; Workspace (More on phones): Grades, Calendar, Formulas, Archive. Stats, Back up/Restore, AI tutor and other tools left the menu on 1 Dec 2026; their pages still open by link.
+- **Flashcard and quiz cards**: 16px corners; borders follow the current component and answer-state treatment.
 - **Motion** (17 Dec 2026, block "Motion" at the end of `study-bento.css`): buttons and tiles sink on press and spring back, Today tiles pop in and the goal ring fills, flashcards deal in and flip with a spring, a right answer pops and a wrong one shakes (only right after answering: `.qcard.just`), dialogs rise in. Folding the menu pops the new menu in with plain CSS (`html.sn-tog`), never a view transition: it crashed WebKit in tests (the new version was checked on the owner's iPad on 24 Dec 2026: no freeze). On a page change the menu stays still and the old page is held until the new one is built (at most 0.7 s). Scripts never pass `behavior:'smooth'`: the CSS does it and Reduce Motion turns it off. No entrance animations on lists that re-render with `innerHTML` (they would replay on every sync). All of it is off under `prefers-reduced-motion`.
 
 ## Hidden on purpose (owner, 1 Dec 2026)
@@ -171,7 +178,7 @@ Do:
 - Keep tap targets at least 44px on touch screens. iPad landscape is wider than the phone/iPad rules, so sizes for it go in the `@media(hover:none) and (pointer:coarse)` block at the end of `study-bento.css`. A small checkbox keeps its size and grows its tap area with `::before`.
 
 Don't:
-- Add shadows, gradients (other than the hero tile), decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook and maths slides: `assets/photos/`, owner, 27 Dec 2026).
+- Add shadows to core tiles, card frames, or decorative gradients; keep existing hero and cover gradients. Do not add decorations, emoji tiles or extra fonts. Pictures are real photographs, never emoji (textbook and maths slides: `assets/photos/`, owner, 27 Dec 2026).
 - Bring back the ink-manga / e-ink look, Warm paper or Google web fonts.
 - Change stored data to change the look.
 
