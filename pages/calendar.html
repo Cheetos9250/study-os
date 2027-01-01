@@ -119,7 +119,13 @@ details.ex summary .when{color:var(--muted);font-size:14px;white-space:nowrap}
 .wd h4{margin:0 0 6px;font:600 12px var(--mono);color:var(--muted)}
 .cl{border-radius:8px;padding:6px 7px;margin-bottom:6px;background:var(--blue-soft);font-size:12px;line-height:1.35}
 .cl b{display:block;font:600 14px var(--mono)}.cl.skip{opacity:.45;text-decoration:line-through}
-@media(max-width:700px){.week{grid-template-columns:1fr}.wd{min-height:0}.wd:not(.has){display:none}}
+/* later sheets give .cl black text and every box a frame: readable text in both themes, no frames (DESIGN.md) */
+.week .wd{border:0;padding:8px 0}.week .wd.today{background:none}.week .wd.today h4{color:var(--text)}
+.week .cl{border:0;border-radius:12px;padding:8px 10px;color:var(--text);overflow-wrap:anywhere}
+#ttDet,#ttList details.ex{border:0}
+/* by the width of the box, not the screen: seven columns beside the side panel on an iPad cut words in half */
+#ttBox{container-type:inline-size}
+@container(max-width:760px){.week{grid-template-columns:1fr}.wd{min-height:0}.wd:not(.has){display:none}}
 
 
 </style>

@@ -173,6 +173,15 @@ body #courses details.course>summary .letter{grid-column:2;grid-row:1;justify-se
 body #courses details.course>summary .hint{grid-column:2;grid-row:2;justify-self:end;margin:0}
 body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 }
+.f-err{margin:0;font-size:14px;color:var(--red)}.f-err:empty{display:none}
+.f-err.note{color:var(--muted)}#courses .g-sub.bad{color:var(--red)!important}
+#courses table.items tr.i-msg td{border:0;padding:2px 6px 8px}
+.edit :is(input,select)[aria-invalid=true],body #courses .course table.items input[aria-invalid=true]{border-color:var(--red)!important}
+#courseForm{margin:0 0 16px;max-width:560px}#courseForm h2{margin:0;font-size:17px}
+#courseForm .row-btns{margin:0}#courseForm .mini{min-height:44px}
+/* one Add course button: the coral one in #lead on small screens, this one at the top right on a computer */
+html:not(.pro-grades) #addCourse{display:none!important}
+@media(max-width:560px){body #courses details.course table.items tr.i-msg{display:block;padding:0 0 10px}body #courses details.course table.items tr:has(+.i-msg:not([hidden])){border-bottom:0}}
 </style>
 <link rel="stylesheet" href="assets/study-world.css?v=13">
 <script src="scripts/study-theme.js?v=17"></script>
@@ -188,12 +197,19 @@ body #courses details.course>summary::after{grid-column:3;grid-row:1;margin:0}
 <div class="gpa" id="gpa" style="margin-top:18px"></div>
 <div class="g-head" aria-hidden="true"><span>Course</span><span>Credits</span><span>Score</span><span>Grade</span></div>
 <main>
+<form class="box edit" id="courseForm" hidden novalidate>
+<h2 id="cfTitle">Add course</h2>
+<label>Course name<input type="text" id="cfName" maxlength="60" autocomplete="off" aria-describedby="cfNameErr"></label><p class="f-err" id="cfNameErr" role="alert"></p>
+<label>Credits<input type="text" id="cfCredits" inputmode="decimal" autocomplete="off" aria-describedby="cfCreditsErr"></label><p class="f-err" id="cfCreditsErr" role="alert"></p>
+<label id="cfGradeBox">Final grade from the registrar<select id="cfGrade"><option value="">None: work it out from the scores</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option><option>D+</option><option>D</option><option>F</option><option>S</option><option>U</option></select></label>
+<div class="row-btns"><button type="submit" class="mini">Save</button><button type="button" class="mini" id="cfCancel">Cancel</button></div>
+</form>
 <div id="courses"></div>
 <div class="btns"><button type="button" class="add" id="addCourse">+ Add course</button><button type="button" class="add" id="pasteGrades">Import from link</button></div>
 <p class="status" id="gStatus" role="status"></p>
 </main>
 </div>
-<script src="scripts/study-grades.js?v=4"></script>
+<script src="scripts/study-grades.js?v=5"></script>
 <script src="scripts/study-today.js?v=9"></script>
 <script src="scripts/study-cloud.js?v=20"></script>
 <script src="scripts/study-nav.js?v=38"></script>
@@ -210,24 +226,35 @@ addEventListener('studycloud:applied',()=>{st=G.load(read());render();});
 /* courses start folded: one line each (owner, 3 Dec 2026); open ones stay open while you edit */
 const OPEN=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.course')){d.open?OPEN.add(d.dataset.id):OPEN.delete(d.dataset.id);}},true);
+const rowKey=tr=>tr.closest('[data-id]').dataset.id+' '+tr.dataset.item,NUMS=['weight','got','max'];
 function render(){
+ /* numbers that were refused are not in st: carry them over, so a tap on + Item or a sync does not drop what was typed */
+ const typed=new Map([...document.querySelectorAll('#courses tr[data-unsaved]')].map(tr=>[rowKey(tr),NUMS.map(f=>tr.querySelector('[data-f='+f+']').value)]));
+
  $('#courses').innerHTML=st.courses.length?st.courses.map(c=>{
   return '<details class="course" data-id="'+esc(c.id)+'"'+(OPEN.has(c.id)?' open':'')+'><summary class="course-head"><div class="g-name"><h3>'+tagHtml(c)+esc(shortName(c.name))+'</h3><small class="g-sub"></small></div><span class="hint">'+c.credits+' cr</span>'
    +'<span class="res-score"></span></summary>'
    +'<table class="items"><thead><tr><th>Item</th><th class="w">Weight (%)</th><th>Score</th><th>Out of</th><th></th></tr></thead><tbody>'
-   +c.items.map(it=>'<tr data-item="'+esc(it.id)+'"><td><input data-f="name" value="'+esc(it.name)+'" maxlength="40" aria-label="Item name"></td><td><input class="n" data-f="weight" inputmode="decimal" value="'+it.weight+'" aria-label="Weight"></td><td><input class="n" data-f="got" inputmode="decimal" value="'+(it.got==null?'':it.got)+'" placeholder="–" aria-label="Score"></td><td><input class="n" data-f="max" inputmode="decimal" value="'+it.max+'" aria-label="Out of"></td><td><button type="button" class="x" data-del-item aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr>').join('')
-   +'</tbody></table>'
+   +c.items.map(it=>'<tr data-item="'+esc(it.id)+'"><td><input data-f="name" value="'+esc(it.name)+'" maxlength="40" aria-label="Item name"></td><td><input class="n" data-f="weight" inputmode="decimal" value="'+it.weight+'" aria-label="Weight"></td><td><input class="n" data-f="got" inputmode="decimal" value="'+(it.got==null?'':it.got)+'" placeholder="–" aria-label="Score"></td><td><input class="n" data-f="max" inputmode="decimal" value="'+it.max+'" aria-label="Out of"></td><td><button type="button" class="x" data-del-item aria-label="Delete item"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></td></tr><tr class="i-msg" hidden><td colspan="5"><p class="f-err" role="alert"></p></td></tr>').join('')
+   +'</tbody></table><p class="f-err w-err" role="alert"></p>'
    +'<div class="res-more"></div>'
    +'<div class="row-btns"><button type="button" class="mini" data-add-item>+ Item</button><button type="button" class="mini" data-edit>Name / credits / grade</button><button type="button" class="mini danger" data-del-course>Delete course</button></div></details>';}).join('')
   :'';
+  document.querySelectorAll('#courses [data-item]').forEach(tr=>{const v=typed.get(rowKey(tr));if(v)NUMS.forEach((f,i)=>{tr.querySelector('[data-f='+f+']').value=v[i];});checkRow(tr,v?'Not saved. ':'');});
   paint();
 }
+/* Checks the three numbers of an item together and shows the message under them; returns the numbers, or null when one is wrong. */
+function checkRow(tr,lead){const box=f=>tr.querySelector('[data-f='+f+']'),r=G.checkItem(box('weight').value,box('got').value,box('max').value),m=tr.nextElementSibling,p=m.querySelector('p');
+ for(const f of NUMS)box(f).setAttribute('aria-invalid',String(r.bad===f));
+ m.hidden=!r.msg;p.classList.toggle('note',!r.bad);p.textContent=r.msg?(r.bad?lead:'')+r.msg:'';tr.toggleAttribute('data-unsaved',!!(r.bad&&lead));return r.bad?null:r;}
 /* Results only: inputs are never rebuilt while typing, so focus and the iPad keyboard stay put. */
 const TAGS={acc:['ACC','#34d399'],eco:['ECO','#fbbf24'],math:['MATH','#60a5fa'],eng:['ENG','#a78bfa'],zh:['ZH','#f472b6'],xls:['XLS','#2dd4bf'],iacc:['IACC','#2dd4bf'],bmath:['BMATH','#818cf8']};
 function tagHtml(c){const t=TAGS[courseKey(c.name)]||['GEN','#94a3b8'];return t?'<span class="course-tag" style="--sc:'+t[1]+'">'+t[0]+'</span> ':'';}
 /* the badge and credits column already say "(curved)" / "(0 credits)": drop them from the shown name only */
 function shortName(n){return String(n).replace(/\s*\((?:curved|[\d.]+\s*credits?)\)\s*$/i,'')||String(n);}
 /* the letter counts open items as 0 (owner rule), so say what the rest must score for the next letter */
+/* saved numbers that cannot be right, shown in the closed course row too */
+function problem(c,r){if(c.grade)return '';if(c.items.some(x=>G.checkItem(x.weight,x.got==null?'':x.got,x.max).bad))return 'Check the scores: one is too high';return r.weightTotal>100.001?'Weights add up to '+fmt(r.weightTotal)+'%':'';}
 function paceHint(c,r){
  if(c.grade)return 'Final grade';
  if(r.curved||!(r.remaining>0)||!c.credits)return '';
@@ -250,7 +277,8 @@ function paint(){
  $('#gpa').innerHTML='<div class="chip"><b>'+(sum.credits?sum.gpa.toFixed(2):'–')+'</b><span>GPA so far</span></div><div class="chip"><b>'+sum.credits+'</b><span>Credits counted</span></div>'+paceChip();
  for(const c of st.courses){const el=document.querySelector('.course[data-id="'+CSS.escape(c.id)+'"]');if(!el)continue;const r=G.result(c);
   el.querySelector('.res-score').innerHTML='<span class="big">'+fmt(r.earned)+'<small style="font-size:14px;color:var(--muted)"> / '+fmt(r.doneWeight)+' pts</small>'+(r.doneWeight?'<i class="g-bar" data-g="'+(r.curved||!r.letter?'':String(r.letter).charAt(0))+'"><u style="width:'+Math.max(0,Math.min(100,r.earned/r.doneWeight*100))+'%"></u></i>':'')+'</span> '+(r.letter?'<span class="letter" data-g="'+String(r.letter).charAt(0)+'">'+r.letter+'</span>':r.curved?'<span class="letter" title="Graded against the class, no fixed cut-offs">Curved</span>':'<span class="letter nog">—</span>');
-  el.querySelector('.g-sub').textContent=paceHint(c,r);
+  {const s=el.querySelector('.g-sub'),w=problem(c,r);s.textContent=w||paceHint(c,r);s.classList.toggle('bad',!!w);}
+  el.querySelector('.w-err').textContent=r.weightTotal>100.001&&!c.grade?'Weights add up to '+fmt(r.weightTotal)+'%. They should not pass 100%.':'';
   el.querySelector('.res-more').innerHTML=(r.weightTotal!==100&&!c.grade?'<p class="hint" style="color:var(--red)">Weights add up to '+fmt(r.weightTotal)+'%, not 100%.</p>':'')
    +(r.remaining>0?'<div class="need">'+r.needs.map(n=>'<span class="'+(n.need>100?'no':n.need<=0?'ok':'')+'">'+n.letter+': '+(n.need<=0?'secured':n.need>100?'out of reach':'need '+fmt(n.need)+'% on the rest')+'</span>').join('')+'</div>':'')
    +finalHtml(c)+weakHtml(c);}
@@ -283,19 +311,35 @@ function weakHtml(c){
  return '<p class="weakl">'+(w.tried?'Weakest chapter: <b>'+esc(w.p.label)+'</b> · '+Math.round(w.p.correct/w.p.answered*100)+'% correct':'Not practised yet: <b>'+esc(w.p.label)+'</b>')
   +' <a class="mini go-prac" href="'+esc(href)+'">Practise →</a></p>';
 }
-function askCredits(now){const r=prompt('Credits',now);return r&&r.trim()?G.num(r):null;}
 function course(el){const id=el.closest('[data-id]').dataset.id;return st.courses.find(c=>c.id===id);}
 document.addEventListener('change',e=>{const f=e.target.dataset&&e.target.dataset.f;if(!f)return;const c=course(e.target),it=c&&c.items.find(x=>x.id===e.target.closest('[data-item]').dataset.item);if(!it)return;
- const v=e.target.value.trim();if(f==='name')it.name=v.slice(0,40)||'Item';else if(f==='got')it.got=v===''?null:G.num(v);else{const n=G.num(v);if(n!=null&&n>=0)it[f]=n;}
+ if(f==='name')it.name=e.target.value.trim().slice(0,40)||'Item';else{const r=checkRow(e.target.closest('[data-item]'),'Not saved. ');if(!r)return;it.weight=r.weight;it.got=r.got;it.max=r.max;}
  save();paint();});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-add-item],[data-del-item],[data-del-course],[data-edit]');if(!t)return; // a tap can land on the icon inside the button
  if(t.matches('[data-add-item]')){if(course(t).items.length>=40){alert('A course holds 40 items.');return;}course(t).items.push({id:'i'+Date.now().toString(36),name:'Item',weight:0,got:null,max:100});save();render();}
  else if(t.matches('[data-del-item]')){const c=course(t),id=t.closest('[data-item]').dataset.item;c.items=c.items.filter(x=>x.id!==id);save();render();}
  else if(t.matches('[data-del-course]')){const c=course(t);if(confirm('Delete '+c.name+'?')){st.courses=st.courses.filter(x=>x!==c);save();render();}}
- else if(t.matches('[data-edit]')){const c=course(t);const n=prompt('Course name',c.name);if(n===null)return;const cr=askCredits(c.credits);c.name=n.trim().slice(0,60)||c.name;if(cr!=null&&cr>=0&&cr<=12)c.credits=cr;
-  const g=prompt('Final grade from the registrar (A, B+, … S, U). Leave empty to work it out from the scores.',c.grade||'');if(g!==null){const v=G.officialGrade(g);if(v)c.grade=v;else if(!g.trim())delete c.grade;}save();render();}});
+ else openForm(course(t));});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-empty-add],[data-empty-import]');if(!b)return;$(b.hasAttribute('data-empty-add')?'#addCourse':'#pasteGrades').click();});
-$('#addCourse').onclick=()=>{const n=prompt('Course name');if(!n)return;const cr=askCredits('3');st.courses.push({id:'g'+Date.now().toString(36),name:n.trim().slice(0,60),credits:cr!=null&&cr>=0&&cr<=12?cr:3,items:[],scale:G.DEFAULT_SCALE});save();render();};
+/* Add and edit share one form; nothing is saved until every field is right. */
+let editing=null,opened=null;
+function openForm(c){editing=c?c.id:null;$('#cfTitle').textContent=c?'Edit course':'Add course';$('#cfName').value=c?c.name:'';$('#cfCredits').value=c?c.credits:3;$('#cfGrade').value=c&&c.grade||'';$('#cfGradeBox').hidden=!c;opened=formValues();
+ fieldErr('cfName','');fieldErr('cfCredits','');$('#courseForm').hidden=false;$('#courseForm').scrollIntoView({block:'center'});$('#cfName').focus({preventScroll:true});}
+function formValues(){return ['cfName','cfCredits','cfGrade'].map(id=>$('#'+id).value.trim());}
+function fieldErr(id,msg){$('#'+id+'Err').textContent=msg;$('#'+id).setAttribute('aria-invalid',String(!!msg));return !msg;}
+$('#addCourse').onclick=()=>openForm(null);
+$('#courseForm').oninput=e=>{if(e.target.id!=='cfGrade')fieldErr(e.target.id,'');};
+$('#cfCancel').onclick=()=>{$('#courseForm').hidden=true;};
+$('#courseForm').onsubmit=e=>{e.preventDefault();const name=$('#cfName').value.trim(),raw=$('#cfCredits').value.trim(),cr=G.num(raw),grade=$('#cfGrade').value;
+ const okName=fieldErr('cfName',name?'':'Enter a course name.'),okCr=fieldErr('cfCredits',raw!==''&&cr!=null&&cr>=0&&cr<=12?'':'Credits must be a number from 0 to 12.');
+ if(!okName||!okCr){$(okName?'#cfCredits':'#cfName').focus();return;}
+ const c=st.courses.find(x=>x.id===editing);if(editing&&!c){fieldErr('cfName','This course was deleted on another device. Add it again to keep it.');return;}
+ const before=JSON.stringify(st),now=formValues(),changed=i=>now[i]!==opened[i];
+ /* only what was changed here: a sync can bring newer values while the form is open */
+ if(c){if(changed(0))c.name=name;if(changed(1))c.credits=cr;if(changed(2)){if(grade)c.grade=grade;else delete c.grade;}}
+ else st.courses.push({id:'g'+Date.now().toString(36),name,credits:cr,items:[],scale:G.DEFAULT_SCALE});
+ if(!save()){st=JSON.parse(before);fieldErr('cfName','Could not save: storage is full.');return;}
+ $('#courseForm').hidden=true;render();};
 /* One-time import from a link: pages/grades.html#grades=<base64url JSON>. The fragment never reaches the server. */
 /* Same link can be pasted with "Import from link" (home-screen apps keep separate storage from Safari). */
 function importGrades(text){const m=String(text||'').trim().match(/#grades=([A-Za-z0-9_-]{8,12000})\s*$/);if(!m)return false;let inc=null;
