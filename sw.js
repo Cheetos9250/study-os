@@ -84,8 +84,8 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const net = fetch(req).then(res => {
-      if (res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
+    const net = fetch(req).then(async res => {
+      if (res.ok && res.type === 'basic') await cache.put(req, res.clone()).catch(() => {});
       return res;
     });
     const background = net.catch(() => {});
