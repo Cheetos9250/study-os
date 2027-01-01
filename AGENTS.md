@@ -5,6 +5,15 @@ Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from 
 The owner mostly uses it on an **iPad** (Safari, and as a home-screen app), sometimes on a desktop PC.
 The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep the site UI in **English**.
 
+## Who, goal, limits, done (read first)
+
+- **Who it is for:** one first-year accounting student (the owner), mostly on an iPad. More in `PRODUCT.md`.
+- **Goal:** open it, know within seconds what to study next, and start studying without hunting.
+- **Never:** put personal data or secrets in this public repo; lose or reset saved study progress; do anything that rules 4 and 5 below say to ask about without asking.
+- **Before you say a task is done:** open the app in a real browser, click through what you changed for real, and type wrong input on purpose (here: an empty answer, letters where a number goes, a broken import link or backup file). Check that the message is clear and nothing already saved is lost. Tests passing is not enough. If you could not do this, say so; never claim it works.
+- **Open it:** `python3 -m http.server 8000` in the repo root, then http://localhost:8000/ (service worker and data files need a server, not `file://`).
+- **Skills** (Claude Code and Codex share one set): `design-principles` before choosing how to build, `project-goals` to define success, `empirical-research` when unsure which idea is better. Edit them only in `.agents/skills/`; `.claude/skills/` links there. This file is the only rule file; `CLAUDE.md` links to it.
+
 ## Rules (read first)
 
 1. **No personal data in this public repo.** That covers the timetable, grades and scores, student ID, email, rooms, and private Notion/Drive content.
