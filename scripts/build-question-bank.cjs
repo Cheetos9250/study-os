@@ -20,9 +20,16 @@ const COURSES=[
 function courseData(file){const m=/^const D = (\{.*\});\s*$/m.exec(read(file));if(!m)throw Error('no D in '+file);return JSON.parse(m[1]);}
 function runScript(file){const ctx={window:{}};ctx.globalThis=ctx.window;[].concat(file).forEach(f=>vm.runInNewContext(read(f),ctx,{filename:f,timeout:5000}));return ctx.window;}
 const str=x=>String(x==null?'':x);
+/* HSK 1-3 words for the language part of GET /summary: per level, the flashcard ids of each word (the lesson cards, else "hsk-<characters>" as in language-os/wordnest-hsk.js) */
+function hskWords(){
+ const ids={},out={1:[],2:[],3:[]};
+ courseData('data/courses/zh.js').cards.forEach(c=>{(ids[c[1]]=ids[c[1]]||[]).push(c[4]);});
+ JSON.parse(read('language-os/hsk-cards.json')).forEach(([n,hz])=>{if(out[n])out[n].push(ids[hz]||['hsk-'+hz]);});
+ return out;
+}
 function build(){
  const quizRows=(JSON.parse(read('data/quiz.json')).rows)||[];
- const out={built:new Date().toISOString(),courses:{}};
+ const out={built:new Date().toISOString(),hsk:hskWords(),courses:{}};
  for(const c of COURSES){
   const D=courseData(c.data),cats=D.cats.map(x=>[str(x[0]),str(x[1])]),qs=[];
   const push=(id,cat,q,opts,right,exp,cs)=>qs.push({id:str(id),cat:str(cat),q:str(q),opts:(opts||[]).map(str),right:Number(right)||0,exp:str(exp),case:str(cs)});

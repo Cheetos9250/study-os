@@ -49,6 +49,31 @@ test('worker source has no secrets and the deploy workflow is manual',()=>{
  const wf=fs.readFileSync(path.join(root,'.github/workflows/deploy-gemini-mcp.yml'),'utf8');
  assert.match(wf,/workflow_dispatch/);assert.match(wf,/== 'DEPLOY'/);assert.doesNotMatch(wf,/\bpush:|pull_request:/);
 });
+test('GET /summary: Language OS and focus time from the synced documents; missing or broken ones never stop the page',async()=>{
+ const now=Date.now(),day=n=>new Date(now+7*3600000-n*86400000).toISOString().slice(0,10),past=now-1000,next=now+5*86400000;
+ const bank=JSON.parse(fs.readFileSync(require('./bank-file.cjs').dest,'utf8'));
+ const own=bank.hsk[3].find(x=>x[0].startsWith('hsk-'))[0],book=Object.values(bank.hsk).flat().find(x=>!x[0].startsWith('hsk-'))[0];
+ const level=[1,2,3].find(n=>bank.hsk[n].some(x=>x.includes(book)));
+ const docs={zh:{srs:{s:{[own]:{st:'rev',ivl:30,due:next,last:3},[book]:{st:'rev',ivl:2,due:past,last:3},'hsk-未学':{last:0,due:past}}}},
+  eng:{srs:{s:{'e-1':{due:past},'e-2':{due:next},'vb/v1/word/a':{value:{seen:true,mastered:true,due:day(-3)},ts:1},'vb/v1/word/b':{value:{seen:true,due:day(0)},ts:1},'vb/v1/word/c':{value:{favorite:true},ts:1},
+   ['vb/v1/day/pc/'+day(0)]:{value:{answered:6,correct:5},ts:1},['vb/v1/day/ipad/'+day(0)]:{value:{answered:4,correct:4},ts:1},['vb/v1/day/pc/'+day(1)]:{value:{answered:10,correct:6},ts:1},['vb/v1/day/pc/'+day(9)]:{value:{answered:50,correct:50},ts:1},'vb/v1/links':{value:{},ts:1}}}},
+  home:{home:{tasks:[],_hskplan:{exam:'2027-12-11'},_pomolog:{days:{[day(0)]:25,[day(2)]:50,[day(20)]:100},bySub:{[day(0)]:{zh:25},[day(2)]:{acc:50}}}}}};
+ const get=async over=>{const e=env([]),base=e.PROGRESS.fetch;
+  e.PROGRESS={fetch:async req=>{const k=req.url.split('/').pop();return k in over?over[k]===500?new Response('x',{status:500}):over[k]===404?new Response('{}',{status:404}):new Response(JSON.stringify(over[k]),{status:200}):base(req);}};
+  const r=await W.fetch(new Request('https://x.workers.dev/summary',{headers:{Authorization:'Bearer '+TOKEN}}),e);assert.equal(r.status,200);return r.text();};
+ const t=await get(docs);
+ assert.match(t,/HSK test day in the HSK 3 plan: 2027-12-11 \(in -?\d+ days\)/);
+ assert.match(t,new RegExp('HSK 3 words studied: '+(level===3?2:1)+' of '+bank.hsk[3].length));
+ if(level!==3)assert.match(t,new RegExp('HSK '+level+' words studied: 1 of '));
+ assert.match(t,/Chinese cards: 2 studied, 1 known well \(.*?\), 1 due now/);
+ assert.match(t,/English words: 2 practised, 1 mastered, 1 due today or earlier; English flashcards due now: 1\n/);
+ assert.match(t,/10 today, 20 in the last 7 days \(75% right\); streak 2 days; last practice /);
+ assert.match(t,/Minutes: 25 today, 75 in the last 7 days, 175 in all\n- Last 7 days by subject: Foundations of Accounting 50, Chinese 25/);
+ assert.match(t,/## Classes on /);
+ const plan=await get({...docs,zh:404,eng:404});assert.match(plan,/plan: 2027-12-11/);assert.match(plan,/No synced language progress/);
+ const none=await get({zh:404,eng:404,home:404});assert.match(none,/No synced language progress/);assert.match(none,/Minutes: 0 today/);
+ const broken=await get({...docs,eng:500});assert.match(broken,/Could not read the language progress/);assert.match(broken,/## Foundations of Accounting/);assert.match(broken,/## Classes on /);
+});
 test('GET /summary returns Markdown with a Bearer token only',async()=>{
  const e=env([]),get=h=>W.fetch(new Request('https://x.workers.dev/summary?wrong=3',{headers:h}),e);
  assert.equal((await get({})).status,401);

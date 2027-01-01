@@ -1,0 +1,1 @@
+- The Google Doc **Study OS live** now also shows Language OS progress (HSK test day, HSK 1–3 words studied, cards due, answers, streak) and focus minutes (`workers/gemini-mcp/language-summary.mjs`).
