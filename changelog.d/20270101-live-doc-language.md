@@ -1,0 +1,1 @@
+- The **Study OS live** Google Doc (and Gemini's `get_overview`) now also shows Language OS (answers per day, streak, English and Chinese words, HSK 3 words and test date) and reading time from finished Pomodoros. Read-only; no stored data changed.

@@ -9,6 +9,7 @@ import T from '../../scripts/study-today.js';
 import G from '../../scripts/study-gemini.js';
 import {digestFeed} from './study-digest.mjs';
 import {planFeed} from './ecosystem-v1.mjs';
+import {languageSection} from './language.mjs';
 // Built at deploy by scripts/build-question-bank.cjs (not committed): every acc/eco/math practice question with the engine's ids.
 import BANK from './bank.json' with {type:'json'};
 
@@ -59,7 +60,7 @@ function bankRows(key,doc){
 const TOOLS=[
  {name:'get_questions',title:'Question bank',description:'Every practice question in one subject (the whole bank, not only the answered ones) with options, correct answer, explanation, and the student\'s current answer and result. Filter by chapter and status; page with offset/limit. Use it to check questions or answers, or to quiz on unanswered ones.',
   inputSchema:{type:'object',properties:{course:{type:'string',enum:COURSE_KEYS},chapter:{type:'string',description:'Chapter id (c5) or part of its name.'},status:{type:'string',enum:['all','wrong','right','unanswered'],description:'Default all.'},offset:{type:'integer',minimum:0},limit:{type:'integer',minimum:1,maximum:100}},required:['course'],additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
- {name:'get_overview',title:'Study overview',description:'Live summary of the student\'s Study OS: upcoming exams with days left, practice questions answered and % right per chapter for Accounting, Economics and Math, weak chapters, and when each subject was last practised. Call this first.',
+ {name:'get_overview',title:'Study overview',description:'Live summary of the student\'s Study OS: upcoming exams with days left, practice questions answered and % right per chapter for Accounting, Economics and Math, weak chapters, when each subject was last practised, Language OS (answers per day, streak, English and Chinese words, HSK 3) and reading time. Call this first.',
   inputSchema:{type:'object',properties:{wrong_per_course:{type:'integer',minimum:0,maximum:20,description:'Also list this many newest wrong questions per subject (default 0).'}},additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
  {name:'get_wrong_questions',title:'Wrong questions',description:'Questions the student currently has wrong in one subject, newest first, with their answer, the correct answer and the explanation. Optional chapter filter (chapter id like c5, or part of the chapter name).',
   inputSchema:{type:'object',properties:{course:{type:'string',enum:COURSE_KEYS},chapter:{type:'string'},limit:{type:'integer',minimum:1,maximum:50}},required:['course'],additionalProperties:false},annotations:{readOnlyHint:true,openWorldHint:false}},
@@ -71,11 +72,11 @@ async function callTool(env,name,args,now){
  args=args&&typeof args==='object'?args:{};
  if(name==='get_overview'){
   const n=Math.max(0,Math.min(20,Number(args.wrong_per_course)||0));
-  const {settings,courses}=await load(env,COURSE_KEYS);
+  const [{settings,courses},language]=await Promise.all([load(env,COURSE_KEYS),languageSection(env,now,{progress,courseData})]);
   let md=G.buildContext({now,exams:settings.exams,wrongPerCourse:n,courses,goal:' '});
   md=md.replace(/\n## What I want from you[\s\S]*$/,'\n');
   md+='\n## Last practice\n\n'+courses.map(c=>'- '+c.name+': '+stamp(lastActive(c.study))).join('\n')+'\n';
-  return md;
+  return md+language;
  }
  if(name==='get_wrong_questions'){
   if(!COURSE_KEYS.includes(args.course))throw new RpcError(-32602,'course must be one of '+COURSE_KEYS.join(', '));

@@ -9,7 +9,8 @@
 - `bank.json` is built at deploy by `node scripts/build-question-bank.cjs workers/gemini-mcp/bank.json` (same ids as the course engine; not committed). Redeploy after adding questions.
 - `GET /plan` (Bearer token): **ecosystem/v1** open tasks, upcoming exams and the weekly timetable for Life OS (`ecosystem-v1.mjs`, contract in `docs/ecosystem.md`). `GET /digest` also carries `"v":1`.
 - `GET /summary` (Bearer token): overview + today's classes as one Markdown page, for the Google Doc script.
-- Tools: `get_questions` (whole bank, filter by chapter / wrong / right / unanswered, paged), `get_overview` (exams, per-chapter answered / % right, weak chapters, last practice), `get_wrong_questions` (course, optional chapter, limit), `get_schedule` (exams and the classes on a date).
+- The overview ends with **Language OS** (answers per day, streak, words, HSK 3 words and test date) and **Reading time** (finished 25-minute Pomodoros), from `language.mjs`. It counts HSK words with the app's own code. Something that cannot be read says "not available", never 0.
+- Tools: `get_questions` (whole bank, filter by chapter / wrong / right / unanswered, paged), `get_overview` (exams, per-chapter answered / % right, weak chapters, last practice, Language OS, reading time), `get_wrong_questions` (course, optional chapter, limit), `get_schedule` (exams and the classes on a date).
 - Limits: a request over 100,000 characters is refused (413), and a batch may hold at most 10 calls (400).
 - The sync key stays inside the Worker. Clients only hold `MCP_READ_TOKEN`. Change the GitHub secret `GEMINI_MCP_TOKEN` and redeploy to revoke every client.
 
