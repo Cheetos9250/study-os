@@ -9,6 +9,7 @@ import T from '../../scripts/study-today.js';
 import G from '../../scripts/study-gemini.js';
 import {digestFeed} from './study-digest.mjs';
 import {planFeed} from './ecosystem-v1.mjs';
+import {languageSummary} from './language-summary.mjs';
 // Built at deploy by scripts/build-question-bank.cjs (not committed): every acc/eco/math practice question with the engine's ids.
 import BANK from './bank.json' with {type:'json'};
 
@@ -162,7 +163,10 @@ export default {
   if(isSummary){
    if(request.method!=='GET')return json({error:'Method not allowed'},405,{Allow:'GET'});
    const now=Date.now(),n=Math.max(0,Math.min(20,Number(url.searchParams.get('wrong')??10)||0));
-   try{const md=await callTool(env,'get_overview',{wrong_per_course:n},now)+'\n'+(await callTool(env,'get_schedule',{},now)).replace(/^# Schedule\n\n## Upcoming exams[\s\S]*?(?=## Classes)/,'');
+   // the language part never stops the rest of the page
+   const language=async()=>{try{const [zh,eng,home]=await Promise.all(['zh','eng','home'].map(k=>progress(env,k)));return languageSummary({zh,eng,home},BANK.hsk,now);}
+    catch(e){return '## Language OS\n\n- Could not read the language progress this time.\n';}};
+   try{const md=await callTool(env,'get_overview',{wrong_per_course:n},now)+'\n'+(await language())+'\n'+(await callTool(env,'get_schedule',{},now)).replace(/^# Schedule\n\n## Upcoming exams[\s\S]*?(?=## Classes)/,'');
     return new Response(md,{status:200,headers:{'Content-Type':'text/markdown; charset=utf-8','Cache-Control':'no-store'}});}
    catch(e){return json({error:'Could not read Study OS: '+e.message},502);}
   }
