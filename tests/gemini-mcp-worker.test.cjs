@@ -66,10 +66,11 @@ test('GET /summary: Language OS and focus time from the synced documents; missin
  assert.match(t,new RegExp('HSK 3 words studied: '+(level===3?2:1)+' of '+bank.hsk[3].length));
  if(level!==3)assert.match(t,new RegExp('HSK '+level+' words studied: 1 of '));
  assert.match(t,/Chinese cards: 2 studied, 1 known well \(.*?\), 1 due now/);
- assert.match(t,/English words: 2 practised, 1 mastered, 1 due now; English flashcards due now: 1\n/);
+ assert.match(t,/English words: 2 practised, 1 mastered, 1 due today or earlier; English flashcards due now: 1\n/);
  assert.match(t,/10 today, 20 in the last 7 days \(75% right\); streak 2 days; last practice /);
  assert.match(t,/Minutes: 25 today, 75 in the last 7 days, 175 in all\n- Last 7 days by subject: Foundations of Accounting 50, Chinese 25/);
  assert.match(t,/## Classes on /);
+ const plan=await get({...docs,zh:404,eng:404});assert.match(plan,/plan: 2027-12-11/);assert.match(plan,/No synced language progress/);
  const none=await get({zh:404,eng:404,home:404});assert.match(none,/No synced language progress/);assert.match(none,/Minutes: 0 today/);
  const broken=await get({...docs,eng:500});assert.match(broken,/Could not read the language progress/);assert.match(broken,/## Foundations of Accounting/);assert.match(broken,/## Classes on /);
 });

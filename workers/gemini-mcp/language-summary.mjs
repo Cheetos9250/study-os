@@ -23,13 +23,13 @@ export function languageSummary({zh,eng,home},hsk,now){
  }
  const sum=(m,list)=>list.reduce((n,d)=>n+num(m[d]),0),active=Object.keys(days).filter(d=>days[d]>0).sort();
  const L=['## Language OS',''];
+ const exam=P.DATES.includes(obj(h._hskplan).exam)?h._hskplan.exam:'';
+ L.push(exam?'- HSK test day in the HSK 3 plan: '+exam+' (in '+T.daysUntil(exam,now)+' days)':'- HSK test day: not chosen in the app');
  if(!zh&&!eng)L.push('- No synced language progress.');
  else{
-  const exam=P.DATES.includes(obj(h._hskplan).exam)?h._hskplan.exam:'';
-  L.push(exam?'- HSK test day in the HSK 3 plan: '+exam+' (in '+T.daysUntil(exam,now)+' days)':'- HSK test day: not chosen in the app');
   for(const n of [1,2,3]){const list=(hsk&&hsk[n])||[];if(list.length)L.push('- HSK '+n+' words studied: '+list.filter(ids=>ids.some(id=>learned(zs[id]))).length+' of '+list.length);}
   L.push('- Chinese cards: '+zc.length+' studied, '+zc.filter(s=>s.st==='rev'&&num(s.ivl)>=21).length+' known well (next review 21+ days apart), '+zc.filter(s=>num(s.due)<=now).length+' due now');
-  L.push('- English words: '+words.length+' practised, '+words.filter(w=>w.mastered).length+' mastered, '+words.filter(w=>w.due&&String(w.due)<=today).length+' due now; English flashcards due now: '+enCards);
+  L.push('- English words: '+words.length+' practised, '+words.filter(w=>w.mastered).length+' mastered, '+words.filter(w=>w.due&&String(w.due)<=today).length+' due today or earlier; English flashcards due now: '+enCards);
   const a=sum(days,week);
   L.push('- Answers (both languages): '+num(days[today])+' today, '+a+' in the last 7 days'+(a?' ('+Math.round(sum(right,week)/a*100)+'% right)':'')+'; streak '+W.streak(days,now)+' days; last practice '+(active.pop()||'never'));
  }
