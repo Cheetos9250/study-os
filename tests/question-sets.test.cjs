@@ -23,7 +23,7 @@ test('engine: sets never hide Review due, Missed, deep links or Cram Mode; pages
   const e=R('scripts/study-course-engine.js');
   assert.match(e,/const setsOn=\(\)=>!!window\.StudyQSets&&!reviewOnly&&!missedOnly&&!qJump&&!CRAM&&!\(UNANS_LINK&&unansOnly\);/);
   assert.match(e,/\(!SM\|\|q\.open\|\|q\.gen\|\|q\.inbox\|\|\(!SM\.hidden\.has\(String\(q\.id\)\)&&okSet\.has\(String\(q\.id\)\)\)\)/);
-  for(const c of ['acc','eco','math'])assert.match(R('subjects/'+c+'.html'),/study-qsets\.js\?v=3"><\/script>\n<script src="scripts\/study-inbox\.js\?v=\d+"><\/script>\n<script src="scripts\/study-course-engine\.js\?v=\d+"/);
+  for(const c of ['acc','eco','math']){const h=R('subjects/'+c+'.html'),q=h.indexOf("document.write('<script src=\"scripts/study-qsets.js?v=3\""),i=h.indexOf("document.write('<script src=\"scripts/study-inbox.js?v="),e=h.lastIndexOf('<script src="scripts/study-course-engine.js');assert.ok(q>0&&i>q&&e>i,c);}
 });
 test('deep links never untick a chapter the engine already selected from ?cat=',()=>{
   const src=R('scripts/study-course-nav.js');

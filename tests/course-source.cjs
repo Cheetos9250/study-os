@@ -12,7 +12,7 @@ function file(rel){return fs.readFileSync(path.join(ROOT,rel),'utf8');}
 function inline(html){
  return html.replace(GATED,(_,src)=>'<script src="'+src+'"></script>').replace(TAGS,(m,data,opts,extra)=>{
   const parts=[...data.matchAll(/src="([^"?]+)/g)].map(x=>file(x[1]));
-  return (extra||'')+'<script>\n'+parts.join('\n')+opts+'\n'+file('scripts/study-course-engine.js')+'</script>';
+  return (extra||'')+'<script>\nwindow.StudyCourseTab="prac";\n'+parts.join('\n')+opts+'\n'+file('scripts/study-course-engine.js')+'</script>';
  });
 }
 /* course pages live in subjects/ since 1 Dec 2026; an old root path still finds them */

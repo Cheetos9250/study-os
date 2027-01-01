@@ -22,11 +22,20 @@ test('course pages request only resources for their selected first tab',()=>{
    const active=loadedFor(html,tab);
    assert.ok(html.includes('src="'+base),course+' keeps base course data');
    assert.equal(active.some(x=>x.includes('study-lesson.js')),tab==='sum',course+' lesson helper for '+tab);
-   assert.deepEqual(active.filter(x=>practice.some(file=>x.includes(file))).map(x=>x.split('/').pop().split('?')[0]).sort(),tab==='prac'?practice.filter(file=>!file.endsWith('-snapshot.js')&&!file.endsWith('-extra.js')).concat(practice.filter(file=>file.endsWith('-snapshot.js')||file.endsWith('-extra.js'))).sort():[],course+' practice-only scripts for '+tab);
+   assert.deepEqual(active.filter(x=>practice.some(file=>x.includes(file))).map(x=>x.split('/').pop().split('?')[0]).sort(),tab==='prac'?practice.slice().sort():[],course+' practice-only scripts for '+tab);
+   for(const file of practice.concat('study-lesson.js'))assert.doesNotMatch(html,new RegExp('<link rel="preload" as="script" href="[^"]*'+file.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^"]*"'),course+' does not preload gated '+file);
    if(course==='acc'||course==='eco'){
     const snapshot=course+'-snapshot.js';
     assert.equal(active.some(x=>x.endsWith(snapshot+'?v=1')),tab==='prac',course+' snapshot data for '+tab);
    }
   }
  }
+});
+test('hidden course views do not build their lesson or practice DOM on the cards tab',()=>{
+ const engine=read('scripts/study-course-engine.js');
+ assert.match(engine,/window\.StudyCourseTab==='cards'\|\|window\.StudyCourseTab==='sum'\?\[\]:D\.quiz\.map/);
+ assert.match(engine,/function buildDeck\(keep\)\{ if\(window\.StudyCourseTab==='cards'\|\|window\.StudyCourseTab==='sum'\)\{deck=\[\];return;\}/);
+ assert.match(engine,/function renderQ\(\)\{\n  if\(window\.StudyCourseTab==='cards'\|\|window\.StudyCourseTab==='sum'\)return;/);
+ assert.match(engine,/if\(window\.StudyCourseTab==='sum'\)renderSum\(\)/);
+ assert.match(engine,/if\(window\.StudyCourseTab!=='cards'&&window\.StudyCourseTab!=='sum'\)loadStatic\(\)/);
 });

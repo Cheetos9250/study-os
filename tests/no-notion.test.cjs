@@ -9,7 +9,7 @@ test('course pages load cards/questions only from data/ (Notion retired)',()=>{
     assert.doesNotMatch(s,/window\.claude\.use\("mcp"\)/,c);
     assert.doesNotMatch(s,/fetch\(api\+'\/'\+name\)/,c);
     assert.match(s,/fetch\('data\/'\+name\+'\.json'/,c);
-    assert.match(s,/\nloadStatic\(\);/,c);
+    assert.match(s,/if\(window\.StudyCourseTab!=='cards'&&window\.StudyCourseTab!=='sum'\)loadStatic\(\);/,c);
     assert.doesNotMatch(s,/Loaded live from Notion|· Notion '/,c);
   }
 });

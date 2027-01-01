@@ -16,5 +16,5 @@ test('other brackets, uneven rows and ordinary text do not change',()=>{
 test('every matrix in the course data is drawn, and the three pages load the script before they draw',()=>{
  const D=T.parseCourseData(read('data/courses/bmath.js')),all=D.quiz.flatMap(q=>[q[1],...q[2],q[4]]).concat(D.cards.flatMap(c=>[c[1],c[2]]),D.sum.flatMap(s=>s.ex||[])).filter(t=>/\[\[/.test(t));
  assert.ok(all.length>20);for(const t of all)assert.doesNotMatch(text(M(t)),/\[\[/,t);
- for(const [f,after] of [['subjects/bmath.html','study-course-engine.js'],['study/mock.html','const rich='],['study/mistakes.html','const rich=']]){const s=read(f);assert.ok(s.includes('study-matrix.js')&&s.indexOf('study-matrix.js')<s.indexOf(after),f);}
+ for(const [f,after] of [['subjects/bmath.html','study-course-engine.js'],['study/mock.html','const rich='],['study/mistakes.html','const rich=']]){const s=read(f);assert.ok(s.includes('study-matrix.js')&&s.indexOf('study-matrix.js')<(f==='subjects/bmath.html'?s.lastIndexOf(after):s.indexOf(after)),f);}
 });

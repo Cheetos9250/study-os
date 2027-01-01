@@ -31,5 +31,5 @@ test('engine and subjects/eco.html wire the pictures in',()=>{
   const e=fs.readFileSync(path.join(ROOT,'scripts/study-course-engine.js'),'utf8');
   assert.match(e,/EcoAdasPics/);
   const h=fs.readFileSync(path.join(ROOT,'subjects/eco.html'),'utf8');
-  assert.ok(h.indexOf('scripts/eco-adas-pics.js')>0&&h.indexOf('scripts/eco-adas-pics.js')<h.indexOf('study-course-engine.js'));
+  assert.ok(h.indexOf('scripts/eco-adas-pics.js')>0&&h.indexOf('scripts/eco-adas-pics.js')<h.lastIndexOf('study-course-engine.js'));
 });

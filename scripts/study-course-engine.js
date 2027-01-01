@@ -155,10 +155,10 @@ function renderSum(){
 }
 
 /* ---------- practice ---------- */
-const QS = D.quiz.map((q,i)=>{ const o={id:i,cat:q[0],q:q[1],opts:q[2],exp:q[4]||''};
+const QS = window.StudyCourseTab==='cards'||window.StudyCourseTab==='sum'?[]:D.quiz.map((q,i)=>{ const o={id:i,cat:q[0],q:q[1],opts:q[2],exp:q[4]||''};
   let s=(i+1)*9301+49297; const r=()=>{s=(s*233280+49297)%2147483647;return s/2147483647};
   const idx=q[2].map((_,k)=>k); for(let k=idx.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
-  o.order=idx; o.right=q[3]; return o; });
+  o.order=idx; o.right=q[3]; return o; }):[];
 /* ---------- extra practice sets (data/courses/<course>-extra.js: ids "<pre><n>" never shift) ---------- */
 const XTRA=window.StudyCourseExtra||{}, OPT=window.StudyCourseOpts||{};
 (XTRA.sets||[]).forEach(set=>set.rows.forEach((q,i)=>{ let s=(i+set.seed)*9301+49297; const r=()=>{s=(s*233280+49297)%2147483647;return s/2147483647};
@@ -266,7 +266,7 @@ function setsRow(){
   return '<div class="row qsets" role="group" aria-label="Question sets" style="margin-bottom:8px"><button class="chip" type="button" data-qset="auto" aria-pressed="'+(qset!=='all')+'" title="Current set of each chapter">Current set</button><button class="chip" type="button" data-qset="all" aria-pressed="'+(qset==='all')+'">All questions</button></div>'
    +'';
 }
-function buildDeck(keep){ const keepId=keep&&deck[qpos]?String(deck[qpos].id):null, keepPos=qpos; /* keep: stay on the current question (background reloads and cloud sync) */ if(window.StudyReview&&StudyReview.seed(store,QS,Date.now()))save(); /* questions from data/quiz.json arrive later, so schedule earlier answers here */ dueSet=new Set(window.StudyReview?StudyReview.dueIds(store,reviewStart):[]); const wrong=q=>store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right, none=q=>store.ans[q.id]===undefined; const SM=setsOn()?StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)):null, okSet=SM?StudyQSets.allowed(SM,store,(qtopic||qguide)?'all':qset):null; deck=QS.filter(q=>typeOk(q)&&(!q.gen||qcats.has('g'))&&(!SM||q.open||q.gen||q.inbox||(!SM.hidden.has(String(q.id))&&okSet.has(String(q.id))))&&(!qtopic||topicOf(q)===qtopic)&&(!qguide||guideOf(q)===qguide)&&(!reviewOnly||dueSet.has(String(q.id)))&&(reviewOnly||(missedOnly&&linkBlank(q))||(showOld?isOldQ(q):!isOldQ(q)))&&(!qcats.size||qcats.has(q.cat))&&(!(missedOnly||unansOnly)||(missedOnly&&(wrong(q)||linkBlank(q)))||(unansOnly&&none(q))));
+function buildDeck(keep){ if(window.StudyCourseTab==='cards'||window.StudyCourseTab==='sum'){deck=[];return;} const keepId=keep&&deck[qpos]?String(deck[qpos].id):null, keepPos=qpos; /* keep: stay on the current question (background reloads and cloud sync) */ if(window.StudyReview&&StudyReview.seed(store,QS,Date.now()))save(); /* questions from data/quiz.json arrive later, so schedule earlier answers here */ dueSet=new Set(window.StudyReview?StudyReview.dueIds(store,reviewStart):[]); const wrong=q=>store.ans[q.id]!==undefined&&store.ans[q.id]!==q.right, none=q=>store.ans[q.id]===undefined; const SM=setsOn()?StudyQSets.build(QS.filter(q=>!q.gen&&!q.inbox)):null, okSet=SM?StudyQSets.allowed(SM,store,(qtopic||qguide)?'all':qset):null; deck=QS.filter(q=>typeOk(q)&&(!q.gen||qcats.has('g'))&&(!SM||q.open||q.gen||q.inbox||(!SM.hidden.has(String(q.id))&&okSet.has(String(q.id))))&&(!qtopic||topicOf(q)===qtopic)&&(!qguide||guideOf(q)===qguide)&&(!reviewOnly||dueSet.has(String(q.id)))&&(reviewOnly||(missedOnly&&linkBlank(q))||(showOld?isOldQ(q):!isOldQ(q)))&&(!qcats.size||qcats.has(q.cat))&&(!(missedOnly||unansOnly)||(missedOnly&&(wrong(q)||linkBlank(q)))||(unansOnly&&none(q))));
   if(shuffleOn){ for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; } }
   qpos=0; if(qJump){ let ji=deck.findIndex(x=>String(x.id)===qJump);
     if(ji<0){ const at=QS.findIndex(x=>String(x.id)===qJump); if(at>=0){ const before=new Set(QS.slice(0,at)); ji=deck.filter(x=>before.has(x)).length; deck.splice(ji,0,QS[at]); } } /* a link (search, Continue) opens its own question even when a filter hides it, e.g. already answered right */
@@ -305,6 +305,7 @@ function wireCells(el){ if(!el) return;
   el.querySelectorAll('.cells-nav button').forEach((b,k)=>b.onclick=()=>{ el.innerHTML=cellsHtml(+b.dataset.from); wireCells(el); const two=el.querySelectorAll('.cells-nav button'); (two[k].disabled?two[1-k]:two[k]).focus(); el.dispatchEvent(new Event('scroll')); }); }
 let justId=null; /* the question answered a moment ago: only that render plays the pop / shake */
 function renderQ(){
+  if(window.StudyCourseTab==='cards'||window.StudyCourseTab==='sum')return;
   (function(box){ box.innerHTML='';
     [['all','All'],...CATS].forEach(([id,l])=>{
       const b=document.createElement('button'); b.type='button'; b.className='chip';
@@ -499,7 +500,7 @@ async function syncNotion(){
 }
 $('#syncBtn').onclick=syncNotion;
 // Notion is no longer used (owner decision, 15 Nov 2026): cards and questions come only from the saved snapshot.
-loadStatic();
+if(window.StudyCourseTab!=='cards'&&window.StudyCourseTab!=='sum')loadStatic();
 
 /* ---------- extra cards from the Notion "Flashcards" table ---------- */
 const SUBJ={acc:'Accounting',math:'Math for Life',eco:'Economics',eng:'English Vocab',zh:'Chinese',iacc:'Intermediate Accounting',bmath:'Business Math'}[D.key];
@@ -572,7 +573,7 @@ async function loadInbox(){
   }catch(e){ return inboxCached(); }
 }
 const EMBQ_ROWS=typeof EMBQ!=='undefined'&&Array.isArray(EMBQ)?EMBQ:[]; /* data/courses/<course>-snapshot.js */
-try{ const _c=JSON.parse(localStorage.getItem(QKEY)||'[]'); const _m=new Map(); EMBQ_ROWS.forEach(r=>_m.set(r.url,r)); _c.forEach(r=>_m.set(r.url,r)); setExtQ([..._m.values(),...inboxCached()]); buildDeck(); }catch(e){}
+if(window.StudyCourseTab!=='cards'&&window.StudyCourseTab!=='sum')try{ const _c=JSON.parse(localStorage.getItem(QKEY)||'[]'); const _m=new Map(); EMBQ_ROWS.forEach(r=>_m.set(r.url,r)); _c.forEach(r=>_m.set(r.url,r)); setExtQ([..._m.values(),...inboxCached()]); buildDeck(); }catch(e){}
 async function loadExtQ(){
   if(!SUBJ) return;
   if(!mcp){ qStat='Notion not connected — using built-in questions (as of 10 Nov 2026)'; qStatErr=false; renderQ(); loadStatic(); return; }

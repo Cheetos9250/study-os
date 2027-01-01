@@ -2,7 +2,8 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 test('quiz pages load the chapter notes panel before the nav scripts',()=>{
  for(const f of ['subjects/acc.html','subjects/eco.html','subjects/math.html']){
-  const s=read(f);assert.match(s,/<script src="scripts\/study-course-mode\.js\?v=\d+"><\/script>\s*<script src="scripts\/study-quiz-notes\.js\?v=\d+"><\/script>(?:\s*<script src="scripts\/[a-z-]+\.js\?v=\d+"><\/script>)*\s*<script src="scripts\/study-course-nav\.js\?v=\d+"><\/script>/,f);
+  const s=read(f),mode=s.lastIndexOf('src="scripts/study-course-mode.js'),notes=s.indexOf("document.write('<script src=\"scripts/study-quiz-notes.js"),nav=s.lastIndexOf('src="scripts/study-course-nav.js');
+  assert.ok(mode<notes&&notes<nav,f);
  }
 });
 test('quiz notes use the backed-up lesson notes key, one note per chapter, and re-read before writing',()=>{
