@@ -1,9 +1,11 @@
 // Owner, 30 Nov 2026: no digging for Cloud sync. #approve on the iPad opens the approve box; a computer without the key shows its code by itself once per visit.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const src=fs.readFileSync(path.join(__dirname,'..','scripts/study-cloud.js'),'utf8');
-test('#approve opens the approve box only on a device that holds the real key',()=>{
+test('#approve opens the approve box on a signed-in device, including a session device',()=>{
  assert.match(src,/\/\^#approve\(\?:=\(\\d\{6\}\)\)\?\$\//);
- assert.match(src,/if \(key\(\) && !isSession\(\)\) open\(\{ approve: h\[1\] \|\| '' \}\)/);
+ assert.match(src,/if \(key\(\)\) open\(\{ approve: h\[1\] \|\| '' \}\)/);
+ assert.match(src,/if \(isSession\(\)\) try \{ admin = \(root\.prompt\('Enter your sync key to approve this computer\.'\)/,
+  'session devices ask for the key needed to approve');
  assert.match(src,/history\.replaceState/,'the code is removed from the address bar');
  assert.match(src,/root\.prompt\('Type the 6-digit code shown on the computer\.', pre \|\| ''\)/,'still asks: one tap to confirm');
 });

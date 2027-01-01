@@ -242,12 +242,20 @@
         exp <= Date.now() || exp > Date.now() + SESSION_MS + 60000) return false;
     return ls.set(PROGRESS_LSK, J({ endpoint: api, key: r.token, exp: r.expires }));
   }
-  function removeCredential() { try { localStorage.removeItem(PROGRESS_LSK); } catch (e) {} }
-  function authError(message) { var e = Error(message); e.auth = true; return e; }
+  function removeCredential(expectedToken) {
+    try {
+      if (expectedToken) {
+        var current = credential();
+        if (!current || current.key !== expectedToken) return;
+      }
+      localStorage.removeItem(PROGRESS_LSK);
+    } catch (e) {}
+  }
+  function authError(message, token) { var e = Error(message); e.auth = true; e.authToken = token || ''; return e; }
   function exchangeSession(token) {
     return post('/pair/session', { 'X-Sync-Key': token }).then(function (j) {
       if (j.status === 200 && saveSession(j)) return true;
-      if (j.status === 401) throw authError('session expired. Sign in again.');
+      if (j.status === 401) throw authError('session expired. Sign in again.', token);
       throw Error(j.error || 'Could not start a sync session. Try again.');
     });
   }
@@ -257,8 +265,8 @@
       var e = credential(), t = e && e.key.trim(), session = SESSION_TOKEN.test(t || ''), now = Date.now();
       if (!api || !e || !t) return Promise.resolve(false);
       if (session && (!Number.isFinite(Number(e.exp)) || Number(e.exp) <= now)) {
-        removeCredential();
-        return Promise.reject(authError('session expired. Sign in again.'));
+        removeCredential(t);
+        return Promise.reject(authError('session expired. Sign in again.', t));
       }
       if (!session) return exchangeSession(t);
       var exp = Number(e.exp);
@@ -270,7 +278,7 @@
         throw err;
       });
     })().catch(function (err) {
-      if (err && err.auth) removeCredential();
+      if (err && err.auth) removeCredential(err.authToken);
       throw err;
     }).finally(function () { sessionFlight = null; });
     return sessionFlight;
@@ -391,7 +399,7 @@
     function round() {
       if (++attempt > 6) throw Error('data kept changing; try again');
       return fetch(url, { headers: hdr, cache: 'no-store' }).then(function (r) {
-        if (r.status === 401) { var e = Error('wrong sync key'); e.auth = true; throw e; }
+        if (r.status === 401) throw authError('wrong sync key', hdr['X-Sync-Key']);
         if (r.status === 404 && (s.id === 'home' || s.id === 'extra' || s.id === 'scratch')) return false; // Worker not updated yet: skip this subject
         if (r.status === 404 && (s.id === 'iacc' || s.id === 'bmath')) return false; // Term 2 courses (24 Dec 2026): progress stays on this device until the Worker has them
         if (!r.ok) throw Error('read failed (HTTP ' + r.status + ')');
@@ -526,13 +534,13 @@
           return changed;
         }, function (e) {
           busy = false;
-          if (e && e.auth) removeCredential();
+          if (e && e.auth) removeCredential(e.authToken);
           note(false, String(e && e.message || e));
           return null;
         });
       }, function (e) {
         busy = false;
-        if (e && e.auth) removeCredential();
+        if (e && e.auth) removeCredential(e.authToken);
         note(false, String(e && e.message || e));
         return null;
       });
@@ -623,7 +631,7 @@
     var h = /^#approve(?:=(\d{6}))?$/.exec(location.hash || '');
     if (h) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      if (key() && !isSession()) open({ approve: h[1] || '' });
+      if (key()) open({ approve: h[1] || '' });
       return;
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}

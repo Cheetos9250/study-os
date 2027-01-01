@@ -93,6 +93,24 @@ test('an old credential rejected during migration is cleared without removing pr
  assert.equal(b.values.get('study-acc'),progress);
 });
 
+test('a stale tab 401 does not remove a session renewed in another tab',async()=>{
+ const requests=[];
+ let b;
+ const fetch=async(url,options={})=>{
+  requests.push({url,headers:options.headers||{}});
+  if(String(url).includes('data/config.json'))return response(200,{progress_api:ENDPOINT,api:''});
+  if(url===ENDPOINT+'/progress/today'){
+   b.values.set(progressKey,JSON.stringify({endpoint:ENDPOINT,key:RENEWED,exp:Date.now()+12*3600000}));
+   return response(401,{error:'Unauthorized'});
+  }
+  throw Error('unexpected request '+url);
+ };
+ b=browser({[progressKey]:JSON.stringify({endpoint:ENDPOINT,key:TOKEN,exp:Date.now()+6*3600000})},fetch);
+ assert.equal(await b.window.StudyCloud.syncAll('test'),null);
+ assert.equal(JSON.parse(b.values.get(progressKey)).key,RENEWED);
+ assert.equal(requests.find(r=>r.url===ENDPOINT+'/progress/today').headers['X-Sync-Key'],TOKEN);
+});
+
 test('manual key entry and pairing save only validated session tokens',()=>{
  assert.match(source,/function saveSession\(r\)/);
  assert.match(source,/exchangeSession\(k\)/);
