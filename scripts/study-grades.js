@@ -16,6 +16,13 @@
  function normScale(s){if(!Array.isArray(s))return DEFAULT_SCALE.map(x=>[...x]);const out=s.filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&Object.prototype.hasOwnProperty.call(POINTS,x[1])).map(x=>[x[0],x[1]]).sort((a,b)=>b[0]-a[0]);return out.length?out:DEFAULT_SCALE.map(x=>[...x]);}
  function normItem(it,i){if(!it||typeof it!=='object')return null;const w=num(it.weight),mx=num(it.max),g=it.got==null||it.got===''?null:num(it.got);
   return {id:typeof it.id==='string'&&it.id?it.id.slice(0,40):'i'+i,name:String(it.name||'Item').slice(0,40),weight:w!=null&&w>=0&&w<=100?w:0,max:mx!=null&&mx>0?mx:100,got:g!=null&&g>=0?g:null};}
+ /* Typed item numbers: {weight,got,max} to save, or {bad: field, msg}. Up to 150% of full marks is bonus (result() counts that much); more is a typing slip. */
+ function checkItem(weight,got,max){const w=String(weight).trim()===''?null:num(weight),m=num(max),g=String(got).trim()===''?null:num(got);
+  if(w==null||w<0||w>100)return {bad:'weight',msg:'Weight must be a number from 0 to 100.'};
+  if(!(m>0))return {bad:'max',msg:'Out of must be a number above 0.'};
+  if(String(got).trim()!==''&&!(g>=0&&g!=null))return {bad:'got',msg:'Score must be a number, 0 or more.'};
+  if(g>m*1.5)return {bad:'got',msg:'Score '+g+' is too high for “Out of '+m+'”. Check both numbers.'};
+  return {weight:w,got:g,max:m,msg:g>m?'Above full marks: counted as bonus.':''};}
  /* the grade the registrar published (owner, 24 Dec 2026): optional, replaces the letter worked out from the items */
  function officialGrade(v){const g=String(v==null?'':v).trim().toUpperCase();return g in POINTS||g==='S'||g==='U'?g:'';}
  /* a course from an import link is the saved one with the same id, else the same name ("(curved)" / "(0 credits)" endings ignored) */
@@ -56,5 +63,5 @@
    const pct=(min-r.earned-otherPts)/fin.weight*100;return {letter:l,pct,score:pct/100*fin.max};})};
  }
  function gpa(courses){let pts=0,credits=0;for(const c of courses){const r=result(c);if(!r.letter||!c.credits||!(r.letter in POINTS))continue;pts+=POINTS[r.letter]*c.credits;credits+=c.credits;}return {gpa:credits?pts/credits:0,credits};}
- return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,officialGrade,findSame,load,result,gpa,letterFor,finalNeeds};
+ return {KEY,DEFAULT_SCALE,EC1_SCALE,SHEET_SCALE,isCurved,POINTS,num,officialGrade,checkItem,findSame,load,result,gpa,letterFor,finalNeeds};
 });

@@ -1,0 +1,3 @@
+- Grades: wrong numbers (score 999 out of 100, weight above 100, letters) are refused with a message under the item, and weights above 100% in total are flagged. Adding or editing a course uses a form on the page instead of browser pop-ups, with one Add course button.
+- JE Drill: amounts in the answer stay on one line, and the check result is no longer covered by the buttons.
+- Calendar: class names in the timetable editor are readable in dark mode, without nested frames.

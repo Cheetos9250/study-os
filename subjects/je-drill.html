@@ -32,7 +32,7 @@
 .jd-tag{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:900;color:var(--text)}
 .jd-hint,.jd-ans{border:2px dashed var(--ink);border-radius:var(--r-s,8px);padding:10px 12px;margin:12px 0 0;overflow-wrap:anywhere}
 .jd-ans table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.jd-ans td,.jd-ans th{padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left}
-.jd-ans td.n,.jd-ans th.n{text-align:right}.jd-ans td.cr{padding-left:28px}
+.jd-ans td.n,.jd-ans th.n{text-align:right;white-space:nowrap}.jd-ans td.cr{padding-left:28px}
 .jd-res{font-weight:900;margin:12px 0 0}.jd-res.ok{color:var(--low-t,inherit)}
 .jd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .jd-stat{border:2px solid var(--ink);border-radius:var(--r-s,8px);padding:10px;text-align:center}.jd-stat b{display:block;font:700 28px/1.1 var(--num)}
@@ -99,7 +99,7 @@ function paint(){
   +'<p class="jd-q">'+esc(cur.text)+'</p><div id="jeBox" class="je" role="group" aria-label="Journal entry"></div><div id="jdOut" aria-live="polite"></div>'
   +'<div class="mk-row" style="margin-top:12px"><button type="button" class="b" id="jdHint">Hint</button><button type="button" class="b" id="jdShow">Show answer</button><button type="button" class="b" id="jdNext">Next drill</button></div></section>';
  ctl=E.mount($('#jeBox'),{answer:cur.je,rows:[],minRows:5,btnClass:'b',onAllCorrect:next});
- $('#jeBox').addEventListener('click',e=>{if(!e.target.closest('[data-check]'))return;const r=E.check(ctl.rows(),cur.je);if(!r.entered)return;
+ $('#jeBox').addEventListener('click',e=>{if(!e.target.closest('[data-check]'))return;const r=E.check(ctl.rows(),cur.je);if(!r.entered){out('<p class="jd-res">Type your entry first, or tap Show answer.</p>');return;}
   if(!scored&&!shown)score(r.all);out(r.all?'<p class="jd-res ok">✓ Correct. Tap Next drill for a new one.</p>':'<p class="jd-res">Not yet. Fix the marked lines and check again, or tap Show answer.</p>');});
  $('#jdHint').onclick=()=>out('<div class="jd-hint"><b>Hint:</b> '+esc(cur.hint)+'</div>');
  $('#jdShow').onclick=()=>{if(!scored)score(false);shown=true;out('<div class="jd-ans"><b>Answer</b>'+ansTable()+'<p class="muted" style="margin:8px 0 0">'+esc(cur.hint)+'</p></div>');};
