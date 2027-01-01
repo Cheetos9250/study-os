@@ -19,6 +19,12 @@
   s.st='rev';s.ivl=late?1:on+1;s.due=start(now)+(s.ivl<PASS?1:s.ivl)*DAY;
   return s;
  }
+ /* Words on day 1 or 2 that must be answered today go first: a day late they start again, while a passed word loses nothing by waiting.
+    The rest keep their order. entry(x) = the schedule of x */
+ function order(list,entry,start,now=Date.now()){
+  const today=x=>{const v=entry(x);return !!v&&v.st==='rev'&&Number(v.ivl)<PASS&&Number(v.due)<=now&&start(Number(v.due))===start(now);};
+  return list.filter(today).concat(list.filter(x=>!today(x)));
+ }
  const passed=v=>!!v&&v.st==='rev'&&Number(v.ivl)>=PASS;
  /* 0 = not remembered yet, 1 and 2 = days in a row, 3 = passed */
  const dayOf=v=>!v||v.st!=='rev'?0:Math.min(PASS,Number(v.ivl)||0);
@@ -29,10 +35,12 @@
   const i=RANKS.reduce((a,r,k)=>words>=r.from?k:a,0),next=RANKS[i+1]||null;
   return {...RANKS[i],next,left:next?next.from-words:0,part:next?(words-RANKS[i].from)/(next.from-RANKS[i].from):1};
  }
- const api={PASS,schedule,passed,dayOf,RANKS,rank};
+ const api={PASS,schedule,order,passed,dayOf,RANKS,rank};
  if(typeof module==='object'&&module.exports){module.exports=api;return;}
  window.WordNestZhDays=api;
  if(!window.WORDNEST||WORDNEST.lang!=='zh'||typeof uSchedule!=='function')return;
  const base=uSchedule;
  uSchedule=(input,rating)=>schedule(input,rating,base,uStartDay);
+ const baseQueue=uQueue;
+ uQueue=function(d,src){const q=src?baseQueue(d,src):baseQueue(d),s=uReadSrs(d).s;return {...q,items:order(q.items,x=>s[x.mid],uStartDay)};};
 })();

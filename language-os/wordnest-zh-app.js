@@ -28,7 +28,7 @@
  const LEVELS=['1','2','3','4','5','6','7','x'],LV={7:'คำเสริม',x:'คำในหนังสือ'},levelName=v=>LV[v]||'HSK '+v;
  const sum=(b,k)=>b.nodes.reduce((n,x)=>n+x[k],0),isNow=b=>b.nodes.some(x=>x.state==='now');
  const counts=()=>tally(ZG.words(),ZG.srs().s,D.dayOf);
- const dueWords=()=>{const s=ZG.srs().s,now=Date.now();return ZG.words().filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).sort((a,b)=>s[a.mid].due-s[b.mid].due);};
+ const dueWords=()=>{const s=ZG.srs().s,now=Date.now();return D.order(ZG.words().filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).sort((a,b)=>s[a.mid].due-s[b.mid].due),w=>s[w.mid],uStartDay,now);};
  const loading='<div class="zt"><p class="zt-note">กำลังโหลดคำศัพท์…</p></div>';
  /* ---------- วันนี้ ---------- */
  const lessonData=(b,l)=>'data-action="dp-go" data-cat="'+b.cat+'" data-n="'+(b.from+l.n)+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'"';

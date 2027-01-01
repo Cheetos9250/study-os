@@ -190,7 +190,7 @@ td:first-child{font-weight:500;min-width:7.5em}
 <script>window.StudyCourseOpts={};</script>
 <script src="scripts/study-course-engine.js?v=45"></script>
 <script src="language-os/wordnest-zh-days.js?v=1"></script>
-<script>/* a Chinese word passes after three days in a row, here as in Language OS */{const base=sched;sched=(s,r)=>WordNestZhDays.schedule(s,r,base,sod);}</script>
+<script>/* a Chinese word passes after three days in a row, here as in Language OS */{const base=sched;sched=(s,r)=>WordNestZhDays.schedule(s,r,base,sod);const all=queues;queues=cat=>{const q=all(cat);q.R=WordNestZhDays.order(q.R,c=>srs[c.mid],sod);return q;};}</script>
 
 <script src="scripts/study-course-mode.js?v=5"></script>
 <script src="scripts/study-nav.js?v=38"></script>

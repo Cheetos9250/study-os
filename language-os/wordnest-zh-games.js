@@ -108,7 +108,7 @@
   if(mode==='tones'||mode==='type'||mode==='dictate')all=all.filter(w=>PY_OK.test(nfd(w.py)));
   if(mode==='speak')all=all.filter(sayable);
   const due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now),fresh=all.filter(w=>!s[w.mid]),rest=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)>now);
-  return shuffle(due).concat(shuffle(fresh),shuffle(rest));                 // due words first, then new, then the rest
+  return WordNestZhDays.order(shuffle(due),w=>s[w.mid],uStartDay,now).concat(shuffle(fresh),shuffle(rest));                 // due words first (those on day 1 or 2 before all), then new, then the rest
  }
  /* record one answer in the Chinese schedule */
  function record(w,correct,kept){          // kept: a held answer being saved now, already counted

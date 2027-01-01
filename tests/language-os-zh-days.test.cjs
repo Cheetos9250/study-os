@@ -32,6 +32,21 @@ test('words learned under the old rule: a long gap stays passed, an old 2-day ga
  assert.ok(Z.passed({st:'rev',ivl:4}));
  const s=rate({st:'rev',step:1,ease:2.5,ivl:2,lapses:0,due:box.uStartDay(clock),last:3},3);assert.ok(Z.passed(s));
 });
+test('words on day 1 or 2 come before a big backlog, so a short review a day still lets words pass',()=>{
+ const run=sorted=>{
+  const s={};for(let i=0;i<144;i++)s['old'+i]={st:'rev',step:1,ease:2.5,ivl:5,lapses:0,due:clock-(200-i)*DAY,last:3};
+  for(let day=0;day<14;day++){
+   const due=Object.keys(s).filter(k=>s[k].due<=clock).sort((a,b)=>s[a].due-s[b].due);
+   for(const k of (sorted?Z.order(due,x=>s[x],box.uStartDay,clock):due).slice(0,10))s[k]=rate(s[k],3);
+   for(let i=0;i<5;i++)s['new'+day+'-'+i]=rate(undefined,3);
+   next(1);
+  }
+  return Object.keys(s).filter(k=>k.startsWith('new')&&Z.passed(s[k])).length;
+ };
+ assert.equal(run(false),0);assert.equal(run(true),60);
+ const late={st:'rev',ivl:1,due:clock-3*DAY},today={st:'rev',ivl:2,due:box.uStartDay(clock)},old={st:'rev',ivl:9,due:clock-9*DAY};
+ assert.deepEqual(Z.order([old,late,today,undefined],x=>x,box.uStartDay,clock),[today,old,late,undefined]);
+});
 test('hard on a new word is not a remembered day',()=>{const s=rate(undefined,2);assert.equal(Z.dayOf(s),0);});
 test('no new field in an entry: progress near the sync limit must not grow',()=>{
  const old=Object.keys(box.uSchedule(undefined,4)).sort();assert.deepEqual(Object.keys(rate(undefined,3)).sort(),old);
