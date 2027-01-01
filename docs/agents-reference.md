@@ -11,6 +11,8 @@ Details moved out of `AGENTS.md` (28 Nov 2026) so every AI session reads less. `
 
 ## Structure
 
+**Fast summaries:** Today, Practice and Flashcards read compact course catalogs from Cache Storage (seeded by `data/course-summaries.json`) before refreshing versioned course files. If course data changes, regenerate the file with `node scripts/build-study-course-summaries.cjs`. Saved answers and review state remain in their existing localStorage keys.
+
 | Page | Purpose |
 |---|---|
 | `index.html` | **Today**. Shows the cover and icon (local images; animated GIFs and https or Google Drive image links work), summary chips, the WordNest daily goal (answers today vs the WordNest goal and words due, read-only `scripts/study-wordnest.js`; also a plan task that ticks itself at the goal, and **+ New word**, the only Today writer of `vocabloom_mvp_v1`, which appends to My words), today's classes, today's plan, a Pomodoro timer, exam countdowns, the owner's tasks and subject cards. Each upcoming exam card (30 Dec 2026, `paceLine`) shows `N left · M a day` from `StudyToday.runway`, linking to those questions (`?tab=prac&cat=…&unans=1&missed=1`), or **Choose chapters** when none are set; the count covers the course file only, not extra sets such as `acc-extra.js`. |

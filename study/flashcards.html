@@ -122,7 +122,7 @@ h1{margin:8px 0 0}
 <section class="grid" id="langs" aria-label="Language flashcards"></section>
 </main>
 </div>
-<script src="scripts/study-today.js?v=9"></script>
+<script src="scripts/study-today.js?v=10"></script>
 <script src="scripts/study-cloud.js?v=20"></script>
 <script src="scripts/study-nav.js?v=38"></script>
 <script>
@@ -154,9 +154,12 @@ function render(){
  $('#langs').innerHTML=T.LANGS.map(l=>box(LANGICON[l.key],l.name,langData[l.key]?T.summarize(langData[l.key],read(l.mark+'-srs'),null,now):null,'<a class="main" href="'+l.app+'">Open Language OS</a>',false)).join('').replace(/class="pc"/g,'class="pc strip"');
 }
 render();
-const pull=()=>T.loadLive(data).then(f=>{failed=f;render();});
+let started=false;
+const pull=()=>{const initial=!started;started=true;return T.loadLive(data,{saved:initial,refresh:initial,onSaved:initial?render:null,onUpdate:f=>{failed=f;render();}});};
 pull();
-Promise.all(T.LANGS.map(l=>fetch(l.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{langData[l.key]=T.parseCourseData(h);}).catch(()=>{}))).then(render);
+let langsStarted=false;
+const pullLangs=()=>{const initial=!langsStarted;langsStarted=true;return T.loadLive(langData,{courses:T.LANGS,saved:initial,refresh:initial,onSaved:initial?render:null,onUpdate:()=>render()});};
+pullLangs();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
 addEventListener('studycloud:applied',pull);
 })();

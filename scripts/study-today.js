@@ -6,21 +6,22 @@
  else root.StudyToday=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
+ const g=typeof globalThis!=='undefined'?globalThis:this;
  const DAY=86400000,TZ=7*3600000;
  const SETTINGS_KEY='studyos.today.v1';
  // Vocabulary decks (no exams or chapters plan); used for due counts only.
  const LANGS=Object.freeze([
-  {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',app:'language-os/?lang=en',mark:'eng-vocab-v1',name:'English'},
-  {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',app:'language-os/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
+  {key:'eng',page:'subjects/eng.html',data:'data/courses/eng.js',v:1,app:'language-os/?lang=en',mark:'eng-vocab-v1',name:'English'},
+  {key:'zh',page:'subjects/zh.html',data:'data/courses/zh.js',v:2,app:'language-os/?lang=zh',mark:'zh-vocab-v1',name:'Chinese'}
  ]);
  // `wait`: shown as a class with no lessons until the lecturer's slides come (owner, 25 Dec 2026); its data file, saved answers, exams and sync all stay.
  // Names as the registrar writes them (owner, 24 Dec 2026); `term` is the heading in Archive.
  const COURSES=Object.freeze([
-  {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',mark:'acc-flashcards-v1',name:'Foundations of Accounting',full:'ACC',term:'Year 1 · Term 1'},
-  {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',mark:'econ-flashcards-v1',name:'Principles of Economics',full:'ECO',term:'Year 1 · Term 1'},
-  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'},
-  {key:'iacc',page:'subjects/iacc.html',data:'data/courses/iacc.js',mark:'iacc-flashcards-v1',name:'Intermediate Accounting 1',full:'IACC',term:'Year 1 · Term 2',wait:true},
-  {key:'bmath',page:'subjects/bmath.html',data:'data/courses/bmath.js',mark:'bmath-flashcards-v1',name:'Foundation Mathematics for Business',full:'BMATH',term:'Year 1 · Term 2'}
+  {key:'acc',page:'subjects/acc.html',data:'data/courses/acc.js',v:2,mark:'acc-flashcards-v1',name:'Foundations of Accounting',full:'ACC',term:'Year 1 · Term 1'},
+  {key:'eco',page:'subjects/eco.html',data:'data/courses/eco.js',v:2,mark:'econ-flashcards-v1',name:'Principles of Economics',full:'ECO',term:'Year 1 · Term 1'},
+  {key:'math',page:'subjects/math.html',data:'data/courses/math.js',v:4,mark:'math-flashcards-v1',name:'Mathematics for Life',full:'MATH',term:'Year 1 · Term 1'},
+  {key:'iacc',page:'subjects/iacc.html',data:'data/courses/iacc.js',v:3,mark:'iacc-flashcards-v1',name:'Intermediate Accounting 1',full:'IACC',term:'Year 1 · Term 2',wait:true},
+  {key:'bmath',page:'subjects/bmath.html',data:'data/courses/bmath.js',v:8,mark:'bmath-flashcards-v1',name:'Foundation Mathematics for Business',full:'BMATH',term:'Year 1 · Term 2'}
  ]);
  // Scopes marked unconfirmed are assumptions until the learner edits them.
  const DEFAULT_EXAMS=Object.freeze([
@@ -183,10 +184,48 @@
 /* Keys that pages leave out of lists and counts: finished courses (from the saved exam list, browser only) and waiting ones. Archive itself shows only the finished. */
  function archived(now){let out;try{out=archivedKeys(loadSettings(localStorage.getItem(SETTINGS_KEY)).exams,now==null?Date.now():now);}catch(e){out=new Set();}
  for(const c of COURSES)if(c.wait)out.add(c.key);return out;}
- /* Downloads the course files a page still needs into `data` (finished subjects are skipped: they are only in Archive). → keys that failed */
- async function loadLive(data){
-  const a=archived(),failed=[];
-  await Promise.all(COURSES.filter(c=>!a.has(c.key)&&!data[c.key]).map(async c=>{try{const r=await fetch(c.data,{cache:'no-cache'});if(!r.ok)throw Error(r.status);data[c.key]=parseCourseData(await r.text());}catch(e){failed.push(c.key);}}));
+ const SUMMARY_CACHE='study-course-summaries-v1',SUMMARY_URL='data/course-summaries.json?v=1';
+ let summaryPromise=null;
+ function catalog(D){
+  if(!D||!Array.isArray(D.cats)||!Array.isArray(D.cards)||!Array.isArray(D.quiz))throw Error('Course data incomplete');
+  return {cats:D.cats,cards:D.cards.map(c=>[c[0],null,null,null,c[4]]),quiz:D.quiz.map(q=>[q[0],null,null,q[3]])};
+ }
+ function dataRequest(c){return new g.Request(new URL(c.data+'?v='+c.v,g.document&&g.document.baseURI||g.location&&g.location.href||'https://study-os.invalid/'));}
+ async function saveCatalog(cache,c,D){
+  try{await cache.put(dataRequest(c),new g.Response(JSON.stringify(catalog(D)),{headers:{'Content-Type':'application/json'}}));}catch(e){}
+ }
+ function loadSummary(){
+  if(!summaryPromise)summaryPromise=g.fetch(SUMMARY_URL,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).catch(e=>{summaryPromise=null;return null;});
+  return summaryPromise;
+ }
+ async function loadSaved(data,courses){
+  let cache=null;
+  try{cache=await g.caches.open(SUMMARY_CACHE);}catch(e){}
+  if(cache)await Promise.all(courses.map(async c=>{if(data[c.key])return;try{const r=await cache.match(dataRequest(c));if(r)data[c.key]=catalog(await r.json());}catch(e){}}));
+  const missing=courses.filter(c=>!data[c.key]);
+  if(missing.length)try{
+   const summaries=await loadSummary();if(!summaries)return;
+   for(const c of missing)if(summaries[c.key]){
+    data[c.key]=catalog(summaries[c.key]);if(cache)saveCatalog(cache,c,data[c.key]);
+   }
+  }catch(e){}
+ }
+ /* Cached chapter/card/quiz metadata draws immediately; full versioned files refresh it in the background. */
+ async function loadLive(data,options){
+  const o=options&&typeof options==='object'?options:{},courses=o.courses||COURSES,a=courses===COURSES?archived():new Set();
+  const live=courses.filter(c=>!a.has(c.key)),failed=[],changed=[];
+  if(o.saved){await loadSaved(data,live);if(o.onSaved)o.onSaved();}
+  await Promise.all(live.filter(c=>o.refresh||!data[c.key]).map(async c=>{
+   const hadData=!!data[c.key];
+   try{
+    const r=await g.fetch(c.data+'?v='+c.v,{cache:'no-cache'});if(!r.ok)throw Error(r.status);
+    const fresh=parseCourseData(await r.text()),before=hadData?JSON.stringify(catalog(data[c.key])):null,after=JSON.stringify(catalog(fresh));
+    data[c.key]=fresh;if(before!==after)changed.push(c.key);
+    g.caches&&g.caches.open(SUMMARY_CACHE).then(cache=>saveCatalog(cache,c,fresh)).catch(()=>{});
+   }catch(e){if(!data[c.key])failed.push(c.key);}
+  }));
+  if((changed.length||failed.length)&&o.onUpdate)o.onUpdate(failed,changed);
+  if(o.onComplete)o.onComplete(failed,changed);
   return failed;
  }
  function markChapter(settings,task,doneFlag,now){
@@ -195,5 +234,5 @@
   else{const t={...(next.tasks[dayKey(now)]||{})};if(doneFlag)t[task.id]=true;else delete t[task.id];next.tasks[dayKey(now)]=t;}
   return next;
  }
- return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,chapterRows,buildPlan,weakSpots,markChapter,archivedKeys,archived,waiting,loadLive};
+ return {SETTINGS_KEY,COURSES,LANGS,normalizeTimetable,classesOn,DEFAULT_EXAMS,sod,dayKey,dateStart,daysUntil,parseCourseData,summarize,accuracy,priority,normalizeExams,loadSettings,runway,chapterRows,buildPlan,weakSpots,markChapter,archivedKeys,archived,waiting,catalog,loadLive};
 });

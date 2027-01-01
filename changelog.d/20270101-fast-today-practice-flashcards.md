@@ -1,0 +1,1 @@
+Today, Practice and Flashcards now draw from a small precomputed course summary, then refresh it using the versioned course files in the background. Subsequent visits use the Cache Storage copy first. Study progress continues to be read from its existing local storage keys.
