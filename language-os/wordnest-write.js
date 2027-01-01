@@ -48,7 +48,7 @@
   const box=document.getElementById('zwBox'),w=W.items[W.i];
   if(!box||!w)return;
   const char=hanOnly(w.hz)[W.c];
-  try{await loadLibrary();}catch{box.textContent='Could not load writing practice. Check your connection.';return;}
+  try{await loadLibrary();}catch{box.textContent='โหลดหน้าฝึกเขียนไม่ได้ ลองเช็กอินเทอร์เน็ต';return;}
   if(!box.isConnected)return;
   const color=(name,fallback)=>getComputedStyle(document.body).getPropertyValue(name).trim()||fallback;
   const size=box.clientWidth;
@@ -57,7 +57,7 @@
    showOutline:guide,
    strokeColor:color('--text','#1d1d28'),outlineColor:'rgba(128,128,145,.35)',drawingColor:color('--lo-blue','#1c64d9'),drawingWidth:22,
    charDataLoader:(c,ok,fail)=>{fetch('../data/hanzi/'+file(c)).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(ok,fail);},
-   onLoadCharDataError:()=>{box.textContent='No stroke data for this character. Tap Skip.';}});
+   onLoadCharDataError:()=>{box.textContent='ตัวนี้ยังไม่มีข้อมูลลำดับขีด กดข้ามได้เลย';}});
   quiz();
  }
  /* Strokes drawn on the iPad (wordnest-board.js) are replayed as mouse input on the writer */
@@ -81,20 +81,20 @@
  }
  function html(){
   const board=window.WordNestBoard?WordNestBoard.html():'';
-  const back='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
+  const back='<button class="btn btn-outline" data-page="zhgames">← ฝึก</button>';
   const w=W.items[W.i];
-  if(!w)return heading('Write','',back)+'<div class="panel"><h3>'+(W.items.length?'Round finished':'No words here yet')+'</h3><button class="btn btn-primary mt20" data-action="zw-start">New round</button></div>';
+  if(!w)return heading('เขียนตัวอักษร','ลากตามลำดับขีด เขียนขีดเดิมผิด 2 ครั้ง แอปจะโชว์ขีดที่ถูกให้ดู',back)+'<div class="panel"><h3>'+(W.items.length?'ครบรอบแล้ว':'ยังไม่มีคำให้เขียน')+'</h3><button class="btn btn-primary mt20" data-action="zw-start">เริ่มรอบใหม่</button></div>';
   const chars=hanOnly(w.hz);
-  return heading('Write','',back)+'<div class="panel zw"><p class="zw-n">'+(W.i+1)+' / '+W.items.length+'</p><p class="zw-py">'+esc(w.py)+'</p><p>'+esc(ZG.meaning(w))+'</p>'
+  return heading('เขียนตัวอักษร','ลากตามลำดับขีด เขียนขีดเดิมผิด 2 ครั้ง แอปจะโชว์ขีดที่ถูกให้ดู',back)+'<div class="panel zw"><p class="zw-n">'+(W.i+1)+' / '+W.items.length+'</p><p class="zw-py">'+esc(w.py)+'</p><p>'+esc(w.en)+'</p>'
    +'<p class="zw-chars" lang="zh">'+chars.map((c,i)=>'<span>'+(W.done||i<W.c?esc(c):'＿')+'</span>').join('')+'</p>'
-   +(W.done?'<div class="zw-big" lang="zh">'+esc(w.hz)+'</div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ Listen</button><button class="btn btn-primary" data-action="zw-next">Next →</button></div>'
-    :'<div id="zwBox" class="zw-box" role="img" aria-label="Writing area"></div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ Listen</button><button class="btn btn-outline" data-action="zw-show">Show me</button><button class="btn btn-outline" data-action="zw-guide">'+(guide?'Hide guide':'Show guide')+'</button><button class="btn btn-outline" data-action="zw-next">Skip</button></div>')
+   +(W.done?'<div class="zw-big" lang="zh">'+esc(w.hz)+'</div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ ฟัง</button><button class="btn btn-primary" data-action="zw-next">ต่อไป</button></div>'
+    :'<div id="zwBox" class="zw-box" role="img" aria-label="พื้นที่เขียน"></div><div class="pill-row zw-row"><button class="btn btn-outline" data-action="zw-say">♫ ฟัง</button><button class="btn btn-outline" data-action="zw-show">ดูวิธีเขียน</button><button class="btn btn-outline" data-action="zw-guide">'+(guide?'ซ่อนตัวอย่าง':'แสดงตัวอย่าง')+'</button><button class="btn btn-outline" data-action="zw-next">ข้าม</button></div>')
    +board+'</div>';
  }
  function paint(){
   updateChrome();
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhgames'));
-  const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Write';
+  const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='เขียนตัวอักษร';
   writer=null;
   document.getElementById('mainContent').innerHTML=html();
   if(!W.done)draw();
@@ -105,7 +105,6 @@
   +'touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center}'
   +'.zw-big{font:700 clamp(60px,16vw,110px)/1.4 "Noto Sans SC","PingFang SC",system-ui,sans-serif}.zw-row{justify-content:center;flex-wrap:wrap}';
  document.head.appendChild(css);
- (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zw-start"><span class="zg-ic" aria-hidden="true">✍️</span><b>Write</b><small>Draw each character stroke by stroke</small></button>');
  if(window.WordNestBoard)WordNestBoard.connect({
   stroke:remoteStroke,
   next:()=>{if(W.done)handleAction({dataset:{action:'zw-next'}});},
@@ -121,7 +120,7 @@
   if(a==='zw-next'){W.i++;W.c=0;W.mistakes=0;W.done=false;paint();return;}
   if(a==='zw-say'){const w=W.items[W.i];if(w)ZG.say(w.hz);return;}
   if(a==='zw-guide'){
-   guide=!guide;el.textContent=guide?'Hide guide':'Show guide';
+   guide=!guide;el.textContent=guide?'ซ่อนตัวอย่าง':'แสดงตัวอย่าง';
    if(writer)guide?writer.showOutline():writer.hideOutline();
    return;
   }

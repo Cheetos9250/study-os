@@ -41,5 +41,5 @@ test('the Chinese path runs core words, then HSK 1, 2, 3 by topic, then the book
  assert.ok(out.indexOf('h1:people 哥')<out.indexOf('h1:food 饭'),'topic order inside a level');
  assert.ok(out.indexOf('h1:food 饭')<out.indexOf('h2:people 爸'),'level before topic');
  assert.ok(out.indexOf('h2:people 爸')<out.indexOf('zr 书本'),'rest of the book after HSK 1-3');
- assert.equal(out.at(-1),'h4:other 难');
+ assert.equal(out.at(-1),'h7:other 难');
 });

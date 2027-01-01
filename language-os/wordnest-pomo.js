@@ -47,9 +47,9 @@
  const time=btn.querySelector('b'),narrow=matchMedia('(max-width:899.98px)');
  btn.onclick=e=>{e.stopPropagation();open('');};
  function place(){
-  const top=main.querySelector('.zg-top'),host=top?(used(read(),Date.now())?top:null):narrow.matches?main.querySelector('.dp-top .dp-stats'):setBtn.parentNode;
+  const top=main.querySelector('.zg-top'),host=top?(used(read(),Date.now())?top:null):narrow.matches||isZh()?main.querySelector('.dp-top .dp-stats'):setBtn.parentNode;
   if(!host)return btn.remove();
-  btn.className=top?'wp-les':narrow.matches?'dp-chip':'nav-item';
+  btn.className=top?'wp-les':narrow.matches||isZh()?'dp-chip':'nav-item';
   if(btn.parentNode!==host)host===setBtn.parentNode?document.querySelector('.sidebar-spacer').after(btn):host.append(btn);
  }
 

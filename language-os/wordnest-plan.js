@@ -76,7 +76,7 @@
    +'<div class="zp-trail">'+(i===0||i===2?WordNestPanda.svg('wave','zp-panda zp-panda'+i):'')+'<ol>'+nodes+'</ol></div></section>';
  }
  function html(){
-  const back='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
+  const back='<button class="btn btn-outline" data-page="home">← วันนี้</button>';
   if(error)return heading('HSK 3 plan','',back)+'<div class="panel"><p>Could not load the plan. Check your connection.</p><button class="btn btn-primary" data-action="zp-open">Try again</button></div>';
   const words=ZG.words();
   if(!rows||!words.length)return heading('HSK 3 plan','',back)+'<div class="panel"><p>Loading…</p></div>';
@@ -110,7 +110,7 @@
   +'.zp-panda{position:absolute;width:120px;height:144px;top:50%;margin-top:-72px;pointer-events:none}'
   +'.zp-panda0{right:6%}.zp-panda2{right:6%}@media(max-width:520px){.zp-panda{width:92px;height:110px;margin-top:-55px;right:0}}';
  document.head.appendChild(css);
- (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zp-open"><span class="zg-ic" aria-hidden="true">🗺️</span><b>HSK 3 plan</b><small>Your path to test day</small></button>');
+ window.WordNestPlan={daysLeft:()=>between(now(),chosen()),exam:chosen};
  const baseRender=render;
  render=function(){if(ui.page==='zhplan')return paint();return baseRender();};
  const baseHandle=handleAction;

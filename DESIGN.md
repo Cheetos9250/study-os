@@ -180,7 +180,17 @@ Don't:
 - `study-bento.css` still carries `.warm` tokens that nothing turns on; safe to remove in a cleanup.
 - Older stylesheets (`study-world.css`, `study-eink*.css`) are still loaded under Bento; folding them in would make pages lighter but needs careful screenshot checks.
 
-## Language OS (owner, 24 Dec 2026: one style; 25 Dec 2026: its own colour)
+## Language OS, Chinese (owner, 2 Jan 2027)
+
+The Chinese side (`body.wn-zh`) has its own look, all in `language-os/wordnest-zh-look.css` (loaded last). The English side below is unchanged.
+
+- **Ground**: warm cream, white-cream cards with large corners and a soft shadow; dark mode is warm brown, not grey. Blossom at the top right and bamboo at the left edge are our own drawings (`language-os/art/`). They are hidden in lessons, so nothing moves the eye from the question.
+- **Colour**: red for the main action and "now", green only for right or passed, gold for progress. Seal tiles (one character on a red, gold, green or blue square) mark each kind of practice.
+- **Frame**: five tabs at the bottom on every size: วันนี้, เส้นทาง, ฝึก, คลัง, โปรไฟล์. They are hidden during a lesson. No side menu.
+- **Words**: pinyin above, characters, Thai meaning below. Screens are in Thai.
+- **Panda**: our own model (`scripts/panda-3d-render.html`), one dress for each rank. Do not use another app's mascot, drawings or name.
+
+## Language OS, English (owner, 24 Dec 2026: one style; 25 Dec 2026: its own colour)
 
 Replaces the 11 Dec 2026 exception (game-style look). Language OS has the shapes, lines and font of Study OS; do not bring back a second accent, 3D buttons, rounded fonts, coloured icons, decorative emoji or text heavier than 600.
 

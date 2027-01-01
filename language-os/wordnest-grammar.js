@@ -32,7 +32,7 @@
    +'<button type="button" class="btn btn-primary zgr-go" data-action="zgr-quiz">Practise '+t.quiz.length+' questions</button></div>';
  }
  function html(){
-  const learn='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
+  const learn='<button class="btn btn-outline" data-page="zhdict">← คลัง</button>';
   if(M.error)return heading('Grammar','',learn)+'<div class="panel"><p>Could not load the grammar pages. Check your connection.</p><button class="btn btn-primary" data-action="zgr-start">Try again</button></div>';
   if(!M.topics)return heading('Grammar','',learn)+'<div class="panel"><p>Loading…</p></div>';
   const t=M.topics.find(x=>x.id===M.open);
@@ -54,7 +54,6 @@
   +'.zgr .zgr-zh{font-size:23px;line-height:1.5}.zgr-zh b{color:var(--acc-t)}.zgr .zgr-py{font-size:14px;color:var(--muted)}'
   +'.zgr .zgr-bad{background:var(--panel)!important;box-shadow:inset 3px 0 0 var(--no)!important}.zgr-bad .zgr-zh{margin-top:6px}.zgr .zgr-go{width:100%;min-height:54px;font-size:17px}';
  document.head.appendChild(css);
- (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zgr-start"><span class="zg-ic" aria-hidden="true">📘</span><b>Grammar</b><small>One pattern per page, then practise it</small></button>');
  window.WordNestGrammar={load,open:show,forWord:hz=>forWord(M.topics,hz)};
  const baseRender=render;
  render=function(){if(ui.page==='zhgrammar')return paint();return baseRender();};
