@@ -107,7 +107,20 @@ details.ex summary .when{color:var(--muted);font-size:14px;white-space:nowrap}
 .warn{font:600 12px var(--mono);color:var(--med-t);background:var(--med);border-radius:6px;padding:1px 7px;margin-left:6px}
 .edit{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:6px 0 14px}
 .edit label{font-size:14px;color:var(--muted);display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-.edit input[type=text],.edit input[type=date],.edit select{font:14px var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px}
+.edit input[type=text],.edit input[type=date],.edit input[type=time],.edit select{font:14px var(--mono);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px}
+.edit input[type=time]{box-sizing:border-box;min-width:0;width:100%;height:44px}
+#classForm input[type=time]{background:var(--panel)!important}
+.f-err{margin:0;font-size:14px;color:var(--red)}.f-err:empty{display:none}
+#classForm{max-width:560px}#clTitle{margin:0;font-size:17px;color:var(--text)}
+.cl-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#classForm .cl-skip{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--text)}
+#classForm .primary{background:var(--a10)!important;color:var(--a10-ink)!important}
+#classForm .danger{margin-left:auto;color:var(--red)!important}
+#ttBox.editing>:not(#classForm){display:none!important}
+#ttList .tt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;overflow-wrap:anywhere;cursor:pointer;color:var(--text)!important}
+#ttList .tt-row .when{font-size:14px;color:var(--muted);white-space:nowrap}
+#ttList .tt-row,#classForm .btns button{border:0!important;box-shadow:none!important}
+#ttList .tt-row,#classForm .btns button:not(.primary){background:transparent!important}
 .cchips{display:flex;flex-wrap:wrap;gap:8px}.cchips label{display:flex;flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 .btns button,.add{font:600 14px var(--mono);border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--text)}
@@ -122,7 +135,7 @@ details.ex summary .when{color:var(--muted);font-size:14px;white-space:nowrap}
 /* later sheets give .cl black text and every box a frame: readable text in both themes, no frames (DESIGN.md) */
 .week .wd{border:0;padding:8px 0}.week .wd.today{background:none}.week .wd.today h4{color:var(--text)}
 .week .cl{border:0;border-radius:12px;padding:8px 10px;color:var(--text);overflow-wrap:anywhere}
-#ttDet,#ttList details.ex{border:0}
+#ttDet{border:0}
 /* by the width of the box, not the screen: seven columns beside the side panel on an iPad cut words in half */
 #ttBox{container-type:inline-size}
 @container(max-width:760px){.week{grid-template-columns:1fr}.wd{min-height:0}.wd:not(.has){display:none}}
@@ -148,9 +161,25 @@ details.ex summary .when{color:var(--muted);font-size:14px;white-space:nowrap}
  <div class="cal" id="cal"></div>
  <div class="dayList" id="dayList"></div>
 </section>
+<div class="btns" id="firstClass" hidden><button type="button" class="add" id="addFirst">+ Add class</button></div>
 <details class="tt-edit" id="ttDet"><summary><span class="s-open">Close timetable editor</span><span class="s-closed">Edit timetable</span></summary>
 <h2 id="ttH">Timetable</h2>
 <section class="box" id="ttBox" aria-label="Weekly timetable">
+ <form class="edit" id="classForm" hidden novalidate>
+  <h3 id="clTitle" tabindex="-1">Add class</h3>
+  <label>Name<input type="text" id="clName" maxlength="40" aria-describedby="clNameErr" aria-invalid="false"></label>
+  <p class="f-err" id="clNameErr" role="alert"></p>
+  <label>Day<select id="clDay"></select></label>
+  <div class="cl-times">
+   <label>Start<input type="time" id="clStart" aria-describedby="clTimeErr" aria-invalid="false"></label>
+   <label>End<input type="time" id="clEnd" aria-describedby="clTimeErr" aria-invalid="false"></label>
+  </div>
+  <p class="f-err" id="clTimeErr" role="alert"></p>
+  <label>Subject<select id="clCourse"></select></label>
+  <label>Code<input type="text" id="clCode" maxlength="16"></label>
+  <label class="cl-skip"><input type="checkbox" id="clSkip"> Not attending</label>
+  <div class="btns"><button type="submit" class="primary">Save</button><button type="button" id="clCancel">Cancel</button><button type="button" class="danger" id="clDelete" hidden>Delete</button></div>
+ </form>
  <div class="week" id="week"></div>
  <div id="ttList"></div>
  <div class="btns" style="margin-top:12px"><button type="button" class="add" id="addClass">+ Add class</button><button type="button" class="add" id="pasteClass">Import from link</button></div>
@@ -248,21 +277,68 @@ function renderWeek(){
  const tt=settings.timetable,todayDow=new Date(T.dateStart(today)+7*3600000).getUTCDay();
  $('#week').innerHTML=ORDER.map(d=>{const list=tt.filter(x=>x.day===d);
   return '<div class="wd'+(d===todayDow?' today':'')+(list.length?' has':'')+'"><h4>'+DAYNAME[d]+'</h4>'+list.map(x=>'<div class="cl'+(x.skip?' skip':'')+'"><b>'+esc(x.name)+'</b>'+x.start+'–'+x.end+(x.code?' · '+esc(x.code):'')+'</div>').join('')+'</div>';}).join('');
- $('#ttList').innerHTML=tt.length?tt.map(x=>'<details class="ex" data-cid="'+esc(x.id)+'"><summary><span>'+DAYNAME[x.day]+' · '+esc(x.name)+(x.skip?' <span class="warn">skip</span>':'')+'</span><span class="when">'+x.start+'–'+x.end+'</span></summary><form class="edit">'
-  +'<label>Name<input type="text" name="name" maxlength="40" value="'+esc(x.name)+'"></label>'
-  +'<label>Code<input type="text" name="code" maxlength="16" value="'+esc(x.code)+'"></label>'
-  +'<label>Day<select name="day">'+ORDER.map(d=>'<option value="'+d+'"'+(d===x.day?' selected':'')+'>'+DAYNAME[d]+'</option>').join('')+'</select></label>'
-  +'<label>Start<input type="time" name="start" value="'+x.start+'"></label><label>End<input type="time" name="end" value="'+x.end+'"></label>'
-  +'<label>Subject<select name="course">'+SUBJ.map(c=>'<option value="'+c.key+'"'+(c.key===x.course?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label>'
-  +'<label style="flex-direction:row;display:flex;align-items:center;gap:8px"><input type="checkbox" name="skip"'+(x.skip?' checked':'')+'> Not attending</label>'
-  +'<div class="btns"><button type="submit" class="primary">Save</button><button type="button" class="danger" data-cdel>Delete</button></div></form></details>').join(''):'<p class="empty">No classes yet.</p>';
- $('#ttList').querySelectorAll('details[data-cid]').forEach(det=>{const id=det.dataset.cid,f=det.querySelector('form');
-  f.onsubmit=ev=>{ev.preventDefault();const next=settings.timetable.map(x=>x.id!==id?x:{...x,name:f.name.value.trim()||'Class',code:f.code.value.trim(),day:+f.day.value,start:f.start.value,end:f.end.value,course:f.course.value,skip:f.skip.checked});
-   const norm=T.normalizeTimetable(next);if(norm.length!==next.length){$('#ttStatus').textContent='Check the times (start must be before end).';return;}
-   settings.timetable=norm;if(save())$('#ttStatus').textContent='Saved.';render();};
-  f.querySelector('[data-cdel]').onclick=()=>{if(!confirm('Delete this class?'))return;settings.timetable=settings.timetable.filter(x=>x.id!==id);save();render();};});
+ $('#ttList').innerHTML=tt.length?tt.map(x=>'<button type="button" class="tt-row" data-cid="'+esc(x.id)+'"><span>'+DAYNAME[x.day]+' · '+esc(x.name)+(x.skip?' <span class="warn">skip</span>':'')+'</span><span class="when">'+x.start+'–'+x.end+'</span></button>').join(''):'<p class="empty">No classes yet.</p>';
 }
-$('#addClass').onclick=()=>{const id='c'+Date.now().toString(36);settings.timetable=T.normalizeTimetable(settings.timetable.concat([{id,day:1,start:'08:00',end:'09:00',name:'New class',code:'',course:'',skip:false}]));save();render();const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;};
+$('#clDay').innerHTML=ORDER.map(d=>'<option value="'+d+'">'+DAYNAME[d]+'</option>').join('');
+$('#clCourse').innerHTML=SUBJ.map(c=>'<option value="'+c.key+'">'+esc(c.name)+'</option>').join('');
+let editing=null,opened;
+function formValues(){return {name:$('#clName').value.trim(),day:+$('#clDay').value,start:$('#clStart').value,end:$('#clEnd').value,course:$('#clCourse').value,code:$('#clCode').value.trim(),skip:$('#clSkip').checked};}
+function fieldErr(id,msg){
+ $('#'+id+'Err').textContent=msg;
+ for(const field of id==='clTime'?['clStart','clEnd']:[id])$('#'+field).setAttribute('aria-invalid',String(!!msg));
+}
+function showTimetable(){
+ const noTT=!settings.timetable.length&&$('#classForm').hidden;
+ $('#ttDet').hidden=noTT;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;
+ $('#firstClass').hidden=view!=='month'||!noTT;
+ $('#ttBox').classList.toggle('editing',!$('#classForm').hidden);
+}
+function openClass(id){
+ const f=$('#classForm');
+ if(!f.hidden){
+  if(!id&&!editing){$('#ttDet').open=true;f.scrollIntoView({block:'center'});return;}
+  const now=formValues();
+  if(Object.keys(now).some(k=>now[k]!==opened[k])&&!confirm('Discard the changes to this class?'))return;
+ }
+ const c=settings.timetable.find(x=>x.id===id);
+ if(id&&!c)return;
+ editing=id;$('#clTitle').textContent=c?'Edit class':'Add class';$('#clDelete').hidden=!c;
+ $('#clName').value=c?c.name:'';$('#clDay').value=c?c.day:1;
+ $('#clStart').value=c?c.start:'08:00';$('#clEnd').value=c?c.end:'09:00';
+ $('#clCourse').value=c?c.course:'';$('#clCode').value=c?c.code:'';$('#clSkip').checked=!!(c&&c.skip);
+ opened=formValues();fieldErr('clName','');fieldErr('clTime','');
+ f.hidden=false;showTimetable();$('#ttDet').open=true;f.scrollIntoView({block:'center'});
+ $(c?'#clTitle':'#clName').focus({preventScroll:true});
+}
+$('#addClass').onclick=$('#addFirst').onclick=()=>openClass(null);
+$('#ttList').onclick=e=>{const row=e.target.closest('[data-cid]');if(row)openClass(row.dataset.cid);};
+$('#classForm').oninput=e=>{
+ if(e.target.id==='clName')fieldErr('clName','');
+ if(e.target.id==='clStart'||e.target.id==='clEnd')fieldErr('clTime','');
+};
+function closeClass(){$('#classForm').hidden=true;showTimetable();}
+$('#clCancel').onclick=closeClass;
+function saveClasses(next,id){
+ const before=settings.timetable;
+ settings.timetable=T.normalizeTimetable(next);
+ if(!save()){settings.timetable=before;fieldErr('clName','Could not save: storage is full.');$('#clName').focus();return;}
+ closeClass();render();$('#ttStatus').textContent='Saved.';
+ if(id)[...$('#ttList').children].find(row=>row.dataset.cid===id).focus();
+}
+$('#classForm').onsubmit=e=>{
+ e.preventDefault();
+ const tt=settings.timetable,c=tt.find(x=>x.id===editing),now=formValues();
+ const merged=c?{...c}:{id:'c'+Date.now().toString(36)};
+ for(const k of Object.keys(now))if(!c||now[k]!==opened[k])merged[k]=now[k];
+ const nameErr=editing&&!c?'This class was deleted on another device.':
+  !editing&&tt.length>=60?'The timetable holds 60 classes.':!now.name?'Enter a class name.':'';
+ const timeErr=!now.start||!now.end?'Enter a start and an end time.':
+  now.start>=now.end||merged.start>=merged.end?'End must be after start.':'';
+ fieldErr('clName',nameErr);fieldErr('clTime',timeErr);
+ if(nameErr||timeErr){$(nameErr?'#clName':!now.start?'#clStart':'#clEnd').focus();return;}
+ saveClasses(c?tt.map(x=>x===c?merged:x):tt.concat(merged),merged.id);
+};
+$('#clDelete').onclick=()=>{if(confirm('Delete this class?'))saveClasses(settings.timetable.filter(x=>x.id!==editing));};
 /* One-time import from a link: pages/calendar.html#timetable=<base64url JSON>. The data stays in the link fragment (never sent to the server) and is saved only in this browser.
    Home-screen apps on iPad keep separate storage from Safari, so the same link can also be pasted with "Import from link". */
 function importTimetable(text){const m=String(text||'').trim().match(/#timetable=([A-Za-z0-9_-]{8,8000})\s*$/);if(!m)return false;
@@ -306,22 +382,21 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* Week view (owner, 18 Dec 2026): classes on an hour grid, exams and tasks under each day. The view is not saved. */
 let view=innerWidth>=820?'week':'month',wkOff=0;
 const PAL=['#2dd4bf','#a78bfa','#f472b6','#60a5fa','#fbbf24','#34d399'];
-function openEditor(){const d=$('#ttDet');d.open=true;d.scrollIntoView({block:'nearest'});}
 /* put the view buttons level with the page title (the title height differs between screens) */
 function alignTools(){const t=$('.wk-tools'),h=document.querySelector('h1'),m=$('main');if(!t||!h||!m)return;const hr=h.getBoundingClientRect(),mr=m.getBoundingClientRect();t.style.setProperty('--wk-top',Math.round(hr.top+hr.height/2-mr.top-t.offsetHeight/2)+'px');}
 addEventListener('resize',alignTools);
 function renderWk(){
- $('#wk').hidden=view!=='week';$('#monthBox').hidden=view!=='month';
+ $('#wk').hidden=view!=='week';$('#monthBox').hidden=view!=='month';showTimetable();
  document.querySelectorAll('#calViews button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));$('#calViews').hidden=view==='week';$('#ttDet').classList.toggle('show-sum',view==='month');
  if(view!=='week')return;
  const t0=Date.parse(today+'T00:00:00Z'),mon=t0-((new Date(t0).getUTCDay()+6)%7)*864e5+wkOff*6048e5;
  const days=[0,1,2,3,4,5,6].map(i=>isoUTC(new Date(mon+i*864e5)));
  const min=t=>+t.slice(0,2)*60+ +t.slice(3,5),cls=days.map(d=>T.classesOn(settings.timetable,d).filter(x=>!x.skip));
  const all=cls.flat(),h0=Math.min(6,...all.map(x=>Math.floor(min(x.start)/60))),nowM=new Date().getHours()*60+new Date().getMinutes(),h1=Math.max(18,...all.map(x=>Math.ceil(min(x.end)/60)),days.includes(today)?Math.min(24,Math.ceil((nowM+1)/60)):0),H=60,mon0=new Date(Date.parse(days[0]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),mon6=new Date(Date.parse(days[6]+'T00:00:00Z')).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),title=parts(days[0]).m===parts(days[6]).m?parts(days[0]).d+'–'+parts(days[6]).d+' '+mon6+' '+parts(days[6]).y:shortDay(days[0])+' – '+shortDay(days[6])+' '+parts(days[6]).y;
- let h='<div class="wk-top"><b>'+title+'</b><div class="wk-tools"><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button>'+(settings.timetable.length?'<button type="button" class="wk-add" data-addclass>+ Add class</button>':'')+'</span></div></div><div class="wk-sc"><div class="wk-grid"><i class="wk-c0"></i>';
+ let h='<div class="wk-top"><b>'+title+'</b><div class="wk-tools"><span class="wk-vw"><button type="button" data-view="week" aria-pressed="true">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button></span><span><button type="button" data-wk="-1" aria-label="Previous week">‹</button><button type="button" data-wk="0">Today</button><button type="button" data-wk="1" aria-label="Next week">›</button><button type="button" class="wk-add" data-addclass>+ Add class</button></span></div></div><div class="wk-sc"><div class="wk-grid"><i class="wk-c0"></i>';
  days.forEach((d,i)=>{h+='<div class="wk-h'+(d===today?' on':'')+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+'<b>'+parts(d).d+'</b>'+itemsOn(d).filter(x=>x.k==='e'||x.k==='t').map(x=>'<small class="k-'+x.k+'" title="'+esc(x.text)+'">'+esc(x.text)+'</small>').join('')+'</div>';});
  h+='<div class="wk-ax" style="height:'+(h1-h0)*H+'px">'+Array.from({length:h1-h0},(_,i)=>'<i style="top:'+i*H+'px">'+String(h0+i).padStart(2,'0')+':00</i>').join('')+'</div>';
- cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" data-edit tabindex="0" style="'+(x.course?'':'--sc:'+PAL[[...x.name].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length]+';')+'top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
+ cls.forEach((list,i)=>{h+='<div class="wk-col'+(days[i]===today?' on':'')+'" style="--H:'+H+'px;height:'+(h1-h0)*H+'px">'+(days[i]===today&&nowM/60>=h0&&nowM/60<=h1?'<div class="wk-now" style="top:'+(nowM/60-h0)*H+'px"></div>':'')+list.map(x=>'<div class="wk-ev t-'+esc(x.course||'none')+'" data-edit="'+esc(x.id)+'" tabindex="0" style="'+(x.course?'':'--sc:'+PAL[[...x.name].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length]+';')+'top:'+(min(x.start)/60-h0)*H+'px;height:'+Math.max(22,(min(x.end)-min(x.start))/60*H-2)+'px"><b>'+esc(x.name)+'</b>'+esc(x.start+'–'+x.end)+'</div>').join('')+'</div>';});
  $('#wk').innerHTML=h+'</div></div>';alignTools();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#calViews [data-view],#wk [data-view]');if(b){view=b.dataset.view;renderWk();}});
@@ -332,9 +407,12 @@ function renderDue(){
  $('#dueBox').innerHTML=list.length?list.map(t=>'<div class="due-row"><span>'+esc(t.title)+'</span><small>'+(t.date===today?'Today':shortDay(t.date))+'</small></div>').join(''):'<p class="empty" style="padding:4px 0">Nothing due.</p>';
 }
 $('#exPlus').onclick=()=>$('#addExam').click();
-$('#wk').addEventListener('click',e=>{if(e.target.closest('[data-addclass]')){openEditor();$('#addClass').click();}else if(e.target.closest('[data-edit]'))openEditor();});
-$('#wk').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-edit]'))openEditor();});
-function render(){renderDue();$('#ttDet').hidden=!settings.timetable.length;renderWk();/* automatic (owner, 1 Dec 2026): no timetable = no timetable section */const noTT=!settings.timetable.length;$('#ttH').hidden=noTT;$('#ttBox').hidden=noTT;renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id||d.dataset.cid);renderCal();renderWeek();renderExams();open.forEach(id=>{openExam(id);const d=document.querySelector('details[data-cid="'+id+'"]');if(d)d.open=true;});}
+$('#wk').addEventListener('click',e=>{
+ if(e.target.closest('[data-addclass]'))openClass(null);
+ const ev=e.target.closest('[data-edit]');if(ev)openClass(ev.dataset.edit);
+});
+$('#wk').addEventListener('keydown',e=>{const ev=e.target.closest('[data-edit]');if(e.key==='Enter'&&ev)openClass(ev.dataset.edit);});
+function render(){renderDue();renderWk();renderLead();const open=[...document.querySelectorAll('details.ex[open]')].map(d=>d.dataset.id);renderCal();renderWeek();renderExams();open.forEach(openExam);}
 render();
 document.addEventListener('classroomauto',()=>render());
 Promise.all(T.COURSES.map(c=>fetch(c.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{data[c.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{render();const id=new URLSearchParams(location.search).get('exam');const d=id&&openExam(id);if(d)d.scrollIntoView();});
