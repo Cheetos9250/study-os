@@ -158,7 +158,10 @@ export default {
   if(!m)return json({error:'Not found'},404);
   if(typeof env.MCP_READ_TOKEN!=='string'||env.MCP_READ_TOKEN.length<32||typeof env.PROGRESS_SYNC_KEY!=='string')return json({error:'Not configured'},503);
   const auth=(request.headers.get('Authorization')||'').replace(/^Bearer\s+/i,'');
-  if(!safeEqual(m[1]||auth,env.MCP_READ_TOKEN))return json({error:'Unauthorized'},401);
+  // The token-in-path option is deprecated; set DISABLE_LEGACY_TOKEN_PATH=true to reject it.
+  const headerMatches=safeEqual(auth,env.MCP_READ_TOKEN);
+  const pathMatches=env.DISABLE_LEGACY_TOKEN_PATH!=='true'&&safeEqual(m[1]||'',env.MCP_READ_TOKEN);
+  if(!headerMatches&&!pathMatches)return json({error:'Unauthorized'},401);
   // GET /summary (Bearer token only): the whole overview + schedule as Markdown, for the Google Apps Script that fills a Google Doc.
   if(isSummary){
    if(request.method!=='GET')return json({error:'Method not allowed'},405,{Allow:'GET'});

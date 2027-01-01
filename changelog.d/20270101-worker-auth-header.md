@@ -1,0 +1,1 @@
+Both Gemini Workers support bearer-token authentication in the Authorization header. The existing token-in-path method remains temporarily enabled by default and can be disabled with `DISABLE_LEGACY_TOKEN_PATH=true`; new client setup instructions use the header.
