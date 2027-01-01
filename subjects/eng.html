@@ -182,9 +182,10 @@ td:first-child{font-weight:500;min-width:7.5em}
     <div id="qBody"></div>
   </section>
 </main>
+<script>window.StudyCourseTab=new URLSearchParams(location.search).get('tab');if(!['sum','prac'].includes(window.StudyCourseTab))window.StudyCourseTab='cards';</script>
 <script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
 <script src="scripts/study-course-storage.js?v=20261224-term2"></script>
-<script src="scripts/study-lesson.js?v=1"></script>
+<script>if(window.StudyCourseTab==='sum')document.write('<script src="scripts/study-lesson.js?v=1"><\/script>');</script>
 <script src="data/courses/eng.js?v=1"></script>
 <script>window.StudyCourseOpts={};</script>
 <script src="scripts/study-course-engine.js?v=45"></script>

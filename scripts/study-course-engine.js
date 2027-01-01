@@ -46,7 +46,7 @@ const saveS=()=>{ progressWrites.write(D.markKey+'-srs',JSON.stringify({s:srs,m:
 /* cloud sync brought newer progress: reload it into the page, or the next answer would overwrite it (or be refused) */
 window.addEventListener&&window.addEventListener('studycloud:applied',e=>{ if(!((e.detail||{}).subjects||[]).includes(D.key)||!progressWrites.adopt||!progressWrites.adopt()) return;
   try{ store=Object.assign({known:[],ans:{}},JSON.parse(localStorage.getItem(KEY)||'{}')); const r=JSON.parse(localStorage.getItem(D.markKey+'-srs')||'{}'); srs=r.s||{}; meta=r.m||meta; NEWLIM=r.lim||NEWLIM; }catch(err){ return; }
-  window.StudyReview&&StudyReview.seed(store,QS,Date.now()); buildDeck(true); renderQ(); cardsRow(); renderSum(); if(!shown) renderCard(); });
+  window.StudyReview&&StudyReview.seed(store,QS,Date.now()); buildDeck(true); renderQ(); cardsRow(); if(window.StudyCourseTab==='sum')renderSum(); if(!shown) renderCard(); });
 const chkDay=()=>{ const d=sod(Date.now()); if(meta.day!==d){ meta.day=d; meta.newDone=0; } };
 const CARDS = D.cards.filter(c=>!HIDE_CATS.includes(c[0])).map((c,i)=>({id:i,cat:c[0],f:c[1],b:c[2],ref:c[3]||'',mid:c[4],tp:c[5],tb:c[6],ans:c[7]}));
 let fcat=URL_CATS.length===1?URL_CATS[0]:'all', dirBack=false, cur=null, shown=false;
@@ -612,7 +612,7 @@ async function loadStatic(){
 }
 setInterval(()=>{ if(!cur&&!$('#tab-cards').hidden){ cardsRow(); renderCard(); } },20000);
 if(!D.sum.length) document.querySelectorAll('.tabs button').forEach(b=>{ if(b.dataset.tab!=='cards') b.hidden=true; });
-cardsRow(); renderCard(); renderSum(); buildDeck(); renderQ();
+cardsRow(); renderCard(); if(window.StudyCourseTab==='sum')renderSum(); buildDeck(); renderQ();
 /* ---------- cross-device progress sync + Notion save via the Worker ---------- */
 window.__xs=(()=>{
   const LSK='study-sync-key', PROGRESS_LSK='study-sync-progress-key-v1';
