@@ -211,7 +211,8 @@
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   };
-  var api = '', ready = null, busy = false, dirtyTimer = null, status = null, listeners = [];
+  var api = '', ready = null, busy = false, dirtyTimer = null, status = null, listeners = [], sessionFlight = null;
+  var SESSION_MS = 12 * 3600000, RENEW_BEFORE = 3600000, SESSION_TOKEN = /^pst_[a-f0-9]{64}$/;
   function cfg() {
     if (ready) return ready;
     ready = fetch((root.STUDY_BASE || '') + 'data/config.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
@@ -221,19 +222,69 @@
     }).catch(function () { return ''; });
     return ready;
   }
-  function key() {
-    try { var e = JSON.parse(ls.get(PROGRESS_LSK) || 'null'); return e && e.endpoint === api && typeof e.key === 'string' && !(e.exp && e.exp < Date.now()) ? e.key.trim() : ''; }
+  function credential() {
+    try { var e = JSON.parse(ls.get(PROGRESS_LSK) || 'null'); return e && e.endpoint === api && typeof e.key === 'string' ? e : null; }
     catch (e) { return ''; }
   }
-  /* a computer signed in with "Approve from iPad" holds a 12-hour session token (pst_…) instead of the key */
-  function isSession() { return /^pst_/.test(key()); }
+  function key() {
+    var e = credential();
+    return e && !(e.exp && e.exp < Date.now()) ? e.key.trim() : '';
+  }
+  function isSession() { return SESSION_TOKEN.test(key()); }
   function sessionEnd() { try { var e = JSON.parse(ls.get(PROGRESS_LSK) || 'null'); return e && e.exp || 0; } catch (x) { return 0; } }
   function post(path, hdr, body) {
     return fetch(api + path, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, hdr || {}), body: J(body || {}), cache: 'no-store' })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
   }
+  function saveSession(r) {
+    var exp = Number(r && r.expires);
+    if (!r || !SESSION_TOKEN.test(r.token || '') || !Number.isFinite(exp) ||
+        exp <= Date.now() || exp > Date.now() + SESSION_MS + 60000) return false;
+    return ls.set(PROGRESS_LSK, J({ endpoint: api, key: r.token, exp: r.expires }));
+  }
+  function removeCredential(expectedToken) {
+    try {
+      if (expectedToken) {
+        var current = credential();
+        if (!current || current.key !== expectedToken) return;
+      }
+      localStorage.removeItem(PROGRESS_LSK);
+    } catch (e) {}
+  }
+  function authError(message, token) { var e = Error(message); e.auth = true; e.authToken = token || ''; return e; }
+  function exchangeSession(token) {
+    return post('/pair/session', { 'X-Sync-Key': token }).then(function (j) {
+      if (j.status === 200 && saveSession(j)) return true;
+      if (j.status === 401) throw authError('session expired. Sign in again.', token);
+      throw Error(j.error || 'Could not start a sync session. Try again.');
+    });
+  }
+  function prepareSession() {
+    if (sessionFlight) return sessionFlight;
+    sessionFlight = (function () {
+      var e = credential(), t = e && e.key.trim(), session = SESSION_TOKEN.test(t || ''), now = Date.now();
+      if (!api || !e || !t) return Promise.resolve(false);
+      if (session && (!Number.isFinite(Number(e.exp)) || Number(e.exp) <= now)) {
+        removeCredential(t);
+        return Promise.reject(authError('session expired. Sign in again.', t));
+      }
+      if (!session) return exchangeSession(t);
+      var exp = Number(e.exp);
+      if (exp - now > RENEW_BEFORE && exp <= now + SESSION_MS + 60000) return Promise.resolve(true);
+      return exchangeSession(t).catch(function (err) {
+        var latest = credential();
+        if (err.auth && latest && latest.key !== t && SESSION_TOKEN.test(latest.key) &&
+            Number(latest.exp) > Date.now()) return true;
+        throw err;
+      });
+    })().catch(function (err) {
+      if (err && err.auth) removeCredential(err.authToken);
+      throw err;
+    }).finally(function () { sessionFlight = null; });
+    return sessionFlight;
+  }
   /* Sign in with Google (owner, 3 Dec 2026): the Worker says which Google app to use (GET /auth/google/config);
-     the Google button gives an ID token, the Worker checks it is the owner's address and returns a 30-day session token. */
+     the Google button gives an ID token, then the Worker returns a short-lived session token. */
   var gcid = null;
   function googleCfg() { if (gcid !== null) return Promise.resolve(gcid); return fetch(api + '/auth/google/config', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { gcid = /\.apps\.googleusercontent\.com$/.test(j.clientId || '') ? j.clientId : ''; return gcid; }, function () { return ''; }); }
   function gsiLoad() { return new Promise(function (ok, no) { if (root.google && root.google.accounts && root.google.accounts.id) return ok(); var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = function () { ok(); }; s.onerror = no; document.head.appendChild(s); }); }
@@ -243,8 +294,8 @@
   function setAcct(a) { try { localStorage.setItem(ACCT, J({ name: String(a && a.name || '').slice(0, 60), picture: String(a && a.picture || '').slice(0, 400) })); } catch (e) {} }
   function googleSignIn(credential) {
     return cfg().then(function () { return post('/auth/google', {}, { credential: credential || '' }); }).then(function (j) {
-      if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
-        ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+      if (j.status === 200 && saveSession(j)) {
+        ls.set(AUTOK, '1');
         note(true, 'signed in with Google'); return { ok: true, sync: syncAll('google') };
       }
       note(false, j.error || 'Google sign-in failed'); return { ok: false, error: j.error || 'Google sign-in failed' };
@@ -260,8 +311,8 @@
       return gsiLoad().then(function () {
         root.google.accounts.id.initialize({ client_id: id, auto_select: false, cancel_on_tap_outside: true, callback: function (resp) {
           post('/auth/google', {}, { credential: resp && resp.credential || '' }).then(function (j) {
-            if (j.status === 200 && /^pst_[a-f0-9]{64}$/.test(j.token || '')) {
-              ls.set(PROGRESS_LSK, J({ endpoint: api, key: j.token, exp: j.expires })); ls.set(AUTOK, '1');
+            if (j.status === 200 && saveSession(j)) {
+              ls.set(AUTOK, '1');
               note(true, 'signed in with Google'); done(syncAll('google'));
             } else { note(false, j.error || 'Google sign-in failed'); done(null); }
           }, function () { note(false, 'offline'); done(null); });
@@ -280,9 +331,9 @@
         (function poll() {
           if (!pairing || Date.now() > pairing.expires) { pairing = null; onChange(); return done(null); }
           post('/pair/poll', { 'X-Pair-Poll': j.poll }).then(function (r) {
-            if (r.status === 200 && r.token) {
+            if (r.status === 200 && saveSession(r)) {
               pairing = null;
-              ls.set(PROGRESS_LSK, J({ endpoint: api, key: r.token, exp: r.expires })); ls.set(AUTOK, '1');
+              ls.set(AUTOK, '1');
               onChange(); done(syncAll('pair'));
             } else if (r.status === 202) setTimeout(poll, 2000);
             else { pairing = null; onChange(); done(null); }
@@ -295,12 +346,18 @@
     var c = '';
     try { c = (root.prompt('Type the 6-digit code shown on the computer.', pre || '') || '').replace(/\D/g, ''); } catch (e) {}
     if (!c) return Promise.resolve(null);
-    return post('/pair/approve', { 'X-Sync-Key': key() }, { code: c }).then(function (j) {
+    var admin = key();
+    if (isSession()) try { admin = (root.prompt('Enter your sync key to approve this computer.') || '').trim(); } catch (e) { admin = ''; }
+    if (!admin) return Promise.resolve(null);
+    return post('/pair/approve', { 'X-Sync-Key': admin }, { code: c }).then(function (j) {
       note(j.status === 200, j.status === 200 ? 'computer approved until ' + new Date(j.expires).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : (j.error || 'code not found'));
     });
   }
   function revoke() {
-    return post('/pair/revoke', { 'X-Sync-Key': key() }).then(function (j) { note(j.status === 200, j.status === 200 ? 'signed out ' + (j.revoked || 0) + ' computer(s)' : (j.error || 'failed')); });
+    var admin = key();
+    if (isSession()) try { admin = (root.prompt('Enter your sync key to sign out all computers.') || '').trim(); } catch (e) { admin = ''; }
+    if (!admin) return Promise.resolve(null);
+    return post('/pair/revoke', { 'X-Sync-Key': admin }).then(function (j) { note(j.status === 200, j.status === 200 ? 'signed out ' + (j.revoked || 0) + ' computer(s)' : (j.error || 'failed')); });
   }
   function logout() {
     var t = key();
@@ -342,7 +399,7 @@
     function round() {
       if (++attempt > 6) throw Error('data kept changing; try again');
       return fetch(url, { headers: hdr, cache: 'no-store' }).then(function (r) {
-        if (r.status === 401) { var e = Error('wrong sync key'); e.auth = true; throw e; }
+        if (r.status === 401) throw authError('wrong sync key', hdr['X-Sync-Key']);
         if (r.status === 404 && (s.id === 'home' || s.id === 'extra' || s.id === 'scratch')) return false; // Worker not updated yet: skip this subject
         if (r.status === 404 && (s.id === 'iacc' || s.id === 'bmath')) return false; // Term 2 courses (24 Dec 2026): progress stays on this device until the Worker has them
         if (!r.ok) throw Error('read failed (HTTP ' + r.status + ')');
@@ -461,21 +518,29 @@
   }
   function syncAll(why) {
     return cfg().then(function () {
-      if (!api || !key() || busy || !T) return null;
+      if (!api || busy || !T) return null;
       busy = true;
-      var list = subjects(), changed = [], i = 0;
-      function step() {
-        if (i >= list.length) return null;
-        var s = list[i++];
-        return syncOne(s).then(function (c) { if (c) changed.push(s.id); return step(); });
-      }
-      return step().then(function () {
-        busy = false; note(true);
-        if (changed.length) try { root.dispatchEvent(new CustomEvent('studycloud:applied', { detail: { subjects: changed, why: why } })); } catch (e) {}
-        return changed;
+      return prepareSession().then(function (ready) {
+        if (!ready) { busy = false; return null; }
+        var list = subjects(), changed = [], i = 0;
+        function step() {
+          if (i >= list.length) return null;
+          var s = list[i++];
+          return syncOne(s).then(function (c) { if (c) changed.push(s.id); return step(); });
+        }
+        return step().then(function () {
+          busy = false; note(true);
+          if (changed.length) try { root.dispatchEvent(new CustomEvent('studycloud:applied', { detail: { subjects: changed, why: why } })); } catch (e) {}
+          return changed;
+        }, function (e) {
+          busy = false;
+          if (e && e.auth) removeCredential(e.authToken);
+          note(false, String(e && e.message || e));
+          return null;
+        });
       }, function (e) {
         busy = false;
-        if (e && e.auth) try { localStorage.removeItem(PROGRESS_LSK); } catch (x) {}
+        if (e && e.auth) removeCredential(e.authToken);
         note(false, String(e && e.message || e));
         return null;
       });
@@ -483,11 +548,16 @@
   }
   function setKey() {
     var k = '';
-    try { k = (root.prompt('Paste your sync key (the PROGRESS_SYNC_KEY you saved in GitHub).\n\nUse the same key on every device. It is stored only in this browser.') || '').trim(); } catch (e) {}
+    try { k = (root.prompt('Paste your sync key (the PROGRESS_SYNC_KEY you saved in GitHub).\n\nIt is used to start a short-lived session and is not saved.') || '').trim(); } catch (e) {}
     if (!k) return Promise.resolve(null);
-    if (!ls.set(PROGRESS_LSK, J({ endpoint: api, key: k }))) { note(false, 'could not save the key on this device'); return Promise.resolve(null); }
-    ls.set(AUTOK, '1');                                                       // the owner asked for automatic sync
-    return syncAll('key');
+    return cfg().then(function () { return api ? exchangeSession(k) : false; }).then(function (ok) {
+      if (!ok) { note(false, 'could not start a sync session'); return null; }
+      ls.set(AUTOK, '1');
+      return syncAll('key');
+    }).catch(function (e) {
+      note(false, String(e && e.message || 'could not start a sync session'));
+      return null;
+    });
   }
   function dirty() { if (!autoOn()) return; clearTimeout(dirtyTimer); dirtyTimer = setTimeout(function () { syncAll('change'); }, 15000); }
   function ago(t) { var s = Math.round((Date.now() - t) / 1000); return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
@@ -529,7 +599,7 @@
           + (has && isSession() ? '<p style="margin:0 0 14px;font-size:14px;color:var(--muted,#555)">Signed in until ' + (sessionEnd() - Date.now() > 86400000 ? new Date(sessionEnd()).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : new Date(sessionEnd()).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })) + '. Sign out before you leave a shared computer.</p>' : '')
           + '<div style="display:flex;flex-wrap:wrap;gap:8px">'
           + (api ? (has ? ''
-              + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
+              + (isSession() ? '<button type="button" data-a="logout" style="' + btn + '">Sign out</button><button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>' : '<button type="button" data-a="approve" style="' + btn + '">Approve a computer</button><button type="button" data-a="revoke" style="' + btn + '">Sign out all computers</button><button type="button" data-a="key" style="' + btn + '">Change key</button>')
             : pairing ? '' : '<a id="gsiGo" href="' + (root.STUDY_BASE || '') + 'pages/signin.html?go=1&next=' + encodeURIComponent((location.pathname.replace(/^.*\/study-os\//, '').replace(/^\//, '') || 'index.html') + location.search) + '" style="' + btn + ';flex-basis:100%;display:flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;background:var(--ink,#111);color:var(--paper,#fff)">Continue with Google</a><details style="flex-basis:100%"><summary style="cursor:pointer;min-height:40px;font-size:14px;color:var(--muted,#555)">Other ways to sign in</summary><div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"><button type="button" data-a="pair" style="' + btn + ';background:var(--ink,#111);color:var(--paper,#fff)">Sign in from iPad</button><button type="button" data-a="key" style="' + btn + '">Set sync key</button></div></details>') : '')
           + '<button type="button" data-a="close" style="' + btn + '">Close</button></div>';
         d.querySelectorAll('button').forEach(function (b) {
@@ -545,13 +615,13 @@
       paint();
       if (d.showModal && !d.open) d.showModal(); else d.setAttribute('open', '');
       if (start === 'pair' && api && !key() && !pairing) pairStart(paint).then(paint);
-      else if (start && start.approve !== undefined && key() && !isSession()) approve(start.approve).then(paint);
+      else if (start && start.approve !== undefined && key()) approve(start.approve).then(paint);
     });
   }
   /* for scripts/study-note-images.js: the Worker address and key, only when sync is set up on this device */
-  function creds() { return cfg().then(function () { return api && key() ? { api: api, key: key() } : null; }); }
+  function creds() { return cfg().then(function () { return prepareSession(); }).then(function (ok) { return ok && key() ? { api: api, key: key() } : null; }).catch(function () { return null; }); }
   /* Classroom assignments pushed by the owner's Apps Script (read-only copy; null when not signed in or offline) */
-  function classroom() { return cfg().then(function () { var k = key(); if (!api || !k) return null; return fetch(api + '/classroom', { headers: { 'X-Sync-Key': k }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); }).catch(function () { return null; }); }
+  function classroom() { return cfg().then(function () { return prepareSession(); }).then(function (ok) { var k = key(); if (!ok || !api || !k) return null; return fetch(api + '/classroom', { headers: { 'X-Sync-Key': k }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }); }).catch(function () { return null; }); }
   root.StudyCloud = { logout: logout, isSession: function () { return isSession(); }, sessionEnd: sessionEnd, signinUrl: signinUrl, account: acct, setAccount: setAcct, googleButton: googleButton, googleSignIn: googleSignIn, googleClientId: googleClientId, signedIn: function () { return !!(api && key()); }, classroom: classroom, creds: creds, open: open, syncAll: syncAll, dirty: dirty, label: label, onStatus: function (f) { listeners.push(f); }, mergeCourse: mergeCourse, mergeToday: mergeToday };
   /* No more digging for the Cloud sync button (owner, 30 Nov 2026):
      - iPad: opening <page>#approve (or #approve=123456) opens the dialog and the approve box at once.
@@ -561,7 +631,7 @@
     var h = /^#approve(?:=(\d{6}))?$/.exec(location.hash || '');
     if (h) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      if (key() && !isSession()) open({ approve: h[1] || '' });
+      if (key()) open({ approve: h[1] || '' });
       return;
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}

@@ -83,8 +83,8 @@ const PAIR_MS=5*60_000,SESSION_MS=12*3600_000,MAX_PAIRS=20,MAX_SESSIONS=10;
 const SESSION_TOKEN=/^pst_[a-f0-9]{64}$/,POLL_TOKEN=/^pp_[a-f0-9]{64}$/;
 // Sign in with Google (owner, 3 Dec 2026): the site sends a Google ID token; it must be signed by Google, made for
 // this app (GOOGLE_CLIENT_ID, a public var) and belong to the one allowed address (GOOGLE_ALLOWED_EMAIL, a secret).
-// Then the device gets the same kind of session token (pst_…) as "Approve from iPad", for 30 days. No key leaves the server.
-const GOOGLE_SESSION_MS=30*86400_000,GOOGLE_ISS=new Set(['accounts.google.com','https://accounts.google.com']);
+// Then the device gets the same short-lived session token (pst_…) as "Approve from iPad". No key leaves the server.
+const GOOGLE_SESSION_MS=SESSION_MS,GOOGLE_ISS=new Set(['accounts.google.com','https://accounts.google.com']);
 const GOOGLE_CERTS='https://www.googleapis.com/oauth2/v3/certs';
 let googleJwks={at:0,keys:[]};
 function b64uBytes(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -143,8 +143,8 @@ export class ProductionProgressDO {
   const op=request.headers.get('X-Pair-Op')||'',now=Date.now();
   const body=request.method==='POST'?await request.json().catch(()=>({})):{};
   const pollHash=op==='poll'?await sha32(request.headers.get('X-Pair-Poll')||''):'';
-  const tokenHash=op==='check'||op==='logout'?await sha32(request.headers.get('X-Session-Token')||''):'';
-  const fresh=op==='start'?{code:randomCode(),poll:'pp_'+randomHex(32)}:op==='approve'||op==='grant'?{token:'pst_'+randomHex(32)}:null;
+  const tokenHash=op==='check'||op==='logout'||op==='renew'?await sha32(request.headers.get('X-Session-Token')||''):'';
+  const fresh=op==='start'?{code:randomCode(),poll:'pp_'+randomHex(32)}:op==='approve'||op==='grant'||op==='renew'?{token:'pst_'+randomHex(32)}:null;
   const freshHash=fresh?await sha32(fresh.poll||fresh.token):'';
   // No await below this line: synchronous kv get + put is atomic in a SQLite-backed Durable Object.
   const pairs=this.ctx.storage.kv.get('pairs')||{},sess=this.ctx.storage.kv.get('sessions')||{};
@@ -168,8 +168,13 @@ export class ProductionProgressDO {
   // Google sign-in already checked by the Worker entry: issue a 30-day session token.
   if(op==='grant'){
    const ids=Object.keys(sess).sort((a,b)=>sess[a]-sess[b]);while(ids.length>=MAX_SESSIONS)delete sess[ids.shift()];
-   sess[freshHash]=now+GOOGLE_SESSION_MS;save();
-   return json({token:fresh.token,expires:now+GOOGLE_SESSION_MS},200);
+   sess[freshHash]=now+SESSION_MS;save();
+   return json({token:fresh.token,expires:now+SESSION_MS},200);
+  }
+  if(op==='renew'){
+   if(!sess[tokenHash]){if(expired)save();return json({error:'Unauthorized'},401);}
+   delete sess[tokenHash];sess[freshHash]=now+SESSION_MS;save();
+   return json({token:fresh.token,expires:now+SESSION_MS},200);
   }
   if(op==='poll'){
    const code=Object.keys(pairs).find(c=>pairs[c].poll===pollHash);
@@ -298,7 +303,7 @@ export default {
    const h=new Headers({'X-Progress-Subject':'pair','X-Pair-Op':op,'Content-Type':'application/json',...headers});
    return stub.fetch(new Request('https://do/pair',{method:'POST',headers:h,body:JSON.stringify(body||{})}));
   };
-  const pm=url.pathname.match(/^\/pair\/(start|poll|approve|revoke|logout|pending)$/);
+  const pm=url.pathname.match(/^\/pair\/(start|poll|approve|revoke|logout|pending|session)$/);
   if(pm&&request.method!=='POST')return cors(json({error:'Method not allowed'},405));
   if(pm&&(!keyOk||!hasDO))return cors(json({error:'Not configured'},503));
   // The computer that wants to sign in has no key yet: start and poll need none (start only from the site itself).
@@ -332,6 +337,7 @@ export default {
   if(!full&&keyOk&&hasDO&&SESSION_TOKEN.test(given))session=(await pairDO('check',{'X-Session-Token':given})).status===200;
   if(!full&&!session)return cors(json({error:'Unauthorized'},401));
   if(pm){
+   if(pm[1]==='session')return cors(await pairDO(session?'renew':'grant',session?{'X-Session-Token':given}:{}));
    if(pm[1]==='logout')return session?cors(await pairDO('logout',{'X-Session-Token':given})):cors(json({error:'Only a signed-in computer can sign out'},400));
    if(!full)return cors(json({error:'Approve and revoke need the sync key'},403));
    if(pm[1]==='pending')return cors(await pairDO('pending'));

@@ -25,6 +25,6 @@ test('pictures load on the quiz notes, the Practice notebook and Lessons notes, 
   const s=read('scripts/study-note-images.js');
   assert.match(s,/root\.StudyCloud && root\.StudyCloud\.creds/);assert.match(s,/c\.api \+ '\/img\/' \+ r\.id/);
   assert.match(s,/if \(h !== id\) return null;/,'downloaded pictures are checked against their id');
-  assert.match(read('scripts/study-cloud.js'),/function creds\(\) \{ return cfg\(\)\.then\(function \(\) \{ return api && key\(\) \? \{ api: api, key: key\(\) \} : null; \}\); \}/);
+  assert.match(read('scripts/study-cloud.js'),/function creds\(\) \{ return cfg\(\)\.then\(function \(\) \{ return prepareSession\(\); \}\)\.then\(function \(ok\) \{ return ok && key\(\) \? \{ api: api, key: key\(\) \} : null; \}\)\.catch\(function \(\) \{ return null; \}\); \}/);
   assert.ok(!require('../scripts/study-progress-backup.js').keys.includes('studyos-note-images-v1'));
 });
