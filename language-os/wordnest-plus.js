@@ -273,12 +273,14 @@
  };
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='wnCsvIn'){const f=e.target.files&&e.target.files[0];e.target.value='';importCSV(f);}});
  document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.wn-hide-py .zg-py');if(p)p.classList.toggle('peek');},true);
- /* words added from Study OS Today while this page is open: merge them in (never drop words from memory) */
- addEventListener('storage',e=>{
-  if(e.key!=='vocabloom_mvp_v1'||!e.newValue)return;
-  let o;try{o=JSON.parse(e.newValue);}catch{return;}
-  const ids=new Set((data.custom||[]).map(x=>x.id)),add=(o&&Array.isArray(o.custom)?o.custom:[]).filter(x=>x&&x.id&&x.en&&!ids.has(x.id));
-  if(add.length){data.custom=(data.custom||[]).concat(add);store();enCache.clear();render();toast(add.length+' new word'+(add.length>1?'s':'')+' added');}
+ /* another tab saved (index.html refreshData): redraw what is safe to redraw */
+ addEventListener('wn-data',e=>{
+  enCache.clear();
+  const {added:n,gone}=e.detail,open=ui.learn||ui.game;
+  if(gone&&open)page('practice'); // an open game may hold a removed word (as question, pair or wrong choice)
+  // only list pages are redrawn: a lesson, drawing or typing keeps its screen
+  else if(['home','library','progress','review','settings'].includes(ui.page)&&!document.querySelector('.zg-lesson,dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName))render();
+  if(n>0)toast(n+' new word'+(n>1?'s':'')+' added');
  });
  window.WordNestPlus={gardenHTML,heatHTML,panicStart,weakStart,exportCSV,importCSV,status,P};
  render();

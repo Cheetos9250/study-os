@@ -15,6 +15,9 @@ function cDevice(){let id=cSafeGet(CLOUD_DEVICE_KEY);if(!id){id='device-'+(typeo
 function cDate(){return typeof today==='function'?today():new Date().toISOString().slice(0,10)}
 function cWordKey(str){return String(str||'').toLowerCase().normalize('NFKC').trim().replace(/\s+/g,' ')}
 const CLOCAL={days:{},studyDays:{},device:''};
+/* device day counts are saved whole too: read them again before changing or using them (another tab may have added some) */
+function cReloadLocal(){CLOCAL.days=cSafeJSON(CLOUD_LOCAL_DAYS,CLOCAL.days);CLOCAL.studyDays=cSafeJSON(CLOUD_STUDY_DAYS,CLOCAL.studyDays);}
+addEventListener('wn-data',cReloadLocal);
 function cInitLocal(){
  CLOCAL.device=cDevice();
  const oldDays=cSafeJSON(CLOUD_LOCAL_DAYS,null);
@@ -37,12 +40,14 @@ function cInitLocal(){
  CLOUD.enabled=cSafeGet(CLOUD_AUTO)==='1';
 }
 function cLocalRecord(wordId,correct){
+ cReloadLocal();
  const date=cDate(),o=CLOCAL.days[date]||{answered:0,correct:0,ids:[]};
  o.answered=(Number(o.answered)||0)+1;o.correct=(Number(o.correct)||0)+(correct?1:0);
  if(!Array.isArray(o.ids))o.ids=[];if(wordId&&!o.ids.includes(wordId))o.ids.push(wordId);
  CLOCAL.days[date]=o;cSafeSet(CLOUD_LOCAL_DAYS,JSON.stringify(CLOCAL.days));
 }
 function cStudyRecord(correct){
+ cReloadLocal();
  const date=cDate(),o=CLOCAL.studyDays[date]||{answered:0,correct:0};
  o.answered=(Number(o.answered)||0)+1;o.correct=(Number(o.correct)||0)+(correct?1:0);
  CLOCAL.studyDays[date]=o;cSafeSet(CLOUD_STUDY_DAYS,JSON.stringify(CLOCAL.studyDays));
@@ -126,6 +131,7 @@ function cShadowFromLocal(srs){
   const item={...p};delete item.syncTs;
   cSetShadow(srs,CLOUD_PREFIX+'word/'+encodeURIComponent(id),cShadow('word',item,t));
  }
+ cReloadLocal();
  for(const [date,v] of Object.entries(CLOCAL.days))cSetShadow(srs,CLOUD_PREFIX+'day/'+CLOCAL.device+'/'+date,cShadow('day',v));
  for(const [date,v] of Object.entries(CLOCAL.studyDays))cSetShadow(srs,CLOUD_PREFIX+'studyday/'+CLOCAL.device+'/'+date,cShadow('studyday',v));
  for(const x of data.custom||[]){
@@ -135,6 +141,7 @@ function cShadowFromLocal(srs){
 }
 function cApplyShadows(srs){
  if(!srs||typeof srs!=='object')return;
+ refreshData(); // another tab may have saved while the request was out
  let changed=false;
  const mergedDays={},mergedStudyDays={},newCustom=new Map((data.custom||[]).map(x=>[x.id,x]));
  for(const [key,entry] of Object.entries(srs)){
@@ -446,6 +453,7 @@ function cFullBackup(){
   subjectStorage['study-'+d.key]=cSafeJSON('study-'+d.key,{});
   subjectStorage[d.markKey+'-srs']=cSafeJSON(d.markKey+'-srs',{});
  }
+ cReloadLocal(); // a card rating in another tab changes only the day counts
  const payload={version:1,type:'vocabloom-unified-study-backup',createdAt:new Date().toISOString(),deviceId:CLOCAL.device,vocabloom:structuredClone(data),deviceDays:CLOCAL.days,studyDays:CLOCAL.studyDays,subjects:subjectStorage};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vocabloom-full-backup-'+cDate()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
