@@ -149,6 +149,9 @@ test('silence after speech ends the try, draws the voice and clears it on next w
  const ctx=a.audio[0];
  const frame=data=>ctx.node.onaudioprocess({inputBuffer:{getChannelData:()=>data}});
  const tone=Float32Array.from({length:1024},(_,i)=>.1*Math.sin(2*Math.PI*200*i/ctx.sampleRate));
+ frame(tone);                                                     // a tap on the screen
+ for(let i=0;i<12;i++)frame(new Float32Array(1024));
+ assert.equal(stopped,0,'still listening after a short knock');
  for(let i=0;i<6;i++)frame(tone);
  for(let i=0;i<9;i++)frame(new Float32Array(1024));
  assert.equal(stopped,0);

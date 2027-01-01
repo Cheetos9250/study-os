@@ -206,7 +206,7 @@
    if(id!==run||!active()||document.hidden){got.getTracks().forEach(t=>t.stop());return;}
    stream=got;
    const rate=game.rate=ctx.sampleRate,buf=new Float32Array(rate*4);
-   let size=0,last=0;
+   let size=0,last=0,loud=0;
    source=ctx.createMediaStreamSource(stream);
    // The page's script-src blocks blob: worklet modules. Leave the output silent.
    processor=ctx.createScriptProcessor(1024,1,1);
@@ -219,10 +219,10 @@
     let power=0;
     for(const x of data)power+=x*x;
     const level=Math.sqrt(power/data.length);
-    if(level>.012)last=size;
+    if(level>.012){last=size;loud+=data.length;}
     const meter=main.querySelector('.tv-meter i');
     if(meter)meter.style.width=Math.min(100,level*500)+'%';
-    if(size===buf.length||last&&size-last>=rate*.6)finish();
+    if(size===buf.length||loud>=rate*.12&&size-last>=rate*.6)finish();          // a tap on the screen is shorter than a word: keep listening
    };
    source.connect(processor);
    processor.connect(ctx.destination);
