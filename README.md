@@ -8,9 +8,9 @@ Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from 
 | Place | What it holds |
 | --- | --- |
 | `index.html` | Today, the start page. Stays at the root. |
-| `pages/` | App pages: Lessons (`hub.html`), Calendar, Grades, Stats, Archive, AI tutor, Gemini, Classroom, Feedback, Desk, backup and restore. |
+| `pages/` | App pages: Lessons (`hub.html`), Calendar, Grades, Stats, Archive, Gemini, Sign in, Classroom, Feedback, Desk, backup and restore. |
 | `study/` | Study modes: Flashcards, Practice, Mock exam, Mistakes, Formulas, My PDF sets. |
-| `subjects/` | Subject pages: `acc`, `eco`, `math`, `iacc`, `bmath`, `eng`, `zh` (one shared course engine), Excel (hidden), JE Drill, Cycle problem, and the old Textbook address (`accounting-textbook.html`, redirect only). |
+| `subjects/` | Subject pages: `acc`, `eco`, `math`, `iacc`, `bmath`, `eng`, `zh` (one shared course engine), Excel, JE Drill, Cycle problem, and the old Textbook address (`accounting-textbook.html`, redirect only). |
 | `404.html` | Sends old root addresses (bookmarks, the old Desk Home Screen app) to the new folder, keeping `?query` and `#part`. |
 | `assets/` | Styles (`study-bento.css` is the current look), icons, images. |
 | `scripts/` | Page scripts and shared helpers (nav, theme, sync, course engine), plus build scripts. |
@@ -44,4 +44,4 @@ Pages in the three folders use `<base href="../">`, so their links and files are
 node --test tests/*.test.cjs language-os/tests/*.test.cjs
 ```
 
-Personal data (timetable, grades, progress) never goes in this repo; it lives only in the browser.
+Personal data (timetable, grades, progress) never goes in this repo; it is stored in the browser and can sync through Cloud sync when enabled.
