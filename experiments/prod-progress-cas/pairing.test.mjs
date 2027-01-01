@@ -73,8 +73,8 @@ test('start needs the site origin, is POST only and is capped; guessed tokens ar
  assert.equal((await f.req('POST','/pair/start',{origin:null})).status,403);
  assert.equal((await f.req('POST','/pair/start',{origin:'https://evil.example'})).status,403);
  assert.equal((await f.req('GET','/pair/start')).status,405);
- for(let i=0;i<20;i++)assert.equal((await f.req('POST','/pair/start')).status,201);
- assert.equal((await f.req('POST','/pair/start')).status,429);
+ for(let i=0;i<20;i++)assert.equal((await f.req('POST','/pair/start',{headers:{'CF-Connecting-IP':'192.0.2.'+(i+1)}})).status,201);
+ assert.equal((await f.req('POST','/pair/start',{headers:{'CF-Connecting-IP':'192.0.2.21'}})).status,429,'the global open-request cap still applies');
  assert.equal((await f.req('POST','/pair/poll',{headers:{'X-Pair-Poll':'pp_'+'0'.repeat(64)}})).status,404);
  assert.equal((await f.req('GET','/progress/acc',{headers:{'X-Sync-Key':'pst_'+'0'.repeat(64)}})).status,401);
  const opt=await f.req('OPTIONS','/pair/start');assert.match(opt.headers.get('Access-Control-Allow-Methods'),/POST/);

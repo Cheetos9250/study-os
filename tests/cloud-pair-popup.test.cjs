@@ -7,10 +7,11 @@ test('only a device with the real key watches for waiting computers, only while 
  assert.match(src,/watchUntil = Date\.now\(\) \+ 15 \* 60000/);
  assert.match(src,/'\/pair\/pending', \{ 'X-Sync-Key': key\(\) \}/);
 });
-test('an older Worker or a refused key stops the watch; each code pops up once and approve needs a tap',()=>{
+test('an older Worker or a refused key stops the watch; each code pops up once with review controls',()=>{
  assert.match(src,/j\.status === 404 \|\| j\.status === 405 \|\| j\.status === 403 \|\| j\.status === 401\) \{ watchOff = true/);
  assert.match(src,/!done\[p\.code\]\) \{ seenAdd\(p\.code, p\.expires\); askApprove\(p\)/);
  assert.match(src,/sessionStorage\.setItem\('studyos\.pair\.seen'/,'remembered across pages');
  assert.match(src,/data-a="no"/);
- assert.match(src,/'\/pair\/approve', \{ 'X-Sync-Key': key\(\) \}, \{ code: p\.code \}/);
+ assert.match(src,/if \(codeInput\.value !== p\.code\) return/);
+ assert.match(src,/'\/pair\/approve', \{ 'X-Sync-Key': key\(\) \}, \{ code: codeInput\.value \}/);
 });

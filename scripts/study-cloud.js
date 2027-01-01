@@ -291,9 +291,9 @@
       });
     }, function () { note(false, 'offline'); return null; });
   }
-  function approve(pre) {
+  function approve() {
     var c = '';
-    try { c = (root.prompt('Type the 6-digit code shown on the computer.', pre || '') || '').replace(/\D/g, ''); } catch (e) {}
+    try { c = (root.prompt('Type the 6-digit code shown on the computer.', '') || '').replace(/\D/g, ''); } catch (e) {}
     if (!c) return Promise.resolve(null);
     return post('/pair/approve', { 'X-Sync-Key': key() }, { code: c }).then(function (j) {
       note(j.status === 200, j.status === 200 ? 'computer approved until ' + new Date(j.expires).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : (j.error || 'code not found'));
@@ -545,7 +545,7 @@
       paint();
       if (d.showModal && !d.open) d.showModal(); else d.setAttribute('open', '');
       if (start === 'pair' && api && !key() && !pairing) pairStart(paint).then(paint);
-      else if (start && start.approve !== undefined && key() && !isSession()) approve(start.approve).then(paint);
+      else if (start && start.approve !== undefined && key() && !isSession()) approve().then(paint);
     });
   }
   /* for scripts/study-note-images.js: the Worker address and key, only when sync is set up on this device */
@@ -561,7 +561,7 @@
     var h = /^#approve(?:=(\d{6}))?$/.exec(location.hash || '');
     if (h) {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      if (key() && !isSession()) open({ approve: h[1] || '' });
+      if (key() && !isSession()) open({ approve: true });
       return;
     }
     var fine = false; try { fine = root.matchMedia('(pointer: fine)').matches && !root.matchMedia('(pointer: coarse)').matches; } catch (e) {}
@@ -589,18 +589,36 @@
     var d = document.getElementById('pairAsk');
     if (d && d.open) return;
     if (!d) { d = document.createElement('dialog'); d.id = 'pairAsk'; d.setAttribute('aria-labelledby', 'pairAskT'); document.body.appendChild(d); }
-    d.style.cssText = 'max-width:min(320px,calc(100vw - 32px));border:0;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--panel,#fff);color:var(--text,#111);font:500 14px/1.5 var(--ui,system-ui)';
-    var btn = 'min-height:44px;padding:0 16px;border:2.5px solid var(--ink,#111);border-radius:8px;font:700 14px var(--ui,system-ui);cursor:pointer;';
+    d.style.cssText = 'box-sizing:border-box;width:min(360px,calc(100vw - 32px));max-width:calc(100vw - 32px);border:0;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--panel,#fff);color:var(--text,#111);font:500 14px/1.5 var(--ui,system-ui)';
+    var btn = 'min-height:44px;padding:0 16px;border:0;border-radius:999px;font:700 14px var(--ui,system-ui);cursor:pointer;';
     d.innerHTML = '<h2 id="pairAskT" style="margin:0 0 4px;font:700 19px var(--ui,system-ui)">New sign-in request</h2>'
-      + '<p style="margin:0 0 2px;color:var(--muted,#555);font-size:14px">A computer wants to sign in to Study OS · code</p>'
-      + '<p style="margin:0 0 14px;font:700 20px/1.2 var(--ui,monospace);letter-spacing:.08em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
-      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" data-a="no" style="' + btn + 'border:0;border-radius:999px;background:var(--panel-2,#eaeef6);color:#d6453d">Reject</button>'
-      + '<button type="button" data-a="yes" style="' + btn + 'border:0;border-radius:999px;background:#2f81f7;color:#fff">Approve</button></div>'
+      + '<p style="margin:0 0 12px;color:var(--muted,#555);font-size:14px">Check the device details before approving.</p>'
+      + '<p style="margin:0 0 2px"><b>Device</b> <span id="pairAskDevice"></span></p>'
+      + '<p style="margin:0 0 2px"><b>Country</b> <span id="pairAskCountry"></span></p>'
+      + '<p style="margin:0 0 12px"><b>Requested</b> <time id="pairAskTime"></time></p>'
+      + '<p style="margin:0 0 6px">Computer code</p>'
+      + '<p style="margin:0 0 14px;font:700 22px/1.2 var(--ui,system-ui);letter-spacing:.08em">' + p.code.slice(0, 3) + ' ' + p.code.slice(3) + '</p>'
+      + '<label for="pairAskCode" style="display:block;margin:0 0 6px;font-weight:600">Type the code to approve</label>'
+      + '<input id="pairAskCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" aria-describedby="pairAskCodeHelp" style="box-sizing:border-box;width:100%;min-height:48px;margin:0 0 6px;padding:8px 12px;border:1px solid var(--panel-2,#eaeef6);border-radius:12px;background:var(--bg,#fff);color:var(--text,#111);font:700 20px var(--ui,system-ui);letter-spacing:.12em;text-align:center">'
+      + '<p id="pairAskCodeHelp" style="margin:0 0 14px;color:var(--muted,#555);font-size:13px">Enter all six digits shown above.</p>'
+      + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" data-a="no" style="' + btn + ';background:var(--panel-2,#eaeef6);color:var(--text,#111)">Not me</button>'
+      + '<button type="button" data-a="yes" disabled style="' + btn + ';background:var(--acc-soft,#fde8e8);color:var(--acc-t,#c12f35)">Approve</button></div>'
       + '<p id="pairAskMsg" role="status" style="margin:10px 0 0;font-size:14px;color:var(--muted,#555)"></p>';
+    d.querySelector('#pairAskDevice').textContent = String(p.device || 'Unknown device').slice(0, 64);
+    d.querySelector('#pairAskCountry').textContent = /^[A-Z]{2}$/.test(p.country || '') ? p.country : 'Unavailable';
+    d.querySelector('#pairAskTime').textContent = Number.isFinite(Number(p.requestedAt)) ? new Date(Number(p.requestedAt)).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Unavailable';
     d.querySelector('[data-a="no"]').onclick = function () { d.close(); };
+    var codeInput = d.querySelector('#pairAskCode'), approveButton = d.querySelector('[data-a="yes"]');
+    codeInput.addEventListener('input', function () {
+      var matches = codeInput.value === p.code;
+      approveButton.disabled = !matches;
+      approveButton.style.background = matches ? 'var(--acc,#d93a40)' : 'var(--acc-soft,#fde8e8)';
+      approveButton.style.color = matches ? 'var(--acc-ink,#fff)' : 'var(--acc-t,#c12f35)';
+    });
     d.querySelector('[data-a="yes"]').onclick = function () {
+      if (codeInput.value !== p.code) return;
       this.disabled = true;
-      post('/pair/approve', { 'X-Sync-Key': key() }, { code: p.code }).then(function (j) {
+      post('/pair/approve', { 'X-Sync-Key': key() }, { code: codeInput.value }).then(function (j) {
         var ok = j.status === 200;
         note(ok, ok ? 'computer approved until ' + new Date(j.expires).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : (j.error || 'code not found'));
         d.querySelector('#pairAskMsg').textContent = ok ? 'Approved. The computer is signing in.' : (j.error || 'Code expired.');
@@ -608,6 +626,7 @@
       }, function () { d.querySelector('#pairAskMsg').textContent = 'Offline. Try again.'; });
     };
     if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    codeInput.focus();
   }
   function watchPending() {
     clearTimeout(watchTimer); watchTimer = null;
