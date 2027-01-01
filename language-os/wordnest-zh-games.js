@@ -227,7 +227,7 @@ function revHTML(it,w,found,head){
   return out;
  }
  function fetchSentences(){const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
-  return Promise.all([get('./stories.json?v=3'),get('./sentences.json?v=5').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
+  return Promise.all([get('./stories.json?v=4'),get('./sentences.json?v=5').catch(()=>[])]).then(([st,more])=>{RAW=st.concat({level:1,lines:more});SENN=words().length;const b=buildSentences(RAW);SEN=b.length?b:null;if(SEN)moreSentences(get);});}          // an empty list means the deck was not ready: try again next time
  /* Tatoeba sentences (24 Dec 2026; tatoeba.json, built by scripts/build-tatoeba.cjs): a big file, so it comes after the hand-written lines and nothing waits for it.
     w.src = [Chinese id, its author, English id, its author] marks them: written by many people, so they are never the wrong choices next to a right one
     (they may mean the same) and are never asked as "Write this in Chinese" (other word orders may be right too).
@@ -478,16 +478,22 @@ function revHTML(it,w,found,head){
  function pickerHTML(all){
   const d=deck(),T=window.WordNestTopics,n={};if(T)for(const w of all){const t=T.of(w.hz);n[t]=(n[t]||0)+1;}
   const opt=(v,name)=>'<option value="'+esc(v)+'"'+(G.cat===v?' selected':'')+'>'+esc(name)+'</option>';
-  return '<select class="select-input" id="zgCat" aria-label="Words to play with">'+opt('all','All words ('+all.length+')')
-   +(d?'<optgroup label="Chapters">'+d.cats.map(c=>opt(c[0],c[1])).join('')+'</optgroup>':'')
-   +(T?'<optgroup label="Topics">'+T.list.filter(t=>n[t[0]]).map(t=>opt('t:'+t[0],t[1]+' ('+n[t[0]]+')')).join('')+'</optgroup>':'')+'</select>';
+  return '<select class="select-input" id="zgCat" aria-label="ชุดคำที่จะฝึก">'+opt('all','คำทั้งหมด ('+all.length.toLocaleString('en')+')')
+   +(d?'<optgroup label="บท">'+d.cats.map(c=>opt(c[0],c[1])).join('')+'</optgroup>':'')
+   +(T?'<optgroup label="หัวข้อ">'+T.list.filter(t=>n[t[0]]).map(t=>opt('t:'+t[0],t[1]+' ('+n[t[0]]+')')).join('')+'</optgroup>':'')+'</select>';
  }
+ /* the practice page (owner, 2 Jan 2027: Thai, one seal character per practice): [action or mode, seal, name, what it does, seal colour] */
+ const HUB=[
+  ['ฟังและพูด','r',[['listen','听','ฟัง','ฟังแล้วเลือกตัวจีน'],['zt-pairs','双','ฟังคู่เสียง','แยกวรรณยุกต์ 2 พยางค์'],['zt-tone','调','ตรวจเสียงพูด','ดูเส้นเสียงและคะแนน'],['speak','说','พูด','พูดคำ แอพฟังว่าถูกไหม'],['dictate','默','เขียนตามคำบอก','ฟังแล้วพิมพ์พินอิน']]],
+  ['คำและตัวอักษร','o',[['match','配','จับคู่','จับคู่คำกับความหมาย'],['meaning','意','ความหมาย','เห็นตัวจีน เลือกความหมาย'],['pinyin','拼','พินอิน','เห็นตัวจีน เลือกพินอิน'],['type','打','พิมพ์พินอิน','เช่น nǐ hǎo หรือ ni3 hao3'],['zw-start','写','เขียนตัวอักษร','ตามลำดับขีด']]],
+  ['ประโยค','g',[['bank','排','เรียงประโยค','แตะคำให้เป็นประโยค'],['sentence','句','พิมพ์ทั้งประโยค','พิมพ์พินอินทั้งประโยค']]],
+  ['สอบ HSK 3','b',[['zm-open','考','ข้อสอบจำลอง','จับเวลาและคิดคะแนนให้'],['zp-open','程','แผนถึงวันสอบ','วันนี้ควรทำอะไร']]]];
  function menuHTML(){
   const all=words(),s=srs().s,now=Date.now(),due=all.filter(w=>s[w.mid]&&Number(s[w.mid].due||0)<=now).length,miss=all.filter(w=>isMiss(s[w.mid])).length;
   return '<div class="u-top zg-filter">'+pickerHTML(all)
-   +'<div class="u-cats"><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="'+(G.miss?0:1)+'" aria-pressed="'+G.miss+'">My mistakes ('+miss+')</button></div></div>'
-   +'<p class="subheading">'+(due?due+(due===1?' word is':' words are')+' due. Due words come first, then new ones.':'No words due. The games give you new words.')+'</p>'
-   +'<div class="zg-modes">'+MODES.map(m=>'<button class="zg-mode" data-action="zg-start" data-mode="'+m[0]+'"><span class="zg-ic" aria-hidden="true">'+m[1]+'</span><b>'+m[2]+'</b><small>'+m[3]+'</small></button>').join('')+(window.WordNestZhTiles||[]).join('')+'</div>';
+   +'<div class="u-cats"><button class="'+(G.miss?'on':'')+'" data-action="zg-miss" data-v="'+(G.miss?0:1)+'" aria-pressed="'+G.miss+'">คำที่เคยผิด ('+miss+')</button></div></div>'
+   +'<p class="subheading">'+(due?'ถึงกำหนดทบทวน '+due.toLocaleString('en')+' คำ เกมจะเอาคำพวกนี้มาก่อน':'ไม่มีคำค้างทบทวน เกมจะเอาคำใหม่มาให้')+'</p>'
+   +HUB.map(([name,tone,list])=>'<section class="zt-group"><h2 class="zt-h">'+name+'</h2><div class="zt-tiles">'+list.map(([id,hz,t,sub])=>'<button type="button" class="zt-tile" data-action="'+(id.includes('-')?id:'zg-start" data-mode="'+id)+'"><span class="zt-seal '+tone+'" lang="zh" aria-hidden="true">'+hz+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></button>').join('')+'</div></section>').join('');
  }
  function matchHTML(){
   const b=G.board,left=b.left.map(w=>{const on=b.sel===w.mid,done=b.done[w.mid],bad=b.flash&&b.flash[0]===w.mid;
@@ -633,15 +639,15 @@ function revHTML(it,w,found,head){
  }
  function html(){
   const m=MODES.find(x=>x[0]===(G.mode==='trans'||G.mode==='revpic'?'meaning':G.mode));          // 'trans' and 'revpic' only occur inside a lesson
-  const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'Learn';
-  const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'<button class="btn btn-outline" data-page="studymerge">Flashcards</button>';
+  const title=m?m[2]+' · Chinese'+(G.miss?' · mistakes':''):'ฝึก';
+  const back=m?'<button class="btn btn-outline" data-action="zg-menu">← All games</button>':'<button class="btn btn-outline" data-page="studymerge">บัตรคำ</button>';
   let body;
   if(!deck())body='<div class="panel"><h3>Loading words…</h3></div>';
   else if(!m)body=menuHTML();
   else if(G.mode==='match'&&!G.mix)body=Object.keys(G.board.done).length===G.board.left.length?resultHTML():matchHTML();
   else body=G.i>=G.items.length?resultHTML():questionHTML();
   if(m&&(G.mode!=='match'||G.mix)&&(G.i<G.items.length||G.mix)&&deck())return '<div class="zg-lesson">'+body+'</div>';
-  return heading(title,m?m[3]:'Play a game or open flashcards.',back)+body;
+  return heading(title,m?m[3]:'เลือกแบบฝึก หรือเปิดบัตรคำ',back)+body;
  }
  function paint(){
   updateChrome();const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Learn';

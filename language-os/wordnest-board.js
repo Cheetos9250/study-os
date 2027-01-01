@@ -56,7 +56,7 @@
      const fresh=seq<0||d.epoch!==epoch;                        // first read, or the server restarted: skip old ink
      const events=fresh?(seq<0?[]:(await call('/board?after=0')).events):d.events;
      epoch=d.epoch;seq=d.seq;
-     say('Ready. On the iPad open Write → Use as drawing board.');
+     say('พร้อมแล้ว เปิดหน้า เขียนตัวอักษร ใน iPad แล้วกด ใช้จอนี้เป็นกระดานเขียน');
      for(const e of events){last=Date.now();if(e.next)page.next();else if(e.p)page.stroke(e.p);}
      const want=page.guide();                                   // tell the iPad which character to show
      if(typeof d.guide==='string'&&(d.guide!==want.guide||(typeof d.at==='number'&&d.at!==want.at)))await call('/board',want);
@@ -160,7 +160,7 @@
  window.WordNestBoard={
   connect(p){page=p;},
   html(){
-   return '<div class="zb">'+(isPad?'<button class="btn btn-outline" data-board="pad">Use as drawing board</button>'
+   return '<div class="zb">'+(isPad?'<button class="btn btn-outline" data-board="pad">ใช้จอนี้เป็นกระดานเขียน</button>'
     :'<button class="btn btn-outline" data-board="listen" aria-pressed="'+!!listening+'">'+(listening?'Stop iPad writing':'Write on iPad')+'</button>')
     +'<p id="zbNote" role="status">'+note+'</p></div>';
   }

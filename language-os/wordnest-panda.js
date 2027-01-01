@@ -8,7 +8,9 @@
   state=PIC[state]?state:'wave';
   return '<img class="pd pd-'+state+(cls?' '+cls:'')+'" src="./panda/'+PIC[state]+'.webp" alt="" width="120" height="144" draggable="false">';
  }
- if(typeof module==='object'&&module.exports){module.exports={svg,PIC};return;}
+ /* the panda dressed for its rank, 1 to 7 (wordnest-zh-days.js) */
+ const rank=(n,cls)=>'<img class="pd pd-wave'+(cls?' '+cls:'')+'" src="./panda/rank'+n+'.webp" alt="" width="120" height="144" draggable="false">';
+ if(typeof module==='object'&&module.exports){module.exports={svg,rank,PIC};return;}
  const css=document.createElement('style');
  css.textContent='.pd{object-fit:contain;user-select:none}'
   +'@media(prefers-reduced-motion:no-preference){'
@@ -21,5 +23,5 @@
   +'}';
  document.head.appendChild(css);
  Object.values(PIC).forEach(n=>{new Image().src='./panda/'+n+'.webp';});          // fetched early, so cheer/sad show at once and work offline
- window.WordNestPanda={svg};
+ window.WordNestPanda={svg,rank};
 })();

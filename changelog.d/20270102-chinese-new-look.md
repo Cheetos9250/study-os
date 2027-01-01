@@ -1,0 +1,4 @@
+- Language OS, Chinese: new warm look in Thai with five tabs (วันนี้, เส้นทาง, ฝึก, คลัง, โปรไฟล์), a winding map from zero to HSK 6 and a panda that rises through seven ranks.
+- A Chinese word passes after you remember it three days in a row; a forgotten word comes back. Words learned before keep their place.
+- New practice: hear the tones of two-syllable words, and say a word into the microphone to see your pitch line next to the model with a score.
+- Stories: 24 short stories that use only words of their HSK level, with a Thai translation for each line (tap "แปล"). Six new ones for HSK 3.

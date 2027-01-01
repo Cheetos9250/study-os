@@ -53,34 +53,40 @@ body.dark .path-foot b {color:#bfb4ff;}
 <link rel="preload" as="script" href="../scripts/study-today.js?v=6">
 <link rel="preload" as="script" href="../scripts/study-cloud.js?v=20">
 <link rel="preload" as="script" href="./wordnest-sync.js?v=6">
+<link rel="preload" as="script" href="./wordnest-zh-days.js?v=1">
 <link rel="preload" as="script" href="./wordnest-topics.js?v=1">
+<link rel="preload" as="script" href="./wordnest-levels.js?v=1">
 <link rel="preload" as="script" href="./wordnest-fx.js?v=4">
-<link rel="preload" as="script" href="./wordnest-panda.js?v=3">
+<link rel="preload" as="script" href="./wordnest-panda.js?v=4">
 <link rel="preload" as="script" href="./wordnest-emoji.js?v=4">
-<link rel="preload" as="script" href="./wordnest-zh-games.js?v=85">
-<link rel="preload" as="script" href="./wordnest-zh-dict.js?v=11">
+<link rel="preload" as="script" href="./wordnest-zh-games.js?v=86">
+<link rel="preload" as="script" href="./wordnest-zh-dict.js?v=12">
 <link rel="preload" as="script" href="./wordnest-hsk.js?v=15">
-<link rel="preload" as="script" href="./wordnest-board.js?v=5">
-<link rel="preload" as="script" href="./wordnest-write.js?v=6">
-<link rel="preload" as="script" href="./wordnest-read.js?v=7">
-<link rel="preload" as="script" href="./wordnest-grammar.js?v=4">
+<link rel="preload" as="script" href="./wordnest-board.js?v=6">
+<link rel="preload" as="script" href="./wordnest-write.js?v=7">
+<link rel="preload" as="script" href="./wordnest-read.js?v=8">
+<link rel="preload" as="script" href="./wordnest-grammar.js?v=5">
 <link rel="preload" as="script" href="./wordnest-resume.js?v=1">
 <link rel="preload" as="script" href="./wordnest-oral.js?v=1">
-<link rel="preload" as="script" href="./wordnest-mock.js?v=3">
-<link rel="preload" as="script" href="./wordnest-plan.js?v=15">
-<link rel="preload" as="script" href="./wordnest-path.js?v=30">
+<link rel="preload" as="script" href="./wordnest-mock.js?v=4">
+<link rel="preload" as="script" href="./wordnest-plan.js?v=16">
+<link rel="preload" as="script" href="./wordnest-path.js?v=31">
 <link rel="preload" as="script" href="./wordnest-sound.js?v=2">
 <link rel="preload" as="script" href="./wordnest-speak.js?v=4">
 <link rel="preload" as="script" href="./wordnest-dict.js?v=7">
 <link rel="preload" as="script" href="./wordnest-tools.js?v=5">
 <link rel="preload" as="script" href="./wordnest-plus.js?v=14">
-<link rel="preload" as="script" href="./wordnest-pomo.js?v=2">
+<link rel="preload" as="script" href="./wordnest-pomo.js?v=3">
+<link rel="preload" as="script" href="./wordnest-tone.js?v=1">
+<link rel="preload" as="script" href="./wordnest-zh-voice.js?v=1">
+<link rel="preload" as="script" href="./wordnest-zh-app.js?v=1">
   <script src="../scripts/study-theme.js?v=17"></script>
   <link rel="stylesheet" href="../assets/study-world.css?v=13">
   <link rel="stylesheet" href="./wordnest-ink.css?v=4">
   <link rel="stylesheet" href="../assets/study-bento.css?v=60">
   <link rel="stylesheet" href="./wordnest-bento.css?v=18">
   <link rel="stylesheet" href="./wordnest-duo.css?v=36" />
+  <link rel="stylesheet" href="./wordnest-zh-look.css?v=1">
 <style>
 .wn-dict{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:6px 0;margin:-6px 0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px}
 .wn-dict-box{max-height:85vh;overflow-y:auto;text-align:left;background:var(--panel,#fff);color:var(--ink,#1d1f2b)}
@@ -500,7 +506,7 @@ document.addEventListener('click',e=>{const action=e.target.closest('[data-actio
 document.addEventListener('submit',e=>{if(e.target.id==='lessonAnswerForm'){e.preventDefault();learnCheck()}else if(e.target.id==='gameAnswerForm'){e.preventDefault();const v=$('gameAnswer')?.value;if(!v?.trim()){toast('Type an answer first');return}answerGame(v)}else if(e.target.id==='addWordForm'){e.preventDefault();addWord()}});
 /* Back (28 Dec 2026): an open game, lesson or page under Learn has its own history entry, so the browser's Back does what ✕ does, or goes to Learn; ✕ and the menu take the entry away again. Forward opens what Back closed, at the same question; not the HSK 3 speaking test, which ends when you leave it */
 let inGame=!!history.state?.game,left=null;
-const quitButton=()=>document.querySelector('#mainContent :is([data-action=exit-game],[data-action=exit-learn],[data-action=zg-menu],[data-action=wn-panic-exit])');
+const quitButton=()=>document.querySelector('#mainContent :is([data-action=exit-game],[data-action=exit-learn],[data-action=zg-menu],[data-action=zt-pq],[data-action=wn-panic-exit])');
 new MutationObserver(()=>{const open=!!quitButton()||/^(studymerge|zhread|zhgrammar|zhmock|zhoral|zhwrite|zhplan)$/.test(ui.page);if(open===inGame)return;inGame=open;if(open){left=null;history.pushState({game:1},'')}else history.back()}).observe($('mainContent'),{childList:true});
 window.addEventListener('popstate',e=>{
  if(!inGame){if(!e.state?.game)return;if(left?.zh!==isZh()||left.ui.page==='zhoral'){history.back();return}
@@ -530,27 +536,32 @@ if((data.notion||[]).some(w=>!/[\u0E00-\u0E7F]/.test(w.th)))syncNotionWords();
 <script src="../scripts/study-today.js?v=6"></script>
 <script src="../scripts/study-cloud.js?v=20"></script>
 <script src="./wordnest-sync.js?v=6"></script>
+<script src="./wordnest-zh-days.js?v=1"></script>
 <script src="./wordnest-topics.js?v=1"></script>
+<script src="./wordnest-levels.js?v=1"></script>
 <script src="./wordnest-fx.js?v=4"></script>
-<script src="./wordnest-panda.js?v=3"></script>
+<script src="./wordnest-panda.js?v=4"></script>
 <script src="./wordnest-emoji.js?v=4"></script>
-<script src="./wordnest-zh-games.js?v=85"></script>
-<script src="./wordnest-zh-dict.js?v=11"></script>
+<script src="./wordnest-zh-games.js?v=86"></script>
+<script src="./wordnest-zh-dict.js?v=12"></script>
 <script src="./wordnest-hsk.js?v=15"></script>
-<script src="./wordnest-board.js?v=5"></script>
-<script src="./wordnest-write.js?v=6"></script>
-<script src="./wordnest-read.js?v=7"></script>
-<script src="./wordnest-grammar.js?v=4"></script>
+<script src="./wordnest-board.js?v=6"></script>
+<script src="./wordnest-write.js?v=7"></script>
+<script src="./wordnest-read.js?v=8"></script>
+<script src="./wordnest-grammar.js?v=5"></script>
 <script src="./wordnest-resume.js?v=1"></script>
 <script src="./wordnest-oral.js?v=1"></script>
-<script src="./wordnest-mock.js?v=3"></script>
-<script src="./wordnest-plan.js?v=15"></script>
-<script src="./wordnest-path.js?v=30"></script>
+<script src="./wordnest-mock.js?v=4"></script>
+<script src="./wordnest-plan.js?v=16"></script>
+<script src="./wordnest-path.js?v=31"></script>
 <script src="./wordnest-sound.js?v=2"></script>
 <script src="./wordnest-speak.js?v=4"></script>
 <script src="./wordnest-dict.js?v=7"></script>
 <script src="./wordnest-tools.js?v=5"></script>
 <script src="./wordnest-plus.js?v=14"></script>
-<script src="./wordnest-pomo.js?v=2"></script>
+<script src="./wordnest-pomo.js?v=3"></script>
+<script src="./wordnest-tone.js?v=1"></script>
+<script src="./wordnest-zh-voice.js?v=1"></script>
+<script src="./wordnest-zh-app.js?v=1"></script>
 </body>
 </html>

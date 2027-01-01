@@ -42,14 +42,14 @@ test('Learn lists only topics that have words; Words has one frame in both langu
  assert.deepEqual(topics([{id:'a'}],()=>[{category:'personal'}]),[{id:'personal',name:'My words',words:1}]);
  assert.equal((html.match(/topics\(\)\.(reverse\(\)\.)?map/g)||[]).length,2);assert.match(read('language-os/wordnest-path.js'),/topics\(\)/);
  assert.match(html,/function libraryHTML\(\)\{return heading\('Words',''/);
- assert.match(read('language-os/wordnest-zh-dict.js'),/heading\('Words',''\)/);
+ assert.match(read('language-os/wordnest-zh-dict.js'),/heading\('คลัง'/);
  // one main button per screen: adding a word is a quiet button
  assert.doesNotMatch(html,/btn-primary" data-action="open-add"/);assert.doesNotMatch(read('language-os/wordnest-dict.js'),/btn-primary" data-action="dict-add"/);
 });
 
 test('Chinese Learn has one list for chapters and topics',()=>{
  const js=read('language-os/wordnest-zh-games.js');
- assert.match(js,/id="zgCat"/);assert.match(js,/optgroup label="Chapters"/);assert.match(js,/optgroup label="Topics"/);
+ assert.match(js,/id="zgCat"/);assert.match(js,/optgroup label="บท"/);assert.match(js,/optgroup label="หัวข้อ"/);
  assert.match(js,/e\.target\.id==='zgCat'\)\{G\.cat=e\.target\.value;paint\(\)/);
  assert.doesNotMatch(js,/data-action="zg-cat"/);
 });

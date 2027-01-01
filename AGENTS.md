@@ -3,7 +3,7 @@
 Study OS is a personal, static study website for one first-year accounting student (the owner, GitHub `cheetos9250`).
 Live site: https://cheetos9250.github.io/study-os/ (GitHub Pages, deployed from `main`).
 The owner mostly uses it on an **iPad** (Safari, and as a home-screen app), sometimes on a desktop PC.
-The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep the site UI in **English**.
+The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep the site UI in **English**, except the Chinese side of Language OS, which is in Thai (owner, 2 Jan 2027; lesson questions, answer choices, grammar and the HSK 3 test are still English).
 
 ## Rules (read first)
 
@@ -30,7 +30,7 @@ The owner reads **Thai**. Write replies to the owner in short, plain Thai. Keep 
 
 ## Design principle (owner, 1 Dec 2026, every app)
 
-Easy to use, clean, easy on the eyes, friendly. Look (owner approved, 18 Dec 2026): Raycast colours in `assets/study-bento.css`: matte ground, no frames or divider lines, 12-22px corners, so short buttons read as pills (owner 31 Dec 2026: less boxy; Language OS follows the same, with its own frames), the device font, one coral accent for the main action (Language OS: the sky blue of its icon, owner 25 Dec 2026); light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
+Easy to use, clean, easy on the eyes, friendly. Look (owner approved, 18 Dec 2026): Raycast colours in `assets/study-bento.css`: matte ground, no frames or divider lines, 12-22px corners, so short buttons read as pills (owner 31 Dec 2026: less boxy; Language OS follows the same, with its own frames), the device font, one coral accent for the main action (Language OS in English: the sky blue of its icon; in Chinese: the warm look of 2 Jan 2027, see `DESIGN.md`; owner 25 Dec 2026); light + dark. No decorations or clutter, fewer buttons, plain words. When unsure, hide rather than add. Check new UI against this before merging.
 
 ## Work queue
 

@@ -63,29 +63,29 @@
   const s=await load(shard(word));
   return Object.hasOwn(s,word)?s[word]:null;
  }
- const hear=word=>'<button type="button" class="btn btn-outline" data-action="zd-say" data-w="'+esc(word)+'" aria-label="Listen to '+esc(word)+'">♫</button>';
+ const hear=word=>'<button type="button" class="btn btn-outline" data-action="zd-say" data-w="'+esc(word)+'" aria-label="ฟัง '+esc(word)+'">♫</button>';
  function card(word,list){
   return '<div class="panel zd-entry"><div class="zd-head"><b lang="zh">'+esc(word)+'</b>'+hear(word)+'</div>'
    +list.map(([py,def])=>'<p><strong>'+esc(toneMarks(py))+'</strong> '+esc(def)+'</p>').join('')+'</div>';
  }
- const mine=list=>list.length?'<h2>In your cards</h2>'+list.map(w=>'<div class="panel zd-entry"><div class="zd-head"><b lang="zh">'+esc(w.hz)+'</b>'+hear(w.hz)+'</div><p><strong>'+esc(w.py)+'</strong> '+esc(ZG.meaning(w))+'</p></div>').join(''):'';
- const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh"><button type="button" class="wn-dict" data-action="zd-ex" data-w="'+esc(w.hz)+'" aria-expanded="false" title="Example sentence">'+esc(w.hz)+'</button> <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
+ const mine=list=>list.length?'<h2>ในบัตรคำ</h2>'+list.map(row).join(''):'';
+ const row=w=>'<div class="word-row"><div class="word-meta"><h3 lang="zh"><button type="button" class="wn-dict" data-action="zd-ex" data-w="'+esc(w.hz)+'" aria-expanded="false" title="ประโยคตัวอย่าง">'+esc(w.hz)+'</button> <small>'+esc(w.py)+'</small></h3><p><span lang="th">'+esc(w.en)+'</span>'+(w.alt?' · '+esc(w.alt):'')+'</p></div><div class="word-trail">'+hear(w.hz)+'</div></div>';
  /* where the HSK 4-6 words come from: under their lists and under search results */
  const SOURCE='Sources: <a href="https://github.com/drkameleon/complete-hsk-vocabulary" target="_blank" rel="noopener">complete-hsk-vocabulary</a> (MIT), <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0); Thai by AI';
  async function levelList(){
   const box=document.getElementById('zdOut'),turn=++run;
   if(!box)return;
   if(level>3&&!rows){
-   box.innerHTML='<p>Loading…</p>';
-   try{await loadBank();}catch{if(turn===run&&box.isConnected)box.innerHTML='<p>Could not load the words. Check your connection and tap the level again.</p>';return;}
+   box.innerHTML='<p>กำลังโหลด…</p>';
+   try{await loadBank();}catch{if(turn===run&&box.isConnected)box.innerHTML='<p>โหลดคำไม่ได้ เช็กอินเทอร์เน็ตแล้วแตะระดับอีกครั้ง</p>';return;}
    if(turn!==run||!box.isConnected)return;
   }
   const list=levelWords();
-  if(!list.length){box.innerHTML='<p>Loading…</p>';return;}          // the deck is still on its way: render() runs again when it is in
-  box.innerHTML='<div class="zd-bar"><p>'+list.length.toLocaleString('en')+' words</p><button type="button" class="btn btn-primary" data-action="zd-practise">Practise 10 words</button></div>'
-   +list.slice(0,shown).map(row).join('')+(list.length>shown?'<button type="button" class="btn btn-outline zd-more" data-action="zd-more">Show more</button>':'')
-   +'<p class="zd-src">Tap a word for an example sentence.'
-   +(level>3?' Words that are not in your flashcards count toward the daily goal only. '+SOURCE+'':'')+'</p>';
+  if(!list.length){box.innerHTML='<p>กำลังโหลด…</p>';return;}          // the deck is still on its way: render() runs again when it is in
+  box.innerHTML='<div class="zd-bar"><p>'+list.length.toLocaleString('en')+' คำ</p><button type="button" class="btn btn-primary" data-action="zd-practise">ฝึก 10 คำ</button></div>'
+   +list.slice(0,shown).map(row).join('')+(list.length>shown?'<button type="button" class="btn btn-outline zd-more" data-action="zd-more">ดูเพิ่ม</button>':'')
+   +'<p class="zd-src">แตะคำเพื่อดูประโยคตัวอย่าง'
+   +(level>3?' คำที่ไม่มีในบัตรคำจะนับแค่เป้ารายวัน '+SOURCE+'':'')+'</p>';
  }
  async function search(){
   if(level)return levelList();
@@ -93,10 +93,10 @@
   if(!box)return;
   const q=query.trim();
   if(q&&!rows){try{await loadBank();}catch{}if(turn!==run||!box.isConnected)return;}          // offline: the cards still answer
-  const more=q?deckMatches(q,bank().map(x=>x.w).filter(w=>w.bank)):[],own=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50)),cards=own+(more.length?'<h2>HSK 4–6 words</h2>'+more.map(row).join('')+'<p class="zd-src">'+SOURCE+'</p>':'');
+  const more=q?deckMatches(q,bank().map(x=>x.w).filter(w=>w.bank)):[],own=mine(q?deckMatches(q,ZG.words()):ZG.words().slice(0,50)),cards=own+(more.length?'<h2>คำ HSK 4–6</h2>'+more.map(row).join('')+'<p class="zd-src">'+SOURCE+'</p>':'');
   const chars=[...q].filter(c=>HAN.test(c));
-  if(!chars.length){box.innerHTML=cards||(q?'<p>No word found. Type Chinese characters to search the whole dictionary.</p>':'');return;}
-  box.innerHTML='<p>Looking up…</p>';
+  if(!chars.length){box.innerHTML=cards||(q?'<p>ไม่พบคำนี้ พิมพ์เป็นตัวจีนเพื่อค้นทั้งพจนานุกรม</p>':'');return;}
+  box.innerHTML='<p>กำลังค้นหา…</p>';
   let html;
   try{
    const word=chars.join(''),whole=await entries(word);
@@ -104,11 +104,11 @@
    if(chars.length>1){
     const parts=[];
     for(const c of new Set(chars.slice(0,8))){const e=await entries(c);if(e)parts.push(card(c,e));}
-    if(parts.length)html+='<h2>Characters</h2>'+parts.join('');
+    if(parts.length)html+='<h2>ตัวอักษร</h2>'+parts.join('');
    }
-   if(!html)html='<p>No dictionary entry.</p>';
+   if(!html)html='<p>ไม่มีในพจนานุกรม</p>';
    html+='<p class="zd-src">Source: <a href="https://cc-cedict.org/" target="_blank" rel="noopener">CC-CEDICT</a> (CC BY-SA 4.0)</p>';
-  }catch{html='<p>Could not load the dictionary. Check your connection and try again.</p>';}
+  }catch{html='<p>โหลดพจนานุกรมไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p>';}
   if(turn===run&&box.isConnected)box.innerHTML=html+cards;          // a newer search wins
  }
  const openEx='#zdOut [data-action="zd-ex"][aria-expanded="true"]';
@@ -117,8 +117,9 @@
   updateChrome();
   document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page==='zhdict'));
   const bc=document.getElementById('breadcrumbCurrent');if(bc)bc.textContent='Words';
-  document.getElementById('mainContent').innerHTML=heading('Words','')
-   +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="学习, xuexi or study" aria-label="Search the Chinese dictionary" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
+  document.getElementById('mainContent').innerHTML=heading('คลัง','คำศัพท์ เรื่องอ่าน และไวยากรณ์')
+   +'<div class="zt-tiles zt-shelf">'+[['zr-start','读','เรื่องอ่าน','ใช้คำในระดับของคุณ','r'],['zgr-start','法','ไวยากรณ์','หน้าละหนึ่งเรื่อง','g'],['','卡','บัตรคำ','พลิกดูแล้วให้คะแนนตัวเอง','o']].map(([a,hz,t,sub,tone])=>'<button type="button" class="zt-tile" '+(a?'data-action="'+a+'"':'data-page="studymerge"')+'><span class="zt-seal '+tone+'" lang="zh" aria-hidden="true">'+hz+'</span><span><b>'+t+'</b><small>'+sub+'</small></span></button>').join('')+'</div><h2 class="zt-h">คำศัพท์</h2>'
+   +'<input type="search" class="search-input zd-input" id="zdInput" lang="zh" placeholder="ค้นหา 学习, xuexi หรือ study" aria-label="ค้นหาในพจนานุกรมจีน" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(query)+'">'
    +'<div class="u-cats levels" role="group" aria-label="Level">'+[1,2,3,4,5,6].map(n=>'<button type="button" class="'+(level===n?'on':'')+'" data-action="zd-level" data-v="'+n+'" aria-pressed="'+(level===n)+'">HSK '+n+'</button>').join('')+'</div>'
    +'<div id="zdOut" aria-live="polite"></div>';
   const done=search();
@@ -147,13 +148,13 @@
   }
   return r;
  };
- const baseHandle=handleAction,BACK='Back to words';
+ const baseHandle=handleAction,BACK='กลับไปคลัง';
  handleAction=function(el){
   const a=el.dataset.action;
   if(a==='zd-say'){ZG.say(el.dataset.w);return;}
   if(a==='zd-ex'){
    const row=el.closest('.word-row'),old=row.querySelector('.zd-ex');el.setAttribute('aria-expanded',!old);if(old){old.remove();return;}
-   const box=document.createElement('div');box.className='zd-ex';box.innerHTML='<p>Loading…</p>';row.appendChild(box);
+   const box=document.createElement('div');box.className='zd-ex';box.innerHTML='<p>กำลังโหลด…</p>';row.appendChild(box);
    loadExamples().then(j=>{const x=Object.hasOwn(j,el.dataset.w)&&j[el.dataset.w];box.innerHTML=x?'<p><b lang="zh">'+esc(x[0])+'</b><br>'+esc(WordNestPinyin.erhua(x[1]))+'<br>'+esc(x[2])+'<br><small class="zd-src">Example: <a href="https://github.com/no7z/hsk-sentences-audio" target="_blank" rel="noopener">hsk-sentences-audio</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>)</small></p>'+hear(x[0]):'<p>No example sentence yet.</p>';},()=>{box.innerHTML='<p>Could not load the example. Check your connection and tap the word again.</p>';});
    return;
   }

@@ -128,7 +128,7 @@
  function resultHTML(){
   const each=f=>M.test.flatMap(s=>items(s).map((it,i)=>f(it,s.id+i,numberOf(s)+i+1))).join('');
   const own=each((it,key,n)=>it.word?sentenceHTML(it,key,n):''),wrong=each((it,key,n)=>it.word||right(it,M.answers[key])?'':reviewHTML(it,key,n)),words=wordsToPractise();
-  return heading('Your score',paperName(),'<button class="btn btn-outline" data-page="zhgames">← Learn</button>')
+  return heading('Your score',paperName(),'<button class="btn btn-outline" data-page="zhgames">← ฝึก</button>')
    +'<div class="zm"><div class="panel"><div id="zmTotal" aria-live="polite">'+totalHTML()+'</div><div class="zm-opts">'
    +(words.length?'<button type="button" class="btn btn-primary" data-action="zm-words">Practise '+words.length+' words from my mistakes</button>':'')
    +'<button type="button" class="btn btn-outline" data-action="zm-again">Back to the test</button></div></div>'
@@ -136,7 +136,7 @@
    +(wrong?'<div class="panel"><h2>To review</h2>'+wrong+'</div>':'')+'</div>';
  }
  function html(){
-  const back='<button class="btn btn-outline" data-page="zhgames">← Learn</button>';
+  const back='<button class="btn btn-outline" data-page="zhgames">← ฝึก</button>';
   if(M.error)return heading('HSK 3 test','',back)+'<div class="panel"><p>Could not load the test. Check your connection.</p><button class="btn btn-primary" data-action="zm-open">Try again</button></div>';
   if(!M.all)return heading('HSK 3 test','',back)+'<div class="panel"><p>Loading…</p></div>';
   if(M.at<0)return heading('HSK 3 test','Same question types as the 2026 test. Practice papers, not official ones.',back)
@@ -167,7 +167,6 @@
   +'body.wn-zh .zm .zm-total{font-size:40px;color:var(--text);font-weight:800;margin:0}.zm-clock{font-size:18px;font-variant-numeric:tabular-nums}'
   +'@media(max-width:560px){.zm-pics{grid-template-columns:repeat(2,1fr);gap:8px}.zm-draw{grid-template-columns:1fr}.zm-draw>img{max-width:240px}}';
  document.head.appendChild(css);
- (window.WordNestZhTiles=window.WordNestZhTiles||[]).push('<button class="zg-mode" data-action="zm-open"><span class="zg-ic" aria-hidden="true">📝</span><b>HSK 3 test</b><small>Timed practice paper with your score</small></button>');
  const baseRender=render;
  render=function(){if(ui.page==='zhmock')return paint();stop();return baseRender();};
  const baseHandle=handleAction;

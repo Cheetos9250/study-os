@@ -29,13 +29,15 @@
     (people, food, time …) in the topic's own order; book-lesson words go to their HSK level, More words and the rest of the book come after.
     A word keeps its id; only the chapter key changes to e.g. "h1:food". */
  const LEVEL=/^h([1234])$/;
+ /* "More words" cards go to their own level, HSK 4, 5 or 6 (wordnest-levels.js); 7 = in none of the lists */
+ const MORE=typeof window==='object'?window.WordNestLevels||{}:require('./wordnest-levels.js');
  const CORE='你好 我 是 老师 学生 你 他 她 中国 人 很 好 不 吗 呢 爸爸 妈妈 喝 水 茶 吃 米饭 喜欢 朋友 我们 这 那 的 叫 什么 名字 想 要 有 没有 你们 谢谢 学习 汉语 哪'.split(' ');   // five per lesson, each five makes sentences
  function order(all,level,T){
-  const levelOf=w=>{const m=LEVEL.exec(w.cat);return CORE.includes(w.hz)?1:m?+m[1]:level[w.hz]<=3?level[w.hz]:0;};
+  const levelOf=w=>{const m=LEVEL.exec(w.cat);return CORE.includes(w.hz)?1:m?+m[1]<4?+m[1]:MORE[w.hz]||7:level[w.hz]<=3?level[w.hz]:0;};
   const place=new Map();T.words.forEach((t,a)=>t[2].split(/\s+/).forEach((hz,b)=>{if(!place.has(hz))place.set(hz,a*1000+b);}));
   const topic=id=>T.list.findIndex(t=>t[0]===id);
-  const rank=(w,i,lv)=>{if(!lv)return 35e5+i;const c=CORE.indexOf(w.hz);if(c>=0)return c;
-   return (lv===4?5:lv)*1e6+(place.has(w.hz)?place.get(w.hz):topic(T.of(w.hz))*1000+999);};
+  const rank=(w,i,lv)=>{if(!lv)return 85e5+i;const c=CORE.indexOf(w.hz);if(c>=0)return c;
+   return (lv<7?lv:9)*1e6+(place.has(w.hz)?place.get(w.hz):topic(T.of(w.hz))*1000+999);};
   const had=new Map(),once=w=>{const k=w.hz+'|'+w.py.replace(/\s/g,'').toLowerCase(),first=had.get(k);if(first){first.also.push(w.mid);return false;}had.set(k,w);return true;};
   return all.map((w,i)=>{const lv=levelOf(w),r=rank(w,i,lv);return {w:lv?Object.assign({},w,{cat:r<CORE.length?'h1:start':'h'+lv+':'+T.of(w.hz)}):w,r,i};})
    .sort((a,b)=>a.r-b.r||a.i-b.i).map(x=>Object.assign({},x.w,{also:[]})).filter(once);
@@ -78,7 +80,7 @@
   const names=Object.fromEntries(((typeof uDeck==='function'&&USTATE.ready&&uDeck('zh').cats)||[]).map(c=>[c[0],c[1]]));
   const T=window.WordNestTopics;
   names['h1:start']='HSK 1 · First words';
-  if(T)for(const lv of [1,2,3,4])for(const t of T.list)names['h'+lv+':'+t[0]]=(lv===4?'More words':'HSK '+lv)+' · '+t[1];
+  if(T)for(const lv of [1,2,3,4,5,6,7])for(const t of T.list)names['h'+lv+':'+t[0]]=(lv===7?'More words':'HSK '+lv)+' · '+t[1];
   return names;
  }
  const some=(ws,n)=>ws.map(w=>[Math.random(),w]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);          // a practice or review takes a few of the words, so it stays short
@@ -103,9 +105,10 @@
  let view=null;                                        // the chapter shown, when the learner chose one
  const PATHS={lesson:'M2 9l10-5 10 5-10 5zM6 12v4c3 3 9 3 12 0v-4',practice:'M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10',review:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 4 5M17 6h3c0 3-1 5-4 5M12 14v4M8 20h8',streak:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z',xp:'M13 3L6 13h5l-1 8 7-10h-5z',speak:'M12 4a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v3',done:'M5 13l4 4 10-11'};
  const icon=(kind,state)=>'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+PATHS[state==='done'?'done':kind]+'"/></svg>';
- const NAMES={1:'HSK 1',2:'HSK 2',3:'HSK 3',4:'More words',x:'Book words'},levelOf=cat=>(/^h(\d):/.exec(cat)||[0,'x'])[1];
+ const levelOf=cat=>(/^h(\d):/.exec(cat)||[0,'x'])[1];
  const isNow=b=>b.nodes.some(x=>x.state==='now');
- const textOf=w=>'<span'+(zh()?' lang="zh"':'')+'>'+String(w.hz).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>';
+ const textOf=w=>'<span>'+String(w.hz).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>';
+  /* Today in English; the Chinese one is in wordnest-zh-app.js */
   homeHTML=function(){
   const a=L(),words=a.words();
   if(!words.length)return '<div class="dp"><div class="dp-main"><p class="subheading">Loading your path…</p></div></div>';          // cards still loading
@@ -121,17 +124,15 @@
   const side='<aside class="dp-side">'+stats
    +'<section class="dp-card"><h3>Daily goal</h3><p>Answer '+goal+' words today</p><div class="dp-meter" role="progressbar" aria-label="Daily goal" aria-valuemin="0" aria-valuemax="'+goal+'" aria-valuenow="'+Math.min(done,goal)+'"><i style="width:'+pct+'%"></i><b>'+Math.min(done,goal)+' / '+goal+'</b></div></section>'
    +'<section class="dp-card"><h3>Daily quests</h3>'+quests(dayData()).map(q=>'<div class="dp-q'+(q.done?' dp-qd':'')+'"><p>'+(q.done?'✓ ':'')+q.text+'</p><div class="dp-meter dp-qm" role="progressbar" aria-label="'+q.text.replace(/<[^>]*>|"/g,'')+'" aria-valuemin="0" aria-valuemax="'+q.goal+'" aria-valuenow="'+q.n+'"><i style="width:'+Math.round(q.n/q.goal*100)+'%"></i><b>'+q.n+' / '+q.goal+'</b></div></div>').join('')+'</section>'
-   +'<section class="dp-card"><h3>Review</h3><p>'+(due?due+' card'+(due===1?' is':'s are')+' ready to review':'Nothing to review right now')+'</p>'+(due?'<button type="button" class="btn btn-primary" data-page="studymerge">Review now</button>':'')+'</section>'
-   +(zh()?'<section class="dp-card"><h3>HSK 3 plan</h3><p>Your path to test day</p><button type="button" class="btn btn-outline" data-action="zp-open">Open the plan</button></section>':'')+'</aside>';
+   +'<section class="dp-card"><h3>Review</h3><p>'+(due?due+' card'+(due===1?' is':'s are')+' ready to review':'Nothing to review right now')+'</p>'+(due?'<button type="button" class="btn btn-primary" data-page="studymerge">Review now</button>':'')+'</section>'+'</aside>';
   const all=chaptersOf(list),nowAt=all.findIndex(isNow),picked=all.findIndex(b=>b.key===view),i=picked>=0?picked:nowAt>=0?nowAt:all.length-1,b=all[i],next=all[i+1];
-  const level=zh()?levelOf(b.cat):null,mine=level?list.filter(u=>levelOf(u.cat)===level):list,sum=k=>mine.reduce((n,u)=>n+u[k],0),part=Math.floor(sum('done')/sum('total')*100);
-  const speak=zh()&&!!(window.SpeechRecognition||window.webkitSpeechRecognition);
-  const items=zh()?trail(b.nodes,speak):b.nodes.map((l,j)=>({kind:'lesson',n:j,words:l.words,state:l.state,done:l.done,total:l.total}));
+  const sum=k=>list.reduce((n,u)=>n+u[k],0),part=Math.floor(sum('done')/sum('total')*100);
+  const items=b.nodes.map((l,j)=>({kind:'lesson',n:j,words:l.words,state:l.state,done:l.done,total:l.total}));
   const cur=items.find(x=>x.kind==='lesson'&&x.state!=='done'),[early,shown,late]=around(items);
   const row=l=>{
-   const n=b.from+l.n,on=l===cur,old=on&&half(b.cat,n,l),at=old&&(zh()?[old.i,old.items.length]:[old.index*3+old.stage,old.ids.length*3]);
-   const name={practice:'Practice',review:'Chapter review',speak:'Speaking'}[l.kind]||'Lesson '+(n+1);
-   const info=l.kind==='lesson'?l.words.map(textOf).join(' · '):l.kind==='practice'?'Words of lessons '+n+' and '+(n+1):l.kind==='review'?'5 words of this chapter':'Say words of this chapter';
+   const n=b.from+l.n,on=l===cur,old=on&&half(b.cat,n,l),at=old&&[old.index*3+old.stage,old.ids.length*3];
+   const name='Lesson '+(n+1);
+   const info=l.words.map(textOf).join(' · ');
    return '<li class="dp-'+(on?'now':l.state==='done'?'done':'open')+' dp-k-'+l.kind+'"><button type="button" class="dp-node" data-action="dp-go" data-cat="'+b.cat+'" data-n="'+n+'" data-kind="'+l.kind+'" data-from="'+b.from+'" data-count="'+b.nodes.length+'"'+(on?' aria-current="step"':'')+'>'
     +'<span class="dp-dot">'+icon(l.kind,l.state)+'</span><span class="dp-txt"><b>'+name+(l.state==='done'?'<span class="dp-sr">, done</span>':'')+'</b><small>'+info+'</small>'
     +(on?(l.done?'<small>'+l.done+' of '+l.total+' words learned</small>':'')+(old?'<small>Question '+(at[0]+1)+' of '+at[1]+'</small>':'')+'<span class="dp-start">'+(l.done||old?'Continue':'Start')+'</span>':'')+'</span></button></li>';
@@ -139,8 +140,8 @@
   const rows=l=>'<ol>'+l.map(row).join('')+'</ol>',fold=(l,text)=>l.length?'<details><summary>'+l.length+' '+text+(l.length>1?' steps':' step')+'</summary>'+rows(l)+'</details>':'';
   const lessons=b.nodes.filter(x=>x.state==='done').length;
   return '<div class="dp"><div class="dp-main"><div class="dp-top">'+stats+'</div>'
-   +'<div class="dp-level"><p><b>'+(level?NAMES[level]:'All words')+'</b><span>'+part+'% done</span></p><div class="dp-lbar" role="progressbar" aria-label="'+(level?NAMES[level]:'All words')+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+part+'"><i style="width:'+part+'%"></i></div></div>'
-   +'<div class="dp-head"><div><h1>'+b.name.replace(/^HSK \d · |^More words · /,'')+'</h1><p>'+lessons+' of '+b.nodes.length+(b.nodes.length===1?' lesson':' lessons')+' done</p></div><button type="button" class="dp-guide" data-action="dp-toc">Chapters</button></div>'
+   +'<div class="dp-level"><p><b>All words</b><span>'+part+'% done</span></p><div class="dp-lbar" role="progressbar" aria-label="All words" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+part+'"><i style="width:'+part+'%"></i></div></div>'
+   +'<div class="dp-head"><div><h1>'+b.name+'</h1><p>'+lessons+' of '+b.nodes.length+(b.nodes.length===1?' lesson':' lessons')+' done</p></div><button type="button" class="dp-guide" data-action="dp-toc">Chapters</button></div>'
    +'<div class="dp-line">'+fold(early,'earlier')+rows(shown)+fold(late,'more')+'</div>'
    +(next?'<button type="button" class="dp-section" data-action="dp-sec" data-sec="'+next.key+'"><small>Next chapter</small><b>'+next.name+'</b></button>':'')
    +(nowAt>=0&&nowAt!==i?'<button type="button" class="dp-section" data-action="dp-now"><b>Back to my lesson</b></button>':'')+'</div>'+side+'</div>';
@@ -161,7 +162,7 @@
   +'.dp .dp-guide{flex:none;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel);color:var(--text);font:inherit;font-weight:600;cursor:pointer}'
   +'.dp-toc{width:min(520px,94vw);max-height:80vh;padding:0 14px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text)}.dp-toc::backdrop{background:rgba(0,0,0,.55)}'
   +'.dp-toc-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:14px 4px 10px;background:var(--panel,var(--white))}.dp-toc-head h2{margin:0;font-size:20px}.dp-toc-head button{width:44px;height:44px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer}'
-  +'.dp-toc>button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.dp-toc>button[aria-current]:not(#x){border-color:var(--a10)!important;border-width:2px!important}.dp-toc h3{margin:14px 4px 8px;font-size:15px;color:var(--muted)}'
+  +'.dp-toc>button{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 8px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}.dp-toc>button[aria-current]:not(#x){border-color:var(--a10)!important;border-width:2px!important}'
   +'.dp-toc i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--panel-2);color:var(--text);font-style:normal;font-weight:600}.dp-toc .ok i{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok-t)}.dp-toc b,.dp-toc small{display:block}.dp-toc small{color:var(--muted)}'
   +'.dp-line ol{list-style:none;margin:0;padding:0}.dp-line li{position:relative;padding-bottom:8px}.dp-line li::before{content:"";position:absolute;left:25px;top:30px;bottom:-14px;width:3px;background:var(--line-strong,#8884)}.dp-line li.dp-done::before{background:var(--ok)}.dp-line>:last-child>li:last-child::before,.dp-line details li:last-child::before{display:none}'
   +'.dp .dp-node{position:relative;display:flex;align-items:flex-start;gap:16px;width:100%;padding:0;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer}'
@@ -175,17 +176,20 @@
  document.head.appendChild(css);
  /* every chapter with its progress, by level; tap one to see its lessons */
  function chapters(){
-  const a=L(),list=chaptersOf(units(a.words(),a.seen(),a.names(),a.size));let level='';
+  const a=L(),list=chaptersOf(units(a.words(),a.seen(),a.names(),a.size));
   const d=document.createElement('dialog');d.className='dp-toc';d.setAttribute('aria-label','Chapters');
   d.innerHTML='<div class="dp-toc-head"><h2>Chapters</h2><button type="button" data-x aria-label="Close">✕</button></div>'
-   +list.map((b,i)=>{const n=b.nodes.reduce((s,x)=>s+x.total,0),done=b.nodes.reduce((s,x)=>s+x.done,0),lv=zh()?NAMES[levelOf(b.cat)]:'',head=lv!==level?'<h3>'+(level=lv)+'</h3>':'';
-    return head+'<button type="button" data-key="'+b.key+'"'+(done>=n?' class="ok"':'')+(isNow(b)?' aria-current="step"':'')+'><i>'+(done>=n?'✓':i+1)+'</i><span><b>'+b.name.replace(/^HSK \d · |^More words · /,'')+'</b><small>'+done+' / '+n+' words</small></span></button>';}).join('');
+   +list.map((b,i)=>{const n=b.nodes.reduce((s,x)=>s+x.total,0),done=b.nodes.reduce((s,x)=>s+x.done,0);
+    return '<button type="button" data-key="'+b.key+'"'+(done>=n?' class="ok"':'')+(isNow(b)?' aria-current="step"':'')+'><i>'+(done>=n?'✓':i+1)+'</i><span><b>'+b.name+'</b><small>'+done+' / '+n+' words</small></span></button>';}).join('');
   d.onclick=e=>{const b=e.target.closest('button');if(!b&&e.target!==d)return;      // a tap outside the list closes it
    d.close();if(b&&b.dataset.key){view=b.dataset.key;render();window.scrollTo({top:0,behavior:'instant'});}};
   d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal();
   const cur=d.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'center'});
  }
- let last=null;
+ let last=null,from='home';                            // the lesson last opened and the page it was opened from
+ /* for the Chinese screens (wordnest-zh-app.js): chapters with their lessons, and the steps of one chapter */
+ if(zh())window.WordNestPath={chapters:()=>chaptersOf(units(zhWords(),ZG.seen(),zhNames(),A.zh.size)),levelOf,half,
+  steps:b=>trail(b.nodes,!!(window.SpeechRecognition||window.webkitSpeechRecognition))};
  const baseHandle=handleAction;
  handleAction=function(el){
   if(el.dataset.action==='dp-toc')return chapters();
@@ -195,11 +199,11 @@
    const a=L(),u=units(a.words(),a.seen(),a.names(),a.size).find(x=>x.cat===el.dataset.cat),l=u&&u.nodes[+el.dataset.n];
    const d=el.dataset,mine=u&&u.nodes.slice(+d.from,+d.from+(+d.count)),kind=d.kind||'lesson';
    const item=kind==='lesson'?l:mine&&trail(u.nodes.slice(+d.from,+d.from+(+d.count)),true).find(x=>x.kind===kind&&+d.from+x.n===+d.n);
-   if(item){const old=half(d.cat,d.n,item);last=[el.dataset.cat,el.dataset.n,kind];last.id=idOf(d.cat,d.n,kind);last.words=midsOf(item);a.play(kind==='lesson'?item:{words:some(item.words,kind==='speak'?8:5),kind},old);window.scrollTo({top:0,behavior:'instant'});}
+   if(item){from=ui.page==='zhpath'?'zhpath':'home';const old=half(d.cat,d.n,item);last=[el.dataset.cat,el.dataset.n,kind];last.id=idOf(d.cat,d.n,kind);last.words=midsOf(item);a.play(kind==='lesson'?item:{words:some(item.words,kind==='speak'?8:5),kind},old);window.scrollTo({top:0,behavior:'instant'});}
    return;
   }
   const zhBack=ZG&&el.dataset.action==='zg-menu'&&ZG.state.back;
-  if(zhBack||el.dataset.action==='exit-learn'&&ui.learn&&ui.learn.back){keep();if(zhBack){ZG.state.back=false;ZG.state.mode='';ZG.state.path=null;}ui.learn=null;ui.page='home';render();
+  if(zhBack||el.dataset.action==='exit-learn'&&ui.learn&&ui.learn.back){keep();if(zhBack){ZG.state.back=false;ZG.state.mode='';ZG.state.path=null;}ui.learn=null;ui.page=from;render();
    const b=last&&[...document.querySelectorAll('[data-action="dp-go"]')].find(x=>x.dataset.cat===last[0]&&x.dataset.n===last[1]&&(x.dataset.kind||'lesson')===(last[2]||'lesson'));
    if(b&&b.getClientRects().length)b.scrollIntoView({block:'center',behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});return;}
   const done=baseHandle(el);keep();return done;

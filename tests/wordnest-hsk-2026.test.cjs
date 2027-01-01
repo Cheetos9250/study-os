@@ -15,7 +15,7 @@ test('spot checks of 2026 levels and the eight words added',()=>{
  for(const w of ['没事','哪个','那个','这个','电子书','红绿灯','检票'])assert.ok(lv.has(w),w);
  assert.ok(!lessons.has('冰激凌'));
 });
-test('the path puts More words last and names it',()=>{
+test('the path puts More words (in no HSK list) last and names it',()=>{
  const p=read('language-os/wordnest-path.js');
- assert.match(p,/\[1234\]/);assert.match(p,/lv===4\?5:lv/);assert.match(p,/More words/);
+ assert.match(p,/\[1234\]/);assert.match(p,/lv<7\?lv:9/);assert.match(p,/More words/);
 });

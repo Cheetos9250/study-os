@@ -1,18 +1,18 @@
-<!-- Source of language-os/panda/*.webp (owner, 13 Dec 2026). To re-render: serve a folder holding this file and node_modules/three, open it, run window.draw("wave"|"cheer"|"sad") -> webp data URL. Not part of the app. -->
+<!-- Source of language-os/panda/*.webp (owner, 13 Dec 2026). To re-render: serve a folder holding this file and node_modules/three, open it, run window.draw("wave"|"cheer"|"sad") -> webp data URL; window.draw("wave",1..7) -> the same panda dressed for a rank (rank1.webp to rank7.webp, 2 Jan 2027). Not part of the app. -->
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:transparent">
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import * as T from 'three';
-window.draw=pose=>{
+window.draw=(pose,rank=0)=>{
  const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(720,864);R.setClearColor(0,0);
  document.body.replaceChildren(R.domElement);
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(22,720/864,.1,100);cam.position.set(2.3,1.1,14.6);cam.lookAt(0,-.04,0);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(22,720/864,.1,100);if(rank){cam.position.set(2.3,1.55,17.6);cam.lookAt(0,.42,0);}else{cam.position.set(2.3,1.1,14.6);cam.lookAt(0,-.04,0);}
  sc.add(new T.HemisphereLight(0xffffff,0x6f74a8,1.15));
  const key=new T.DirectionalLight(0xffffff,1.15);key.position.set(-3,5,6);sc.add(key);
  const rim=new T.DirectionalLight(0xbfd4ff,1.1);rim.position.set(5,2,-4);sc.add(rim);
  const g=new Uint8Array([130,190,235,255]),grad=new T.DataTexture(g,4,1,T.RedFormat);grad.needsUpdate=true;grad.magFilter=T.LinearFilter;grad.minFilter=T.LinearFilter;
  const toon=c=>new T.MeshToonMaterial({color:c,gradientMap:grad});
- const white=toon(0xf4f2fa),black=toon(0x343748),pink=new T.MeshBasicMaterial({color:0xff8fa8,transparent:true,opacity:.75}),
+ const white=toon(rank?0xfffaf2:0xf4f2fa),black=toon(0x343748),pink=new T.MeshBasicMaterial({color:0xff8fa8,transparent:true,opacity:.75}),
   eye=new T.MeshBasicMaterial({color:0x0d0d16}),iris=new T.MeshBasicMaterial({color:0x5b3a2e}),glint=new T.MeshBasicMaterial({color:0xffffff}),
   line=new T.MeshBasicMaterial({color:0x1a1b26}),edge=new T.MeshBasicMaterial({color:0x23253a,side:T.BackSide});
  const mesh=(geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1,outline=0,parent=sc)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);
@@ -22,7 +22,13 @@ window.draw=pose=>{
  mesh(S,white,0,-1.05,0,1.18,1.22,1.0,.035);
  for(const s of[-1,1]){mesh(S,black,s*.68,-2.02,.36,.6,.5,.66,.04);mesh(S,toon(0x8d8fa6),s*.7,-2.06,.99,.24,.2,.08);}
  mesh(S,black,0,-.55,-.08,1.2,.5,1.0,0);
- mesh(S,white,0,-1.2,.2,1.05,1.05,.86,0);
+ if(rank<2)mesh(S,white,0,-1.2,.2,1.05,1.05,.86,0);
+ /* rank clothes: a robe with a white collar and a belt; the first rank wears none */
+ const ROBE=[0,0,0x8fc4e8,0x4fb3a5,0x5f9e57,0x3f6fc0,0x7a4fb0,0xd8392b][rank],gold=toon(0xf2b632),GOLD=0xf2b632;
+ if(ROBE){const robe=toon(ROBE);mesh(S,robe,0,-1.08,.03,1.22,1.24,1.04,.035);mesh(S,toon(new T.Color(ROBE).multiplyScalar(.72).getHex()),0,-1.5,.05,1.235,.13,1.06,0);
+  for(const s of[-1,1]){const c=mesh(cap(.075,.72),white,s*.2,-.62,1.0);c.rotation.z=s*-.62;c.rotation.x=-.34;}
+  if(rank>=5)mesh(S,gold,0,-1.5,1.08,.2,.2,.07,.03);
+  if(rank===7){const f=new T.Group();f.position.set(0,-.98,1.12);sc.add(f);for(let i=0;i<8;i++){const a=i*Math.PI/4;mesh(S,toon(0xff6a4d),Math.cos(a)*.24,Math.sin(a)*.24,0,.2,.2,.1,.03,f);}mesh(S,gold,0,0,.08,.15,.15,.1,0,f);}}
  /* arms: pivot at the shoulder, angle from hanging down (radians, + = outwards) */
  const arm=(s,ang,fwd)=>{const p=new T.Group();p.position.set(s*.98,-.55,.12);p.rotation.z=s*ang;p.rotation.x=fwd;sc.add(p);mesh(cap(.31,.72),black,0,-.55,0,1,1,1,.04,p);};
  if(pose==='wave'){arm(-1,.38,-.15);arm(1,2.45,-.1);}else if(pose==='cheer'){arm(-1,2.55,-.1);arm(1,2.55,-.1);}else{arm(-1,.18,-.55);arm(1,.18,-.55);}
@@ -52,6 +58,22 @@ window.draw=pose=>{
    const t=new T.Mesh(S,new T.MeshBasicMaterial({color:0xff7d8e}));t.scale.set(.14,.09,.03);t.position.set(0,-.18,.02);g.add(t);
    const l=new T.Mesh(cap(.028,.5),line);l.rotation.z=Math.PI/2;g.add(l);}
  else{arc(0,-.72,.16,0);const g=new T.Group();on(g,-.98,-.44,.13);const m=new T.Mesh(S,new T.MeshBasicMaterial({color:0x6fc3ff}));m.scale.set(.11,.17,.06);g.add(m);}
+ /* rank hats, on the head group so they tilt with it */
+ if(rank){
+  const red=toon(0xd8392b),ink=toon(0x2b2a33),cyl=(a,b,hh,n=40)=>new T.CylinderGeometry(a,b,hh,n),ring=(r,t)=>new T.TorusGeometry(r,t,14,60);
+  const hoop=(m,y,rx,rz,t)=>{const g=new T.Mesh(ring(1,t),m);g.rotation.x=Math.PI/2;g.scale.set(rx,rz,1);g.position.y=y;h.add(g);return g;};
+  const ball=(m,x,y,z,r,o=.03)=>mesh(S,m,x,y,z,r,r,r,o,h);
+  const flower=(x,y,z,m,r=.13)=>{for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ball(m,x+Math.cos(a)*r,y+Math.sin(a)*r,z,r*.82,.02);}ball(gold,x,y,z+.1,r*.6,0);};
+  const wings=(m,y,len,up)=>{for(const s of[-1,1]){const w=mesh(cap(.15,len),m,s*(1.02+len/2),y+up*.28,-.1,1,1,.32,.03,h);w.rotation.z=Math.PI/2+s*up;const e=ball(rank>5?gold:m,s*(1.1+len),y+up*(.3+len*.5),-.1,.15);e.scale.z=.08;}};
+  const gauze=(m,trim)=>{mesh(S,m,0,1.22,.02,1.08,.56,.98,.03,h);mesh(S,m,0,1.62,-.22,.76,.56,.66,.03,h);hoop(trim,1.06,1.12,1.02,.07);};
+  if(rank===1){hoop(red,.84,1.33,1.1,.1);for(const a of[.5,1.0]){const t=mesh(cap(.09,.5),red,1.5,.62-a*.35,-.35,1,1,.5,.03,h);t.rotation.z=a;}ball(red,1.34,.86,-.25,.17);}
+  if(rank===2){const b=toon(0x3f86c6);mesh(cyl(.72,.9,.62),b,0,1.5,0,1,1,.92,.03,h);hoop(white,1.24,.93,.86,.055);for(const s of[-1,1]){const t=mesh(cap(.1,.6),b,s*.95,1.18,-.5,1,1,.4,.03,h);t.rotation.z=s*.5;}}
+  if(rank===3){const m=mesh(cyl(.98,.84,.8,4),ink,0,1.62,0,1,1,.9,.03,h);m.rotation.y=Math.PI/4;hoop(toon(0x4fb3a5),1.22,.9,.84,.08);ball(toon(0xbff0e2),0,1.42,.84,.14);}
+  if(rank===4){mesh(S,toon(0x2f4f33),0,1.24,0,1.02,.62,.94,.03,h);hoop(gold,1.2,1.06,.98,.07);ball(red,0,1.94,0,.19);ball(toon(0xbff0e2),0,1.32,.99,.12);}
+  if(rank===5){gauze(ink,ink);wings(ink,1.3,1.0,.12);ball(gold,0,1.36,1.0,.13);}
+  if(rank===6){const p=toon(0x4a2d78);gauze(p,gold);wings(p,1.3,1.0,.3);flower(0,1.42,.98,toon(0xf7a8bb),.12);}
+  if(rank===7){gauze(red,gold);wings(red,1.3,1.0,.34);flower(-.62,1.52,.72,toon(0xffd7de),.13);flower(.62,1.52,.72,toon(0xffd7de),.13);ball(gold,0,1.46,.98,.19);for(const s of[-1,1]){const t=mesh(cap(.05,.75),gold,s*.3,2.42,-.3,1,1,1,.02,h);t.rotation.z=s*-.35;ball(red,s*.46,2.84,-.3,.12);}}
+ }
  R.render(sc,cam);const c=document.createElement('canvas');c.width=360;c.height=432;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(R.domElement,0,0,360,432);return c.toDataURL('image/webp',.9);
 };
 window.ready=true;
