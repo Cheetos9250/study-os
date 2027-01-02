@@ -1,9 +1,8 @@
 /* Study OS service worker: lets the site open offline (also as a Home Screen app).
-   - Network first for every same-origin page, script, style, data file and image: online you get the newest
-     deploy; the copy is kept so the same file opens offline.
-   - Slow network (owner, 30 Nov 2026: "the site loads slowly"): if the network has not answered within
-     WAIT_MS and a saved copy exists, the saved copy is shown at once and the network answer only refreshes
-     the cache for next time. A fast network still always wins.
+   - A saved same-origin page, script, style, data file or image opens at once; a successful network response
+     refreshes its cached copy for the next visit.
+   - On first visit, or when pull-to-reload requests a fresh page, wait for the network; saved copies remain
+     available as offline fallbacks.
    - Never touches study data in browser storage (a service worker cannot read it anyway).
    - Never caches data/config.json or anything from another origin (Workers, fonts, CDNs): those go straight
      to the network, untouched.
@@ -11,7 +10,7 @@
      online or offline; 404.html does the same when no service worker is running.
    - New deploy: a changed sw.js installs, skips waiting and claims open pages; old caches are deleted. */
 'use strict';
-const VERSION = 'studyos-v103'; // v103 (1 Jan 2027): Today, Practice and Flashcards draw cached course summaries before refreshing versioned data; v102 (2 Jan 2027): Grades checks typed numbers, new study-grades.js (v101 is kept for #658); v100 (31 Dec 2026): tall buttons get 22px corners instead of ovals; v99 (31 Dec 2026): soft shapes, no frames or divider lines, pill buttons; v98 (31 Dec 2026): mock leaves out hidden chapters; v97 (31 Dec 2026): mock blanks in Redo missed; v96 (31 Dec 2026): one text size scale; v14 (18 Dec 2026): Dark Matte Keycap app icons; v12 (12 Dec 2026): Thai meanings for Chinese words open offline; v11 (12 Dec 2026): Formulas and HSK exam open offline, failed links go to Today; v10 (13 Dec 2026): phones drop the old Language OS Today page; v9 (11 Dec 2026): illustrated app icons on every device; v8 (10 Dec 2026): new app icons; v7 (10 Dec 2026): vocabloom/ renamed to language-os/; v6 (5 Dec 2026): AI tutor removed; v5 (5 Dec 2026): accounting-textbook.html moved into subjects/; v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
+const VERSION = 'studyos-v104'; // v104 (2 Jan 2027): Today, Practice and Flashcards draw cached course summaries before refreshing versioned data; v103 (1 Jan 2027): cached pages and files return immediately while the network refreshes their copies; v102 (2 Jan 2027): Grades checks typed numbers, new study-grades.js (v101 is kept for #658); v100 (31 Dec 2026): tall buttons get 22px corners instead of ovals; v99 (31 Dec 2026): soft shapes, no frames or divider lines, pill buttons; v98 (31 Dec 2026): mock leaves out hidden chapters; v97 (31 Dec 2026): mock blanks in Redo missed; v96 (31 Dec 2026): one text size scale; v14 (18 Dec 2026): Dark Matte Keycap app icons; v12 (12 Dec 2026): Thai meanings for Chinese words open offline; v11 (12 Dec 2026): Formulas and HSK exam open offline, failed links go to Today; v10 (13 Dec 2026): phones drop the old Language OS Today page; v9 (11 Dec 2026): illustrated app icons on every device; v8 (10 Dec 2026): new app icons; v7 (10 Dec 2026): vocabloom/ renamed to language-os/; v6 (5 Dec 2026): AI tutor removed; v5 (5 Dec 2026): accounting-textbook.html moved into subjects/; v4 (3 Dec 2026): new sign-in page and account menu; v3 (3 Dec 2026): refresh cached copies after the nav redesign; v2 (1 Dec 2026): pages moved into pages/, study/, subjects/
 const CACHE = VERSION + '-files';
 importScripts('scripts/study-pages.js'); // StudyPages.MAP: old root name -> new folder path
 const CORE = [
@@ -33,8 +32,6 @@ function moved(url) {
   const to = self.StudyPages && self.StudyPages.MAP[url.pathname.slice(ROOT.length)];
   return to ? new URL(ROOT + to + url.search + url.hash, url.origin).href : null;
 }
-const WAIT_MS = 400;    // unversioned files
-const PAGE_WAIT_MS = 350; // pages: a quick network still wins, otherwise the saved page opens at once
 const SKIP = /\/data\/config\.json$/;
 const FILE = /\.(html|js|css|json|webmanifest|png|svg|ico|jpg|jpeg|gif|webp|woff2?)$/i;
 
@@ -88,20 +85,14 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const net = fetch(req).then(res => {
-      if (res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
+    const net = fetch(req).then(async res => {
+      if (res.ok && res.type === 'basic') await cache.put(req, res.clone()).catch(() => {});
       return res;
     });
+    const background = net.catch(() => {});
     const saved = await cache.match(req);
-    if (saved && req.cache !== 'reload') { // 'reload' = pull to reload (scripts/study-pull.js): wait for the newest page
-      /* iPad speed (owner, 1 Dec 2026: "still waits to load"): a file whose link carries ?v= is fixed for that
-         version, so the saved copy shows at once; pages wait only PAGE_WAIT_MS for a fresher copy. */
-      const u = new URL(req.url);
-      const wait = /(^|[?&])v=/.test(u.search.slice(1)) ? 0 : req.mode === 'navigate' ? PAGE_WAIT_MS : WAIT_MS;
-      const slow = new Promise(r => setTimeout(() => r(null), wait));
-      const first = await Promise.race([net.catch(() => null), slow]);
-      if (first) return first;
-      event.waitUntil(net.catch(() => {}));                    // let the late answer refresh the cache
+    if (saved && req.cache !== 'reload') { // Serve immediately; 'reload' (scripts/study-pull.js) waits for the newest page.
+      event.waitUntil(background);
       return saved;
     }
     try {

@@ -224,7 +224,9 @@
     g.caches&&g.caches.open(SUMMARY_CACHE).then(cache=>saveCatalog(cache,c,fresh)).catch(()=>{});
    }catch(e){if(!data[c.key])failed.push(c.key);}
   }));
-  if((changed.length||failed.length)&&o.onUpdate)o.onUpdate(failed,changed);
+  /* a later pull (tab shown again, cloud progress applied) always redraws, so saved answers and due counts stay current;
+     the first pull already drew from saved data, so it redraws only when the course files changed or failed */
+  if((changed.length||failed.length||!o.saved)&&o.onUpdate)o.onUpdate(failed,changed);
   if(o.onComplete)o.onComplete(failed,changed);
   return failed;
  }

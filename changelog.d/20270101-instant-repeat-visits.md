@@ -1,0 +1,1 @@
+Cached pages and same-origin files now open immediately while the service worker refreshes their copies in the background. Pull-to-reload still waits for the network, and offline behavior is unchanged.
