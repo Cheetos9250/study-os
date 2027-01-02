@@ -118,10 +118,67 @@
       out.covers = merge3map(b && obj(b.covers) ? b.covers : null, obj(local.covers) ? local.covers : {}, obj(remote.covers) ? remote.covers : {});
     return out;
   }
+  /* Grades: three-way per course, per item and per field. The Grades page tidies old data when it saves (number text to
+     numbers, blanks to defaults, missing ids to i0, i1…; see normItem / normCourse in study-grades.js), so values are
+     compared the way the page reads them: tidying is not an edit. The values themselves are kept as they are. */
+  function gradeNum(v) { return Number(String(v === undefined || v === null ? '' : v).replace(',', '.')); }
+  var blank = function (v) { return v === undefined || v === null || v === ''; };
+  var GRADE_READ = {
+    weight: function (v) { var n = gradeNum(v); return n >= 0 && n <= 100 ? n : 0; },
+    max: function (v) { var n = gradeNum(v); return n > 0 ? n : 100; },
+    got: function (v) { var n = gradeNum(v); return !blank(v) && n >= 0 ? n : null; },
+    credits: function (v) { var n = gradeNum(v); return n >= 0 && n <= 12 ? n : 3; },
+    grade: function (v) { return blank(v) ? null : String(v).trim().toUpperCase(); }
+  };
+  /* rows by id, in order; a row without an id goes by its place, like on the page, and a repeated id is never dropped */
+  function gradeRows(list, prefix) {
+    var m = {};
+    (Array.isArray(list) ? list : []).forEach(function (x, i) {
+      if (!obj(x)) return;
+      var k = '#' + (typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : prefix + i);
+      while (m[k]) k += '+';
+      m[k] = x;
+    });
+    return m;
+  }
+  function sameGradeField(k, a, b) {
+    if (k === 'items') {
+      var x = gradeRows(a, 'i'), y = gradeRows(b, 'i'), ks = Object.keys(x);
+      return ks.length === Object.keys(y).length && ks.every(function (id) { return !!y[id] && sameGradeRow(x[id], y[id]); });
+    }
+    var f = GRADE_READ[k];
+    return J(f ? f(a) : a) === J(f ? f(b) : b);
+  }
+  function sameGradeRow(a, b) {
+    return Object.keys(Object.assign({}, a, b)).every(function (k) { return k === 'id' || sameGradeField(k, a[k], b[k]); });
+  }
+  /* one course or item that both sides have; b is null when it was not in the last sync */
+  function mergeGradeRow(b, l, r) {
+    var out = {};
+    Object.keys(Object.assign({}, r, l)).forEach(function (k) {
+      var hasL = Object.prototype.hasOwnProperty.call(l, k), hasR = Object.prototype.hasOwnProperty.call(r, k), useL;
+      if (k === 'items' && (Array.isArray(l.items) || Array.isArray(r.items))) { out.items = mergeGradeRows(b && b.items, l.items, r.items, 'i'); return; }
+      if (sameGradeField(k, l[k], r[k])) useL = !hasR;
+      else if (!b) useL = !blank(l[k]);                                          // no last sync to compare with: a filled field beats an empty one
+      else if (sameGradeField(k, l[k], b[k])) useL = false;
+      else useL = hasL || sameGradeField(k, r[k], b[k]);                         // both changed: this device wins; removed here: keep only a remote edit
+      if (useL ? hasL : hasR) out[k] = useL ? l[k] : r[k];
+    });
+    return out;
+  }
+  function mergeGradeRows(base, local, remote, prefix) {
+    var B = gradeRows(base, prefix), L = gradeRows(local, prefix), R = gradeRows(remote, prefix), out = [];
+    Object.keys(Object.assign({}, R, L)).forEach(function (k) {
+      var b = B[k] || null, l = L[k], r = R[k];
+      if (l && r) out.push(mergeGradeRow(b, l, r));
+      else if (!b || !sameGradeRow(l || r, b)) out.push(l || r);                 // new on one side, or removed on one and edited on the other
+    });
+    return out;
+  }
   function mergeGrades(base, local, remote) {
     var out = Object.assign({}, remote, local);
     if (Array.isArray(local.courses) || Array.isArray(remote.courses))
-      out.courses = values(merge3map(base && Array.isArray(base.courses) ? byId(base.courses) : null, byId(local.courses), byId(remote.courses)));
+      out.courses = mergeGradeRows(base && base.courses, local.courses, remote.courses, 'g');
     return out;
   }
 

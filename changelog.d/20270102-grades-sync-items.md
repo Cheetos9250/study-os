@@ -1,0 +1,1 @@
+- Grades sync: scores typed for different items of the same course on two devices are both kept. Courses now merge per item and per field (name, weight, score, out of, credits, final grade) against the last synced copy, so added items stay and deleted items or final grades stay deleted. Saved data keeps its format.
