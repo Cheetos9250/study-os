@@ -1,0 +1,1 @@
+- Calendar: adding or editing a class opens one form; nothing is saved until Save. A wrong time shows a message under the time fields, and "+ Add class" is there even with no classes.
