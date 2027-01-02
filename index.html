@@ -226,7 +226,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <link rel="preload" as="script" href="scripts/study-today-extras.js?v=8">
 <link rel="preload" as="script" href="scripts/study-last.js?v=3">
 <link rel="preload" as="script" href="scripts/study-progress-backup.js?v=20261224-term2">
-<link rel="preload" as="script" href="scripts/study-today.js?v=9">
+<link rel="preload" as="script" href="scripts/study-today.js?v=10">
 <link rel="preload" as="script" href="scripts/study-cloud.js?v=20">
 <link rel="preload" as="script" href="scripts/study-wordnest.js?v=5">
 <link rel="preload" as="script" href="scripts/study-nav.js?v=38">
@@ -304,7 +304,7 @@ a.sb:hover{background:var(--dots),var(--panel)}
 <script src="scripts/study-today-extras.js?v=8"></script>
 <script src="scripts/study-last.js?v=3"></script>
 <script src="scripts/study-progress-backup.js?v=20261224-term2"></script>
-<script src="scripts/study-today.js?v=9"></script>
+<script src="scripts/study-today.js?v=10"></script>
 <script src="scripts/study-cloud.js?v=20"></script>
 <script src="scripts/study-wordnest.js?v=5"></script>
 <script src="scripts/study-nav.js?v=38"></script>
@@ -705,9 +705,17 @@ function updateToday(){const n=document.querySelectorAll('#classes a.cls,#planBo
 /* a plan row opens its main action, like the mock rows (the action itself stays for keyboards) */
 $('#planBox').addEventListener('click',e=>{if(e.target.closest('a,input,button,label'))return;const a=e.target.closest('li')&&e.target.closest('li').querySelector('.acts a.main');if(a)location.href=a.href;});
 renderAll();
-const pull=()=>T.loadLive(data).then(f=>{loadFailed=f.length;loaded=true;compute();renderAll();document.documentElement.classList.add('home-data');});
+let started=false;
+const pull=()=>{const initial=!started;started=true;return T.loadLive(data,{
+ saved:initial,refresh:initial,
+ onSaved:initial?()=>{compute();renderAll();if(Object.keys(data).length)document.documentElement.classList.add('home-data');}:null,
+ onUpdate:f=>{loadFailed=f.length;loaded=true;compute();renderAll();document.documentElement.classList.add('home-data');},
+ onComplete:(f,changed)=>{loaded=true;if(!changed.length&&!f.length&&!Object.keys(data).length){compute();renderAll();document.documentElement.classList.add('home-data');}}
+});};
 pull();
-Promise.all(T.LANGS.map(l=>fetch(l.data,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{langData[l.key]=T.parseCourseData(h);}).catch(()=>{}))).then(()=>{compute();renderSubjects();});
+let langsStarted=false;
+const pullLangs=()=>{const initial=!langsStarted;langsStarted=true;return T.loadLive(langData,{courses:T.LANGS,saved:initial,refresh:initial,onSaved:initial?()=>{compute();renderSubjects();}:null,onUpdate:()=>{compute();renderSubjects();}});};
+pullLangs();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
 /* a sync that changed nothing must not rebuild the list under the finger (owner: a new task could not be deleted at once) */
 addEventListener('studycloud:applied',()=>{const nx=load();if(JSON.stringify(nx)===JSON.stringify(st)&&JSON.stringify(T.loadSettings(read(T.SETTINGS_KEY)))===JSON.stringify(settings))return;st=nx;st.tasks=Array.isArray(st.tasks)?st.tasks:[];st.covers=st.covers&&typeof st.covers==='object'&&!Array.isArray(st.covers)?st.covers:{};paintImages();pull();});

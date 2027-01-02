@@ -46,19 +46,19 @@ test('loadLive downloads the live subjects only, once each, and reports what fai
  const def=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:()=>JSON.stringify({exams:['acc','eco','math'].map(past),seenDefaults:T.DEFAULT_EXAMS.map(d=>d.id)})}});
  let down=true;
- globalThis.fetch=async u=>{got.push(u);if(down&&u.includes('bmath'))return {ok:false,status:503};return {ok:true,text:async()=>R(u)};};
+ globalThis.fetch=async u=>{got.push(u);if(down&&u.includes('bmath'))return {ok:false,status:503};return {ok:true,text:async()=>R(u.split('?')[0])};};
  try{
   const data={};
   assert.deepEqual(await T.loadLive(data),['bmath']);
-  assert.deepEqual(got.sort(),T.COURSES.filter(c=>c.term==='Year 1 · Term 2'&&!c.wait).map(c=>c.data).sort());
+  assert.deepEqual(got.sort(),T.COURSES.filter(c=>c.term==='Year 1 · Term 2'&&!c.wait).map(c=>c.data+'?v='+c.v).sort());
   down=false;got.length=0;
   assert.deepEqual(await T.loadLive(data),[]);
-  assert.deepEqual(got,['data/courses/bmath.js'],'only what is still missing');
+  assert.deepEqual(got,['data/courses/bmath.js?v=8'],'only what is still missing');
   assert.deepEqual(Object.keys(data).sort(),T.COURSES.filter(c=>c.term==='Year 1 · Term 2'&&!c.wait).map(c=>c.key).sort());
  }finally{if(def)Object.defineProperty(globalThis,'localStorage',def);else delete globalThis.localStorage;globalThis.fetch=old.f;}
 });
 test('Home, Flashcards and Practice use it on open, on return and after a sync',()=>{
  for(const f of ['index.html','study/flashcards.html','study/practice.html']){const s=R(f);
-  assert.match(s,/const pull=\(\)=>T\.loadLive\(data\)/,f);assert.match(s,/if\(!document\.hidden\)pull\(\);/,f);assert.match(s,/studycloud:applied',(pull\)|[^\n]*pull\(\);\}\))/,f);
+  assert.match(s,/T\.loadLive\(data,\{saved:initial,refresh:initial|T\.loadLive\(data,\{\n saved:initial,refresh:initial/,f);assert.match(s,/if\(!document\.hidden\)pull\(\);/,f);assert.match(s,/studycloud:applied',(pull\)|[^\n]*pull\(\);\}\))/,f);
   assert.doesNotMatch(s,/T\.COURSES\.map\(c=>fetch/,f);}
 });

@@ -64,11 +64,12 @@ test('404.html sends an old address to the new folder with the same ?query and #
 
 test('service worker: v2 cache, precaches the new paths, redirects old root addresses, reads <base> when precaching',()=>{
  const s=R('sw.js');
- assert.match(s,/const VERSION = 'studyos-v103'/);
+ assert.match(s,/const VERSION = 'studyos-v104'/);
  assert.match(s,/importScripts\('scripts\/study-pages\.js'\)/);
  const core=JSON.parse(/const CORE = (\[[\s\S]*?\]);/.exec(s)[1].replace(/'/g,'"'));
- for(const c of core)if(c!=='./'&&!c.endsWith('/'))assert.ok(fs.existsSync(path.join(ROOT,c)),c);
+ for(const c of core)if(c!=='./'&&!c.endsWith('/'))assert.ok(fs.existsSync(path.join(ROOT,c.split('?')[0])),c);
  assert.ok(core.includes('pages/desk.html')&&core.includes('subjects/acc.html')&&core.includes('study/flashcards.html'));
+ assert.ok(core.includes('data/course-summaries.json?v=1'));
  assert.match(s,/req\.mode === 'navigate'[\s\S]{0,80}moved\(new URL\(req\.url\)\)[\s\S]{0,80}Response\.redirect\(to, 302\)/);
  assert.match(s,/<base\\s\+href=/);
  const ctx={self:{location:{href:'https://x.github.io/study-os/sw.js'},addEventListener(){}},URL,importScripts(){},caches:{},fetch(){},Response:{}};

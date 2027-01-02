@@ -171,7 +171,7 @@ html.nb-lock,html.nb-lock body{overflow:hidden}
 </main>
 </div>
 <script src="scripts/study-review.js?v=3"></script>
-<script src="scripts/study-today.js?v=9"></script>
+<script src="scripts/study-today.js?v=10"></script>
 <script src="scripts/study-cloud.js?v=20"></script>
 <script src="scripts/study-note-images.js?v=2"></script>
 <script src="scripts/study-pins.js?v=6"></script>
@@ -234,7 +234,8 @@ function applyFilter(){
 $('#pf').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;PFS=b.dataset.f;try{localStorage.setItem('studyos.practice.filter.v1',PFS);}catch(x){}applyFilter();};
 const _render=render;render=function(){_render();applyFilter();};
 render();
-const pull=()=>T.loadLive(data).then(f=>{failed=f;render();});
+let started=false;
+const pull=()=>{const initial=!started;started=true;return T.loadLive(data,{saved:initial,refresh:initial,onSaved:initial?render:null,onUpdate:f=>{failed=f;render();}});};
 pull();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
 addEventListener('studycloud:applied',pull);
