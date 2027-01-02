@@ -15,7 +15,7 @@ srv.listen(0,async()=>{
  // the theme script registers on https only; register directly here (localhost is a secure context)
  await p.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;});
  await p.reload();await p.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:15000});
- const keys=await p.evaluate(async()=>{const c=await caches.open((await caches.keys())[0]);return (await c.keys()).map(r=>new URL(r.url).pathname);});
+ const keys=await p.evaluate(async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('studyos-')));return (await c.keys()).map(r=>new URL(r.url).pathname);});
  ok(keys.some(k=>k.endsWith('/subjects/acc.html'))&&keys.some(k=>/study-nav\.js$/.test(k))&&keys.some(k=>k.endsWith('/data/quiz.json')),'core pages, linked scripts and data precached ('+keys.length+')');
  ok(!keys.some(k=>k.endsWith('/data/config.json')),'config.json never cached');
  await p.goto(base+'/language-os/?lang=zh');await p.waitForTimeout(1500);                 // cache the decks (runtime, with ?t=)
