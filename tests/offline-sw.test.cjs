@@ -1,7 +1,7 @@
 "use strict";
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-test('service worker: network first, versioned cache, skips config.json and other origins',()=>{
+test('service worker: instant cached response, versioning, skips config.json and other origins',()=>{
  const s=read('sw.js');
  assert.match(s,/const VERSION = 'studyos-v\d+'/);
  assert.match(s,/self\.skipWaiting\(\)/);assert.match(s,/self\.clients\.claim\(\)/);
